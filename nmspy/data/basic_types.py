@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, Generator, Generic, Type, TypeVar, Union
 
 from pymhf.core.memutils import get_addressof, map_struct
 from pymhf.extensions.cpptypes import std
-from pymhf.extensions.ctypes import c_char_p64
+from pymhf.extensions.ctypes import c_char_p
 
 if TYPE_CHECKING:
     from ctypes import _Pointer
@@ -814,8 +814,8 @@ class TkStd:
     class tk_string(ctypes.Structure):
         class _data(ctypes.Union):
             class _ptr(ctypes.Structure):
-                _fields_ = [("value", c_char_p64), ("_padding", ctypes.c_ubyte * 0x8)]
-                value: c_char_p64
+                _fields_ = [("value", c_char_p), ("_padding", ctypes.c_ubyte * 0x8)]
+                value: c_char_p
 
             _fields_ = [("value", ctypes.c_char * 0x10), ("ptr", _ptr)]
 

@@ -7,7 +7,6 @@ from ctypes import (
     byref,
     c_bool,
     c_char,
-    c_char_p,
     c_double,
     c_float,
     c_int16,
@@ -24,13 +23,13 @@ from ctypes import (
 from ctypes import Structure as _Structure
 from enum import IntEnum
 from logging import getLogger
-from typing import TYPE_CHECKING, Annotated, Generator, Generic, Optional, Type, TypeVar, get_args
+from typing import TYPE_CHECKING, Annotated, Generator, Generic, Type, TypeVar, get_args
 
 from pymhf.core.hooking import Structure, function_hook, static_function_hook
-from pymhf.core.memutils import _get_memview_with_size, get_addressof, map_struct
-from pymhf.core.structs import ContainerStruct, Field, Pattern, partial_struct
+from pymhf.core.memutils import _get_memview_with_size, map_struct
+from pymhf.core.structs import ContainerStruct, Field, PartialStruct, Pattern
 from pymhf.extensions.cpptypes import std
-from pymhf.extensions.ctypes import c_char_p64, c_enum8, c_enum16, c_enum32
+from pymhf.extensions.ctypes import c_arg_p, c_char_p, c_enum8, c_enum16, c_enum32
 from pymhf.utils.winapi import get_filepath_from_handle
 
 import nmspy.data.basic_types as basic
@@ -44,27 +43,20 @@ T = TypeVar("T", bound=basic.CTYPES)
 
 # Exported functions
 
-
 logger = getLogger(__name__)
-
-
-class Fake(Structure):
-    @function_hook("48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8B EC 48 83 EC ? 4C 8D B2")
-    def doesnt_exist(self, this: "_Pointer[Fake]"): ...
 
 
 class cGcInteractionData(nmse.cGcInteractionData):
     @function_hook("66 0F 6F 05 ? ? ? ? 33 C0 0F 11 01 48 89 41 ? 48 89 41 ? C3")
-    def SetDefaults(self, this: "_Pointer[cGcInteractionData]"): ...
+    def SetDefaults(self, this: "c_arg_p[cGcInteractionData]"): ...
 
 
-@partial_struct
-class cTkSmartResHandle(Structure):
+class cTkSmartResHandle(PartialStruct):
     # This field is technically another type which just contains an int field, so we'll simplify it.
     miInternalHandle: Annotated[int, Field(c_int32, 0x0)]
 
 
-class cTkTypedSmartResHandle(Structure, Generic[T]):
+class cTkTypedSmartResHandle(_Structure, Generic[T]):
     _template_type: Type[T]
     mHandle: cTkSmartResHandle
     if TYPE_CHECKING:
@@ -81,7 +73,7 @@ class cTkTypedSmartResHandle(Structure, Generic[T]):
         return _cls
 
 
-class cTkRefCntContainer(Structure, Generic[T]):
+class cTkRefCntContainer(_Structure, Generic[T]):
     mRef: Annotated[int, c_int32]
     _template_type: Type[T]
     if TYPE_CHECKING:
@@ -97,7 +89,7 @@ class cTkRefCntContainer(Structure, Generic[T]):
         return _cls
 
 
-class cTkSharedPtr(Structure, Generic[T]):
+class cTkSharedPtr(_Structure, Generic[T]):
     _template_type: Type[T]
     if TYPE_CHECKING:
         mRefCntr: _Pointer[cTkRefCntContainer[T]]
@@ -111,9 +103,8 @@ class cTkSharedPtr(Structure, Generic[T]):
         return _cls
 
 
-@partial_struct
-class FIOS2HANDLE(Structure):
-    mFH: Annotated[int, Field(c_uint32)]
+class FIOS2HANDLE(PartialStruct):
+    mFH: Annotated[int, Field(c_uint32, 0x0)]
 
     @property
     def filename(self) -> str:
@@ -124,20 +115,20 @@ class XMLNode(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 41 0F B6 E8 48 8B FA")
     def createXMLTopNode(
         self,
-        result: "_Pointer[XMLNode]",
+        result: "c_arg_p[XMLNode]",
         lpszName: c_uint64,
         isDeclaration: Annotated[bool, c_bool],
-    ) -> c_uint64:  # XMLNode *
+    ) -> Annotated[int, c_uint64]:  # XMLNode *
         ...
 
     @function_hook("40 53 55 57 41 54 41 57 48 81 EC ? ? ? ? 45 33 E4 41 0F B6 E9")
     def writeToFile(
         self,
-        this: "_Pointer[XMLNode]",
-        filename: c_char_p64,
-        encoding: c_char_p64,
+        this: "c_arg_p[XMLNode]",
+        filename: Annotated[str, c_char_p],
+        encoding: Annotated[str, c_char_p],
         nFormat: c_uint8,
-    ) -> c_uint64:
+    ) -> Annotated[int, c_uint64]:
         # Writes the XMLNode to file. Return value is an integer indicating some status.
         # Return values are 0, 14 and 15.
         ...
@@ -147,18 +138,18 @@ class XMLNode(Structure):
     "48 89 5C 24 ? 44 89 44 24 ? 48 89 54 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC "
     "? ? ? ? B8"
 )
-def MiniDumpFunction(a1: c_uint64, a2: c_uint64, CurrentThreadId: wintypes.DWORD) -> c_uint64: ...
+def MiniDumpFunction(
+    a1: c_uint64, a2: c_uint64, CurrentThreadId: wintypes.DWORD
+) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cTkResourceDescriptor(Structure):
+class cTkResourceDescriptor(PartialStruct):
     maDescriptors: Annotated[basic.TkStd.tk_vector[basic.TkID0x20], 0x0]
     mSeed: Annotated[basic.cTkSeed, 0x10]
     mSecondarySeed: Annotated[basic.cTkSeed, 0x20]
 
 
-@partial_struct
-class cTkResource(Structure):
+class cTkResource(PartialStruct):
     _total_size_ = 0x1C0  # ?
     # __vftable: Annotated[c_uint64, Field(c_uint64, 0)]
     # Found in cTkResource::cTkResource and cEgGeometryResource::cEgGeometryResource
@@ -176,33 +167,29 @@ class cTkResource(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? C6 41 ? ? 48 8D 05")
     def cTkResource(
         self,
-        this: "_Pointer[cTkResource]",
+        this: "c_arg_p[cTkResource]",
         liType: Annotated[int, c_int32],
-        lsName: _Pointer[basic.cTkFixedString0x100],
+        lsName: c_arg_p[basic.cTkFixedString0x100],
         lxFlags: Annotated[int, c_int32],
     ): ...
 
 
-@partial_struct
-class cEgRenderQueueEntry(Structure):
+class cEgRenderQueueEntry(PartialStruct):
     mRenderSpaceTransform: Annotated[basic.cTkMatrix34, 0x0]
 
 
-@partial_struct
-class cEgRenderQueueBuffer(Structure):
+class cEgRenderQueueBuffer(PartialStruct):
     mpFinalBuffer: Annotated[_Pointer[cEgRenderQueueEntry], 0x0]
     muNumEntries: Annotated[int, Field(c_int32, 0x48)]
     muCapacity: Annotated[int, Field(c_int32, 0x48)]
 
 
-@partial_struct
-class TkGpuAddress(Structure):
+class TkGpuAddress(PartialStruct):
     mBuffer: Annotated[_Pointer[vulkan.VkBuffer_T], 0x0]
     mOffset: Annotated[int, Field(c_uint64, 0x8)]
 
 
-@partial_struct
-class cTkRenderStateCache(Structure):
+class cTkRenderStateCache(PartialStruct):
     # Offsets found in cEgRenderer::DrawMeshes above vkCmdBindIndexBuffer
     mSetIndexBuffer: Annotated[_Pointer[vulkan.VkBuffer_T], 0x2F8]
     mSetIndexOffset: Annotated[int, Field(c_uint64, 0x300)]
@@ -210,10 +197,8 @@ class cTkRenderStateCache(Structure):
     mpBoundIndexData: Annotated[TkGpuAddress, 0x7E0]
 
 
-@partial_struct
-class cEgThreadableRenderCall(Structure):
-    @partial_struct
-    class cRendererData(Structure):
+class cEgThreadableRenderCall(PartialStruct):
+    class cRendererData(PartialStruct):
         _total_size_ = 0x290
 
     mRendererData: Annotated[cRendererData, 0x10]
@@ -223,11 +208,10 @@ class cEgThreadableRenderCall(Structure):
 
     @property
     def mpFunctionParams(self):
-        return cast(self._mpFunctionParams, _Pointer[cEgDrawGeometry])
+        return cast(self._mpFunctionParams, POINTER(cEgDrawGeometry))
 
 
-@partial_struct
-class cEgDrawGeometry(Structure):
+class cEgDrawGeometry(PartialStruct):
     # These are found in cEgDrawGeometry::Draw as arguments to cEgRenderer::DrawRenderables
     mNodeType: Annotated[_Pointer[basic.TkID0x10], 0x8]
 
@@ -238,7 +222,7 @@ class cEgDrawGeometry(Structure):
     )
     @staticmethod
     def Draw(
-        lpData: _Pointer[cEgThreadableRenderCall],
+        lpData: c_arg_p[cEgThreadableRenderCall],
         # Not sure if the following args are real...
         a2: c_uint64,
         a3: c_uint64,
@@ -253,7 +237,7 @@ class AK(Structure):
         def RegisterGameObj(
             in_GameObj: c_uint64,
             in_pszObjName: c_uint64,
-        ) -> c_int64: ...
+        ) -> Annotated[int, c_int64]: ...
 
         @static_function_hook(
             exported_name=(
@@ -267,29 +251,27 @@ class AK(Structure):
             in_GameObjID: Annotated[int, c_uint64],
             in_uiFlags: Annotated[int, c_uint32] = 0,
             callback: Annotated[int, c_uint64] = 0,
-            in_pCookie: c_void_p = 0,
+            in_pCookie: Annotated[int, c_void_p] = 0,
             in_cExternals: Annotated[int, c_uint32] = 0,
             in_pExternalSources: Annotated[int, c_uint64] = 0,
             in_PlayingID: Annotated[int, c_uint32] = 0,
-        ) -> c_uint64: ...
+        ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cTkPersonalRNG(Structure):
-    mState0: Annotated[int, Field(c_uint32)]
-    mState1: Annotated[int, Field(c_uint32)]
+class cTkPersonalRNG(PartialStruct):
+    mState0: Annotated[int, Field(c_uint32, 0x0)]
+    mState1: Annotated[int, Field(c_uint32, 0x4)]
 
     @function_hook(
         "40 53 48 83 EC ? 48 8B D9 FF 15 ? ? ? ? 48 8B D0 48 B9 ? ? ? ? ? ? ? ? 48 C1 EA ? 48 33 D0 48 B8 ? "
         "? ? ? ? ? ? ? 48 0F AF D0 48 8B C2 48 C1 E8 ? 48 33 C2 48 0F AF C1 48 8B D0 48 C1 EA ? 48 33 D0 33 "
         "C0 85 D2 8B CA 0F 94 C0 C1 C9 ? 03 C2 89 03 48 8B C2 48 C1 E8 ? 33 C8 48 8B C3"
     )
-    def cTkPersonalRNG(self, this: "_Pointer[cTkPersonalRNG]"): ...
+    def cTkPersonalRNG(self, this: "c_arg_p[cTkPersonalRNG]"): ...
 
 
-@partial_struct
-class TkAudioID(Structure):
-    mpacName: Annotated[Optional[str], Field(c_char_p, 0x0)]
+class TkAudioID(PartialStruct):
+    mpacName: Annotated[str | None, Field(c_char_p, 0x0)]
     muID: Annotated[int, Field(c_uint32, 0x8)]
     mbValid: Annotated[bool, Field(c_bool, 0xC)]
 
@@ -301,38 +283,36 @@ class TkAudioObject(_Structure):
     ]
 
 
-@partial_struct
-class cTkAudioManager(Structure):
+class cTkAudioManager(PartialStruct):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 48 83 EC ? 48 8B F1 48 8B C2")
     def Play_attenuated(
         self,
-        this: "_Pointer[cTkAudioManager]",
-        lEvent: _Pointer[TkAudioID],
-        lPosition: _Pointer[basic.cTkVector3],
+        this: "c_arg_p[cTkAudioManager]",
+        lEvent: c_arg_p[TkAudioID],
+        lPosition: c_arg_p[basic.cTkVector3],
         lObject: TkAudioObject,
         lAttenuationScale: Annotated[float, c_float],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 83 EC ? 33 C9 4C 8B D2 89 4C 24 ? 49 8B C0 48 89 4C 24 ? 45 33 C9")
     def Play(
         self,
-        this: "_Pointer[cTkAudioManager]",
-        lEvent: _Pointer[TkAudioID],
+        this: "c_arg_p[cTkAudioManager]",
+        lEvent: c_arg_p[TkAudioID],
         lObject: TkAudioObject,
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("4C 89 44 24 ? 55 53 56 57 41 55 41 56 48 8D 6C 24")
     def RegisterNamedAudioObject(
         self,
-        this: "_Pointer[cTkAudioManager]",
-        result: _Pointer[TkAudioObject],
-        lObject: c_uint64,
-        lpObjectName: c_char_p64,
-    ) -> c_uint64: ...
+        this: "c_arg_p[cTkAudioManager]",
+        result: c_arg_p[TkAudioObject],
+        lObject: Annotated[int, c_uint64],
+        lpObjectName: Annotated[str, c_char_p],
+    ) -> Annotated[int, c_uint64]: ...  # TkAudioObject *
 
 
-@partial_struct
-class cGcNGuiElement(Structure):
+class cGcNGuiElement(PartialStruct):
     class eLayoutChangeEvent(IntEnum):
         Nothing = 0x0
         PositionMode = 0x1
@@ -352,30 +332,28 @@ class cGcNGuiElement(Structure):
     @function_hook("48 83 EC ? 48 8B 41 ? 45 85 C0")
     def GetPosition(
         self,
-        this: "_Pointer[cGcNGuiElement]",
-        result: _Pointer[basic.Vector2f],
+        this: "c_arg_p[cGcNGuiElement]",
+        result: c_arg_p[basic.Vector2f],
         lType: c_uint32,  # cGcNGuiElement::PositionType
-    ) -> c_uint64:  # cTkVector2 *
+    ) -> Annotated[int, c_uint64]:  # cTkVector2 *
         ...
 
     @function_hook("48 83 EC ? 4C 8B 59 ? 4C 8B D1")
     def SetPosition(
         self,
-        this: "_Pointer[cGcNGuiElement]",
-        lPosition: _Pointer[basic.Vector2f],
+        this: "c_arg_p[cGcNGuiElement]",
+        lPosition: c_arg_p[basic.Vector2f],
         lType: c_uint32,  # cGcNGuiElement::PositionType
     ): ...
 
     @function_hook("4C 8B DC 53 48 81 EC ? ? ? ? 49 89 6B ? 48 8B D9")
-    def Render(self, this: "_Pointer[cGcNGuiElement]"): ...
+    def Render(self, this: "c_arg_p[cGcNGuiElement]"): ...
 
 
-@partial_struct
 class cGcNGuiGraphic(cGcNGuiElement):
     mpGraphicData: Annotated[_Pointer[nmse.cGcNGuiGraphicData], 0x58]
 
 
-@partial_struct
 class cGcNGuiText(cGcNGuiElement):
     # Found in cGcNGuiText::EditElement
     mpTextData: Annotated[
@@ -387,19 +365,15 @@ class cGcNGuiText(cGcNGuiElement):
         "48 8B C4 48 89 58 ? 48 89 70 ? 48 89 78 ? 55 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 48 "
         "8D A8 ? ? ? ? 48 83 E5 ? 48 8B 01"
     )
-    def EditElement(self, this: "_Pointer[cGcNGuiText]"): ...
+    def EditElement(self, this: "c_arg_p[cGcNGuiText]"): ...
 
 
-@partial_struct
 class cGcNGuiTextSpecial(cGcNGuiText):
     @function_hook("48 89 5C 24 ? 55 57 41 54 48 83 EC ? 44 0F B6 A1")
-    def SetText(
-        self, this: "_Pointer[cGcNGuiTextSpecial]", lacString: _Pointer[basic.cTkFixedString0x200]
-    ): ...
+    def SetText(self, this: "c_arg_p[cGcNGuiTextSpecial]", lacString: c_arg_p[basic.cTkFixedString0x200]): ...
 
 
-@partial_struct
-class cTkHashedNGuiElement(Structure):
+class cTkHashedNGuiElement(PartialStruct):
     mID: Annotated[basic.TkID0x10, 0x0]
     mHash: Annotated[int, Field(c_uint64, 0x10)]
 
@@ -412,13 +386,12 @@ class cTkHashedNGuiElement(Structure):
     @function_hook("4C 8B D9 45 8B D0")
     def cTkHashedNGuiElement(
         self,
-        this: "_Pointer[cTkHashedNGuiElement]",
-        lID: _Pointer[basic.TkID0x10],
-        liType: c_enum32[enums.eNGuiGameElementType],
-    ) -> c_uint64: ...
+        this: "c_arg_p[cTkHashedNGuiElement]",
+        lID: c_arg_p[basic.TkID0x10],
+        liType: Annotated[enums.eNGuiGameElementType, c_enum32[enums.eNGuiGameElementType]],
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
 class cGcNGuiLayer(cGcNGuiElement):
     _total_size_ = 0x168
     # Found near the top of cGcNGuiLayer::AddElement
@@ -458,17 +431,17 @@ class cGcNGuiLayer(cGcNGuiElement):
     @function_hook("40 55 57 41 57 48 83 EC ? 4C 8B 89")
     def FindElementRecursive(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lID: _Pointer[cTkHashedNGuiElement],
-        leType: c_enum32[enums.eNGuiGameElementType],
-    ) -> c_uint64:  # cGcNGuiElement *
+        this: "c_arg_p[cGcNGuiLayer]",
+        lID: c_arg_p[cTkHashedNGuiElement],
+        leType: Annotated[enums.eNGuiGameElementType, c_enum32[enums.eNGuiGameElementType]],
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiElement *
         ...
 
     @function_hook("48 8B C4 53 48 81 EC ? ? ? ? 48 89 78 ? 4C 8B D2")
     def LoadFromMetadata(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lpacFilename: _Pointer[basic.cTkFixedString[0x80]],
+        this: "c_arg_p[cGcNGuiLayer]",
+        lpacFilename: c_arg_p[basic.cTkFixedString[0x80]],
         lbUseCached: Annotated[bool, c_bool],
         a4: Annotated[bool, c_bool],
     ): ...
@@ -476,18 +449,18 @@ class cGcNGuiLayer(cGcNGuiElement):
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 48 89 54 24 ? 57 48 81 EC ? ? ? ? 44 8B 51")
     def AddElement(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lpElement: "_Pointer[cGcNGuiLayer]",
+        this: "c_arg_p[cGcNGuiLayer]",
+        lpElement: "c_arg_p[cGcNGuiLayer]",
         lbOnTheEnd: c_int64,
     ): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B 99 ? ? ? ? 41 0F B6 F8 45 33 C0")
     def GetLayer(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcNGuiLayer]",
+        lID: c_arg_p[basic.TkID0x10],
         lbUseDefault: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cGcNGuiLayer *
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiLayer *
         ...
 
     @function_hook(
@@ -500,32 +473,30 @@ class cGcNGuiLayer(cGcNGuiElement):
     )
     def GetGraphic(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcNGuiLayer]",
+        lID: c_arg_p[basic.TkID0x10],
         lbUseDefault: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cGcNGuiGraphic *
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiGraphic *
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B F9 E8 ? ? ? ? 33 ED")
-    def cGcNGuiLayer(self, this: "_Pointer[cGcNGuiLayer]"): ...
+    def cGcNGuiLayer(self, this: "c_arg_p[cGcNGuiLayer]"): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B 99 ? ? ? ? 41 0F B6 F8 41 B8 02 00 00 00")
     def GetTextSpecial(
         self,
-        this: "_Pointer[cGcNGuiLayer]",
-        lID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcNGuiLayer]",
+        lID: c_arg_p[basic.TkID0x10],
         lbUseDefault: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cGcNGuiTextSpecial *
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiTextSpecial *
         ...
 
 
-@partial_struct
-class cGcNGui(Structure):
+class cGcNGui(PartialStruct):
     mRoot: Annotated[cGcNGuiLayer, 0x0]
 
 
-@partial_struct
-class cTkNGuiElementID(Structure):
+class cTkNGuiElementID(PartialStruct):
     # Assuming the same as 4.13
     miCounter: Annotated[int, Field(c_int64, 0x0)]
     miBase: Annotated[int, Field(c_uint64, 0x8)]
@@ -553,8 +524,7 @@ class cTkNGuiElementData(Structure):
     pass
 
 
-@partial_struct
-class cTkNGui(Structure):
+class cTkNGui(PartialStruct):
     # mElementDataMap: Annotated[cTkUiDataMap[cTkNGuiElementData], 0x70]
     # maLayerStack: Annotated[basic.TkStd.tk_vector[cTkNGuiLayer], 0xB8]
 
@@ -564,25 +534,23 @@ class cTkNGui(Structure):
     )
     def DoElement(
         self,
-        this: "_Pointer[cTkNGui]",
+        this: "c_arg_p[cTkNGui]",
         liTextType: Annotated[int, c_int32],
         liGraphicType: Annotated[int, c_int32],
-        lpacText: c_char_p64,
+        lpacText: Annotated[str, c_char_p],
         leSize: Annotated[int, c_int32],  # eNGuiSizeType
         lfSizeX: Annotated[float, c_float],
         lfSizeY: Annotated[float, c_float],
         lbBeginLayer: Annotated[bool, c_bool],
         lfMaxSizeX: Annotated[float, c_float],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
 class cGcNGuiGame(cTkNGui):
     pass
 
 
-@partial_struct
-class cGcShipHUD(Structure):
+class cGcShipHUD(PartialStruct):
     # The following offset is found from cGcShipHUD::RenderHeadsUp below the 2nd
     # cGcNGuiLayer::FindElementRecursive call.
     miSelectedPlanet: Annotated[int, Field(c_uint32, 0x23BF0)]
@@ -599,13 +567,13 @@ class cGcShipHUD(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 0F 29 74 24 ? 48 8B F1 E8"
     )
-    def cGcShipHUD(self, this: "_Pointer[cGcShipHUD]"): ...
+    def cGcShipHUD(self, this: "c_arg_p[cGcShipHUD]"): ...
 
     @function_hook("48 89 5C 24 ? 56 57 41 54 41 55 41 57 48 81 EC ? ? ? ? 48 8B D9")
-    def LoadData(self, this: "_Pointer[cGcShipHUD]"): ...
+    def LoadData(self, this: "c_arg_p[cGcShipHUD]"): ...
 
     @function_hook("40 55 56 41 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B F1 48 8B 0D")
-    def RenderHeadsUp(self, this: "_Pointer[cGcShipHUD]"): ...
+    def RenderHeadsUp(self, this: "c_arg_p[cGcShipHUD]"): ...
 
     @function_hook(
         "48 89 5C 24 ? 4C 89 44 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? "
@@ -613,20 +581,20 @@ class cGcShipHUD(Structure):
     )
     def ReadPlanetStats(
         self,
-        this: "_Pointer[cGcShipHUD]",
+        this: "c_arg_p[cGcShipHUD]",
         lbCompactDisplay: Annotated[bool, c_bool],
-        lName: _Pointer[basic.cTkFixedString0x200],
-        lDiscoverer: _Pointer[basic.cTkFixedString0x200],
-        lDistance: _Pointer[basic.cTkFixedString0x200],
+        lName: c_arg_p[basic.cTkFixedString0x200],
+        lDiscoverer: c_arg_p[basic.cTkFixedString0x200],
+        lDistance: c_arg_p[basic.cTkFixedString0x200],
         lbGPSOnPlanet: Annotated[bool, c_bool],
-        lbOwned: _Pointer[c_bool],
-        lpfDistance: _Pointer[c_float],
+        lbOwned: c_arg_p[c_bool],
+        lpfDistance: c_arg_p[c_float],
     ): ...
 
 
 class cTkStopwatch(Structure):
     @function_hook("48 83 EC ? 48 8B 11 0F 29 74 24")
-    def GetDurationInSeconds(self, this: "_Pointer[cTkStopwatch]") -> c_float: ...
+    def GetDurationInSeconds(self, this: "c_arg_p[cTkStopwatch]") -> Annotated[float, c_float]: ...
 
 
 class cGcNameGenerator(Structure):
@@ -636,19 +604,19 @@ class cGcNameGenerator(Structure):
     )
     def GeneratePlanetName(
         self,
-        this: "_Pointer[cGcNameGenerator]",
+        this: "c_arg_p[cGcNameGenerator]",
         lu64Seed: Annotated[int, c_uint64],
-        lResult: _Pointer[basic.cTkFixedString[0x7F]],
-        lLocResult: _Pointer[basic.cTkFixedString[0x7F]],
+        lResult: c_arg_p[basic.cTkFixedString[0x7F]],
+        lLocResult: c_arg_p[basic.cTkFixedString[0x7F]],
     ): ...
 
     @function_hook("48 89 5C 24 ? 55 56 57 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B F9")
     def GenerateGalacticRegionName(
         self,
-        this: "_Pointer[cGcNameGenerator]",
+        this: "c_arg_p[cGcNameGenerator]",
         lu64Seed: Annotated[int, c_uint64],
-        lResult: _Pointer[basic.cTkFixedString[0x7F]],
-        lLocResult: _Pointer[basic.cTkFixedString[0x7F]],
+        lResult: c_arg_p[basic.cTkFixedString[0x7F]],
+        lLocResult: c_arg_p[basic.cTkFixedString[0x7F]],
     ): ...
 
     @function_hook(
@@ -657,30 +625,29 @@ class cGcNameGenerator(Structure):
     )
     def GenerateSpacePoiName(
         self,
-        this: "_Pointer[cGcNameGenerator]",
+        this: "c_arg_p[cGcNameGenerator]",
         a2: Annotated[int, c_uint64],
         a3: Annotated[int, c_int64],
-        lPoiType: c_enum32[enums.cGcSpacePoiType],
+        lPoiType: Annotated[enums.cGcSpacePoiType, c_enum32[enums.cGcSpacePoiType]],
         a5: Annotated[int, c_int32],
         a6: Annotated[int, c_int64],
-        lLocResult: _Pointer[basic.cTkFixedString[0x7F]],
+        lLocResult: c_arg_p[basic.cTkFixedString[0x7F]],
     ): ...
     @function_hook("48 89 5C 24 18 4C 89 4C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 60 FE")
     def GenerateSolarSystemName(
         self,
-        this: "_Pointer[cGcNameGenerator]",
+        this: "c_arg_p[cGcNameGenerator]",
         lu64Seed: c_uint64,
-        lResult: _Pointer[basic.cTkFixedString[0x7F]],
-        lLocResult: _Pointer[basic.cTkFixedString[0x7F]],
-    ) -> c_uint64:
+        lResult: c_arg_p[basic.cTkFixedString[0x7F]],
+        lLocResult: c_arg_p[basic.cTkFixedString[0x7F]],
+    ) -> Annotated[int, c_uint64]:
         """Returns the name for a SolarSystem, given it's seed.
         SolarSystem seeds are the same as their UA's.
         """
         ...
 
 
-@partial_struct
-class cGcRealityManager(Structure):
+class cGcRealityManager(PartialStruct):
     mpData: Annotated[_Pointer[nmse.cGcRealityManagerData], 0x0]
     mpSubstanceTable: Annotated[_Pointer[nmse.cGcSubstanceTable], 0x8]
     mpTechnologyTable: Annotated[_Pointer[nmse.cGcTechnologyTable], 0x10]
@@ -770,26 +737,26 @@ class cGcRealityManager(Structure):
     ]
 
     @function_hook("40 55 53 56 57 41 54 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B E1")
-    def Construct(self, this: "_Pointer[cGcRealityManager]"): ...
+    def Construct(self, this: "c_arg_p[cGcRealityManager]"): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B F9 33 ED 48 89 A9")
-    def cGcRealityManager(self, this: "_Pointer[cGcRealityManager]"): ...
+    def cGcRealityManager(self, this: "c_arg_p[cGcRealityManager]"): ...
 
     @function_hook("48 89 54 24 ? 48 89 4C 24 ? 55 53 57 48 8D AC 24 ? ? ? ? B8")
     def GenerateProceduralProduct(
         self,
-        this: "_Pointer[cGcRealityManager]",
-        lProcProdID: _Pointer[basic.TkID0x10],
-    ) -> c_uint64:  # cGcProductData *
+        this: "c_arg_p[cGcRealityManager]",
+        lProcProdID: c_arg_p[basic.TkID0x10],
+    ) -> Annotated[int, c_uint64]:  # cGcProductData *
         ...
 
     @function_hook("4C 89 4C 24 ? 44 88 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55")
     def GenerateProceduralTechnology(
         self,
-        this: "_Pointer[cGcRealityManager]",
-        lProcTechID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcRealityManager]",
+        lProcTechID: c_arg_p[basic.TkID0x10],
         lbExampleForWiki: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cGcProductData *
+    ) -> Annotated[int, c_uint64]:  # cGcProductData *
         ...
 
     @static_function_hook(
@@ -797,11 +764,10 @@ class cGcRealityManager(Structure):
         "80 3C 00 ? 75 ? 85 C0 7E ? 48 8D 44 24 ? 48 C7 44 24 ? ? ? ? ? 48 89 44 24 ? 48 8D 8C 24 ? ? ? ? BA"
     )
     @staticmethod
-    def LoadTexture(lResource: _Pointer[nmse.cTkTextureResource]): ...
+    def LoadTexture(lResource: c_arg_p[nmse.cTkTextureResource]): ...
 
 
-@partial_struct
-class cGcInventoryStore(Structure):
+class cGcInventoryStore(PartialStruct):
     _total_size_ = 0x248
 
     mxValidSlots: Annotated[
@@ -825,20 +791,20 @@ class cGcInventoryStore(Structure):
     @function_hook(
         "48 89 5C 24 ? 57 48 83 EC ? 33 FF 0F 57 C0 0F 11 01 48 8B D9 0F 11 41 ? 0F 11 41 ? 0F 11 41"
     )
-    def cGcInventoryStore(self, this: "_Pointer[cGcInventoryStore]"): ...
+    def cGcInventoryStore(self, this: "c_arg_p[cGcInventoryStore]"): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 41 0F 10 00")
     def Add(
         self,
-        this: "_Pointer[cGcInventoryStore]",
-        result: _Pointer[nmse.cGcInventoryIndex],
-        lItem: _Pointer[nmse.cGcInventoryElement],
+        this: "c_arg_p[cGcInventoryStore]",
+        result: c_arg_p[nmse.cGcInventoryIndex],
+        lItem: c_arg_p[nmse.cGcInventoryElement],
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 54 24 ? 56 57 41 56 48 83 EC ? 48 8B B9")
     def Remove(
         self,
-        this: "_Pointer[cGcInventoryStore]",
+        this: "c_arg_p[cGcInventoryStore]",
         lIndex: nmse.cGcInventoryIndex,
         liAmountOverride: Annotated[int, c_int32],
     ): ...
@@ -847,7 +813,7 @@ class cGcInventoryStore(Structure):
         "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 99 ? ? ? ? 48 8B F2 8B 81 ? ? ? ? 48 8D 3C 40 48 C1 "
         "E7 ? 48 03 FB 48 3B DF 74 ? 90 48 8D 53"
     )
-    def GetElement(self, this: "_Pointer[cGcInventoryStore]", lIndex: _Pointer[nmse.cGcInventoryIndex]): ...
+    def GetElement(self, this: "c_arg_p[cGcInventoryStore]", lIndex: c_arg_p[nmse.cGcInventoryIndex]): ...
 
 
 class cGcUniverseAddressData(nmse.cGcUniverseAddressData):
@@ -870,8 +836,7 @@ class cGcUniverseAddressData(nmse.cGcUniverseAddressData):
         )
 
 
-@partial_struct
-class CustomisationData(Structure):
+class CustomisationData(PartialStruct):
     # All found in cGcResourceCustomisation::CreateGenerationTask
     mResourceSeed: Annotated[basic.cTkSeed, 0x0]
     mDescriptors: Annotated[basic.TkStd.tk_vector[basic.TkID0x20], 0x10]
@@ -884,8 +849,7 @@ class CustomisationData(Structure):
     mfScale: Annotated[float, Field(c_float, 0x3890)]
 
 
-@partial_struct
-class cGcResourceCustomisation(Structure):
+class cGcResourceCustomisation(PartialStruct):
     _total_size_ = 0x3AE0
 
     mResourceCustomisation: Annotated[CustomisationData, 0x0]
@@ -894,15 +858,14 @@ class cGcResourceCustomisation(Structure):
     @function_hook("48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 48 81 EC ? ? ? ? 48 8B F2 49 8B F8")
     def CreateGenerationTask(
         self,
-        this: "_Pointer[cGcResourceCustomisation]",
-        lpResourceHandle: _Pointer[cTkSmartResHandle],
-        lpResourceFilename: c_char_p64,
+        this: "c_arg_p[cGcResourceCustomisation]",
+        lpResourceHandle: c_arg_p[cTkSmartResHandle],
+        lpResourceFilename: Annotated[str, c_char_p],
         lbCopyOptions: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cGcPlayerState(Structure):
+class cGcPlayerState(PartialStruct):
     # Found at the top of cGcPlayerState::cGcPlayerState
     mNameWithTitle: Annotated[basic.cTkFixedString0x100, 0x0]
     mGameStartLocation1: Annotated[nmse.cGcUniverseAddressData, 0x830]
@@ -966,7 +929,7 @@ class cGcPlayerState(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 45 33 ED 0F 29 74 24"
     )
-    def cGcPlayerState(self, this: "_Pointer[cGcPlayerState]"): ...
+    def cGcPlayerState(self, this: "c_arg_p[cGcPlayerState]"): ...
 
     @function_hook(
         "48 89 5C 24 ? 57 48 83 EC ? 44 8B 81 ? ? ? ? 48 8B D9 66 0F 6F 05 ? ? ? ? 41 8B C0 F7 D0 48 C7 44 "
@@ -975,9 +938,9 @@ class cGcPlayerState(Structure):
     )
     def AwardUnits(
         self,
-        this: "_Pointer[cGcPlayerState]",
+        this: "c_arg_p[cGcPlayerState]",
         liChange: Annotated[int, c_int32],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook(
         "48 89 5C 24 ? 57 48 83 EC ? 44 8B 81 ? ? ? ? 48 8B D9 66 0F 6F 05 ? ? ? ? 41 8B C0 F7 D0 48 C7 44 "
@@ -986,40 +949,40 @@ class cGcPlayerState(Structure):
     )
     def AwardNanites(
         self,
-        this: "_Pointer[cGcPlayerState]",
+        this: "c_arg_p[cGcPlayerState]",
         liChange: Annotated[int, c_int32],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("89 54 24 ? 4C 8B DC 48 83 EC")
     def StoreCurrentSystemSpaceStationEndpoint(
         self,
-        this: "_Pointer[cGcPlayerState]",
+        this: "c_arg_p[cGcPlayerState]",
         a2: c_int32,
     ): ...
 
     @function_hook("48 8B C4 44 89 40 ? 53 55 56 57 41 54")
     def GetStatValue(
         self,
-        this: "_Pointer[cGcPlayerState]",
-        leStat: c_enum32[enums.cGcStatsTypes],
+        this: "c_arg_p[cGcPlayerState]",
+        leStat: Annotated[enums.cGcStatsTypes, c_enum32[enums.cGcStatsTypes]],
         leLookupType: c_int32,  # ItemLookupType
-        leBaseStat: c_enum32[enums.cGcStatsTypes],
+        leBaseStat: Annotated[enums.cGcStatsTypes, c_enum32[enums.cGcStatsTypes]],
         lbIgnoreAdjacencyBonus: Annotated[bool, c_bool],
         lbIgnoreInventoryBonus: Annotated[bool, c_bool],
-        lpPrimaryInventory: _Pointer[cGcInventoryStore * 0x21],
-        lpTechInventory: _Pointer[cGcInventoryStore],
-    ) -> c_float: ...
+        lpPrimaryInventory: c_arg_p[cGcInventoryStore * 0x21],
+        lpTechInventory: c_arg_p[cGcInventoryStore],
+    ) -> Annotated[float, c_float]: ...
 
     @function_hook(
         "48 8B C4 48 89 50 ? 48 89 48 ? 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 48 89 70 ? 48 8B F2"
     )
-    def SaveToData(self, this: "_Pointer[cGcPlayerState]", lData: _Pointer[nmse.cGcPlayerStateData]): ...
+    def SaveToData(self, this: "c_arg_p[cGcPlayerState]", lData: c_arg_p[nmse.cGcPlayerStateData]): ...
 
     @function_hook("44 88 4C 24 ? 4C 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 41 54")
     def LoadFromData(
         self,
-        this: "_Pointer[cGcPlayerState]",
-        lData: _Pointer[nmse.cGcPlayerStateData],
+        this: "c_arg_p[cGcPlayerState]",
+        lData: c_arg_p[nmse.cGcPlayerStateData],
         a3: c_uint64,
         lbNetworkClientLoad: Annotated[bool, c_bool],
         lbIsLoadingForReset: Annotated[bool, c_bool],
@@ -1032,20 +995,20 @@ class cGcPlayerState(Structure):
     )
     def PackageTechnology(
         self,
-        this: "_Pointer[cGcPlayerState]",
+        this: "c_arg_p[cGcPlayerState]",
         leFromInventory: c_enum8[enums.InventoryChoice],
-        lFromIndex: _Pointer[nmse.cGcInventoryIndex],
+        lFromIndex: c_arg_p[nmse.cGcInventoryIndex],
         leToInventory: c_enum8[enums.InventoryChoice],
-        lToIndex: _Pointer[nmse.cGcInventoryIndex],
-        leMode: c_enum32[enums.TryStoreMode],
-        lErrorMessage: _Pointer[basic.cTkFixedString0x20],
-    ) -> c_bool: ...
+        lToIndex: c_arg_p[nmse.cGcInventoryIndex],
+        leMode: Annotated[enums.TryStoreMode, c_enum32[enums.TryStoreMode]],
+        lErrorMessage: c_arg_p[basic.cTkFixedString0x20],
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 48 8B F1 85 C0 74 ? 83 F8 ? 0F 85 ? ? ? ? "
         "4C 8B 05"
     )
-    def IsBlockedFromShipPurchase(self, this: "_Pointer[cGcPlayerState]") -> Annotated[bool, c_bool]:
+    def IsBlockedFromShipPurchase(self, this: "c_arg_p[cGcPlayerState]") -> Annotated[bool, c_bool]:
         """Determines whether the player is blocked from ship purchases or not. Active during certain
         expeditions. Modify the return value in an .after hook to enable / disable in game.
         """
@@ -1054,9 +1017,9 @@ class cGcPlayerState(Structure):
     @function_hook("4C 8B DC 49 89 4B ? 53 48 81 EC ? ? ? ? 49 89 6B")
     def CanRepairTechnology(
         self,
-        this: "_Pointer[cGcPlayerState]",
-        lItem: _Pointer[nmse.cGcInventoryElement],
-        leInventory: c_enum32[enums.InventoryChoice],
+        this: "c_arg_p[cGcPlayerState]",
+        lItem: c_arg_p[nmse.cGcInventoryElement],
+        leInventory: Annotated[enums.InventoryChoice, c_enum32[enums.InventoryChoice]],
         lbIsInstallation: Annotated[bool, c_bool],
     ) -> Annotated[bool, c_bool]:
         """Determines whether the player can repair the component corresponing to `lItem` in a maintenance
@@ -1073,25 +1036,21 @@ class cGcPlayerState(Structure):
         "8B 05 ? ? ? ? 85 C0 74 ? 83 F8 ? 75 ? 48 8B 05 ? ? ? ? 80 B8 ? ? ? ? ? 75 ? 80 B8 ? ? ? ? ? 75 ? 32 "
         "C0 C3 80 B8"
     )
-    def CorvetteWorkshopBlockedBySeason(
-        self, this: "_Pointer[cGcPlayerState]"
-    ) -> Annotated[bool, c_bool]: ...
+    def CorvetteWorkshopBlockedBySeason(self, this: "c_arg_p[cGcPlayerState]") -> Annotated[bool, c_bool]: ...
 
 
 class cGcPlayerRespawn(Structure):
     @function_hook("48 8B C4 89 50 ? 48 89 48 ? 55 53 56")
     def DoPlayerRespawn(
         self,
-        this: "_Pointer[cGcPlayerRespawn]",
-        leReason: c_enum32[enums.RespawnReason],
+        this: "c_arg_p[cGcPlayerRespawn]",
+        leReason: Annotated[enums.RespawnReason, c_enum32[enums.RespawnReason]],
         lbFirstCall: Annotated[bool, c_bool],
     ) -> None: ...
 
 
-@partial_struct
-class cGcPlayerShipOwnership(Structure):
-    @partial_struct
-    class sGcShipData(Structure):
+class cGcPlayerShipOwnership(PartialStruct):
+    class sGcShipData(PartialStruct):
         _total_size_ = 0x30
 
         # Not sure about these...
@@ -1112,44 +1071,44 @@ class cGcPlayerShipOwnership(Structure):
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 83 EC ? 45 33 E4 48 C7 "
         "41"
     )
-    def cGcPlayerShipOwnership(self, this: "_Pointer[cGcPlayerShipOwnership]"): ...
+    def cGcPlayerShipOwnership(self, this: "c_arg_p[cGcPlayerShipOwnership]"): ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 45 33 E4 48 8B "
         "F1 44 38 A1"
     )
-    def UpdateMeshRefresh(self, this: "_Pointer[cGcPlayerShipOwnership]"): ...
+    def UpdateMeshRefresh(self, this: "c_arg_p[cGcPlayerShipOwnership]"): ...
 
     @function_hook("48 8B C4 55 53 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 80 B9 ? ? ? ? ? 48 8B F1")
     def Update(
         self,
-        this: "_Pointer[cGcPlayerShipOwnership]",
+        this: "c_arg_p[cGcPlayerShipOwnership]",
         lfTimestep: Annotated[float, c_float],
     ): ...
 
     @function_hook("44 89 44 24 ? 55 53 56 57 41 54 41 55 41 57")
     def SpawnNewShip(
         self,
-        this: "_Pointer[cGcPlayerShipOwnership]",
-        lMatrix: _Pointer[basic.cTkMatrix34],
+        this: "c_arg_p[cGcPlayerShipOwnership]",
+        lMatrix: c_arg_p[basic.cTkMatrix34],
         leLandingGearState: c_uint32,  # cGcPlayerShipOwnership::ShipSpawnLandingGearState
         liShipIndex: c_int32,
         lbSpawnShipOverride: c_bool,
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("40 55 53 57 41 54 41 55 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B 1D")
     def DestroyShip(
         self,
-        this: "_Pointer[cGcPlayerShipOwnership]",
+        this: "c_arg_p[cGcPlayerShipOwnership]",
         liShipIndex: c_int32,
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("83 FA ? 75 ? 48 8B 05 ? ? ? ? 8B 90 ? ? ? ? 48 63 C2 48 8D 14 40 48 03 D2")
     def GetShipComponent(
         self,
-        this: "_Pointer[cGcPlayerState]",
+        this: "c_arg_p[cGcPlayerState]",
         liShipIndex: Annotated[int, c_int32],
-    ) -> c_uint64:  # cTkComponent *
+    ) -> Annotated[int, c_uint64]:  # cTkComponent *
         ...
 
     # Found in cGcPlayerShipOwnership::cGcPlayerShipOwnership
@@ -1160,67 +1119,63 @@ class cGcPlayerShipOwnership(Structure):
     mRefreshSwapRes: Annotated[cTkSmartResHandle, 0xA9F8]
 
 
-@partial_struct
-class cGcPlayerVehicleOwnership(Structure):
+class cGcPlayerVehicleOwnership(PartialStruct):
     # Found in cGcPlayerVehicleOwnership::cGcPlayerVehicleOwnership
     mbShouldRefreshMesh: Annotated[bool, Field(c_bool, 0x730)]
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 33 FF 48 C7 41 ? ? ? ? ? 48 89 79 ? 48 B8")
-    def cGcPlayerVehicleOwnership(self, this: "_Pointer[cGcPlayerVehicleOwnership]"): ...
+    def cGcPlayerVehicleOwnership(self, this: "c_arg_p[cGcPlayerVehicleOwnership]"): ...
 
 
 class cGcPlayerCreatureOwnership(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 4C 8B F1 48 8B D9"
     )
-    def cGcPlayerCreatureOwnership(self, this: "_Pointer[cGcPlayerCreatureOwnership]"): ...
+    def cGcPlayerCreatureOwnership(self, this: "c_arg_p[cGcPlayerCreatureOwnership]"): ...
 
 
 class cGcPlayerMultitoolOwnership(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? 45 33 FF 0F 29 74 24 ? 44 89 39"
     )
-    def cGcPlayerMultitoolOwnership(self, this: "_Pointer[cGcPlayerMultitoolOwnership]"): ...
+    def cGcPlayerMultitoolOwnership(self, this: "c_arg_p[cGcPlayerMultitoolOwnership]"): ...
 
 
-@partial_struct
-class cGcPlayerFreighterOwnership(Structure):
+class cGcPlayerFreighterOwnership(PartialStruct):
     _total_size_ = 0x4C0
     # Found in cGcPlayerBasePersistentBuffer::LoadGalacticAddress
     mFreighterMatrix: Annotated[basic.cTkMatrix34, 0x3A0]
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 57 C0 48 8D 05")
-    def cGcPlayerFreighterOwnership(self, this: "_Pointer[cGcPlayerFreighterOwnership]"): ...
+    def cGcPlayerFreighterOwnership(self, this: "c_arg_p[cGcPlayerFreighterOwnership]"): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B D9 E8")
-    def ResetPlayerFreighterBase(self, this: "_Pointer[cGcPlayerFreighterOwnership]") -> c_bool: ...
+    def ResetPlayerFreighterBase(
+        self, this: "c_arg_p[cGcPlayerFreighterOwnership]"
+    ) -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
-class cGcPlayerFleetManager(Structure):
+class cGcPlayerFleetManager(PartialStruct):
     _total_size_ = 0x3FB0
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 57 C0 48 8D 05")
-    def cGcPlayerFleetManager(self, this: "_Pointer[cGcPlayerFleetManager]"): ...
+    def cGcPlayerFleetManager(self, this: "c_arg_p[cGcPlayerFleetManager]"): ...
 
 
-@partial_struct
-class cGcGalacticVoxelCoordinate(Structure):
+class cGcGalacticVoxelCoordinate(PartialStruct):
     mX: Annotated[int, Field(c_int16, 0x0)]
     mZ: Annotated[int, Field(c_int16, 0x2)]
     mY: Annotated[int, Field(c_int16, 0x4)]
     mbValid: Annotated[bool, Field(c_bool, 0x6)]
 
 
-@partial_struct
-class cGcGalacticSolarSystemAddress(Structure):
+class cGcGalacticSolarSystemAddress(PartialStruct):
     mVoxelCoordinate: Annotated[cGcGalacticVoxelCoordinate, 0x0]
     mSolarIndex: Annotated[int, Field(c_uint16, 0x8)]
     mIteration: Annotated[int, Field(c_uint16, 0xA)]
 
 
-@partial_struct
-class SolarQueryResult(Structure):
+class SolarQueryResult(PartialStruct):
     mu64UA: Annotated[int, Field(c_uint64, 0x0)]
     mSolarSystemAddress: Annotated[cGcGalacticSolarSystemAddress, 0x8]
     mLocalPoint: Annotated[basic.cTkVector3, 0x20]
@@ -1231,13 +1186,12 @@ class SolarQueryResult(Structure):
     )
     @staticmethod
     def ComputeLightyearDistanceBetweenSolarSystems(
-        lFrom: "_Pointer[SolarQueryResult]",
-        lTo: "_Pointer[SolarQueryResult]",
-    ) -> c_float: ...
+        lFrom: "c_arg_p[SolarQueryResult]",
+        lTo: "c_arg_p[SolarQueryResult]",
+    ) -> Annotated[float, c_float]: ...
 
 
-@partial_struct
-class sVisitedSystem(Structure):
+class sVisitedSystem(PartialStruct):
     mVoxel: Annotated[cGcGalacticVoxelCoordinate, 0x0]
     miSystemIndex: Annotated[int, Field(c_int16, 0x8)]
     # This value is actually storing the indexes of the planets.
@@ -1245,8 +1199,7 @@ class sVisitedSystem(Structure):
     miPlanetsVisited: Annotated[int, Field(c_uint16, 0xA)]
 
 
-@partial_struct
-class cGcVisitedSystemsBuffer(Structure):
+class cGcVisitedSystemsBuffer(PartialStruct):
     mVisitedSystems: Annotated[tuple[sVisitedSystem, ...], Field(sVisitedSystem * 0x200, 0x0)]
     miCurrentPosition: Annotated[int, Field(c_int32, 0x1800)]
     miVisitedSystemsCount: Annotated[int, Field(c_int32, 0x1804)]
@@ -1254,19 +1207,17 @@ class cGcVisitedSystemsBuffer(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 48 8B 2A")
     def VisitNewGalacticAddress(
         self,
-        this: "_Pointer[cGcVisitedSystemsBuffer]",
-        lu64Address: _Pointer[c_uint64],
+        this: "c_arg_p[cGcVisitedSystemsBuffer]",
+        lu64Address: c_arg_p[c_uint64],
     ): ...
 
 
-@partial_struct
-class sHashValue(Structure):
+class sHashValue(PartialStruct):
     muHashValue: Annotated[int, Field(c_uint16, 0x0)]
     miTimeStamp: Annotated[int, Field(c_int16, 0x2)]
 
 
-@partial_struct
-class cGcNetworkBufferHash(Structure):
+class cGcNetworkBufferHash(PartialStruct):
     _total_size_ = 0x30
     # cGcNetworkBufferHash_vtbl *__vftable
     kiChunkSize: Annotated[int, Field(c_int32, 0x8)]
@@ -1276,22 +1227,18 @@ class cGcNetworkBufferHash(Structure):
     mbInitialised: Annotated[bool, Field(c_bool, 0x28)]
 
 
-@partial_struct
-class cGcNetworkSynchronisedBuffer(Structure):
+class cGcNetworkSynchronisedBuffer(PartialStruct):
     pass
 
 
-@partial_struct
-class cGcBaseBuildingBaseLayout(Structure):
+class cGcBaseBuildingBaseLayout(PartialStruct):
     mBaseUA: Annotated[int, Field(c_uint64, 0x0)]
     mBasePosition: Annotated[basic.cTkVector3, 0x10]
     mfBaseRadiusSqr: Annotated[float, Field(c_float, 0x130)]
 
 
-@partial_struct
 class cGcPlayerBasePersistentBuffer(cGcNetworkSynchronisedBuffer):
-    @partial_struct
-    class PlayerBasePersistentData(Structure):
+    class PlayerBasePersistentData(PartialStruct):
         _total_size_ = 0xD0
         mData: Annotated[nmse.cGcPersistentBaseEntry, 0x10]
         mpBuildingEntry: Annotated[_Pointer[nmse.cGcBaseBuildingEntry], 0xC0]
@@ -1314,9 +1261,9 @@ class cGcPlayerBasePersistentBuffer(cGcNetworkSynchronisedBuffer):
     @function_hook("48 8B C4 53 48 81 EC ? ? ? ? 48 89 68 ? 48 8B D9 48 8B 69")
     def LoadGalacticAddress(
         self,
-        this: "_Pointer[cGcPlayerBasePersistentBuffer]",
-        lu64Address: _Pointer[c_uint64],
-        luiThisIndex: _Pointer[c_uint64],
+        this: "c_arg_p[cGcPlayerBasePersistentBuffer]",
+        lu64Address: c_arg_p[c_uint64],
+        luiThisIndex: c_arg_p[c_uint64],
     ): ...
 
 
@@ -1331,30 +1278,29 @@ class cGcPersistentInteractionBuffer(cGcNetworkSynchronisedBuffer):
     @function_hook("40 53 56 57 41 56 48 81 EC ? ? ? ? 48 8B F1")
     def LoadGalacticAddressBuffers(
         self,
-        this: "_Pointer[cGcPersistentInteractionBuffer]",
-        lu64Address: _Pointer[c_uint64],
+        this: "c_arg_p[cGcPersistentInteractionBuffer]",
+        lu64Address: c_arg_p[c_uint64],
     ): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B FA 48 8B D9 8B 51 ? 48 8B CF")
     def PopulateBufferData(
         self,
-        this: "_Pointer[cGcPersistentInteractionBuffer]",
-        lBufferData: _Pointer[nmse.cGcInteractionBuffer],
+        this: "c_arg_p[cGcPersistentInteractionBuffer]",
+        lBufferData: c_arg_p[nmse.cGcInteractionBuffer],
     ): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 0F 10 1A 41 0F B6 D9")
     def SaveInteraction(
         self,
-        this: "_Pointer[cGcPersistentInteractionBuffer]",
-        lPosition: _Pointer[basic.cTkVector3],
-        lData: _Pointer[nmse.cGcInteractionData],
+        this: "c_arg_p[cGcPersistentInteractionBuffer]",
+        lPosition: c_arg_p[basic.cTkVector3],
+        lData: c_arg_p[nmse.cGcInteractionData],
         lbReplace: Annotated[bool, c_bool],
         lfRadius: Annotated[float, c_float],
     ): ...
 
 
-@partial_struct
-class cGcPersistentInteractionsManager(Structure):
+class cGcPersistentInteractionsManager(PartialStruct):
     # Found in cGcPersistentInteractionsManager::LoadGalacticAddressBuffers
     maPersistentBaseBuffers: Annotated[basic.TkStd.tk_vector[_Pointer[cGcPlayerBasePersistentBuffer]], 0x2408]
     mDistressSignalBuffer: Annotated[cGcPersistentInteractionBuffer, 0x2420]
@@ -1370,45 +1316,42 @@ class cGcPersistentInteractionsManager(Structure):
     @function_hook("48 89 5C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 83 EC ? 4C 8B E9 4C 8B FA")
     def LoadGalacticAddressBuffers(
         self,
-        this: "_Pointer[cGcPersistentInteractionsManager]",
-        lu64Address: _Pointer[c_uint64],
+        this: "c_arg_p[cGcPersistentInteractionsManager]",
+        lu64Address: c_arg_p[c_uint64],
     ): ...
 
     @function_hook("48 8B C4 4C 89 40 ? 55 53 41 55 41 57")
     def PopulateArrays(
         self,
-        this: "_Pointer[cGcPersistentInteractionsManager]",
-        lArrayData: _Pointer[nmse.cGcInteractionBuffer * 0xB],
-        lPlayerBaseArrayData: _Pointer[basic.cTkDynamicArray[nmse.cGcPersistentBase]],
-        lMaintenanceData: _Pointer[basic.cTkDynamicArray[nmse.cGcMaintenanceContainer]],
-        lVisitedSystems: _Pointer[basic.cTkDynamicArray[c_uint64]],
+        this: "c_arg_p[cGcPersistentInteractionsManager]",
+        lArrayData: c_arg_p[nmse.cGcInteractionBuffer * 0xB],
+        lPlayerBaseArrayData: c_arg_p[basic.cTkDynamicArray[nmse.cGcPersistentBase]],
+        lMaintenanceData: c_arg_p[basic.cTkDynamicArray[nmse.cGcMaintenanceContainer]],
+        lVisitedSystems: c_arg_p[basic.cTkDynamicArray[c_uint64]],
     ): ...
 
 
-@partial_struct
-class cGcPlayerSquadronOwnership(Structure):
+class cGcPlayerSquadronOwnership(PartialStruct):
     mRNG: Annotated[cTkPersonalRNG, 0x4]
 
 
-@partial_struct
-class WarpCapabilityResult(Structure):
+class WarpCapabilityResult(PartialStruct):
     pass
 
 
 class cGcGalaxyVoxelAttributesData(nmse.cGcGalaxyVoxelAttributesData):
     @function_hook("33 C0 0F 57 C0 0F 11 01 0F 11 41 ? 0F 11 41 ? 48 89 41 ? 48 89 41 ? 48 89 41 ? 48 89 41")
-    def SetDefaults(self, this: "_Pointer[cGcGalaxyVoxelAttributesData]"): ...
+    def SetDefaults(self, this: "c_arg_p[cGcGalaxyVoxelAttributesData]"): ...
 
 
 class cGcGalaxyStarAttributesData(nmse.cGcGalaxyStarAttributesData):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8B D9 48 8D 41"
     )
-    def SetDefaults(self, this: "_Pointer[cGcGalaxyStarAttributesData]"): ...
+    def SetDefaults(self, this: "c_arg_p[cGcGalaxyStarAttributesData]"): ...
 
 
-@partial_struct
-class cTkParallelRNG(Structure):
+class cTkParallelRNG(PartialStruct):
     _k: Annotated[tuple[int, ...], Field(c_uint64 * 4, 0x0)]
     _s: Annotated[tuple[int, ...], Field(c_uint64 * 4, 0x20)]
     _o: Annotated[tuple[int, ...], Field(c_uint64 * 4, 0x40)]
@@ -1422,15 +1365,14 @@ class cGcGalaxyVoxelGenerator(nmse.cGcGalaxyStarAttributesData):
     @static_function_hook("48 8B C4 48 89 48 ? 55 53 57 41 55 41 57")
     @staticmethod
     def Populate(
-        lu64UniverseAddress: c_uint64,
-        lVoxelData: _Pointer[cGcGalaxyVoxelData],
-        lRootOffset: _Pointer[basic.Vector3f],
+        lu64UniverseAddress: Annotated[int, c_uint64],
+        lVoxelData: c_arg_p[cGcGalaxyVoxelData],
+        lRootOffset: c_arg_p[basic.Vector3f],
     ): ...
 
 
 class cGcGalaxyAttributeGenerator(Structure):
-    @partial_struct
-    class StarSystemKeyAttributes(Structure):
+    class StarSystemKeyAttributes(PartialStruct):
         _total_size_ = 0x30
         # These can all be found in cGcGalaxyAttributeGenerator::ClassifyStarKeyAttributes
         meTradingClass: Annotated[
@@ -1458,55 +1400,52 @@ class cGcGalaxyAttributeGenerator(Structure):
     @static_function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F BF 41")
     @staticmethod
     def ClassifyVoxel(
-        lCoordinate: _Pointer[cGcGalacticVoxelCoordinate],
-        lOutput: _Pointer[cGcGalaxyVoxelAttributesData],
+        lCoordinate: c_arg_p[cGcGalacticVoxelCoordinate],
+        lOutput: c_arg_p[cGcGalaxyVoxelAttributesData],
     ): ...
 
     @static_function_hook("48 89 54 24 ? 55 53 56 57 41 54 41 55 41 56 48 8B EC")
     @staticmethod
-    def ClassifyStarSystem(lUA: c_uint64, lOutput: _Pointer[cGcGalaxyStarAttributesData]): ...
+    def ClassifyStarSystem(lUA: c_uint64, lOutput: c_arg_p[cGcGalaxyStarAttributesData]): ...
 
     @static_function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 8B F9"
     )
     @staticmethod
-    def ClassifyStarKeyAttributes_Prep(lUA: c_uint64, lKeyAttributes: _Pointer[StarSystemKeyAttributes]):
+    def ClassifyStarKeyAttributes_Prep(lUA: c_uint64, lKeyAttributes: c_arg_p[StarSystemKeyAttributes]):
         # Prep function for the below one.
         pass
 
     @static_function_hook("48 89 5C 24 ? 66 89 54 24")
     @staticmethod
     def ClassifyStarKeyAttributes(
-        lIndexPrimedPRNG: _Pointer[cTkParallelRNG],
+        lIndexPrimedPRNG: c_arg_p[cTkParallelRNG],
         liSolarIndexInVoxel: Annotated[int, c_uint16],
-        lVoxelAttributes: _Pointer[cGcGalaxyVoxelAttributesData],
-        lKeyAttributes: _Pointer[StarSystemKeyAttributes],
+        lVoxelAttributes: c_arg_p[cGcGalaxyVoxelAttributesData],
+        lKeyAttributes: c_arg_p[StarSystemKeyAttributes],
         lUA: Annotated[int, c_uint64],
     ):
         pass
 
 
-@partial_struct
-class cGcDiscoveryData(Structure):
-    mUniverseAddress: Annotated[c_uint64, 0x0]
+class cGcDiscoveryData(PartialStruct):
+    mUniverseAddress: Annotated[int, Field(c_uint64, 0x0)]
     meType: Annotated[c_enum32[enums.cGcDiscoveryType], 0x40]
 
 
-@partial_struct
-class cGcDiscoveryManager(Structure):
+class cGcDiscoveryManager(PartialStruct):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8D 79 ? 48 8B D9"
     )
     def SubmitDiscoveryData(
         self,
-        this: "_Pointer[cGcDiscoveryManager]",
-        lDiscoveryData: _Pointer[cGcDiscoveryData],
-        lpbLocallyNew: _Pointer[c_bool],
+        this: "c_arg_p[cGcDiscoveryManager]",
+        lDiscoveryData: c_arg_p[cGcDiscoveryData],
+        lpbLocallyNew: c_arg_p[c_bool],
     ): ...
 
 
-@partial_struct
-class cGcGameState(Structure):
+class cGcGameState(PartialStruct):
     # Found in cGcGameState::cGcGameState
     mPlayerState: Annotated[cGcPlayerState, 0xAAD0]
     mSavedSpawnState: Annotated[nmse.cGcPlayerSpawnStateData, 0xD5080]
@@ -1527,10 +1466,10 @@ class cGcGameState(Structure):
     # Found passed into cGcPersistentInteractionsManager::LoadGalacticAddressBuffers wherever it is called.
     # Need to subtract the offset of cGcGamestate from the address in the exe which is the pointer to the
     # start of cGcApplication::Data
-    mSavedInteractionsManager: Annotated[cGcPersistentInteractionsManager, 0x317BE0]
+    mSavedInteractionsManager: Annotated[cGcPersistentInteractionsManager, 0x317C00]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? C7 41")
-    def cGcGameState(self, this: "_Pointer[cGcGameState]"): ...
+    def cGcGameState(self, this: "c_arg_p[cGcGameState]"): ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? "
@@ -1538,7 +1477,7 @@ class cGcGameState(Structure):
     )
     def OnSaveProgressCompleted(
         self,
-        this: "_Pointer[cGcGameState]",
+        this: "c_arg_p[cGcGameState]",
         a2: c_uint64,
         lbShowMessage: Annotated[bool, c_bool],
         lbFullSave: Annotated[bool, c_bool],
@@ -1548,28 +1487,28 @@ class cGcGameState(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B DA 33 ED 48 8B CB")
     def LoadFromPersistentStorage(
         self,
-        this: "_Pointer[cGcGameState]",
+        this: "c_arg_p[cGcGameState]",
         leSlot: Annotated[int, c_uint32],
         a3: c_int32,
         lbNetworkClientLoad: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook(
         "48 8B C4 48 89 58 ? 48 89 70 ? 48 89 78 ? 55 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? "
         "? ? F3 0F 10 91"
     )
-    def Update(self, this: "_Pointer[cGcGameState]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcGameState]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("40 53 56 41 54 41 55 41 56")
     def ComputeWarpCapability(
         self,
-        this: "_Pointer[cGcGameState]",
-        result: _Pointer[WarpCapabilityResult],
+        this: "c_arg_p[cGcGameState]",
+        result: c_arg_p[WarpCapabilityResult],
         lfLightyearDistance: Annotated[float, c_float],
         lbIsCenter: Annotated[bool, c_bool],
         lJumpTargetPackedUA: Annotated[int, c_uint64],
-        lStarData: _Pointer[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
-    ) -> c_uint64:  # WarpCapabilityResult *
+        lStarData: c_arg_p[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
+    ) -> Annotated[int, c_uint64]:  # WarpCapabilityResult *
         ...
 
 
@@ -1577,13 +1516,13 @@ class cTkFSM(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 33 ED 48 89 51")
     def Construct(
         self,
-        this: "_Pointer[cTkFSM]",
+        this: "c_arg_p[cTkFSM]",
         lpOffsetTable: c_uint64,
         lInitialState: c_uint64,
     ): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B 05 ? ? ? ? 48 8B D9 0F 29 74 24")
-    def Update(self, this: "_Pointer[cTkFSM]"):
+    def Update(self, this: "c_arg_p[cTkFSM]"):
         """Run every frame. Depsite `this` being of type `cTkFSM`, it's actually a pointer to the
         `cGcApplication` singleton since it has `cTkFSM` as a subclass."""
         ...
@@ -1591,36 +1530,33 @@ class cTkFSM(Structure):
     @function_hook("48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 4C 8B 51 ? 49 8B E8")
     def StateChange(
         self,
-        this: "_Pointer[cTkFSM]",
+        this: "c_arg_p[cTkFSM]",
         lNewStateID: c_uint64,
         lpUserData: c_uint64,
         lbForceRestart: Annotated[bool, c_bool],
     ): ...
 
 
-@partial_struct
-class cTkHavokCharacterController(Structure):
+class cTkHavokCharacterController(PartialStruct):
     mTargetVelocity: Annotated[basic.cTkVector3, 0xE0]
 
 
 class cGcPlayerController(Structure): ...
 
 
-@partial_struct
-class cGcPlayerCommunicator(Structure):
+class cGcPlayerCommunicator(PartialStruct):
     # Found in cGcPlayerCommunicator::Update passed into cGcInteractionComponent::FindFirstTypedComponent
     mActiveNode: Annotated[basic.TkHandle, 0x78]
 
     @function_hook("F3 0F 11 4C 24 ? 4C 8B DC 55 56 49 8D AB")
     def Update(
         self,
-        this: "_Pointer[cGcPlayerCommunicator]",
+        this: "c_arg_p[cGcPlayerCommunicator]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
 
-@partial_struct
-class cGcPlayer(Structure):
+class cGcPlayer(PartialStruct):
     mRootNode: Annotated[basic.TkHandle, 0xE0]
     mPhysicsController: Annotated[_Pointer[cTkHavokCharacterController], 0x160]
     mGraphicsMatrix: Annotated[basic.cTkPhysRelMat34, 0x310]
@@ -1647,49 +1583,49 @@ class cGcPlayer(Structure):
     mCommunicator: Annotated[cGcPlayerCommunicator, 0x5960]
 
     @function_hook("40 55 41 54 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 05")
-    def CheckFallenThroughFloor(self, this: "_Pointer[cGcPlayer]"): ...
+    def CheckFallenThroughFloor(self, this: "c_arg_p[cGcPlayer]"): ...
 
     @function_hook("48 8B C4 4C 89 48 ? 44 89 40 ? 55 53 56")
     def TakeDamage(
         self,
-        this: "_Pointer[cGcPlayer]",
+        this: "c_arg_p[cGcPlayer]",
         lfDamageAmount: Annotated[float, c_float],
-        leDamageType: c_enum32[enums.cGcDamageType],
-        lDamageId: _Pointer[basic.TkID0x10],
-        lDir: _Pointer[basic.Vector3f],
+        leDamageType: Annotated[enums.cGcDamageType, c_enum32[enums.cGcDamageType]],
+        lDamageId: c_arg_p[basic.TkID0x10],
+        lDir: c_arg_p[basic.Vector3f],
         lpOwner: c_uint64,  # cGcOwnerConcept *
         laEffectsDamageMultipliers: c_uint64,  # std::vector<cGcCombatEffectDamageMultiplier,TkSTLAllocatorShim<cGcCombatEffectDamageMultiplier,4,-1> > *  # noqa
     ): ...
 
     @function_hook("40 53 48 81 EC E0 00 00 00 48 8B D9 E8 ?? ?? ?? ?? 83 78 10 05")
-    def OnEnteredCockpit(self, this: "_Pointer[cGcPlayer]"): ...
+    def OnEnteredCockpit(self, this: "c_arg_p[cGcPlayer]"): ...
 
     @function_hook("40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? E8 ?? ?? ?? ?? 83 78 10 05 75 ?? 48 8B")
-    def GetDominantHand(self, this: "_Pointer[cGcPlayer]") -> c_int64: ...
+    def GetDominantHand(self, this: "c_arg_p[cGcPlayer]") -> Annotated[int, c_int64]: ...
 
     @function_hook("48 8B C4 F3 0F 11 48 10 55 53 56 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 A0")
-    def Update(self, this: "_Pointer[cGcPlayer]", lfStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcPlayer]", lfStep: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 48 89 58 ? 48 89 70 ? 57 48 81 EC ? ? ? ? 0F 29 70 ? 0F B6 F2")
-    def UpdateGraphics(self, this: "_Pointer[cGcPlayer]", lbSetNode: Annotated[bool, c_bool]): ...
+    def UpdateGraphics(self, this: "c_arg_p[cGcPlayer]", lbSetNode: Annotated[bool, c_bool]): ...
 
     @function_hook("48 8B C4 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24")
-    def Prepare(self, this: "_Pointer[cGcPlayer]", lpController: _Pointer[cGcPlayerController]): ...
+    def Prepare(self, this: "c_arg_p[cGcPlayer]", lpController: c_arg_p[cGcPlayerController]): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B FA 48 8B D9 48 8B 15")
     def SetToPosition(
         self,
-        this: "_Pointer[cGcPlayer]",
-        lPos: _Pointer[basic.cTkBigPos],
-        lDir: _Pointer[basic.cTkVector3],
-        lVel: _Pointer[basic.cTkVector3],
+        this: "c_arg_p[cGcPlayer]",
+        lPos: c_arg_p[basic.cTkBigPos],
+        lDir: c_arg_p[basic.cTkVector3],
+        lVel: c_arg_p[basic.cTkVector3],
     ): ...
 
     @function_hook("48 89 4C 24 ? 55 41 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 45 33 ED")
-    def RenderInventoryEditor(self, this: "_Pointer[cGcPlayer]"): ...
+    def RenderInventoryEditor(self, this: "c_arg_p[cGcPlayer]"): ...
 
     @function_hook("48 8B C4 55 41 54 41 55 48 8D A8")
-    def RenderNGui(self, this: "_Pointer[cGcPlayer]"): ...
+    def RenderNGui(self, this: "c_arg_p[cGcPlayer]"): ...
 
     @function_hook(
         "48 8B 91 ? ? ? ? 48 85 D2 74 ? 48 8B CA 4C 8D 15 ? ? ? ? 48 C1 F9 ? 45 33 C0 81 F9 ? ? ? ? 77 ? 48 "
@@ -1697,16 +1633,16 @@ class cGcPlayer(Structure):
         "48 6B C8 ? 4A 39 54 11 ? 75 ? 4E 8D 04 11 0F BF 0D ? ? ? ? 49 8B D0 E9 ? ? ? ? 33 C0 C3 CC CC CC CC "
         "CC 48 8B 05"
     )
-    def GetSpaceship(self, this: "_Pointer[cGcPlayer]"): ...
+    def GetSpaceship(self, this: "c_arg_p[cGcPlayer]"): ...
 
     @function_hook("48 8B C4 48 89 58 ? 57 48 81 EC ? ? ? ? 0F 10 81")
-    def SetFacing(self, this: "_Pointer[cGcPlayer]", lDir: _Pointer[basic.cTkVector3]): ...
+    def SetFacing(self, this: "c_arg_p[cGcPlayer]", lDir: c_arg_p[basic.cTkVector3]): ...
 
     @function_hook("40 55 53 56 57 41 54 41 55 48 8D AC 24")
-    def UpdateAction(self, this: "_Pointer[cGcPlayer]", lfStep: Annotated[float, c_float]): ...
+    def UpdateAction(self, this: "c_arg_p[cGcPlayer]", lfStep: Annotated[float, c_float]): ...
 
     @function_hook("40 57 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F9")
-    def ResetInSpaceStation(self, this: "_Pointer[cGcPlayer]") -> None:
+    def ResetInSpaceStation(self, this: "c_arg_p[cGcPlayer]") -> None:
         """Fades the screen out and sets the player position to the space station spawn point,
         displaying an OSD message.
 
@@ -1719,17 +1655,16 @@ class cGcPlanetGenerationInputData(nmse.cGcPlanetGenerationInputData):
         "40 53 48 83 EC ? 0F 57 C0 48 C7 44 24 ? ? ? ? ? 0F 11 01 48 8B D9 C6 44 24 ? ? 0F 11 41 ? 0F 10 44 "
         "24 ? 0F 11 41 ? 48 83 C1 ? E8 ? ? ? ? 48 8D 4B ? E8 ? ? ? ? 48 8D 4B ? E8 ? ? ? ? 48 8D 4B"
     )
-    def SetDefaults(self, this: "_Pointer[cGcPlanetGenerationInputData]"): ...
+    def SetDefaults(self, this: "c_arg_p[cGcPlanetGenerationInputData]"): ...
 
 
-@partial_struct
-class cGcTerrainRegionMap(Structure):
+class cGcTerrainRegionMap(PartialStruct):
     mfCachedRadius: Annotated[float, Field(c_float, 0x30)]
     mMatrix: Annotated[basic.cTkMatrix34, 0xD3490]
     mRootNode: Annotated[basic.TkHandle, 0x9E808]
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 29 74 24 ? 48 8D 05")
-    def cGcTerrainRegionMap(self, this: "_Pointer[cGcTerrainRegionMap]"): ...
+    def cGcTerrainRegionMap(self, this: "c_arg_p[cGcTerrainRegionMap]"): ...
 
     @function_hook(
         "48 8B C4 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70 "
@@ -1737,7 +1672,7 @@ class cGcTerrainRegionMap(Structure):
     )
     def Construct(
         self,
-        this: "_Pointer[cGcTerrainRegionMap]",
+        this: "c_arg_p[cGcTerrainRegionMap]",
         lRootNode: basic.TkHandle,
         lpGeneratorData: c_uint64,  # cTkVoxelGeneratorData*
         lpBuildingData: c_uint64,  # cGcPlanetBuildingData*
@@ -1746,8 +1681,7 @@ class cGcTerrainRegionMap(Structure):
     ): ...
 
 
-@partial_struct
-class cGcPlanet(Structure):
+class cGcPlanet(PartialStruct):
     # This is found in cGcSolarSystem::cGcSolarSystem near the call to cGcPlanet::cGcPlanet
     _total_size_ = 0xD9170
     # Most of these found in cGcPlanet::Construct or cGcPlanet::cGcPlanet
@@ -1774,46 +1708,45 @@ class cGcPlanet(Structure):
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 45 33 F6 48 C7 41 ? ? ? ? "
         "? 44 89 71 ? 48 8D 59"
     )
-    def cGcPlanet(self, this: "_Pointer[cGcPlanet]"): ...
+    def cGcPlanet(self, this: "c_arg_p[cGcPlanet]"): ...
 
     @function_hook("48 8B C4 48 89 58 ? 88 50 ? 55")
     def Generate(
         self,
-        this: "_Pointer[cGcPlanet]",
+        this: "c_arg_p[cGcPlanet]",
         lbLoad: Annotated[bool, c_bool],
-        lPosition: _Pointer[basic.Vector3f],
-        lSolarSystemDiscoveryData: _Pointer[cGcDiscoveryData],
-        lGenerationInputParams: _Pointer[nmse.cGcPlanetGenerationInputData],
+        lPosition: c_arg_p[basic.Vector3f],
+        lSolarSystemDiscoveryData: c_arg_p[cGcDiscoveryData],
+        lGenerationInputParams: c_arg_p[nmse.cGcPlanetGenerationInputData],
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 33 F6 89 51 ? 89 B1")
-    def Construct(self, this: "_Pointer[cGcPlanet]", liIndex: c_int32): ...
+    def Construct(self, this: "c_arg_p[cGcPlanet]", liIndex: c_int32): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 83 EC ? 48 8B D9 8B 89")
-    def SetupRegionMap(self, this: "_Pointer[cGcPlanet]"): ...
+    def SetupRegionMap(self, this: "c_arg_p[cGcPlanet]"): ...
 
     @function_hook("48 8B C4 53 57 48 81 EC ? ? ? ? F3 0F 10 15")
-    def UpdateClouds(self, this: "_Pointer[cGcPlanet]", lfTimeStep: Annotated[float, c_float]): ...
+    def UpdateClouds(self, this: "c_arg_p[cGcPlanet]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("40 53 48 83 EC ? 83 B9 ? ? ? ? ? 48 8B D9 0F 29 74 24 ? 75")
     def UpdateGravity(
         self,
-        this: "_Pointer[cGcPlanet]",
+        this: "c_arg_p[cGcPlanet]",
         lfNewGravityMultiplier: Annotated[float, c_float],
     ): ...
 
     @function_hook("40 55 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 80 3D")
-    def UpdateWeather(self, this: "_Pointer[cGcPlanet]", lfTimeStep: Annotated[float, c_float]): ...
+    def UpdateWeather(self, this: "c_arg_p[cGcPlanet]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? "
         "? ? ? 65 48 8B 04 25 ? ? ? ? 48 8B F9"
     )
-    def PollToPrepare(self, this: "_Pointer[cGcPlanet]"): ...
+    def PollToPrepare(self, this: "c_arg_p[cGcPlanet]"): ...
 
 
-@partial_struct
-class cGcGalaxyAttributesAtAddress(Structure):
+class cGcGalaxyAttributesAtAddress(PartialStruct):
     # Looks the same as 4.13
     # Looks to have changed as of 7.0
     mVoxel: Annotated[cGcGalaxyVoxelAttributesData, 0x0]
@@ -1823,18 +1756,16 @@ class cGcGalaxyAttributesAtAddress(Structure):
     mbValid: Annotated[bool, Field(c_bool, 0x258)]
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 44 8B C2 C6 44 24")
-    def Classify(self, this: "_Pointer[cGcGalaxyAttributesAtAddress]", lUA: c_uint64): ...
+    def Classify(self, this: "c_arg_p[cGcGalaxyAttributesAtAddress]", lUA: c_uint64): ...
 
 
 class cGcSolarSystemGeometry(Structure): ...
 
 
-@partial_struct
-class cGcSolarSystemGenerator(Structure):
+class cGcSolarSystemGenerator(PartialStruct):
     mRNG: Annotated[cTkPersonalRNG, 0x510]
 
-    @partial_struct
-    class GenerationData(Structure):
+    class GenerationData(PartialStruct):
         _mpSolarSystem: Annotated[int, Field(c_uint64, 0x0)]
         mMetaData: Annotated[_Pointer[nmse.cGcSolarSystemData], 0x8]
 
@@ -1848,10 +1779,10 @@ class cGcSolarSystemGenerator(Structure):
     )
     def GenerateQueryInfo(
         self,
-        this: "_Pointer[cGcSolarSystemGenerator]",
-        lSeed: _Pointer[basic.cTkSeed],
-        lAttributes: _Pointer[cGcGalaxyAttributesAtAddress],
-        lData: "_Pointer[cGcSolarSystemGenerator.GenerationData]",
+        this: "c_arg_p[cGcSolarSystemGenerator]",
+        lSeed: c_arg_p[basic.cTkSeed],
+        lAttributes: c_arg_p[cGcGalaxyAttributesAtAddress],
+        lData: "c_arg_p[cGcSolarSystemGenerator.GenerationData]",
     ): ...
 
     @function_hook(
@@ -1860,20 +1791,20 @@ class cGcSolarSystemGenerator(Structure):
     )
     def GeneratePlanetPositions(
         self,
-        this: "_Pointer[cGcSolarSystemGenerator]",
-        lAttributes: _Pointer[cGcGalaxyAttributesAtAddress],
-        lData: "_Pointer[cGcSolarSystemGenerator.GenerationData]",
-        lpGeometry: _Pointer[cGcSolarSystemGeometry],
+        this: "c_arg_p[cGcSolarSystemGenerator]",
+        lAttributes: c_arg_p[cGcGalaxyAttributesAtAddress],
+        lData: "c_arg_p[cGcSolarSystemGenerator.GenerationData]",
+        lpGeometry: c_arg_p[cGcSolarSystemGeometry],
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B FA 49 8B D9")
     def GenerateBasics(
         self,
-        this: "_Pointer[cGcSolarSystemGenerator]",
-        lSeed: _Pointer[basic.cTkSeed],
-        lAttributes: _Pointer[cGcGalaxyAttributesAtAddress],
-        lStarKeyAttributes: _Pointer[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
-        lData: "_Pointer[cGcSolarSystemGenerator.GenerationData]",
+        this: "c_arg_p[cGcSolarSystemGenerator]",
+        lSeed: c_arg_p[basic.cTkSeed],
+        lAttributes: c_arg_p[cGcGalaxyAttributesAtAddress],
+        lStarKeyAttributes: c_arg_p[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
+        lData: "c_arg_p[cGcSolarSystemGenerator.GenerationData]",
     ): ...
 
     @function_hook(
@@ -1882,15 +1813,14 @@ class cGcSolarSystemGenerator(Structure):
     )
     def GeneratePlanetBiomes(
         self,
-        this: "_Pointer[cGcSolarSystemGenerator]",
-        lAttributes: _Pointer[cGcGalaxyAttributesAtAddress],
-        lData: "_Pointer[cGcSolarSystemGenerator.GenerationData]",
-        lStarKeyAttributes: _Pointer[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
+        this: "c_arg_p[cGcSolarSystemGenerator]",
+        lAttributes: c_arg_p[cGcGalaxyAttributesAtAddress],
+        lData: "c_arg_p[cGcSolarSystemGenerator.GenerationData]",
+        lStarKeyAttributes: c_arg_p[cGcGalaxyAttributeGenerator.StarSystemKeyAttributes],
     ): ...
 
 
-@partial_struct
-class cGcSpacePoiSiteComponent(Structure):
+class cGcSpacePoiSiteComponent(PartialStruct):
     # All found by looking at memory and comparing to cGcSpacePoiSiteComponent::Prepare
     mPosition: Annotated[basic.cTkVector3, 0x40]
     mSpacePoiID: Annotated[basic.TkID0x10, 0x50]
@@ -1905,39 +1835,37 @@ class cGcSpacePoiSiteComponent(Structure):
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 55 57 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 63 FA")
     def GeneratePoiDescription(
         self,
-        this: "_Pointer[cGcSpacePoiSiteComponent]",
-        lPoiType: c_enum32[enums.cGcSpacePoiType],
-        a3: _Pointer[cGcGalaxyAttributeGenerator],
-    ) -> c_uint64: ...
+        this: "c_arg_p[cGcSpacePoiSiteComponent]",
+        lPoiType: Annotated[enums.cGcSpacePoiType, c_enum32[enums.cGcSpacePoiType]],
+        a3: c_arg_p[cGcGalaxyAttributeGenerator],
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B 51 ? 48 8B "
         "D9"
     )
-    def Prepare(self, this: "_Pointer[cGcSpacePoiSiteComponent]"): ...
+    def Prepare(self, this: "c_arg_p[cGcSpacePoiSiteComponent]"): ...
 
     @function_hook("40 53 48 81 EC ? ? ? ? 48 8B 81 ? ? ? ? 48 8B D9 8B 88")
-    def OnActivate(self, this: "_Pointer[cGcSpacePoiSiteComponent]") -> c_uint64: ...
+    def OnActivate(self, this: "c_arg_p[cGcSpacePoiSiteComponent]") -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 0F 29 74 24 ? 41 0F B6 F8 0F 28 F1 48 8B D9 E8 ? ? ? ? 80 BB")
     def AdvanceLifecycle(
         self,
-        this: "_Pointer[cGcSpacePoiSiteComponent]",
+        this: "c_arg_p[cGcSpacePoiSiteComponent]",
         lfTimeStep: Annotated[float, c_float],
         a3: Annotated[bool, c_bool],
     ): ...
 
     @function_hook("40 53 48 83 EC ? 48 8B 81 ? ? ? ? 48 8B D9 48 85 C0 0F 84 ? ? ? ? 83 B8 ? ? ? ? ? 0F 85")
-    def UpdateSunTrackedPosition(self, this: "_Pointer[cGcSpacePoiSiteComponent]"): ...
+    def UpdateSunTrackedPosition(self, this: "c_arg_p[cGcSpacePoiSiteComponent]"): ...
 
 
-@partial_struct
-class cGcSolarSystemMapMarker(Structure):
+class cGcSolarSystemMapMarker(PartialStruct):
     pass
 
 
-@partial_struct
-class cGcSolarSystemMapObject(Structure):
+class cGcSolarSystemMapObject(PartialStruct):
     _total_size_ = 0xD0
     meType: Annotated[c_enum32[enums.cGcSolarSystemMapObjectType], 0x0]
     miIndex: Annotated[int, Field(c_int32, 0x8)]  # Planet index when the type is Planet or GasGiant.
@@ -1951,26 +1879,24 @@ class cGcSolarSystemMapObject(Structure):
     mbIsActivated: Annotated[bool, Field(c_bool, 0xC9)]
 
     @function_hook("40 55 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B F9 0F 29 BC 24")
-    def Update(self, this: "_Pointer[cGcSolarSystemMapObject]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcSolarSystemMapObject]", lfTimeStep: Annotated[float, c_float]): ...
 
 
-@partial_struct
-class cGcFrontendPageSolarSystemMap(Structure):
+class cGcFrontendPageSolarSystemMap(PartialStruct):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 4C 24 ? 57 41 56")
     def OnMarkerPlaced(
         self,
-        this: "_Pointer[cGcFrontendPageSolarSystemMap]",
-        lpMarker: _Pointer[cGcSolarSystemMapObject],
+        this: "c_arg_p[cGcFrontendPageSolarSystemMap]",
+        lpMarker: c_arg_p[cGcSolarSystemMapObject],
     ): ...
 
     @function_hook("48 8B C4 48 89 50 ? 56 48 81 EC")
     def Update(
-        self, this: "_Pointer[cGcFrontendPageSolarSystemMap]", lfTimeStep: Annotated[float, c_float]
+        self, this: "c_arg_p[cGcFrontendPageSolarSystemMap]", lfTimeStep: Annotated[float, c_float]
     ): ...
 
 
-@partial_struct
-class cGcSolarSystemMap(Structure):
+class cGcSolarSystemMap(PartialStruct):
     mSettings: Annotated[nmse.cGcSolarSystemMapSettings, 0x0]
     mRootNode: Annotated[basic.TkHandle, 0x1510]
     mbRootNodeIsActive: Annotated[bool, Field(c_bool, 0x1514)]
@@ -1980,21 +1906,21 @@ class cGcSolarSystemMap(Structure):
     ]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B F1 E8 ? ? ? ? 48 8D 8E")
-    def cGcSolarSystemMap(self, this: "_Pointer[cGcSolarSystemMap]"): ...
+    def cGcSolarSystemMap(self, this: "c_arg_p[cGcSolarSystemMap]"): ...
 
     @function_hook(
         "48 8B C4 55 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 4C 8B F9 48 89 70 ? 48 89 78"
     )
-    def Update(self, this: "_Pointer[cGcSolarSystemMap]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcSolarSystemMap]", lfTimeStep: Annotated[float, c_float]): ...
 
 
 class cGcSpacePoiGenerator(Structure):
     @function_hook("4C 8B DC 4D 89 43 ? 49 89 4B ? 55 41 55")
     def Generate(
         self,
-        this: "_Pointer[cGcSpacePoiGenerator]",
-        lpGalaxyAttributes: _Pointer[cGcGalaxyAttributesAtAddress],
-        lpSpacePoiPositions: _Pointer[basic.cTkFixedArray[basic.cTkVector3, 0x20]],
+        this: "c_arg_p[cGcSpacePoiGenerator]",
+        lpGalaxyAttributes: c_arg_p[cGcGalaxyAttributesAtAddress],
+        lpSpacePoiPositions: c_arg_p[basic.cTkFixedArray[basic.cTkVector3, 0x20]],
     ): ...
 
 
@@ -2008,10 +1934,10 @@ class cGcPlanetGenerator(Structure):
     )
     def Generate(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lPlanetData: _Pointer[nmse.cGcPlanetData],
-        lGenerationData: _Pointer[nmse.cGcPlanetGenerationInputData],
-        lpPlanet: _Pointer[cGcPlanet],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lPlanetData: c_arg_p[nmse.cGcPlanetData],
+        lGenerationData: c_arg_p[nmse.cGcPlanetGenerationInputData],
+        lpPlanet: c_arg_p[cGcPlanet],
     ): ...
 
     @function_hook(
@@ -2019,8 +1945,8 @@ class cGcPlanetGenerator(Structure):
     )
     def GenerateCreatureRoles(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lPlanetData: _Pointer[nmse.cGcPlanetData],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lPlanetData: c_arg_p[nmse.cGcPlanetData],
         lUA: c_uint64,
     ): ...
 
@@ -2030,9 +1956,9 @@ class cGcPlanetGenerator(Structure):
     )
     def GenerateCreatureInfo(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lPlanetData: _Pointer[nmse.cGcPlanetData],
-        lRole: _Pointer[nmse.cGcCreatureRoleData],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lPlanetData: c_arg_p[nmse.cGcPlanetData],
+        lRole: c_arg_p[nmse.cGcCreatureRoleData],
     ): ...
 
     @function_hook(
@@ -2041,9 +1967,9 @@ class cGcPlanetGenerator(Structure):
     )
     def GenerateQueryInfo(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lQueryData: _Pointer[PlanetGenerationQuery],
-        lGenerationData: _Pointer[nmse.cGcPlanetGenerationInputData],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lQueryData: c_arg_p[PlanetGenerationQuery],
+        lGenerationData: c_arg_p[nmse.cGcPlanetGenerationInputData],
         lUA: c_uint64,
     ): ...
 
@@ -2053,22 +1979,21 @@ class cGcPlanetGenerator(Structure):
     )
     def FillCreatureSpawnDataFromDescription(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lRole: _Pointer[nmse.cGcCreatureRoleData],
-        lSpawnData: _Pointer[nmse.cGcCreatureSpawnData],
-        lPlanetData: _Pointer[nmse.cGcPlanetData],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lRole: c_arg_p[nmse.cGcCreatureRoleData],
+        lSpawnData: c_arg_p[nmse.cGcCreatureSpawnData],
+        lPlanetData: c_arg_p[nmse.cGcPlanetData],
     ): ...
 
     @function_hook("48 89 4C 24 ? 53 57 41 55 41 56 41 57 48 83 EC ? 48 63 9A")
     def GenerateCreatureSpawnData(
         self,
-        this: "_Pointer[cGcPlanetGenerator]",
-        lPlanetData: _Pointer[nmse.cGcPlanetData],
+        this: "c_arg_p[cGcPlanetGenerator]",
+        lPlanetData: c_arg_p[nmse.cGcPlanetData],
     ): ...
 
 
-@partial_struct
-class cGcSolarSystem(Structure):
+class cGcSolarSystem(PartialStruct):
     # These can be found in cGcSolarSystem::cGcSolarSystem
     mSolarSystemData: Annotated[nmse.cGcSolarSystemData, 0x0]
     mUA: Annotated[int, Field(c_uint64, 0x26B0)]
@@ -2084,53 +2009,50 @@ class cGcSolarSystem(Structure):
     mSpaceStationNode: Annotated[basic.TkHandle, 0x523E60]
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 29 74 24 ? 48 8B F9 48 8B D9")
-    def cGcSolarSystem(self, this: "_Pointer[cGcSolarSystem]"): ...
+    def cGcSolarSystem(self, this: "c_arg_p[cGcSolarSystem]"): ...
 
     @function_hook("48 8B C4 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 83 3D")
-    def Construct(self, this: "_Pointer[cGcSolarSystem]"): ...
+    def Construct(self, this: "c_arg_p[cGcSolarSystem]"): ...
 
     @function_hook("40 55 53 56 57 41 56 48 8B EC 48 83 EC ? 83 3D")
-    def OnLeavePlanetOrbit(self, this: "_Pointer[cGcSolarSystem]", lbAnnounceOSD: Annotated[bool, c_bool]):
+    def OnLeavePlanetOrbit(self, this: "c_arg_p[cGcSolarSystem]", lbAnnounceOSD: Annotated[bool, c_bool]):
         """lbAnnounceOSD not used."""
         ...
 
     @function_hook(
         "48 8B C4 48 89 58 ? 48 89 70 ? 55 57 41 54 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 45 33 F6"
     )
-    def OnEnterPlanetOrbit(
-        self, this: "_Pointer[cGcSolarSystem]", lbAnnounceOSD: Annotated[bool, c_bool]
-    ): ...
+    def OnEnterPlanetOrbit(self, this: "c_arg_p[cGcSolarSystem]", lbAnnounceOSD: Annotated[bool, c_bool]): ...
 
     @function_hook(
         "48 8B C4 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 48 89 70 ? 48 8B F1 48 89 78 ? 49 8B F8"
     )
     def Generate(
         self,
-        this: "_Pointer[cGcSolarSystem]",
+        this: "c_arg_p[cGcSolarSystem]",
         lbUseSettingsFile: Annotated[bool, c_bool],
-        lSeed: _Pointer[basic.GcSeed],
+        lSeed: c_arg_p[basic.GcSeed],
     ): ...
 
     @function_hook("48 8B C4 55 53 56 57 41 55 41 57 48 8D 6C 24")
-    def Update(self, this: "_Pointer[cGcSolarSystem]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcSolarSystem]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("4C 8B DC 53 48 81 EC ? ? ? ? 48 83 B9")
-    def UpdateSunLock(self, this: "_Pointer[cGcSolarSystem]", lfTimeStep: Annotated[float, c_float]): ...
+    def UpdateSunLock(self, this: "c_arg_p[cGcSolarSystem]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 89 5C 24 ? 48 89 7C 24 ? 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B D9 C6 85")
-    def GetName(self, this: "_Pointer[cGcSolarSystem]", lNameString: _Pointer[basic.cTkFixedString0x80]): ...
+    def GetName(self, this: "c_arg_p[cGcSolarSystem]", lNameString: c_arg_p[basic.cTkFixedString0x80]): ...
 
     # Sadly hooking this function seems to crash the game :(
     # @function_hook("F3 0F 10 0D ? ? ? ? 33 C0 F3 0F 10 91")
     # def GetStarCount(
     #     self,
-    #     this: "_Pointer[cGcSolarSystem]",
-    # ) -> c_int64:
+    #     this: "c_arg_p[cGcSolarSystem]",
+    # ) -> Annotated[int, c_int64]:
     #     ...
 
 
-@partial_struct
-class cGcPlayerEnvironment(Structure):
+class cGcPlayerEnvironment(PartialStruct):
     mPlayerTM: Annotated[basic.cTkMatrix34, Field(basic.cTkMatrix34, 0x0)]
     mUp: Annotated[basic.Vector3f, Field(basic.Vector3f, 0x40)]
 
@@ -2150,12 +2072,12 @@ class cGcPlayerEnvironment(Structure):
     ]
 
     @function_hook("48 83 EC ? 80 B9 ? ? ? ? ? C6 04 24")
-    def IsOnboardOwnFreighter(self, this: "_Pointer[cGcPlayerEnvironment]") -> c_bool: ...
+    def IsOnboardOwnFreighter(self, this: "c_arg_p[cGcPlayerEnvironment]") -> Annotated[bool, c_bool]: ...
 
     @function_hook(
         "8B 81 ? ? ? ? 83 F8 ? 74 ? 83 C0 ? 83 F8 ? 76 ? 32 C0 C3 B0 ? C3 CC CC CC CC CC CC CC 48 83 EC"
     )
-    def IsOnPlanet(self, this: "_Pointer[cGcPlayerEnvironment]") -> c_bool: ...
+    def IsOnPlanet(self, this: "c_arg_p[cGcPlayerEnvironment]") -> Annotated[bool, c_bool]: ...
 
     @function_hook(
         "48 8B C4 F3 0F 11 48 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? "
@@ -2163,13 +2085,12 @@ class cGcPlayerEnvironment(Structure):
     )
     def Update(
         self,
-        this: "_Pointer[cGcPlayerEnvironment]",
+        this: "c_arg_p[cGcPlayerEnvironment]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
 
-@partial_struct
-class cGcSky(Structure):
+class cGcSky(PartialStruct):
     eStormState = enums.eStormState
 
     # Found in cGcSky::SetSunAngle
@@ -2180,20 +2101,23 @@ class cGcSky(Structure):
     mRelativeUp: Annotated[basic.Vector3f, Field(basic.Vector3f, 0x530)]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 54 41 56 41 57 48 83 EC ? 4C 8B 15")
-    def SetStormState(self, this: "_Pointer[cGcSky]", leNewState: c_enum32[eStormState]): ...
+    def SetStormState(
+        self,
+        this: "c_arg_p[cGcSky]",
+        leNewState: Annotated[eStormState, c_enum32[eStormState]],
+    ): ...
 
     @function_hook("40 53 48 83 EC ? 0F 28 C1 0F 29 7C 24 ? F3 0F 5E 05")
-    def SetSunAngle(self, this: "_Pointer[cGcSky]", lfAngle: Annotated[float, c_float]): ...
+    def SetSunAngle(self, this: "c_arg_p[cGcSky]", lfAngle: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 55 53 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70")
-    def Update(self, this: "_Pointer[cGcSky]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcSky]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 48 89 58 ? 57 48 81 EC ? ? ? ? 4C 8B 05 ? ? ? ? 48 8B D9 8B 89")
-    def UpdateSunPosition(self, this: "_Pointer[cGcSky]", lfAngle: Annotated[float, c_float]): ...
+    def UpdateSunPosition(self, this: "c_arg_p[cGcSky]", lfAngle: Annotated[float, c_float]): ...
 
 
-@partial_struct
-class cGcEnvironment(Structure):
+class cGcEnvironment(PartialStruct):
     # Passed into cGcSky::Update but offset includes the offset of cGcEnvironment.
     mSky: Annotated[cGcSky, 0x10]
     # Passed into cGcPlayerEnvironment::Update
@@ -2203,16 +2127,15 @@ class cGcEnvironment(Structure):
         "48 8B C4 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70 "
         "? 4C 8B F9"
     )
-    def UpdateRender(self, this: "_Pointer[cGcEnvironment]"):
+    def UpdateRender(self, this: "c_arg_p[cGcEnvironment]"):
         # TODO: There could be a few good functions to get which are called in here...
         ...
 
     @function_hook("40 55 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 66 0F 6F 05")
-    def Update(self, this: "_Pointer[cGcEnvironment]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcEnvironment]", lfTimeStep: Annotated[float, c_float]): ...
 
 
-@partial_struct
-class cGcPlayerExperienceDirector(Structure):
+class cGcPlayerExperienceDirector(PartialStruct):
     mpSpawnTable: Annotated[_Pointer[nmse.cGcExperienceSpawnTable], 0xDC0]
 
     @function_hook(
@@ -2221,7 +2144,7 @@ class cGcPlayerExperienceDirector(Structure):
     )
     def Update(
         self,
-        this: "_Pointer[cGcPlayerExperienceDirector]",
+        this: "c_arg_p[cGcPlayerExperienceDirector]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
@@ -2231,29 +2154,27 @@ class cGcEcosystem(Structure):
         "48 8B C4 48 89 58 ? 48 89 48 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? "
         "0F 29 70 ? 45 33 F6"
     )
-    def Update(self, this: "_Pointer[cGcEcosystem]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcEcosystem]", lfTimeStep: Annotated[float, c_float]): ...
 
 
-@partial_struct
-class cGcFishingData(Structure):
+class cGcFishingData(PartialStruct):
     @function_hook("48 8B C4 44 89 48 ? 4C 89 40 ? 48 89 50 ? 48 89 48 ? 55 53 48 8D A8")
     def GetRandomFish(
         self,
-        this: "_Pointer[cGcFishingData]",
-        lpPos: _Pointer[basic.cTkVector3],
-        lpID: _Pointer[basic.TkID0x10],
-        leQuality: c_enum32[enums.cGcItemQuality],
-        lpMass: _Pointer[c_float],
+        this: "c_arg_p[cGcFishingData]",
+        lpPos: c_arg_p[basic.cTkVector3],
+        lpID: c_arg_p[basic.TkID0x10],
+        leQuality: Annotated[enums.cGcItemQuality, c_enum32[enums.cGcItemQuality]],
+        lpMass: c_arg_p[c_float],
         lUnknown: c_int32,
-    ) -> c_uint64:  # presumably nmse.cGcFishData
+    ) -> Annotated[int, c_uint64]:  # presumably nmse.cGcFishData
         """Get a random fish.
         This is called when the bobber hits the water.
         lpMass is set within the function and the value is determined by cGcFishingData::GetRandomFishMass."""
         ...
 
 
-@partial_struct
-class cGcFishLaser(Structure):
+class cGcFishLaser(PartialStruct):
     class eMode(IntEnum):
         Inactive = 0x0
         Error = 0x2
@@ -2263,29 +2184,27 @@ class cGcFishLaser(Structure):
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 8D 42")
     def OnModeChanged(
         self,
-        this: "_Pointer[cGcFishLaser]",
-        mePrevMode: c_enum32[eMode],
-        meNewMode: c_enum32[eMode],
+        this: "c_arg_p[cGcFishLaser]",
+        mePrevMode: Annotated[eMode, c_enum32[eMode]],
+        meNewMode: Annotated[eMode, c_enum32[eMode]],
     ): ...
 
     @function_hook("40 53 48 83 EC ? 8B 41 ? 48 8B D9 3B D0")
-    def SetMode(self, this: "_Pointer[cGcFishLaser]", meMode: c_enum32[eMode]): ...
+    def SetMode(self, this: "c_arg_p[cGcFishLaser]", meMode: Annotated[eMode, c_enum32[eMode]]): ...
 
 
-@partial_struct
-class cGcFishManager(Structure):
+class cGcFishManager(PartialStruct):
     # Assigned from cGcFishingData.GetRandomFish
     mCurrentFish: Annotated[_Pointer[nmse.cGcFishData], 0x1C8]
 
     @function_hook("F3 0F 11 4C 24 ? 55 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 8C 24")
-    def Update(self, this: "_Pointer[cGcFishManager]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcFishManager]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 48 89 58 ? 48 89 78 ? 55 48 8D 68 ? 48 81 EC ? ? ? ? 80 79")
-    def SetFishing(self, this: "_Pointer[cGcFishManager]", lpFishLaser: _Pointer[cGcFishLaser]): ...
+    def SetFishing(self, this: "c_arg_p[cGcFishManager]", lpFishLaser: c_arg_p[cGcFishLaser]): ...
 
 
-@partial_struct
-class cGcMarkerPoint(Structure):
+class cGcMarkerPoint(PartialStruct):
     # Size found in the vector allocator in cGcMarkerList::TryAddMarker
     _total_size_ = 0x2B0
     # Found in cGcMarkerPoint::Reset
@@ -2311,64 +2230,60 @@ class cGcMarkerPoint(Structure):
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 28 05 ? ? ? ? 48 8D 79")
-    def Reset(self, this: "_Pointer[cGcMarkerPoint]"): ...
+    def Reset(self, this: "c_arg_p[cGcMarkerPoint]"): ...
 
     @function_hook("40 55 53 56 57 41 54 48 8D 6C 24 ? 48 81 EC ? ? ? ? 0F B6 99")
-    def Update(self, this: "_Pointer[cGcMarkerPoint]"): ...
+    def Update(self, this: "c_arg_p[cGcMarkerPoint]"): ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B F9 48 8B F2")
     def IsEqual(
         self,
-        this: "_Pointer[cGcMarkerPoint]",
-        lOther: "_Pointer[cGcMarkerPoint]",
+        this: "c_arg_p[cGcMarkerPoint]",
+        lOther: "c_arg_p[cGcMarkerPoint]",
         a3: c_uint64,
-    ) -> c_bool:
+    ) -> Annotated[bool, c_bool]:
         """Check to see if two markers are equal. This will check a number of properties, including their
         position."""
         ...
 
 
-@partial_struct
-class cGcMarkerList(Structure):
+class cGcMarkerList(PartialStruct):
     maMarkerObjects: Annotated[basic.TkStd.tk_vector[cGcMarkerPoint], 0x0]
 
     @function_hook("48 89 5C 24 ? 55 57 41 56 48 83 EC ? 40 32 ED")
     def RemoveMarker(
         self,
-        this: "_Pointer[cGcMarkerList]",
-        lExampleMarker: _Pointer[cGcMarkerPoint],
-    ) -> c_uint64: ...
+        this: "c_arg_p[cGcMarkerList]",
+        lExampleMarker: c_arg_p[cGcMarkerPoint],
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("40 57 41 54 41 56")
     def TryAddMarker(
         self,
-        this: "_Pointer[cGcMarkerList]",
-        lPoint: _Pointer[cGcMarkerPoint],
+        this: "c_arg_p[cGcMarkerList]",
+        lPoint: c_arg_p[cGcMarkerPoint],
         lbUpdateTime: Annotated[bool, c_bool],
     ) -> c_char: ...
 
 
-@partial_struct
-class cGcScanManager(Structure):
+class cGcScanManager(PartialStruct):
     mMarkerList: Annotated[cGcMarkerList, 0x2310]
 
     @function_hook(
         "48 89 4C 24 ? 55 53 56 57 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 0F "
         "29 B4 24"
     )
-    def UpdateConstantMarkers(self, this: "_Pointer[cGcScanManager]"): ...
+    def UpdateConstantMarkers(self, this: "c_arg_p[cGcScanManager]"): ...
 
     @function_hook("48 89 4C 24 ? 55 53 56 41 54 41 57 48 8D AC 24 ? ? ? ? B8")
-    def UpdateScannableMarkers(self, this: "_Pointer[cGcScanManager]"): ...
+    def UpdateScannableMarkers(self, this: "c_arg_p[cGcScanManager]"): ...
 
 
-@partial_struct
-class cGcWarpJumpTarget(Structure):
+class cGcWarpJumpTarget(PartialStruct):
     mTargetSystem: Annotated[cGcGalacticSolarSystemAddress, 0x0]
 
 
-@partial_struct
-class cGcSpaceshipWarp(Structure):
+class cGcSpaceshipWarp(PartialStruct):
     class eWarpEffectType(IntEnum):
         # Might not be right. The below is from 4.13 with any known modifications.
         Normal = 0x0
@@ -2412,40 +2327,39 @@ class cGcSpaceshipWarp(Structure):
     @function_hook("40 55 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 8B 81")
     def Update(
         self,
-        this: "_Pointer[cGcSpaceshipWarp]",
+        this: "c_arg_p[cGcSpaceshipWarp]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
     @function_hook("F3 0F 11 4C 24 ? 55 53 56 41 54 41 55 48 8D AC 24")
     def UpdatePulseDrive(
         self,
-        this: "_Pointer[cGcSpaceshipWarp]",
+        this: "c_arg_p[cGcSpaceshipWarp]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
     @function_hook("48 89 4C 24 ? 53 48 83 EC ? 48 89 6C 24")
-    def GetPulseDriveFuelFactor(self, this: "_Pointer[cGcSpaceshipWarp]") -> c_float: ...
+    def GetPulseDriveFuelFactor(self, this: "c_arg_p[cGcSpaceshipWarp]") -> Annotated[float, c_float]: ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 41 8D 40")
     def WarpToDistantSystem(
         self,
-        this: "_Pointer[cGcSpaceshipWarp]",
-        lJumpTarget: _Pointer[cGcWarpJumpTarget],
-        leEffectType: c_enum32[eWarpEffectType],
+        this: "c_arg_p[cGcSpaceshipWarp]",
+        lJumpTarget: c_arg_p[cGcWarpJumpTarget],
+        leEffectType: Annotated[eWarpEffectType, c_enum32[eWarpEffectType]],
         lbSilent: Annotated[bool, c_bool],
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 89 91")
     def Prepare(
         self,
-        this: "_Pointer[cGcSpaceshipWarp]",
-        leEffectType: c_enum32[eWarpEffectType],
+        this: "c_arg_p[cGcSpaceshipWarp]",
+        leEffectType: Annotated[eWarpEffectType, c_enum32[eWarpEffectType]],
         lbSilent: Annotated[bool, c_bool],
     ): ...
 
 
-@partial_struct
-class cGcSimulation(Structure):
+class cGcSimulation(PartialStruct):
     # Passed in to cGcScanManager::UpdateConstantMarkers
     mScanManager: Annotated[cGcScanManager, 0xF1B0]
     # Found in cGcSimulation::Update. Passed into cGcEnvironment::Update.
@@ -2471,15 +2385,15 @@ class cGcSimulation(Structure):
             return self.maGroupNodes[node_names.index(name)]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 33 C0 0F 29 74 24")
-    def cGcSimulation(self, this: "_Pointer[cGcSimulation]"): ...
+    def cGcSimulation(self, this: "c_arg_p[cGcSimulation]"): ...
 
     @function_hook("48 89 5C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC ? ? ? ? 45 33 FF")
-    def Construct(self, this: "_Pointer[cGcSimulation]"): ...
+    def Construct(self, this: "c_arg_p[cGcSimulation]"): ...
 
     @function_hook("48 8B C4 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 44 0F 29 98")
     def Update(
         self,
-        this: "_Pointer[cGcSimulation]",
+        this: "c_arg_p[cGcSimulation]",
         leMode: c_uint32,  # SimulationUpdateMode
         lfTimeStep: Annotated[float, c_float],
     ): ...
@@ -2487,21 +2401,19 @@ class cGcSimulation(Structure):
     @function_hook("40 53 48 83 EC ? 48 83 B9 ? ? ? ? ? 48 8B DA")
     def WarpToSystem(
         self,
-        this: "_Pointer[cGcSimulation]",
-        lSolarSystemToWarpTo: _Pointer[cGcGalacticSolarSystemAddress],
+        this: "c_arg_p[cGcSimulation]",
+        lSolarSystemToWarpTo: c_arg_p[cGcGalacticSolarSystemAddress],
     ): ...
 
 
-@partial_struct
-class cGcHUDLayer(Structure):
+class cGcHUDLayer(PartialStruct):
     # This is unchanged from 4.13
     _total_size_ = 0xB0
 
     mpData: Annotated[_Pointer[nmse.cGcHUDLayerData], 0xA0]
 
 
-@partial_struct
-class cGcHUDImage(Structure):
+class cGcHUDImage(PartialStruct):
     # This is unchanged from 4.13
     _total_size_ = 0xD0
 
@@ -2510,8 +2422,7 @@ class cGcHUDImage(Structure):
     mColourEnd: Annotated[basic.Colour, 0xB0]
 
 
-@partial_struct
-class cGcHUDText(Structure):
+class cGcHUDText(PartialStruct):
     # This is unchanged from 4.13
     _total_size_ = 0x280
 
@@ -2519,8 +2430,7 @@ class cGcHUDText(Structure):
     mpData: Annotated[_Pointer[nmse.cGcHUDTextData], 0x270]
 
 
-@partial_struct
-class cGcHUD(Structure):
+class cGcHUD(PartialStruct):
     # This is unchanged from 4.13
     _total_size_ = 0x20040
     maLayers: Annotated[tuple[cGcHUDLayer, ...], Field(cGcHUDLayer * 0x80, 0x10)]
@@ -2531,11 +2441,10 @@ class cGcHUD(Structure):
     miNumTexts: Annotated[int, Field(c_int32, 0x20030)]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? 33 ED 4C 8B F1 89 29")
-    def cGcHUD(self, this: "_Pointer[cGcHUD]"): ...
+    def cGcHUD(self, this: "c_arg_p[cGcHUD]"): ...
 
 
-@partial_struct
-class cGcHUDMarker(Structure):
+class cGcHUDMarker(PartialStruct):
     _total_size_ = 0x1BB0
 
     mColour: Annotated[basic.Colour, 0x0]
@@ -2544,10 +2453,9 @@ class cGcHUDMarker(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8B F9 48 83 C1"
     )
-    def cGcHUDMarker(self, this: "_Pointer[cGcHUDMarker]"): ...
+    def cGcHUDMarker(self, this: "c_arg_p[cGcHUDMarker]"): ...
 
 
-@partial_struct
 class cGcPlayerHUD(cGcHUD):
     # Found in cGcPlayerHUD::cGcPlayerHUD
     mHelmetGUI: Annotated[cGcNGui, 0x20040]
@@ -2576,36 +2484,35 @@ class cGcPlayerHUD(cGcHUD):
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 0F 29 74 24 ? 48 8B F9 E8 "
         "? ? ? ? 48 8D 9F"
     )
-    def cGcPlayerHUD(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def cGcPlayerHUD(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
     @function_hook("48 8B C4 55 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 91")
-    def RenderIndicatorPanel(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def RenderIndicatorPanel(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
     @function_hook("48 8B C4 48 89 48 ? 55 41 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 83 B9")
-    def RenderWeaponPanel(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def RenderWeaponPanel(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
     @function_hook("48 8B C4 55 53 56 57 41 55 41 56 48 8D 68")
-    def RenderCrosshair(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def RenderCrosshair(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
     @function_hook("F3 0F 11 4C 24 ? 55 41 55 48 8D AC 24")
-    def Update(self, this: "_Pointer[cGcPlayerHUD]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcPlayerHUD]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8B EC 48 83 EC ? 4C 8D B1")
-    def LoadData(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def LoadData(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
     @function_hook("40 55 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 8B 05")
-    def RenderHeadsUp(self, this: "_Pointer[cGcPlayerHUD]"): ...
+    def RenderHeadsUp(self, this: "c_arg_p[cGcPlayerHUD]"): ...
 
 
 class cGcQuickMenu(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8D 79 ? 0F 29 74 24"
     )
-    def cGcQuickMenu(self, this: "_Pointer[cGcQuickMenu]"): ...
+    def cGcQuickMenu(self, this: "c_arg_p[cGcQuickMenu]"): ...
 
 
-@partial_struct
-class cGcHUDManager(Structure):
+class cGcHUDManager(PartialStruct):
     mpData: Annotated[_Pointer[nmse.cGcHUDManagerData], 0x8]
     # Found in cGcHUDManager::cGcHUDManager
     mPlayerHUD: Annotated[cGcPlayerHUD, 0xA0]
@@ -2614,20 +2521,23 @@ class cGcHUDManager(Structure):
     mChargingInventory: Annotated[cGcInventoryStore, 0x125100]
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 33 F6 48 8B F9 48 89 71 ? 48 89 71")
-    def cGcHUDManager(self, this: "_Pointer[cGcHUDManager]", a2: c_bool): ...
+    def cGcHUDManager(self, this: "c_arg_p[cGcHUDManager]", a2: c_bool): ...
 
     @function_hook("48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 4C 8B 89")
-    def RemoveOSDMessage(self, this: "_Pointer[cGcHUDManager]", message: c_char_p64) -> c_bool: ...
+    def RemoveOSDMessage(
+        self,
+        this: "c_arg_p[cGcHUDManager]",
+        message: Annotated[str, c_char_p],
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 55 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B F9 "
         "45 33 E4"
     )
-    def Construct(self, this: "_Pointer[cGcHUDManager]"): ...
+    def Construct(self, this: "c_arg_p[cGcHUDManager]"): ...
 
 
-@partial_struct
-class cGcPlayerWeapon(Structure):
+class cGcPlayerWeapon(PartialStruct):
     # Found in cGcPlayerWeapon::GetChargeTime
     meWeaponMode: Annotated[int, Field(c_uint32, 0xF6C)]
     # Found in cGcPlayerWeapon::Update below the call to cGcPlayerState::GetStatValue with leStat = 6
@@ -2641,17 +2551,16 @@ class cGcPlayerWeapon(Structure):
     # Found above the call to cGcPlayerWeapon::GetChargeTime in cGcPlayerWeapon::Update
 
     @function_hook("48 83 EC ? 48 63 81 ? ? ? ? 83 F8")
-    def GetChargeFactor(self, this: "_Pointer[cGcPlayerWeapon]") -> c_float: ...
+    def GetChargeFactor(self, this: "c_arg_p[cGcPlayerWeapon]") -> Annotated[float, c_float]: ...
 
     @function_hook("48 83 EC ? 48 63 91 ? ? ? ? 8B CA")
-    def GetChargeTime(self, this: "_Pointer[cGcPlayerWeapon]") -> c_float: ...
+    def GetChargeTime(self, this: "c_arg_p[cGcPlayerWeapon]") -> Annotated[float, c_float]: ...
 
     @function_hook("F3 0F 11 4C 24 ? 55 56 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 80 79")
-    def Update(self, this: "_Pointer[cGcPlayerWeapon]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcPlayerWeapon]", lfTimeStep: Annotated[float, c_float]): ...
 
 
-@partial_struct
-class cGcAlienPuzzleOption(Structure):
+class cGcAlienPuzzleOption(PartialStruct):
     _total_size_ = 0xF8
     Name: Annotated[basic.cTkFixedString[0x20], Field(basic.cTkFixedString[0x20], 0x20)]
     Rewards: Annotated[
@@ -2660,25 +2569,24 @@ class cGcAlienPuzzleOption(Structure):
     ]
 
 
-@partial_struct
-class cGcInteractionComponent(Structure):
+class cGcInteractionComponent(PartialStruct):
     mpData: Annotated[_Pointer[nmse.cGcInteractionComponentData], 0x30]
 
     @function_hook("44 88 4C 24 ? 44 88 44 24 ? 48 89 54 24 ? 53")
     def GiveReward(
         self,
-        this: "_Pointer[cGcInteractionComponent]",
-        lOption: _Pointer[cGcAlienPuzzleOption],
+        this: "c_arg_p[cGcInteractionComponent]",
+        lOption: c_arg_p[cGcAlienPuzzleOption],
         lbPeek: Annotated[bool, c_bool],
         lbForceShowMessage: Annotated[bool, c_bool],
         lbForceSilent: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 8B 81 ? ? ? ? 48 85 C0 74 ? 48 83 B9 ? ? ? ? ? 75 ? 48 83 B9")
     def GetPuzzle(
         self,
-        this: "_Pointer[cGcInteractionComponent]",
-    ) -> c_uint64:  # cGcAlienPuzzleEntry *
+        this: "c_arg_p[cGcInteractionComponent]",
+    ) -> Annotated[int, c_uint64]:  # cGcAlienPuzzleEntry *
         ...
 
     @static_function_hook(
@@ -2692,27 +2600,26 @@ class cGcInteractionComponent(Structure):
     def FindFirstTypedComponent(
         lNodeHandle: basic.TkHandle,
         lbSameModelOnly: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cGcInteractionComponent *
+    ) -> Annotated[int, c_uint64]:  # cGcInteractionComponent *
         ...
 
     @function_hook("40 55 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1 44 8B EA")
     def DoInteractionEvent(
         self,
-        this: "_Pointer[cGcInteractionComponent]",
-        leEvent: c_enum32[enums.cGcInteractionType],
+        this: "c_arg_p[cGcInteractionComponent]",
+        leEvent: Annotated[enums.cGcInteractionType, c_enum32[enums.cGcInteractionType]],
         a3: c_uint64,
     ): ...
 
     @function_hook("40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 8B 93")
     def GetInteractionData(
         self,
-        this: "_Pointer[cGcInteractionComponent]",
-    ) -> c_uint64:  # cGcInteractionData *
+        this: "c_arg_p[cGcInteractionComponent]",
+    ) -> Annotated[int, c_uint64]:  # cGcInteractionData *
         ...
 
 
-@partial_struct
-class cGcFrontendPage(Structure):
+class cGcFrontendPage(PartialStruct):
     # Found in cGcFrontendPageOptions::DoGameSwitcher
     mpPage: Annotated[_Pointer[cGcNGuiLayer], 0x14478]
     mePage: Annotated[c_enum32[enums.eFrontendPage], 0x14488]
@@ -2720,21 +2627,24 @@ class cGcFrontendPage(Structure):
     @function_hook("48 89 6C 24 ? 41 54 41 56 41 57 48 83 EC ? 80 B9")
     def Confirm(
         self,
-        this: "_Pointer[cGcFrontendPage]",
-        lpLayer: _Pointer[cGcNGuiLayer],
+        this: "c_arg_p[cGcFrontendPage]",
+        lpLayer: c_arg_p[cGcNGuiLayer],
         lbInstant: Annotated[bool, c_bool],
         lbSlow: Annotated[bool, c_bool],
-        lCustomConfirmationSound: _Pointer[TkAudioID],
+        lCustomConfirmationSound: c_arg_p[TkAudioID],
         lbIsSetTouchButton: Annotated[bool, c_bool],
         lbSkipSlowForTouch: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 4C 89 44 24 ? 56 57 41 56 48 83 EC ? 65 48 8B 04 25")
-    def SetPage(self, this: "_Pointer[cGcFrontendPage]", lePage: c_enum32[enums.eFrontendPage]): ...
+    def SetPage(
+        self,
+        this: "c_arg_p[cGcFrontendPage]",
+        lePage: Annotated[enums.eFrontendPage, c_enum32[enums.eFrontendPage]],
+    ): ...
 
 
-@partial_struct
-class cTkNGuiInput(Structure):
+class cTkNGuiInput(PartialStruct):
     mbControlHeld: Annotated[bool, Field(c_bool, 0x0)]
     mbShiftHeld: Annotated[bool, Field(c_bool, 0x1)]
     mbAltHeld: Annotated[bool, Field(c_bool, 0x2)]
@@ -2781,8 +2691,7 @@ class cTkNGuiInput(Structure):
     mpDragObject: Annotated[c_uint64, 0x2F8]  # ITkNGuiDraggable *
 
 
-@partial_struct
-class cGcFrontendManager(Structure):
+class cGcFrontendManager(PartialStruct):
     # Passed into cGcNGuiManager::BeginFrame as 2nd argument.
     mGameGuiInput: Annotated[cTkNGuiInput, 0x2360]
     # Found in cGcFrontendManager::cGcFrontendManager
@@ -2794,48 +2703,48 @@ class cGcFrontendManager(Structure):
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 83 EC ? 48 8D 05"
     )
-    def cGcFrontendManager(self, this: "_Pointer[cGcFrontendManager]"): ...
+    def cGcFrontendManager(self, this: "c_arg_p[cGcFrontendManager]"): ...
 
     @function_hook("48 63 81 ? ? ? ? 48 03 C0 83 BC C1 ? ? ? ? ? 75 ? 89 94 C1")
     def QueueFrontendPage(
         self,
-        this: "_Pointer[cGcFrontendManager]",
+        this: "c_arg_p[cGcFrontendManager]",
         lPageToQueue: Annotated[int, c_uint32],
         lfStartDelay: Annotated[float, c_float],
-        lpInteraction: _Pointer[cGcInteractionComponent],
+        lpInteraction: c_arg_p[cGcInteractionComponent],
     ): ...
 
     @function_hook(
         "40 55 53 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 89 B4 24 ? ? ? ? 48 89 BC 24"
     )
-    def RenderPage(self, this: "_Pointer[cGcFrontendManager]"): ...
+    def RenderPage(self, this: "c_arg_p[cGcFrontendManager]"): ...
 
     @function_hook("40 55 56 57 41 57 48 8B EC")
     def Activate(
         self,
-        this: "_Pointer[cGcFrontendManager]",
-        lePage: c_enum32[enums.eFrontendPage],
+        this: "c_arg_p[cGcFrontendManager]",
+        lePage: Annotated[enums.eFrontendPage, c_enum32[enums.eFrontendPage]],
         lbTransitionRight: Annotated[bool, c_bool],
-    ) -> c_bool:
+    ) -> Annotated[bool, c_bool]:
         """ "Activate and display a FrontendPage on top of the user UI corresponding to lePage."""
         ...
 
     @function_hook(
         "48 8B C4 48 89 58 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 90"
     )
-    def UpdateRender(self, this: "_Pointer[cGcFrontendManager]", lfTimeStep: Annotated[float, c_float]): ...
+    def UpdateRender(self, this: "c_arg_p[cGcFrontendManager]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 55 53 56 57 41 54 48 8D 68")
-    def Render2D(self, this: "_Pointer[cGcFrontendManager]", a2: c_uint64, a3: c_uint64):
+    def Render2D(self, this: "c_arg_p[cGcFrontendManager]", a2: c_uint64, a3: c_uint64):
         # Not sure if the call arguments are correct...
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 66 C7 41")
     def ShowMesssageBox(
         self,
-        this: "_Pointer[cGcFrontendManager]",
-        lTitle: _Pointer[basic.TkID0x20],
-        lMessage: _Pointer[basic.TkID0x20],
+        this: "c_arg_p[cGcFrontendManager]",
+        lTitle: c_arg_p[basic.TkID0x20],
+        lMessage: c_arg_p[basic.TkID0x20],
         lbSomething: Annotated[bool, c_bool],
     ):
         """
@@ -2845,19 +2754,22 @@ class cGcFrontendManager(Structure):
         ...
 
     @function_hook("48 8B C4 53 48 81 EC ? ? ? ? 48 89 68 ? 48 8B D9 8B 89")
-    def LoadPage(self, this: "_Pointer[cGcFrontendManager]", lePage: c_enum32[enums.eFrontendPage]): ...
+    def LoadPage(
+        self,
+        this: "c_arg_p[cGcFrontendManager]",
+        lePage: Annotated[enums.eFrontendPage, c_enum32[enums.eFrontendPage]],
+    ): ...
 
 
-@partial_struct
-class cGcNGuiManager(Structure):
+class cGcNGuiManager(PartialStruct):
     mpContext: Annotated[_Pointer[nvg.NVGcontext], 0x6A0]
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 41 56 48 83 EC ? 80 B9")
     def BeginFrame(
         self,
-        this: "_Pointer[cGcNGuiManager]",
-        lpInput: _Pointer[cTkNGuiInput],
-        lScreenSize: _Pointer[basic.Vector2f],
+        this: "c_arg_p[cGcNGuiManager]",
+        lpInput: c_arg_p[cTkNGuiInput],
+        lScreenSize: c_arg_p[basic.Vector2f],
         lbFullscreen: Annotated[bool, c_bool],
         lfPixelRatio: Annotated[float, c_float],
         lbDetectInput: Annotated[bool, c_bool],
@@ -2866,39 +2778,36 @@ class cGcNGuiManager(Structure):
     @function_hook("48 89 5C 24 ? 57 48 81 EC ? ? ? ? 80 B9 ? ? ? ? ? 48 8B FA 48 8B D9 0F 84 ? ? ? ? C6 81")
     def EndFrame(
         self,
-        this: "_Pointer[cGcNGuiManager]",
-        lpInput: _Pointer[cTkNGuiInput],
+        this: "c_arg_p[cGcNGuiManager]",
+        lpInput: c_arg_p[cTkNGuiInput],
         lbMainScreen: Annotated[bool, c_bool],
     ): ...
 
     @function_hook("48 8B C4 53 55 56 57 41 54 41 56")
     def BeginInput(
         self,
-        this: "_Pointer[cGcNGuiManager]",
-        lpInput: _Pointer[cTkNGuiInput],
-        lActiveArea: _Pointer[basic.Vector2f],
+        this: "c_arg_p[cGcNGuiManager]",
+        lpInput: c_arg_p[cTkNGuiInput],
+        lActiveArea: c_arg_p[basic.Vector2f],
     ): ...
 
 
-@partial_struct
-class cGcVibrationManager(Structure):
+class cGcVibrationManager(PartialStruct):
     @function_hook(
         "48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 48 83 C1 ? E8 ? ? ? ? 48 8D 14 40 48 8B 47 ? 48 8D 04 D0 48 3B "
         "47 ? 75"
     )
     def SendValue(
         self,
-        this: "_Pointer[cGcVibrationManager]",
-        lID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcVibrationManager]",
+        lID: c_arg_p[basic.TkID0x10],
         lfValue: Annotated[float, c_float],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
 class cGcApplication(cTkFSM):
-    @partial_struct
-    class Data(Structure):
-        _total_size_ = 0x986710
+    class Data(PartialStruct):
+        _total_size_ = 0x986A30
         # These are found in cGcApplication::Data::Data
         mRealityManager: Annotated[cGcRealityManager, 0x60]
         mGameState: Annotated[cGcGameState, 0xEB0]
@@ -2911,13 +2820,13 @@ class cGcApplication(cTkFSM):
         mAudioManager: Annotated[cTkAudioManager, 0x95D120]
 
         @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 33 F6 48 C7 41")
-        def Data(self, this: "_Pointer[cGcApplication.Data]"): ...
+        def Data(self, this: "c_arg_p[cGcApplication.Data]"): ...
 
     @function_hook("40 53 48 83 EC 20 E8 ? ? ? ? 48 89")
-    def Update(self, this: "_Pointer[cGcApplication]"): ...
+    def Update(self, this: "c_arg_p[cGcApplication]"): ...
 
     @function_hook("40 57 48 83 EC ? 33 FF 48 89 5C 24 ? 83 3D")
-    def Construct(self, this: "_Pointer[cGcApplication]"): ...
+    def Construct(self, this: "c_arg_p[cGcApplication]"): ...  # type: ignore[override]
 
     # There are tricky to get...
     # The game mostly sets a lot of the fields of the cGcApplication struct in some kind of "baked" way, we
@@ -2937,17 +2846,16 @@ class cGcApplication(cTkFSM):
 
 class cGcBeamEffect(Structure):
     @function_hook("40 53 48 83 EC ? 8B 41 ? 48 8B D9 A9 ? ? ? ? 76 ? 25 ? ? ? ? 3D ? ? ? ? 0F 85")
-    def Prepare(self, this: "_Pointer[cGcBeamEffect]"): ...
+    def Prepare(self, this: "c_arg_p[cGcBeamEffect]"): ...
 
 
 class cGcLaserBeam(Structure):
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 83 B9 ? ? ? ? ? 0F B6 FA 48 8B D9 77")
-    def Fire(self, this: "_Pointer[cGcLaserBeam]", lbHitOnFirstFrame: Annotated[bool, c_bool]): ...
+    def Fire(self, this: "c_arg_p[cGcLaserBeam]", lbHitOnFirstFrame: Annotated[bool, c_bool]): ...
 
 
 # TODO: Need to add the offset of this struct to the globals.
-@partial_struct
-class cGcBaseBuildingManager(Structure):
+class cGcBaseBuildingManager(PartialStruct):
     # Found by subtracting the offset of the field in cGcFrontendPageClaimBase::DoClaimBaseInteraction (which
     # references cGcFrontendPageClaimBase::DoBaseClaimOptions) compared to the offset of
     # cGcBaseBuildingManager::mBaseBuildingManager
@@ -2959,36 +2867,36 @@ class cGcBaseBuildingManager(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 81 EC ? ? ? ? 49 8B D8 B8")
     def GetBaseRootNode(
         self,
-        this: "_Pointer[cGcBaseBuildingManager]",
-        result: _Pointer[basic.TkHandle],
+        this: "c_arg_p[cGcBaseBuildingManager]",
+        result: c_arg_p[basic.TkHandle],
         luBaseIndex: c_uint64,  # _WORD *
         lbForceUpdateMatrix: c_bool,
-    ) -> c_uint64:  # TkHandle *
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 49 63 F1")
     def AddHUDMarker(
         self,
-        this: "_Pointer[cGcBaseBuildingManager]",
-        leType: c_enum32[enums.cGcMarkerType],
-        lWorldMatrix: _Pointer[basic.cTkBigPos],
+        this: "c_arg_p[cGcBaseBuildingManager]",
+        leType: Annotated[enums.cGcMarkerType, c_enum32[enums.cGcMarkerType]],
+        lWorldMatrix: c_arg_p[basic.cTkBigPos],
         liColourIndex: c_int32,
-        lpacName: _Pointer[basic.cTkFixedString0x40],
+        lpacName: c_arg_p[basic.cTkFixedString0x40],
     ): ...
 
     @function_hook(
         "48 8B C4 F3 0F 11 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 80 79"
     )
-    def Update(self, this: "_Pointer[cGcBaseBuildingManager]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcBaseBuildingManager]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("40 53 48 83 EC ? 66 0F 6F 25")
     def GetBaseBuildingRootMatrix(
         self,
-        this: "_Pointer[cGcBaseBuildingManager]",
-        result: _Pointer[basic.cTkPhysRelVec3],
-        luBaseIndex: _Pointer[c_uint16],
+        this: "c_arg_p[cGcBaseBuildingManager]",
+        result: c_arg_p[basic.cTkPhysRelVec3],
+        luBaseIndex: c_arg_p[c_uint16],
         lUA: c_uint64,
-    ) -> c_uint64:  # cTkPhysRelMat34 *
+    ) -> Annotated[int, c_uint64]:  # cTkPhysRelMat34 *
         ...
 
     @function_hook(
@@ -2996,8 +2904,8 @@ class cGcBaseBuildingManager(Structure):
     )
     def AddObjectMarker(
         self,
-        this: "_Pointer[cGcBaseBuildingManager]",
-        lID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcBaseBuildingManager]",
+        lID: c_arg_p[basic.TkID0x10],
         lObjectHandle: c_uint64,  # Current exe shows this as a pointer, 4.13 shows it as sBaseObjectHandle
         # which is an 8 byte struct.
     ): ...
@@ -3011,31 +2919,29 @@ class cGcBaseSearch(Structure):
     @staticmethod
     def FindNearestBaseInCurrentSystem(
         result: c_uint64,  # BaseIndex *
-        lWorldPosition: _Pointer[basic.Vector3f],  # cTkVector3 *
+        lWorldPosition: c_arg_p[basic.Vector3f],  # cTkVector3 *
         leBaseType: c_int32,  # ePersistentBaseTypes
-    ) -> c_uint64:  # BaseIndex *
+    ) -> Annotated[int, c_uint64]:  # BaseIndex *
         ...
 
 
-@partial_struct
-class cGcBuilding(Structure):
+class cGcBuilding(PartialStruct):
     mpPlanet: Annotated[_Pointer[cGcPlanet], 0x70]
     mpData: Annotated[_Pointer[nmse.cGcBuildingSpawnData], 0x78]
     mNode: Annotated[basic.TkHandle, 0x80]
     meScanState: Annotated[int, Field(c_int32, 0xB4)]  # cGcBuilding::eScanState (enum has changed since 4.13)
 
     @function_hook("4C 8B DC 55 49 8D AB ? ? ? ? 48 81 EC ? ? ? ? 44 8B 81")
-    def DestroyIntersectingVolcanoes(self, this: "_Pointer[cGcBuilding]"): ...
+    def DestroyIntersectingVolcanoes(self, this: "c_arg_p[cGcBuilding]"): ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 83 B9 ? ? ? ? ? 48 8B F9 0F 8D ? ? ? ? C7 81 ? ? ? ? ? ? "
         "? ? 84 D2 0F 85 ? ? ? ? E8"
     )
-    def Visited(self, this: "_Pointer[cGcBuilding]", lbLoad: Annotated[bool, c_bool]): ...
+    def Visited(self, this: "c_arg_p[cGcBuilding]", lbLoad: Annotated[bool, c_bool]): ...
 
 
-@partial_struct
-class cGcScanEvent(Structure):
+class cGcScanEvent(PartialStruct):
     class eState(IntEnum):
         Adding = 0x0
         Preparing = 0x1
@@ -3043,8 +2949,8 @@ class cGcScanEvent(Structure):
 
     mMarker: Annotated[cGcMarkerPoint, Field(cGcMarkerPoint, 0x10)]
     mpEvent: Annotated[
-        _Pointer[nmse.cGcScanEventData],
-        Field(_Pointer[nmse.cGcScanEventData], 0x280),
+        c_arg_p[nmse.cGcScanEventData],
+        Field(c_arg_p[nmse.cGcScanEventData], 0x280),
     ]
     mpBuilding: Annotated[_Pointer[cGcBuilding], 0x288]
     meEventState: Annotated[c_enum32[eState], 0x298]
@@ -3055,44 +2961,42 @@ class cGcScanEvent(Structure):
     )
     def Construct(
         self,
-        this: "_Pointer[cGcScanEvent]",
+        this: "c_arg_p[cGcScanEvent]",
         leTable: c_int32,  # eScanTable
-        lpEvent: _Pointer[nmse.cGcScanEventData],
-        lpBuilding: _Pointer[cGcBuilding],
+        lpEvent: c_arg_p[nmse.cGcScanEventData],
+        lpBuilding: c_arg_p[cGcBuilding],
         lfStartTime: Annotated[float, c_float],
         lbMostImportant: Annotated[bool, c_bool],
         lpMission: c_uint64,  # std::pair<TkID<128>,cTkSeed> *
     ): ...
 
     @function_hook("48 8B C4 55 53 56 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70 ? 48 8B F9")
-    def CalculateMarkerPosition(self, this: "_Pointer[cGcScanEvent]"): ...
+    def CalculateMarkerPosition(self, this: "c_arg_p[cGcScanEvent]"): ...
 
     @function_hook("4C 8B DC 55 57 49 8D AB ? ? ? ? 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F9 45 0F 29 43")
-    def Update(slef, this: "_Pointer[cGcScanEvent]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(slef, this: "c_arg_p[cGcScanEvent]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("48 8B C4 55 53 57 41 54 41 56 41 57")
-    def UpdateInteraction(self, this: "_Pointer[cGcScanEvent]"): ...
+    def UpdateInteraction(self, this: "c_arg_p[cGcScanEvent]"): ...
 
     @function_hook("4C 8B DC 55 56 49 8D 6B ? 48 81 EC ? ? ? ? 48 8B 81")
-    def UpdateSpaceStationLocation(self, this: "_Pointer[cGcScanEvent]"): ...
+    def UpdateSpaceStationLocation(self, this: "c_arg_p[cGcScanEvent]"): ...
 
 
 class cGcApplicationLocalLoadState(Structure):
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 80 B9 ? ? ? ? ? 48 8B F9 BB")
-    def GetRespawnReason(self, this: "_Pointer[cGcApplicationLocalLoadState]") -> c_int64: ...
+    def GetRespawnReason(self, this: "c_arg_p[cGcApplicationLocalLoadState]") -> Annotated[int, c_int64]: ...
 
 
-class cTkDynamicGravityControl(Structure):
-    @partial_struct
-    class cTkGravityPoint(Structure):
+class cTkDynamicGravityControl(PartialStruct):
+    class cTkGravityPoint(PartialStruct):
         _total_size_ = 0x30
         mCenter: Annotated[basic.cTkBigPos, 0x0]
         mfStrength: Annotated[float, Field(c_float, 0x20)]
         mfFalloffRadiusSqr: Annotated[float, Field(c_float, 0x24)]
         mfMaxStrength: Annotated[float, Field(c_float, 0x28)]
 
-    @partial_struct
-    class cTkGravityOBB(Structure):
+    class cTkGravityOBB(PartialStruct):
         _total_size_ = 0xA0
         mUp: Annotated[basic.Vector3f, 0x0]
         mfConstantStrength: Annotated[float, Field(c_float, 0x10)]
@@ -3102,52 +3006,36 @@ class cTkDynamicGravityControl(Structure):
         mOBB: Annotated[basic.cTkAABB, 0x70]
         mfFalloffRadiusSqr: Annotated[float, Field(c_float, 0x90)]
 
-    maGravityPoints: list["cTkDynamicGravityControl.cTkGravityPoint"]
-    miNumGravityPoints: int
-    maGravityOBBs: bytes
+    maGravityPoints: Annotated[tuple[cTkGravityPoint, ...], Field(cTkGravityPoint * 0x10, 0x0)]
+    miNumPlanetGravityPoints: Annotated[int, Field(c_uint32, 0x340)]
+    miNumGravityPoints: Annotated[int, Field(c_uint32, 0x380)]
 
     @function_hook("40 53 48 83 EC ? 48 8B D9 E8 ? ? ? ? 33 C0 89 83")
-    def Construct(self, this: "_Pointer[cTkDynamicGravityControl]"): ...
+    def Construct(self, this: "c_arg_p[cTkDynamicGravityControl]"): ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 0F 29 74 24 ? 48 8D 41")
-    def cTkDynamicGravityControl(self, this: "_Pointer[cTkDynamicGravityControl]"): ...
+    def cTkDynamicGravityControl(self, this: "c_arg_p[cTkDynamicGravityControl]"): ...
 
     @function_hook("48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 48 83 EC ? 0F 28 05")
     def GetGravity(
         self,
-        this: "_Pointer[cTkDynamicGravityControl]",
+        this: "c_arg_p[cTkDynamicGravityControl]",
         result: c_uint64,
-        lPos: _Pointer[basic.cTkBigPos],
+        lPos: c_arg_p[basic.cTkBigPos],
         a4: Annotated[int, c_uint32],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 63 81 ? ? ? ? 4C 8B C9 85 C0")
     def UpdateGravityPoint(
         self,
-        this: "_Pointer[cTkDynamicGravityControl]",
-        lCentre: _Pointer[basic.cTkBigPos],
+        this: "c_arg_p[cTkDynamicGravityControl]",
+        lCentre: c_arg_p[basic.cTkBigPos],
         lfRadius: Annotated[float, c_float],
         lfNewStrength: Annotated[float, c_float],
     ): ...
 
 
-# TODO: Check this in memory.
-cTkDynamicGravityControl._fields_ = [
-    ("maGravityPoints", cTkDynamicGravityControl.cTkGravityPoint * 0x10),
-    ("_padding0x300", 0x40 * c_ubyte),
-    # Guessed name. Seems to be number of gravity points for planets as we see in
-    # cTkDynamicGravityControl::UpdateGravityPoint that
-    ("miNumPlanetGravityPoints", c_int32),  # 0x340
-    ("_padding0x344", 0x3C * c_ubyte),
-    ("miNumGravityPoints", c_int32),  # 0x380
-    # TODO: Figure out where this is in memory.
-    # Looks like there are like 0x400 now...
-    # ("maGravityOBBs", basic.cTkClassPool[cTkDynamicGravityControl.cTkGravityOBB, 0x40]),
-]
-
-
-@partial_struct
-class cTkTextureBase(Structure):
+class cTkTextureBase(PartialStruct):
     meType: Annotated[int, Field(c_uint8, 0x0)]  # eTkTextureType - 8bit enum
     # This has a somewhat complex mapping to the dds header format.
     # It will be partially described here:
@@ -3169,17 +3057,16 @@ class cTkTextureBase(Structure):
         liWidth: Annotated[int, c_int32],
         liHeight: Annotated[int, c_int32],
         liDepth: Annotated[int, c_int32],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
 class cTkTexture(cTkTextureBase):
     miUltraMips: Annotated[int, Field(c_uint16, 0x20)]
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B FA 48 8B F1 33 D2 48 8D 0D")
     def CopyPixelDataToBuffer(
         self,
-        this: "_Pointer[cTkTexture]",
+        this: "c_arg_p[cTkTexture]",
         lpBuffer: c_void_p,
         lbCompressed: Annotated[bool, c_bool],
         liMipLevel: Annotated[int, c_uint32],
@@ -3189,15 +3076,21 @@ class cTkTexture(cTkTextureBase):
     @function_hook("48 8B C4 44 89 48 ? 44 89 40 ? 88 50 ? 48 89 48")
     def CreateEmptyTexture(
         self,
-        this: "_Pointer[cTkTexture]",
+        this: "c_arg_p[cTkTexture]",
         leType: Annotated[int, c_uint8],  # eTkTextureType
         liWidth: Annotated[int, c_uint32],
         liHeight: Annotated[int, c_uint32],
         liDepth: Annotated[int, c_uint32],
         liFormat: Annotated[int, c_char],
         liNumMipLevels: Annotated[int, c_uint32],
-        leTextureAddressMode: c_enum32[nmse.cTkMaterialSampler.eTextureAddressModeEnum],
-        leTextureFilterMode: c_enum32[nmse.cTkMaterialSampler.eTextureFilterModeEnum],
+        leTextureAddressMode: Annotated[
+            nmse.cTkMaterialSampler.eTextureAddressModeEnum,
+            c_enum32[nmse.cTkMaterialSampler.eTextureAddressModeEnum],
+        ],
+        leTextureFilterMode: Annotated[
+            nmse.cTkMaterialSampler.eTextureFilterModeEnum,
+            c_enum32[nmse.cTkMaterialSampler.eTextureFilterModeEnum],
+        ],
         liAnisotropy: Annotated[int, c_uint32],
         lbIsSrgb: Annotated[bool, c_bool],
         lbCommit: Annotated[bool, c_bool],
@@ -3212,13 +3105,13 @@ class Engine:
         "44 8B C1 4C 8B D2 41 C1 E8 ? 45 85 C0 74 ? 8B C1 25 ? ? ? ? 3D ? ? ? ? 74 ? 4C 8B 0D ? ? ? ? 8B D1"
     )
     @staticmethod
-    def ShiftAllTransformsForNode(node: basic.TkHandle, lShift: _Pointer[basic.Vector3f]): ...
+    def ShiftAllTransformsForNode(node: basic.TkHandle, lShift: c_arg_p[basic.Vector3f]): ...
 
     @static_function_hook("40 56 48 83 EC ? 44 8B C1 48 8B F2 41 C1 E8 ? 45 85 C0 0F 84 ? ? ? ? 8B C1")
     @staticmethod
     def GetNodeAbsoluteTransMatrix(
         node: basic.TkHandle,
-        absMat: _Pointer[basic.cTkMatrix34],
+        absMat: c_arg_p[basic.cTkMatrix34],
     ): ...
 
     @static_function_hook("4C 89 4C 24 ? 48 89 4C 24 ? 41 57")
@@ -3226,10 +3119,10 @@ class Engine:
     def SetUniformArrayDefaultMultipleShaders(
         laShaderRes: c_uint64,
         liNumShaders: c_int32,
-        name: c_char_p64,
+        name: Annotated[str, c_char_p],
         lpafData: c_uint64,  # float *
         liNumVectors: c_int32,
-    ) -> c_int64: ...
+    ) -> Annotated[int, c_int64]: ...
 
     @static_function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 4D 63 F1 49 8B F8"
@@ -3237,7 +3130,7 @@ class Engine:
     @staticmethod
     def SetMaterialUniformArray(
         materialRes: c_uint64,  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID>
-        name: c_char_p64,
+        name: Annotated[str, c_char_p],
         lpafData: c_uint64,  # float *
         liNumVectors: c_int32,
     ): ...
@@ -3251,13 +3144,13 @@ class Engine:
     )
     @staticmethod
     def AddResource(
-        result: _Pointer[cTkSmartResHandle],
+        result: c_arg_p[cTkSmartResHandle],
         liType: c_int32,
-        lpcName: c_char_p64,
+        lpcName: Annotated[str, c_char_p],
         liFlags: c_uint32,
-        lAlternateMaterialId: _Pointer[cTkResourceDescriptor],
+        lAlternateMaterialId: c_arg_p[cTkResourceDescriptor],
         unknown: c_uint64,
-    ) -> c_uint64:  # cTkSmartResHandle *
+    ) -> Annotated[int, c_uint64]:  # cTkSmartResHandle *
         ...
 
     @static_function_hook(
@@ -3271,8 +3164,8 @@ class Engine:
     )
     @staticmethod
     def AddGroupNode(
-        result: _Pointer[basic.TkHandle], parent: basic.TkHandle, name: c_char_p64
-    ) -> c_uint64: ...
+        result: c_arg_p[basic.TkHandle], parent: basic.TkHandle, name: Annotated[str, c_char_p]
+    ) -> Annotated[int, c_uint64]: ...
 
     @static_function_hook("40 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 80 3D ? ? ? ? ? 74")
     def Initialise() -> c_char: ...
@@ -3280,9 +3173,9 @@ class Engine:
     @static_function_hook("48 89 5C 24 ? 48 89 7C 24 ? 44 8B D2")
     @staticmethod
     def GetModelNode(
-        result: _Pointer[basic.TkHandle],
+        result: c_arg_p[basic.TkHandle],
         node: basic.TkHandle,
-    ) -> c_uint64:  # TkHandle *
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook(
@@ -3293,25 +3186,25 @@ class Engine:
     )
     @staticmethod
     def AddNodes(
-        result: _Pointer[basic.TkHandle],
+        result: c_arg_p[basic.TkHandle],
         parent: basic.TkHandle,
         sceneGraphRes: Annotated[int, c_int32],  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID>
-    ) -> c_uint64:  # TkHandle *
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook("44 8B D2 4C 8B C1 41 C1 EA")
     @staticmethod
     def GetResourceHandleForNode(
-        result: _Pointer[c_int32],  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID> *
+        result: c_arg_p[c_int32],  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID> *
         lNode: basic.TkHandle,
-    ) -> c_uint64:  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID> *
+    ) -> Annotated[int, c_uint64]:  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID> *
         ...
 
     @static_function_hook("40 53 48 83 EC ? 4C 8B 0D ? ? ? ? 33 DB")
     @staticmethod
     def GetTexture(
         targetRes: Annotated[int, c_int32],  # TkStrongType<int,TkStrongTypeIDs::TkResHandleID>
-    ) -> c_uint64:  # typed as "char *", but is actually cTkTexture *
+    ) -> Annotated[int, c_uint64]:  # typed as "char *", but is actually cTkTexture *
         ...
 
     @static_function_hook(
@@ -3320,7 +3213,7 @@ class Engine:
         "04 88"
     )
     @staticmethod
-    def GetNodeNumChildren(node: basic.TkHandle) -> c_int32: ...
+    def GetNodeNumChildren(node: basic.TkHandle) -> Annotated[int, c_int32]: ...
 
     @static_function_hook(
         "44 8B C1 41 C1 E8 ? 45 85 C0 74 ? 44 8B C9 41 81 E1 ? ? ? ? 41 81 F9 ? ? ? ? 74 ? 48 8B 15 ? ? ? ? "
@@ -3328,7 +3221,7 @@ class Engine:
         "25 ? ? ? ? 41 3B C1 75 ? C1 E9 ? 41 3B C8 75 ? 48 8B 42 ? 48 85 C0"
     )
     @staticmethod
-    def GetNodeName(node: basic.TkHandle) -> c_char_p64: ...
+    def GetNodeName(node: basic.TkHandle) -> Annotated[str, c_char_p]: ...
 
     @static_function_hook(
         "40 53 48 83 EC ? 8B DA 85 C9 74 ? 4C 8B 0D ? ? ? ? 8D 41 ? 41 3B 41 ? 73 ? 49 8B 41 ? 4C 63 C1 4A "
@@ -3339,12 +3232,14 @@ class Engine:
     def GetRenderBufferTexture(
         targetRes: Annotated[int, c_int32],
         liIndex: c_uint32,
-    ) -> c_uint64:  # cTkTexture *
+    ) -> Annotated[int, c_uint64]:  # cTkTexture *
         ...
 
     @static_function_hook("44 8B CA 4C 8B C1 41 C1 E9")
     @staticmethod
-    def GetNodeParent(result: _Pointer[basic.TkHandle], node: basic.TkHandle) -> c_uint64:  # TkHandle *
+    def GetNodeParent(
+        result: c_arg_p[basic.TkHandle], node: basic.TkHandle
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook(
@@ -3353,7 +3248,9 @@ class Engine:
         "75"
     )
     @staticmethod
-    def GetNodeFirstChild(result: _Pointer[basic.TkHandle], node: basic.TkHandle) -> c_uint64:  # TkHandle *
+    def GetNodeFirstChild(
+        result: c_arg_p[basic.TkHandle], node: basic.TkHandle
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook(
@@ -3361,7 +3258,10 @@ class Engine:
         "? ? ? ? 4C 8B 0D ? ? ? ? 81 E2 ? ? ? ? 49 8B 99"
     )
     @staticmethod
-    def GetNodeNextSibling(result: _Pointer[basic.TkHandle], node: basic.TkHandle) -> c_uint64:  # TkHandle *
+    def GetNodeNextSibling(
+        result: c_arg_p[basic.TkHandle],
+        node: basic.TkHandle,
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook(
@@ -3370,7 +3270,7 @@ class Engine:
         "41 0F B6 04 01 24 01"
     )
     @staticmethod
-    def GetNodeActivation(node: basic.TkHandle) -> c_bool: ...
+    def GetNodeActivation(node: basic.TkHandle) -> Annotated[bool, c_bool]: ...
 
     @static_function_hook(
         "44 8B C1 41 C1 E8 ? 45 85 C0 74 ? 8B C1 25 ? ? ? ? 3D ? ? ? ? 74 ? 4C 8B 0D ? ? ? ? 81 E1 ? ? ? ?"
@@ -3381,21 +3281,22 @@ class Engine:
     @static_function_hook("48 89 5C 24 ? 55 56 57 48 83 EC ? 4C 8B 0D")
     @staticmethod
     def SetMaterialSampler(
-        materialRes: Annotated[int, c_int32], name: c_char_p64, texRes: Annotated[int, c_int32]
-    ) -> c_bool: ...
+        materialRes: Annotated[int, c_int32],
+        name: Annotated[str, c_char_p],
+        texRes: Annotated[int, c_int32],
+    ) -> Annotated[bool, c_bool]: ...
 
 
 class cEgResource(cTkResource):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 48 83 EC ? 48 8B 01 41 8B F0")
     def Load(
         self,
-        this: "_Pointer[cEgResource]",
-        lpacData: c_char_p64,
+        this: "c_arg_p[cEgResource]",
+        lpacData: Annotated[str, c_char_p],
         liSize: Annotated[int, c_int32],
     ) -> c_char: ...
 
 
-@partial_struct
 class cEgTextureResource(cEgResource):
     meTextureType: Annotated[int, Field(c_ubyte, 0x1E4)]  # eTkTextureType - 8bit enum
     meTextureFormat: Annotated[int, Field(c_ubyte, 0x1E5)]  # Technically an array of 2 bytes...
@@ -3406,24 +3307,24 @@ class cEgTextureResource(cEgResource):
     @function_hook("40 53 57 41 57 48 81 EC ? ? ? ? 45 8B F8")
     def Load(
         self,
-        this: "_Pointer[cEgTextureResource]",
-        lpcData: c_char_p64,
+        this: "c_arg_p[cEgTextureResource]",
+        lpacData: Annotated[str, c_char_p],
         liSize: Annotated[int, c_int32],
     ) -> c_char: ...
 
     @function_hook("44 89 4C 24 ? 4C 89 44 24 ? 48 89 54 24 ? 55 56 57 48 8D 6C 24")
     def LoadFromDds(
         self,
-        this: "_Pointer[cEgTextureResource]",
+        this: "c_arg_p[cEgTextureResource]",
         lpcHeader: c_uint64,  # Pointer to the 0x80 byte dds header.
         lpPixelData: c_uint64,  # Pointer to the rest of the dds data.
         liStartMip: Annotated[int, c_int32],
         liSkippedSize: Annotated[int, c_int32],
         liPixelDataSize: Annotated[int, c_uint32],
-        lpPackedAverageColor: _Pointer[c_uint32],
+        lpPackedAverageColor: c_arg_p[c_uint32],
         liSelectMip: Annotated[int, c_int32],
         liSelectMipCount: Annotated[int, c_int32],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
 
 class cEgCodeResource(cEgResource):
@@ -3433,15 +3334,14 @@ class cEgCodeResource(cEgResource):
     )
     def Load(
         self,
-        this: "_Pointer[cEgCodeResource]",
-        lpcData: c_char_p64,
+        this: "c_arg_p[cEgCodeResource]",
+        lpacData: Annotated[str, c_char_p],
         liSize: Annotated[int, c_int32],
-    ) -> c_bool: ...
+    ) -> c_char: ...
 
 
 class GeometryStreaming:
-    @partial_struct
-    class cEgGeometryStreamer(Structure):
+    class cEgGeometryStreamer(PartialStruct):
         _mpGeometry: Annotated[int, Field(c_uint64, 0x10)]  # cEgGeometryResource*
         miNumMeshes: Annotated[int, Field(c_int32, 0x18)]
         maMeshNames: Annotated[basic.TkStd.tk_vector[basic.cTkFixedString0x80], 0x28]
@@ -3453,8 +3353,7 @@ class GeometryStreaming:
             if self._mpGeometry:
                 return cEgGeometryResource.from_address(self._mpGeometry)
 
-        @partial_struct
-        class cBufferData(Structure):
+        class cBufferData(PartialStruct):
             _total_size_ = 0x28
 
             mu64NameHash: Annotated[int, Field(c_uint64, 0x0)]
@@ -3468,23 +3367,23 @@ class GeometryStreaming:
         @function_hook("48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 83 79 ? ? 41 0F B6 E8")
         def GetVertexBufferByIndex(
             self,
-            this: "_Pointer[GeometryStreaming.cEgGeometryStreamer]",
+            this: "c_arg_p[GeometryStreaming.cEgGeometryStreamer]",
             liIndex: Annotated[int, c_int32],
             a3: Annotated[bool, c_bool],
-        ) -> c_int64: ...
+        ) -> Annotated[int, c_int64]: ...
 
         @function_hook("48 83 EC ? 8B 41 ? 4C 8B DA 48 85 C0")
         def FindVertexBufferIndexByHash(
             self,
-            this: "_Pointer[GeometryStreaming.cEgGeometryStreamer]",
+            this: "c_arg_p[GeometryStreaming.cEgGeometryStreamer]",
             liHash: Annotated[int, c_int64],
-        ) -> c_int64: ...
+        ) -> Annotated[int, c_int64]: ...
 
         @function_hook("40 55 53 56 57 41 54 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B FA")
         def RequestStream(
             self,
-            this: "_Pointer[GeometryStreaming.cEgGeometryStreamer]",
-            lpDescriptor: _Pointer[cTkResourceDescriptor],
+            this: "c_arg_p[GeometryStreaming.cEgGeometryStreamer]",
+            lpDescriptor: c_arg_p[cTkResourceDescriptor],
         ): ...
 
         @static_function_hook("4C 8B DC 49 89 4B ? 55 57 41 57 48 81 EC ? ? ? ? 48 8B 29")
@@ -3504,13 +3403,12 @@ class GeometryStreaming:
         @function_hook("40 56 48 83 EC ? 83 79 ? ? 48 8B F1 0F 29 74 24")
         def ProcessOnlyStreamRequests(
             self,
-            this: "_Pointer[GeometryStreaming.cEgStreamRequests]",
+            this: "c_arg_p[GeometryStreaming.cEgStreamRequests]",
             lfTimeout: Annotated[float, c_double],
         ): ...
 
 
-@partial_struct
-class cTkBuffer(Structure):
+class cTkBuffer(PartialStruct):
     _total_size_ = 0x30
     muSize: Annotated[int, Field(c_uint32, 0x0)]
     mpD3D12Resource: Annotated[_Pointer[vulkan.VkBuffer_T], 0x8]
@@ -3522,9 +3420,9 @@ class cTkGraphicsAPI(Structure):
     @static_function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B FA 48 8B D9 4D 85 C0")
     @staticmethod
     def GetVertexBufferData(
-        lpVertexBuffer: _Pointer[cTkBuffer],
+        lpVertexBuffer: c_arg_p[cTkBuffer],
         lpVertexData: c_void_p,
-        lpiVertexBufferSize: _Pointer[c_uint32],
+        lpiVertexBufferSize: c_arg_p[c_uint32],
     ): ...
 
     # The following 2 functions can be found above the string "ImposterGenIndirectionData"
@@ -3532,7 +3430,7 @@ class cTkGraphicsAPI(Structure):
     @static_function_hook("48 8B C4 4C 89 48 ? 4C 89 40 ? 48 89 50 ? 48 89 48 ? 55 53 48 8D 68")
     @staticmethod
     def createVertexBuffer(
-        lpVertexBuffer: c_uint64,  # _Pointer[_Pointer[VkBuffer_T]],
+        lpVertexBuffer: c_uint64,  # c_arg_p[c_arg_p[VkBuffer_T]],
     ):
         """TODO: Finish mapping out the arguments to this function..."""
         ...
@@ -3540,17 +3438,16 @@ class cTkGraphicsAPI(Structure):
     @static_function_hook("48 89 5C 24 ? 55 56 41 54 41 56 41 57 48 83 EC ? 33 DB")
     @staticmethod
     def CreateIndexBuffer(
-        lpIndexBuffer: c_uint64,  # _Pointer[_Pointer[VkBuffer_T]],
+        lpIndexBuffer: c_uint64,  # c_arg_p[c_arg_p[VkBuffer_T]],
         lMemory: c_uint64,  # TkDeviceMemory *
         lpInitialData: c_void_p,
         liSizeBytes: Annotated[int, c_int32],
         lbMappable: Annotated[bool, c_bool],
         lbPersistent: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cTkVertexLayoutRT(Structure):
+class cTkVertexLayoutRT(PartialStruct):
     _total_size_ = 0xA0
     miElementCount: Annotated[int, Field(c_int32, 0x0)]
     miStride: Annotated[int, Field(c_int32, 0x4)]
@@ -3558,20 +3455,17 @@ class cTkVertexLayoutRT(Structure):
     maElementsBuffer: Annotated[tuple[nmse.cTkVertexElement, ...], Field(nmse.cTkVertexElement * 0xC, 0x10)]
 
 
-@partial_struct
-class cEgJoint(Structure):
+class cEgJoint(PartialStruct):
     mInverseBindMatrix: Annotated[basic.cTkMatrix34, 0x0]
 
 
-@partial_struct
-class AnimTransform(Structure):
+class AnimTransform(PartialStruct):
     _total_size_ = 0x40
     mNodeScale: Annotated[basic.cTkVector3, 0x0]
     mNodeRotationQuat: Annotated[basic.Vector4f, 0x10]  # Actually a quaternion but this is the same.
     mNodeTranslation: Annotated[basic.cTkVector3, 0x20]
 
 
-@partial_struct
 class cEgGeometryResource(cEgResource):
     _total_size_ = 0x770
 
@@ -3600,10 +3494,10 @@ class cEgGeometryResource(cEgResource):
     )
     def cEgGeometryResource(
         self,
-        this: "_Pointer[cEgGeometryResource]",
-        lsName: _Pointer[basic.cTkFixedString0x100],
+        this: "c_arg_p[cEgGeometryResource]",
+        lsName: c_arg_p[basic.cTkFixedString0x100],
         liFlags: Annotated[int, c_int32],
-        lpResourceDescriptor: _Pointer[cTkResourceDescriptor],
+        lpResourceDescriptor: c_arg_p[cTkResourceDescriptor],
     ): ...
 
     @function_hook(
@@ -3617,38 +3511,37 @@ class cEgGeometryResource(cEgResource):
     )
     def Load(
         self,
-        this: "_Pointer[cEgGeometryResource]",
-        lpcData: c_char_p64,
+        this: "c_arg_p[cEgGeometryResource]",
+        lpacData: Annotated[str, c_char_p],
         liSize: Annotated[int, c_int32],
     ) -> c_char: ...
 
     @function_hook("48 89 54 24 ? 55 57 41 57 48 8D AC 24 ? ? ? ? 48 81 EC")
     def CreateVertexInfoForHash(
         self,
-        this: "_Pointer[cEgGeometryResource]",
-        luHash: _Pointer[basic.cTkVector3],  # Not *technically* the type, I think because the hash is long.
+        this: "c_arg_p[cEgGeometryResource]",
+        luHash: c_arg_p[basic.cTkVector3],  # Not *technically* the type, I think because the hash is long.
     ): ...
 
     @function_hook("40 53 48 83 EC ? 83 B9 ? ? ? ? ? 48 8B D9 0F 8F")
     def CloneOriginalVertDataToIndex(
         self,
-        this: "_Pointer[cEgGeometryResource]",
+        this: "c_arg_p[cEgGeometryResource]",
         liIndex: Annotated[int, c_int32],
     ): ...
 
     @function_hook("48 89 5C 24 ? 55 56 57 41 54 41 56 48 81 EC ? ? ? ? 48 8B DA")
-    def CloneInternal(self, this: "_Pointer[cEgGeometryResource]", lpRhsRes: _Pointer[cTkResource]): ...
+    def CloneInternal(self, this: "c_arg_p[cEgGeometryResource]", lpRhsRes: c_arg_p[cTkResource]): ...
 
     @function_hook("40 55 56 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 44 8B 82")
     def ParseData(
         self,
-        this: "_Pointer[cEgGeometryResource]",
-        lData: _Pointer[nmse.cTkGeometryData],
-    ) -> c_bool: ...
+        this: "c_arg_p[cEgGeometryResource]",
+        lData: c_arg_p[nmse.cTkGeometryData],
+    ) -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
-class cTkResourceManager(Structure):
+class cTkResourceManager(PartialStruct):
     _total_size_ = 0x210
     mResources: Annotated[basic.TkStd.tk_vector[_Pointer[cTkResource]], 0x58]
 
@@ -3658,38 +3551,38 @@ class cTkResourceManager(Structure):
     )
     def AddResource(
         self,
-        this: "_Pointer[cTkResourceManager]",
-        result: _Pointer[cTkSmartResHandle],
-        liType: c_enum32[enums.ResourceTypes],
-        lsName: c_char_p64,
+        this: "c_arg_p[cTkResourceManager]",
+        result: c_arg_p[cTkSmartResHandle],
+        liType: Annotated[enums.ResourceTypes, c_enum32[enums.ResourceTypes]],
+        lsName: Annotated[str, c_char_p],
         lxFlags: c_uint32,
         lbUserCall: Annotated[bool, c_bool],
-        lpResourceDescriptor: _Pointer[cTkResourceDescriptor],
+        lpResourceDescriptor: c_arg_p[cTkResourceDescriptor],
         unknown: c_uint64,
-    ) -> c_uint64:  # cTkSmartResHandle *
+    ) -> Annotated[int, c_uint64]:  # cTkSmartResHandle *
         ...
 
     @function_hook("4C 89 4C 24 ? 89 54 24 ? 53 55 48 81 EC")
     def FindResourceA(
         self,
-        this: "_Pointer[cTkResourceManager]",
-        liType: c_enum32[enums.ResourceTypes],
-        lsName: c_char_p64,
-        lpResourceDescriptor: _Pointer[cTkResourceDescriptor],
+        this: "c_arg_p[cTkResourceManager]",
+        liType: Annotated[enums.ResourceTypes, c_enum32[enums.ResourceTypes]],
+        lsName: Annotated[str, c_char_p],
+        lpResourceDescriptor: c_arg_p[cTkResourceDescriptor],
         a5: c_uint32,
         lbIgnoreDefaultFallback: Annotated[bool, c_bool],
         lbIgnoreKilled: Annotated[bool, c_bool],
         a8: Annotated[bool, c_bool],
-    ) -> c_uint64:  # cTkSmartResHandle *
+    ) -> Annotated[int, c_uint64]:  # cTkSmartResHandle *
         ...
 
     @function_hook("4C 89 44 24 ? 89 54 24 ? 53 55 56 57")
     def GetDefaultResource(
         self,
-        this: "_Pointer[cTkResourceManager]",
+        this: "c_arg_p[cTkResourceManager]",
         liType: Annotated[int, c_int32],
         liFlags: Annotated[int, c_int32],
-    ) -> _Pointer[cTkResource]: ...
+    ) -> Annotated[int, c_uint64]: ...  # cTkResource*
 
 
 class cGcRewardManager(Structure):
@@ -3698,21 +3591,20 @@ class cGcRewardManager(Structure):
     )
     def GiveGenericReward(
         self,
-        this: "_Pointer[cGcRewardManager]",
-        lRewardID: _Pointer[basic.cTkFixedString[0x10]],
-        lMissionID: _Pointer[basic.cTkFixedString[0x10]],
-        lSeed: _Pointer[basic.cTkSeed],
+        this: "c_arg_p[cGcRewardManager]",
+        lRewardID: c_arg_p[basic.cTkFixedString[0x10]],
+        lMissionID: c_arg_p[basic.cTkFixedString[0x10]],
+        lSeed: c_arg_p[basic.cTkSeed],
         lbPeek: Annotated[bool, c_bool],
         lbForceShowMessage: Annotated[bool, c_bool],
         liOutMultiProductCount: c_uint64,
         lbForceSilent: Annotated[bool, c_bool],
         lInventoryChoiceOverride: c_int32,
         lbUseMiningModifier: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cGcAlienPuzzleEntry(Structure):
+class cGcAlienPuzzleEntry(PartialStruct):
     Id: Annotated[str, Field(basic.cTkFixedString[0x20], 0x0)]
     Options: Annotated[
         list[cGcAlienPuzzleOption],
@@ -3720,8 +3612,7 @@ class cGcAlienPuzzleEntry(Structure):
     ]
 
 
-@partial_struct
-class cGcDestructableComponent(Structure):
+class cGcDestructableComponent(PartialStruct):
     # Found at bottom of cGcDestructableComponent::Destroy
     mbDestroyed: Annotated[bool, Field(c_bool, 0x154)]
     mpBuilding: Annotated[_Pointer[cGcBuilding], 0x1B8]
@@ -3729,14 +3620,13 @@ class cGcDestructableComponent(Structure):
     @function_hook("4C 89 44 24 ? 48 89 4C 24 ? 55 53 57 41 55")
     def Destroy(
         self,
-        this: "_Pointer[cGcDestructableComponent]",
+        this: "c_arg_p[cGcDestructableComponent]",
         leDestroyedBy: c_uint32,  # eDestroyedBy
         lDestroyedByPlayerId: c_uint64,  # const cTkUserIdBase<cTkFixedString<64,char> > *
     ): ...
 
 
-@partial_struct
-class cTkInputPort(Structure):
+class cTkInputPort(PartialStruct):
     mButtons: Annotated[
         basic.cTkBitArray[c_uint64, 512],
         Field(basic.cTkBitArray[c_uint64, 512], 0x108),
@@ -3749,22 +3639,21 @@ class cTkInputPort(Structure):
     @function_hook("40 57 48 83 EC ? 48 83 79 ? ? 44 8B CA")
     def SetButton(
         self,
-        this: "_Pointer[cTkInputPort]",
+        this: "c_arg_p[cTkInputPort]",
         leIndex: c_int32,
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 41 8B D8 8B FA 48 8B F1 45 84 C9")
     def GetButton(
         self,
-        this: "_Pointer[cTkInputPort]",
+        this: "c_arg_p[cTkInputPort]",
         leIndex: c_int32,
         leValidation: c_int32,
         lbDebugOnly: Annotated[bool, c_bool],
     ) -> c_uint8: ...
 
 
-@partial_struct
-class cGcBinoculars(Structure):
+class cGcBinoculars(PartialStruct):
     # This and mpBinocularInfoGui found in cGcBinoculars::UpdateScanBarProgress
     mfScanProgress: Annotated[float, Field(c_float, 0x24)]
     # Found in cGcBinoculars::SetMarker at the top
@@ -3774,17 +3663,17 @@ class cGcBinoculars(Structure):
     @function_hook(
         "48 8B C4 55 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 80 3D ? ? ? ? ? 48 8B F1 0F 84 ? ? ? ? 4C 89 70"
     )
-    def SetMarker(self, this: "_Pointer[cGcBinoculars]"): ...
+    def SetMarker(self, this: "c_arg_p[cGcBinoculars]"): ...
 
     @function_hook("40 53 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 54 24")
-    def GetRange(self, this: "_Pointer[cGcBinoculars]") -> c_float: ...
+    def GetRange(self, this: "c_arg_p[cGcBinoculars]") -> Annotated[float, c_float]: ...
 
     @function_hook("48 8B C4 55 57 41 54 41 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58")
-    def UpdateTarget(self, this: "_Pointer[cGcBinoculars]", lfTimeStep: Annotated[float, c_float]): ...
+    def UpdateTarget(self, this: "c_arg_p[cGcBinoculars]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook("40 53 48 83 EC ? 48 8B 91 ? ? ? ? 48 8B D9 F3 0F 11 49")
     def UpdateScanBarProgress(
-        self, this: "_Pointer[cGcBinoculars]", lfScanProgress: Annotated[float, c_float]
+        self, this: "c_arg_p[cGcBinoculars]", lfScanProgress: Annotated[float, c_float]
     ):
         """Called each frame while scanning to set the cGcBinoculars.mfScanProgress from the lfScanProgress
         argument of this function."""
@@ -3793,14 +3682,14 @@ class cGcBinoculars(Structure):
     @function_hook("48 8B C4 55 53 57 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 48")
     def UpdateRayCasts(
         self,
-        this: "_Pointer[cGcBinoculars]",
+        this: "c_arg_p[cGcBinoculars]",
         lTargetInfo: c_uint64,  # cTkContactPoint *
     ): ...
 
     @function_hook("48 8B C4 4C 89 48 ? 44 89 40 ? 48 89 48")
     def PopulateDiscoveryInfo(
         self,
-        this: "_Pointer[cGcBinoculars]",
+        this: "c_arg_p[cGcBinoculars]",
         lDiscoveryInfo: c_uint64,  # DiscoveryResolver::DiscoveryInfo *
         lpTargetNode: basic.TkHandle,
         lpTargetAttachment: c_uint64,  # cTkAttachmentPtr
@@ -3813,8 +3702,8 @@ class cTkFSMState(Structure):
     @function_hook(signature="4C 8B 51 ? 4D 8B D8 48 8B 05")
     def StateChange(
         self,
-        this: "_Pointer[cTkFSMState]",
-        lNewStateID: _Pointer[basic.cTkFixedString[0x10]],
+        this: "c_arg_p[cTkFSMState]",
+        lNewStateID: c_arg_p[basic.cTkFixedString[0x10]],
         lpUserData: c_void_p,
         lbForceRestart: Annotated[bool, c_bool],
     ): ...
@@ -3822,7 +3711,7 @@ class cTkFSMState(Structure):
 
 class cGcPositionMarker(Structure):
     @function_hook("48 8B C4 55 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 83 39")
-    def Render(self, this: "_Pointer[cGcPositionMarker]", a2: c_uint64, a3: c_bool):
+    def Render(self, this: "c_arg_p[cGcPositionMarker]", a2: c_uint64, a3: c_bool):
         """a2 and a3 seem unused."""
         ...
 
@@ -3831,12 +3720,12 @@ class cGcPlayerNotifications(Structure):
     @function_hook("48 8B C4 48 89 58 ? 48 89 70 ? 48 89 78 ? 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 8B 81")
     def AddTimedMessage(
         self,
-        this: "_Pointer[cGcPlayerNotifications]",
-        lsMessage: _Pointer[basic.cTkFixedString[512]],
+        this: "c_arg_p[cGcPlayerNotifications]",
+        lsMessage: c_arg_p[basic.cTkFixedString[512]],
         lfDisplayTime: Annotated[float, c_float],
-        lColour: _Pointer[basic.Colour],
+        lColour: c_arg_p[basic.Colour],
         liAudioID: c_uint32,
-        lIcon: _Pointer[cTkSmartResHandle],
+        lIcon: c_arg_p[cTkSmartResHandle],
         # Note: The following fields have changed since 4.13... Might need to confirm...
         lbShowMessageBackground: Annotated[bool, c_bool],
         lfWaitBeforeDisplayTime: Annotated[float, c_float],
@@ -3846,7 +3735,7 @@ class cGcPlayerNotifications(Structure):
     ): ...
 
 
-class sTerrainEditData(Structure):
+class sTerrainEditData(_Structure):
     mVoxelType: int
     mShape: int
     mCustom1: int
@@ -3860,15 +3749,15 @@ class sTerrainEditData(Structure):
     ]
 
 
-class cTkRigidBody(Structure):
+class cTkRigidBody(PartialStruct):
     @function_hook(
         "48 89 5C 24 ? 57 48 83 EC ? 41 0F B6 F8 48 8B D9 4C 8B 81 ? ? ? ? 49 83 B8 ? ? ? ? ? 75 ? 48 8B 81 "
         "? ? ? ? 48 85 C0 74 ? 80 08"
     )
     def SetLinearVelocity(
         self,
-        this: "_Pointer[cTkRigidBody]",
-        lVelocity: _Pointer[basic.cTkVector3],
+        this: "c_arg_p[cTkRigidBody]",
+        lVelocity: c_arg_p[basic.cTkVector3],
         a3: Annotated[bool, c_bool],
     ): ...
 
@@ -3878,14 +3767,13 @@ class cTkRigidBody(Structure):
     )
     def SetAngularVelocity(
         self,
-        this: "_Pointer[cTkRigidBody]",
-        lAngularVelocity: _Pointer[basic.cTkVector3],
+        this: "c_arg_p[cTkRigidBody]",
+        lAngularVelocity: c_arg_p[basic.cTkVector3],
         a3: Annotated[bool, c_bool],
     ): ...
 
 
-@partial_struct
-class cTkPhysicsComponent(Structure):
+class cTkPhysicsComponent(PartialStruct):
     # Found in cGcSpaceshipComponent::Update near the top
     mRigidBody: Annotated[cTkRigidBody, 0x2F0]
 
@@ -3897,41 +3785,40 @@ class cGcTerrainEditorBeam(Structure):
     )
     def Fire(
         self,
-        this: "_Pointer[cGcTerrainEditorBeam]",
-        lvTargetPos: _Pointer[basic.cTkPhysRelVec3],
-        lpTargetBody: _Pointer[cTkRigidBody],
+        this: "c_arg_p[cGcTerrainEditorBeam]",
+        lvTargetPos: c_arg_p[basic.cTkPhysRelVec3],
+        lpTargetBody: c_arg_p[cTkRigidBody],
         lpOwnerConcept: c_uint64,  # cGcOwnerConcept *
-        leStatType: c_enum32[enums.cGcStatsTypes],
+        leStatType: Annotated[enums.cGcStatsTypes, c_enum32[enums.cGcStatsTypes]],
         lbVehicle: Annotated[bool, c_bool],
     ) -> c_char: ...
 
     @function_hook("48 89 5C 24 ? 48 89 7C 24 ? 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 0F 28 05 ? ? ? ? 48 8B D9")
-    def StartEffect(self, this: "_Pointer[cGcTerrainEditorBeam]"): ...
+    def StartEffect(self, this: "c_arg_p[cGcTerrainEditorBeam]"): ...
 
     @function_hook("4C 89 44 24 ? 55 53 56 57 41 54 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC")
     def ApplyTerrainEditStroke(
         self,
-        this: "_Pointer[cGcTerrainEditorBeam]",
+        this: "c_arg_p[cGcTerrainEditorBeam]",
         lEditData: sTerrainEditData,
         lImpact: c_uint64,  # cGcProjectileImpact *
-    ) -> c_int64: ...
+    ) -> Annotated[int, c_int64]: ...
 
     @function_hook("48 8B C4 4C 89 40 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8")
     def ApplyTerrainEditFlatten(
         self,
-        this: "_Pointer[cGcTerrainEditorBeam]",
+        this: "c_arg_p[cGcTerrainEditorBeam]",
         lEditData: sTerrainEditData,
         lImpact: c_uint64,  # cGcProjectileImpact *
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
 class cGcLocalPlayerCharacterInterface(Structure):
     @function_hook("40 53 48 83 EC 20 48 8B 1D ?? ?? ?? ?? 48 8D 8B ?? ?? ?? 00 E8 ?? ?? ?? 00")
-    def IsJetpacking(self, this: "_Pointer[cGcLocalPlayerCharacterInterface]") -> c_bool: ...
+    def IsJetpacking(self, this: "c_arg_p[cGcLocalPlayerCharacterInterface]") -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
-class cGcSpaceshipComponent(Structure):
+class cGcSpaceshipComponent(PartialStruct):
     class eLanding(IntEnum):
         Inactive = 0x0
         Ground = 0x1
@@ -3956,14 +3843,14 @@ class cGcSpaceshipComponent(Structure):
     @function_hook("48 89 5C 24 ? 48 89 54 24 ? 57 48 83 EC ? 41 0F B6 F8")
     def Eject(
         self,
-        this: "_Pointer[cGcSpaceshipComponent]",
-        lpPlayer: _Pointer[cGcPlayer],
+        this: "c_arg_p[cGcSpaceshipComponent]",
+        lpPlayer: c_arg_p[cGcPlayer],
         lbAnimate: Annotated[bool, c_bool],
         lbForceDuringCommunicator: Annotated[bool, c_bool],
     ): ...
 
     @function_hook("F3 0F 11 4C 24 ? 55 53 56 41 57")
-    def Update(self, this: "_Pointer[cGcSpaceshipComponent]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcSpaceshipComponent]", lfTimeStep: Annotated[float, c_float]): ...
 
     @function_hook(
         "F3 0F 11 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 "
@@ -3971,21 +3858,20 @@ class cGcSpaceshipComponent(Structure):
     )
     def UpdateControlled(
         self,
-        this: "_Pointer[cGcSpaceshipComponent]",
+        this: "c_arg_p[cGcSpaceshipComponent]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
     @function_hook("40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 83 C1")
     def GetVelocity(
         self,
-        this: "_Pointer[cGcSpaceshipComponent]",
-        result: _Pointer[basic.cTkVector3],
-    ) -> c_uint64:  # cTkVector3 *
+        this: "c_arg_p[cGcSpaceshipComponent]",
+        result: c_arg_p[basic.cTkVector3],
+    ) -> Annotated[int, c_uint64]:  # cTkVector3 *
         ...
 
 
-@partial_struct
-class cGcSpaceshipWeapons(Structure):
+class cGcSpaceshipWeapons(PartialStruct):
     # These can be found in cGcSpaceshipWeapons::GetHeatFactor and cGcSpaceshipWeapons::GetOverheatProgress
     # This enum corresponds to the element in the following 3 arrays by index.
     meWeaponMode: Annotated[c_enum32[enums.cGcShipWeapons], 0xA4]
@@ -3994,14 +3880,14 @@ class cGcSpaceshipWeapons(Structure):
     mabWeaponOverheated: Annotated[list[bool], Field(c_bool * 7, 0x5FDC)]
 
     @function_hook("48 63 81 ?? ?? 00 00 80 BC 08 ?? ?? 00 00 00 74 12")
-    def GetOverheatProgress(self, this: "_Pointer[cGcSpaceshipWeapons]") -> c_float: ...
+    def GetOverheatProgress(self, this: "c_arg_p[cGcSpaceshipWeapons]") -> Annotated[float, c_float]: ...
 
     @function_hook("48 8B C4 48 89 70 ? 57 48 81 EC ? ? ? ? 83 79")
     def GetAverageBarrelPos(
         self,
-        this: "_Pointer[cGcSpaceshipWeapons]",
-        result: _Pointer[basic.cTkPhysRelVec3],
-    ) -> c_uint64:  # cTkPhysRelVec3 *
+        this: "c_arg_p[cGcSpaceshipWeapons]",
+        result: c_arg_p[basic.cTkPhysRelVec3],
+    ) -> Annotated[int, c_uint64]:  # cTkPhysRelVec3 *
         ...
 
     @function_hook(
@@ -4009,16 +3895,15 @@ class cGcSpaceshipWeapons(Structure):
     )
     def GetCurrentShootPoints(
         self,
-        this: "_Pointer[cGcSpaceshipWeapons]",
-    ) -> c_uint64:  # cGcShootPoint *
+        this: "c_arg_p[cGcSpaceshipWeapons]",
+    ) -> Annotated[int, c_uint64]:  # cGcShootPoint *
         ...
 
     @function_hook("48 63 81 ? ? ? ? F3 0F 10 84 81")
-    def GetHeatFactor(self, this: "_Pointer[cGcSpaceshipWeapons]") -> c_float: ...
+    def GetHeatFactor(self, this: "c_arg_p[cGcSpaceshipWeapons]") -> Annotated[float, c_float]: ...
 
 
-@partial_struct
-class cGcPlayerCharacterComponent(Structure):
+class cGcPlayerCharacterComponent(PartialStruct):
     # Found right at the top of cGcPlayerCharacterComponent::Update
     mbClonedJetpackMaterials: Annotated[bool, Field(c_bool, 0xCF0)]
 
@@ -4028,7 +3913,7 @@ class cGcPlayerCharacterComponent(Structure):
     @function_hook("40 55 53 57 41 57 48 8D AC 24")
     def Update(
         self,
-        this: "_Pointer[cGcPlayerCharacterComponent]",
+        this: "c_arg_p[cGcPlayerCharacterComponent]",
         lfTimeStep: Annotated[float, c_float],
     ): ...
 
@@ -4038,41 +3923,40 @@ class cTkNGuiTextEditState(Structure):
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8B 99 ? ? ? ? 48 8B F1"
     )
     def OnPaste(
-        self, this: "_Pointer[cTkNGuiTextEditState]", lpacText: c_char_p, liLength: Annotated[int, c_int64]
+        self, this: "c_arg_p[cTkNGuiTextEditState]", lpacText: c_char_p, liLength: Annotated[int, c_int64]
     ): ...
 
 
-@partial_struct
-class cGcTextChatInput(Structure):
+class cGcTextChatInput(PartialStruct):
     mEditText: Annotated[cTkNGuiTextEditState, 0x0]
 
     @function_hook("40 55 53 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 80 3A")
     def ParseTextForCommands(
         self,
-        this: "_Pointer[cGcTextChatInput]",
-        lMessageText: _Pointer[basic.cTkFixedString[0x3FF]],
+        this: "c_arg_p[cGcTextChatInput]",
+        lMessageText: c_arg_p[basic.cTkFixedString[0x3FF]],
     ): ...
 
     @function_hook("40 55 53 56 57 41 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F9")
-    def Update(self, this: "_Pointer[cGcTextChatInput]", lfTimestep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcTextChatInput]", lfTimestep: Annotated[float, c_float]): ...
 
 
 class cGcTextChatManager(Structure):
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8D 91 ? ? ? ? 33 FF")
-    def Construct(self, this: "_Pointer[cGcTextChatManager]"): ...
+    def Construct(self, this: "c_arg_p[cGcTextChatManager]"): ...
 
     @function_hook("40 53 48 81 EC ? ? ? ? F3 0F 10 05")
     def Say(
         self,
-        this: "_Pointer[cGcTextChatManager]",
-        lsMessageBody: _Pointer[basic.cTkFixedString[0x3FF]],
+        this: "c_arg_p[cGcTextChatManager]",
+        lsMessageBody: c_arg_p[basic.cTkFixedString[0x3FF]],
         lbSystemMessage: Annotated[bool, c_bool],
     ): ...
 
 
 class cGcNotificationSequenceStartEvent(Structure):
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B 81 ? ? ? ? 48 8D 91 ? ? ? ? 44 8B 81")
-    def DeepInterstellarSearch(self, this: "_Pointer[cGcNotificationSequenceStartEvent]") -> c_char: ...
+    def DeepInterstellarSearch(self, this: "c_arg_p[cGcNotificationSequenceStartEvent]") -> c_char: ...
 
 
 class cGcScanEventSolarSystemLookup(Structure): ...
@@ -4082,19 +3966,19 @@ class cGcScanEventManager(Structure):
     @static_function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 8B B1")
     @staticmethod
     def PassesPlanetInfoChecks(
-        lPlanet: _Pointer[PlanetGenerationQuery],
-        lSolarSystemLookup: _Pointer[cGcScanEventSolarSystemLookup],
+        lPlanet: c_arg_p[PlanetGenerationQuery],
+        lSolarSystemLookup: c_arg_p[cGcScanEventSolarSystemLookup],
         lbAbandonedSystemInteraction: Annotated[bool, c_bool],
         leBuildingClass: c_uint32,  # eBuildingClass
         lbIsAbandonedOrEmptySystem: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
 
 class cGcSolarSystemQuery(Structure):
     @function_hook("44 88 4C 24 ? 53 56 57")
     def Run(
         self,
-        this: "_Pointer[cGcSolarSystemQuery]",
+        this: "c_arg_p[cGcSolarSystemQuery]",
         lUA: c_uint64,
         leType: c_int32,  # cGcSolarSystemQuery::Type
         lbGenerateObjectLists: c_bool,  # in 4.13 but not current but probably because not used...
@@ -4106,7 +3990,11 @@ class cGcDiscoveryPageData(Structure): ...
 
 class cGcFrontendTextInput(Structure):
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 8B 81 ? ? ? ? 33 DB")
-    def GetResult(self, this: "_Pointer[cGcFrontendTextInput]", lsToSet: c_char_p64) -> c_uint64: ...
+    def GetResult(
+        self,
+        this: "c_arg_p[cGcFrontendTextInput]",
+        lsToSet: Annotated[str, c_char_p],
+    ) -> Annotated[int, c_uint64]: ...
 
 
 class cGcFrontendModelRenderer(Structure): ...
@@ -4119,10 +4007,10 @@ class cGcFrontendPageDiscovery(Structure):
     )
     def DoDiscoveryView(
         self,
-        this: "_Pointer[cGcFrontendPageDiscovery]",
-        lPageData: _Pointer[cGcDiscoveryPageData],
-        lFrontEndTextInput: _Pointer[cGcFrontendTextInput],
-        lFronteEndModelRenderer: _Pointer[cGcFrontendModelRenderer],
+        this: "c_arg_p[cGcFrontendPageDiscovery]",
+        lPageData: c_arg_p[cGcDiscoveryPageData],
+        lFrontEndTextInput: c_arg_p[cGcFrontendTextInput],
+        lFronteEndModelRenderer: c_arg_p[cGcFrontendModelRenderer],
     ): ...
 
     @static_function_hook(
@@ -4131,34 +4019,33 @@ class cGcFrontendPageDiscovery(Structure):
     )
     @staticmethod
     def GetDiscoveryHintString(
-        result: _Pointer[basic.cTkFixedString[0x40]],
+        result: c_arg_p[basic.cTkFixedString[0x40]],
         leTileType: c_uint32,  # eTileType
-        leCreatureType: c_enum32[enums.cGcCreatureTypes],
-        leRarity: c_enum32[enums.cGcRarity],
-        leActiveTime: c_enum32[enums.cGcCreatureActiveTime],
-        leHemisphere: c_enum32[enums.cGcCreatureHemiSphere],
+        leCreatureType: Annotated[enums.cGcCreatureTypes, c_enum32[enums.cGcCreatureTypes]],
+        leRarity: Annotated[enums.cGcRarity, c_enum32[enums.cGcRarity]],
+        leActiveTime: Annotated[enums.cGcCreatureActiveTime, c_enum32[enums.cGcCreatureActiveTime]],
+        leHemisphere: Annotated[enums.cGcCreatureHemiSphere, c_enum32[enums.cGcCreatureHemiSphere]],
     ): ...
 
 
-@partial_struct
-class cTkLanguageManagerBase(Structure):
+class cTkLanguageManagerBase(PartialStruct):
     meRegion: Annotated[c_enum32[enums.eLanguageRegion], Field(c_enum32[enums.eLanguageRegion], 0x8)]
 
     @function_hook("48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 57 C0 49 8B E8")
     def Translate_internal(
         self,
-        this: "_Pointer[cTkLanguageManagerBase]",
-        lpacText: c_char_p64,
-        lpacDefaultReturnValue: _Pointer[basic.TkID0x20],
-    ) -> c_char_p64:
+        this: "c_arg_p[cTkLanguageManagerBase]",
+        lpacText: Annotated[str, c_char_p],
+        lpacDefaultReturnValue: c_arg_p[basic.TkID0x20],
+    ) -> Annotated[str, c_char_p]:
         """The actual game Translate function"""
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 33 DB C6 44 24")
     def Load(
         self,
-        this: "_Pointer[cTkLanguageManagerBase]",
-        a2: c_char_p64,
+        this: "c_arg_p[cTkLanguageManagerBase]",
+        a2: Annotated[str, c_char_p],
         a3: Annotated[bool, c_bool],
     ): ...
 
@@ -4169,34 +4056,31 @@ class cTkLanguageManager(cTkLanguageManagerBase):
         "? ? ? ? 48 83 C4 ? C3 4C 89 00"
     )
     @staticmethod
-    def GetInstance() -> c_uint64: ...
+    def GetInstance() -> Annotated[int, c_uint64]: ...
 
     @staticmethod
     def Translate(value: str) -> str:
         """Translate the provided string into whatever language is currently chosen for the game."""
         if language_manager := cTkLanguageManager.GetInstance():
             instance = map_struct(language_manager, cTkLanguageManagerBase)
-            _value = c_char_p(value.encode())
-            p_value = c_char_p64(get_addressof(_value))
-            res = instance.Translate_internal(p_value, None)  # type: ignore
+            res = instance.Translate_internal(value, None)  # type: ignore
             if res:
                 return str(res)
         return ""
 
 
-@partial_struct
-class cGcCreatureComponent(Structure):
+class cGcCreatureComponent(PartialStruct):
     mMarkerPoint: Annotated[cGcMarkerPoint, 0x170]
 
     @function_hook("48 8B C4 55 56 41 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 51")
-    def Prepare(self, this: "_Pointer[cGcCreatureComponent]"): ...
+    def Prepare(self, this: "c_arg_p[cGcCreatureComponent]"): ...
 
 
 class cEgSceneGraphResource(Structure):
     @function_hook("4C 89 44 24 ? 55 53 56 57 41 55 41 56 48 8D AC 24")
     def ParseData(
         self,
-        this: "_Pointer[cEgSceneGraphResource]",
+        this: "c_arg_p[cEgSceneGraphResource]",
         lData: c_uint64,  # std::string *
         lpParent: c_uint64,  # cEgSceneNodeTemplate *
     ) -> c_char:
@@ -4208,22 +4092,21 @@ class cGcApplicationBootState(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 54 41 56 41 57 48 81 EC ? ? ? ? 45 33 FF")
     def Update(
         self,
-        this: "_Pointer[cGcApplicationBootState]",
+        this: "c_arg_p[cGcApplicationBootState]",
         lfTimeStep: Annotated[float, c_float],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
 class cGcPlayerDiscoveryHelper(Structure):
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 4C 24 ? 57 48 81 EC ? ? ? ? 48 8B 1D")
     def GetDiscoveryWorth(
         self,
-        this: "_Pointer[cGcPlayerDiscoveryHelper]",
-        lDiscoveryData: _Pointer[cGcDiscoveryData],
-    ) -> c_uint64: ...
+        this: "c_arg_p[cGcPlayerDiscoveryHelper]",
+        lDiscoveryData: c_arg_p[cGcDiscoveryData],
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class MenuAction(Structure):
+class MenuAction(PartialStruct):
     # This looks like it might not have changes since 4.13
     _total_size_ = 0xE0
     mActionIcon: Annotated[int, Field(c_int32, 0x0)]
@@ -4253,16 +4136,15 @@ class MenuAction(Structure):
     )
     def MenuAction(
         self,
-        this: "_Pointer[MenuAction]",
+        this: "c_arg_p[MenuAction]",
         lActionIcon: Annotated[int, c_int32],
-        leAction: c_enum32[enums.cGcQuickMenuActions],
+        leAction: Annotated[enums.cGcQuickMenuActions, c_enum32[enums.cGcQuickMenuActions]],
         lbDisabled: Annotated[bool, c_bool],
         lbShowBackground: Annotated[bool, c_bool],
     ): ...
 
 
-@partial_struct
-class QuickMenuRenderState(Structure):
+class QuickMenuRenderState(PartialStruct):
     msControlsString: Annotated[basic.cTkFixedString0x100, 0x0]
     msExtraControlsString: Annotated[basic.cTkFixedString0x100, 0x100]
     mbShowMenu: Annotated[bool, Field(c_bool, 0x200)]
@@ -4291,10 +4173,8 @@ class QuickMenuRenderState(Structure):
     mbCurrentActionIsSubMenu: Annotated[bool, Field(c_bool, 0x6C8)]
 
 
-@partial_struct
-class cGcQuickActionMenu(Structure):
-    @partial_struct
-    class ActionTable(Structure):
+class cGcQuickActionMenu(PartialStruct):
+    class ActionTable(PartialStruct):
         miCurrentActionDepth: Annotated[int, Field(c_int32, 0x0)]
         maActionDepths: Annotated[
             tuple[
@@ -4312,13 +4192,13 @@ class cGcQuickActionMenu(Structure):
     @function_hook("44 88 44 24 ? 48 89 4C 24 ? 55 53 56 57 41 54 41 57")
     def TriggerAction(
         self,
-        this: "_Pointer[cGcQuickActionMenu]",
-        lAction: _Pointer[MenuAction],
+        this: "c_arg_p[cGcQuickActionMenu]",
+        lAction: c_arg_p[MenuAction],
         lbCalledAsMenu: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 63 81 ? ? ? ? F3 0F 10 05 ? ? ? ? F3 0F 11 81")
-    def TriggerCurrentAction(self, this: "_Pointer[cGcQuickActionMenu]") -> c_bool:
+    def TriggerCurrentAction(self, this: "c_arg_p[cGcQuickActionMenu]") -> Annotated[bool, c_bool]:
         """Trigger the current action. If this returns True, then the quick menu will close."""
         ...
 
@@ -4328,38 +4208,37 @@ class cGcQuickActionMenu(Structure):
     )
     def UpdateActions(
         self,
-        this: "_Pointer[cGcQuickActionMenu]",
-        lOutUpdatedRenderState: _Pointer[QuickMenuRenderState],
+        this: "c_arg_p[cGcQuickActionMenu]",
+        lOutUpdatedRenderState: c_arg_p[QuickMenuRenderState],
     ): ...
 
     @function_hook("48 89 4C 24 ? 55 56 57 41 55 48 8D AC 24 ? ? ? ? 48 81 EC")
     def UpdateActionString(
-        self, this: "_Pointer[cGcQuickActionMenu]", lsActionString: _Pointer[basic.cTkFixedString0x80]
+        self, this: "c_arg_p[cGcQuickActionMenu]", lsActionString: c_arg_p[basic.cTkFixedString0x80]
     ): ...
 
     @function_hook("4C 89 44 24 ? 48 89 4C 24 ? 55 57 41 54 41 55")
     def Update(
         self,
-        this: "_Pointer[cGcQuickActionMenu]",
+        this: "c_arg_p[cGcQuickActionMenu]",
         lfTimeStep: Annotated[float, c_float],
-        lOutUpdatedRenderState: _Pointer[QuickMenuRenderState],
+        lOutUpdatedRenderState: c_arg_p[QuickMenuRenderState],
     ): ...
 
     @function_hook("40 53 48 83 EC ? 48 8B 05 ? ? ? ? 4C 8B D2 48 8B D9 44 8B 88")
     def UpdateInWorldUISelection(
         self,
-        this: "_Pointer[cGcQuickActionMenu]",
-        lOutUpdatedRenderState: _Pointer[QuickMenuRenderState],
+        this: "c_arg_p[cGcQuickActionMenu]",
+        lOutUpdatedRenderState: c_arg_p[QuickMenuRenderState],
     ): ...
 
     @function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 66 0F 6F 05 ? ? ? ? 48 8B D9 48 8B 0D")
     def Close(
-        self, this: "_Pointer[cGcQuickActionMenu]", lbForceClose: Annotated[bool, c_bool]
-    ) -> c_bool: ...
+        self, this: "c_arg_p[cGcQuickActionMenu]", lbForceClose: Annotated[bool, c_bool]
+    ) -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
-class cGcPurchaseableItem(Structure):
+class cGcPurchaseableItem(PartialStruct):
     # Found in cGcPurchaseableItem::Update
     mePurchaseState: Annotated[int, Field(c_int32, 0x0)]  # cGcPurchaseableItem::ePurchaseState
     mItemType: Annotated[int, Field(c_int32, 0x4)]  # cGcPurchaseableItem::ePurchaseableItem
@@ -4376,15 +4255,14 @@ class cGcPurchaseableItem(Structure):
     @function_hook("F3 0F 11 4C 24 ? 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8")
     def Update(
         self,
-        this: "_Pointer[cGcPurchaseableItem]",
+        this: "c_arg_p[cGcPurchaseableItem]",
         lfTimeStep: Annotated[float, c_float],
         a3: c_int64,
         a4: c_uint64,
     ): ...
 
 
-@partial_struct
-class cGcApplicationGameModeSelectorState(Structure):
+class cGcApplicationGameModeSelectorState(PartialStruct):
     mPhase: Annotated[int, Field(c_uint32, 0xA60)]  # ModeSelectorPhase::Enum
 
     @function_hook(
@@ -4392,7 +4270,7 @@ class cGcApplicationGameModeSelectorState(Structure):
     )
     def Update(
         self,
-        this: "_Pointer[cGcApplicationGameModeSelectorState]",
+        this: "c_arg_p[cGcApplicationGameModeSelectorState]",
         lfTimeStep: Annotated[float, c_float],
         # NOTE: This may have more arguments... 4 total in 4.13 exe, quite a few in mac binary.
     ): ...
@@ -4402,13 +4280,13 @@ class cGcApplicationGameModeSelectorState(Structure):
     "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 33 FF 48 8D 59"
 )
 def GenerateModdedFilepath(
-    Src: c_char_p64,
-    Result: c_char_p64,
-    lpacResultDirectory: c_char_p64,
-    lpacBaseFilename: c_char_p64,
-    lpacDirectory: c_char_p64,
+    Src: Annotated[str, c_char_p],
+    Result: Annotated[str, c_char_p],
+    lpacResultDirectory: Annotated[str, c_char_p],
+    lpacBaseFilename: Annotated[str, c_char_p],
+    lpacDirectory: Annotated[str, c_char_p],
     lbIsGlobal: Annotated[bool, c_bool],
-) -> c_uint64:  # Length of generated filename.
+) -> Annotated[int, c_uint64]:  # Length of generated filename.
     """Generate the filepath for the modded file to be written.
 
     Parameters
@@ -4428,10 +4306,8 @@ def GenerateModdedFilepath(
     ...
 
 
-@partial_struct
-class cTkFileSystem(Structure):
-    @partial_struct
-    class Data(Structure):
+class cTkFileSystem(PartialStruct):
+    class Data(PartialStruct):
         mbMountBanks: Annotated[bool, Field(c_bool, 0x4658)]
         mbBanksTransparent: Annotated[bool, Field(c_bool, 0x4659)]
         mbIsModded: Annotated[bool, Field(c_bool, 0x465A)]
@@ -4446,16 +4322,16 @@ class cTkFileSystem(Structure):
         )
         def Data(
             self,
-            this: _Pointer["cTkFileSystem.Data"],
+            this: c_arg_p["cTkFileSystem.Data"],
             lbMountBanks: Annotated[bool, c_bool],
             lbBanksTransparent: Annotated[bool, c_bool],
-        ) -> c_uint64:  # _Pointer[cTkFileSystem.Data]
+        ) -> Annotated[int, c_uint64]:  # c_arg_p[cTkFileSystem.Data]
             ...
 
         @function_hook("4C 8B DC 45 88 43 ? 41 57")
         def MountAllArchives(
             self,
-            this: _Pointer["cTkFileSystem.Data"],
+            this: c_arg_p["cTkFileSystem.Data"],
             result: c_uint64,  # This is a vector of cTkBankInfo's
             lbCheckTampered: c_bool,
         ): ...
@@ -4471,26 +4347,26 @@ class cTkFileSystem(Structure):
         "48 83 C4 ? C3 48 8D 0D ? ? ? ? E8 ? ? ? ? 83 3D ? ? ? ? ? 75 ? 48 8D 0D ? ? ? ? 48 C7 05"
     )
     @staticmethod
-    def GetInstance() -> c_uint64: ...
+    def GetInstance() -> Annotated[int, c_uint64]: ...
 
     @function_hook("40 55 53 56 57 41 55 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8D 45")
     def EnumerateDirectory(
         self,
-        this: "_Pointer[cTkFileSystem]",
-        lpacPath: c_char_p64,
-        lpaacDirectoryNamesOut: _Pointer[c_char_p64],
+        this: "c_arg_p[cTkFileSystem]",
+        lpacPath: Annotated[str, c_char_p],
+        lpaacDirectoryNamesOut: c_arg_p[c_char_p],
         liNumEntries: c_int32,
         liMaxStringSize: c_int32,
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 8B C4 53 48 81 EC ? ? ? ? 80 3A")
     def NormalisePath(
         self,
-        this: "_Pointer[cTkFileSystem]",
-        lpacFileName: c_char_p64,
-        lResult: c_char_p64,
+        this: "c_arg_p[cTkFileSystem]",
+        lpacFileName: Annotated[str, c_char_p],
+        lResult: Annotated[str, c_char_p],
         lbSearchWorkingRoot: Annotated[bool, c_bool],
-    ) -> c_uint64:
+    ) -> Annotated[int, c_uint64]:
         """Take the provided file path and normalise it
 
         Parameters
@@ -4510,13 +4386,14 @@ class cTkFileSystem(Structure):
     )
     def LoadModDirectory(
         self,
-        this: "_Pointer[cTkFileSystem]",
-        lpacPath: c_char_p64,
-        lpaacDirectoryNamesOut: _Pointer[c_char_p64],  # In memory this is a preallocated array of 4096 ptrs.
+        this: "c_arg_p[cTkFileSystem]",
+        lpacPath: Annotated[str, c_char_p],
+        # In memory, the following is a preallocated array of 4096 ptrs.
+        lpaacDirectoryNamesOut: c_arg_p[c_char_p],
         liMaxDirectories: Annotated[int, c_int32],
         liMaxStringSize: Annotated[int, c_int32],
         a6: c_uint64,
-    ) -> c_uint64:
+    ) -> Annotated[int, c_uint64]:
         """Return the number of contained files in a directory. This will be called on the MODS/ directory
         and any child directories."""
         ...
@@ -4527,51 +4404,55 @@ class cTkFileSystem(Structure):
     )
     def MountSearchPath(
         self,
-        this: "_Pointer[cTkFileSystem]",
-        lpacPathName: c_char_p64,
-        lpacMountPoint: c_char_p64,
+        this: "c_arg_p[cTkFileSystem]",
+        lpacPathName: Annotated[str, c_char_p],
+        lpacMountPoint: Annotated[str, c_char_p],
         luLoadOrder: Annotated[int, c_uint8],
         lbMountFromBanks: Annotated[bool, c_bool],
-        liOverlayID: _Pointer[c_int32],
+        liOverlayID: c_arg_p[c_int32],
         lbModify: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 81 EC ? ? ? ? 41 B1")
-    def CreatePath(self, this: "_Pointer[cTkFileSystem]", lpacPath: c_char_p64): ...
+    def CreatePath(self, this: "c_arg_p[cTkFileSystem]", lpacPath: Annotated[str, c_char_p]): ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8B 5C 24 ? 49 8B E9"
     )
     def Write(
         self,
-        this: "_Pointer[cTkFileSystem]",
+        this: "c_arg_p[cTkFileSystem]",
         lpData: c_void_p,
         liSize: c_uint64,
         liNumElements: c_uint64,
         lFile: c_uint64,  # FIOS2HANDLE *
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 89 5C 24 ? 57 48 81 EC ? ? ? ? 45 85 C0")
     def Open(
         self,
-        this: "_Pointer[cTkFileSystem]",
-        lpacFileName: c_char_p64,
-        leMode: c_enum32[enums.eFileOpenMode],
-    ) -> c_uint64:  # FIOS2HANDLE *
+        this: "c_arg_p[cTkFileSystem]",
+        lpacFileName: Annotated[str, c_char_p],
+        leMode: Annotated[enums.eFileOpenMode, c_enum32[enums.eFileOpenMode]],
+    ) -> Annotated[int, c_uint64]:  # FIOS2HANDLE *
         ...
 
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 5C 24 ? 49 8B F1")
     def Read(
         self,
-        this: "_Pointer[cTkFileSystem]",
+        this: "c_arg_p[cTkFileSystem]",
         lpData: c_void_p,
         liSize: Annotated[int, c_int64],
         liNumElements: Annotated[int, c_int64],
-        lFile: _Pointer[basic.FIOS2HANDLE],
-    ) -> c_int64: ...
+        lFile: c_arg_p[basic.FIOS2HANDLE],
+    ) -> Annotated[int, c_int64]: ...
 
     @function_hook("40 53 48 81 EC ? ? ? ? 45 33 C9 C6 44 24")
-    def GetFileSize(self, this: "_Pointer[cTkFileSystem]", lpacPath: c_char_p64) -> c_int64: ...
+    def GetFileSize(
+        self,
+        this: "c_arg_p[cTkFileSystem]",
+        lpacPath: Annotated[str, c_char_p],
+    ) -> Annotated[int, c_int64]: ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 81 EC ? ? ? ? 4C 8B B4 24 ? ? ? ? "
@@ -4579,14 +4460,14 @@ class cTkFileSystem(Structure):
     )
     def ReadFromPath(
         self,
-        this: "_Pointer[cTkFileSystem]",
+        this: "c_arg_p[cTkFileSystem]",
         lpData: c_void_p,
         liOffset: Annotated[int, c_int64],
         liSize: Annotated[int, c_int64],
         liNumElements: Annotated[int, c_int64],
-        lpacPath: c_char_p64,
+        lpacPath: Annotated[str, c_char_p],
         lbUseCache: Annotated[bool, c_bool],
-    ) -> c_uint64:
+    ) -> Annotated[int, c_uint64]:
         """Read the file from disk.
 
         Parameters
@@ -4610,12 +4491,10 @@ class cTkFileSystem(Structure):
 
 # Note: There is no corresponding class in the 4.13 binary, nor in the mac binary unfortunately.
 # All method names are guessed.
-@partial_struct
-class cGcModManager(Structure):
+class cGcModManager(PartialStruct):
     _total_size_ = 0x140  # Roughly, based on the cGcModManager::GetInstance
 
-    @partial_struct
-    class ModInfo(Structure):
+    class ModInfo(PartialStruct):
         # This struct and its info is mostly determined from memory. Also the 4.13 debug build.
         _total_size_ = 0x640
         mSavedData: Annotated[nmse.cGcModSettingsInfo, 0x0]
@@ -4633,17 +4512,17 @@ class cGcModManager(Structure):
         "? ? ? ? 48 83 C4 ? C3 48 8D 0D"
     )
     @staticmethod
-    def GetInstance() -> c_uint64: ...
+    def GetInstance() -> Annotated[int, c_uint64]: ...
 
     @function_hook("40 55 53 56 57 41 55 41 56 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 33 F6")
     def LoadMods(
         self,
-        this: "_Pointer[cGcModManager]",
+        this: "c_arg_p[cGcModManager]",
         lbIsVR: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 8B C4 53 55 48 81 EC ? ? ? ? 33 DB")
-    def WriteSettings(self, this: "_Pointer[cGcModManager]", a2: Annotated[bool, c_bool]): ...
+    def WriteSettings(self, this: "c_arg_p[cGcModManager]", a2: Annotated[bool, c_bool]): ...
 
     mLoadedMods: Annotated[basic.TkStd.tk_vector[ModInfo], 0x0]
     mSavedSettings: Annotated[nmse.cGcModSettings, 0x60]
@@ -4657,7 +4536,7 @@ class cTkMemoryManager(Structure):
     @function_hook("44 89 4C 24 ? 4C 89 44 24 ? 53")
     def Malloc(
         self,
-        this: "_Pointer[cTkMemoryManager]",
+        this: "c_arg_p[cTkMemoryManager]",
         liSize: Annotated[int, c_int32],
         lpacFile: Annotated[int, c_uint64],  # const char *
         liLine: Annotated[int, c_int32],
@@ -4670,14 +4549,19 @@ class cTkMemoryManager(Structure):
         ...
 
     @function_hook("48 85 D2 0F 84 ? ? ? ? 53 41 56")
-    def Free(self, this: "_Pointer[cTkMemoryManager]", lpPointer: c_void_p, liPool: Annotated[int, c_int32]):
+    def Free(
+        self,
+        this: "c_arg_p[cTkMemoryManager]",
+        lpPointer: c_void_p,
+        liPool: Annotated[int, c_int32],
+    ):
         """Hello Games' internal memory freeing function. Never call this function with an lpPointer value
         that was not generated by a Malloc call previously from NMS.py, and never try and clear memory
         allocated by the game itself otherwise you will almost certainly crash the game."""
         ...
 
     @contextmanager
-    def TemporaryMemory(self, size: int) -> Generator[Optional[memoryview], None, None]:
+    def TemporaryMemory(self, size: int) -> Generator[memoryview | None, None, None]:
         """Create a temporary block of memory of the specified size.
         This will return a memoryview which can then be modified"""
         addr = None
@@ -4689,14 +4573,13 @@ class cTkMemoryManager(Structure):
                 self.Free(addr, -1)
 
 
-@partial_struct
-class cGcOptionsMenuState(Structure):
+class cGcOptionsMenuState(PartialStruct):
     meType: Annotated[c_enum32[enums.eOptionsMenu], 0x0]
 
 
 class cGcFrontendPageOptions_Container(ContainerStruct):
     mOpenMenuIndex: Annotated[
-        c_uint32, Pattern("83 3D ? ? ? ? ? 0F 84 ? ? ? ? 48 89 9C 24 ? ? ? ? 48 8D 4C 24", address_offset=2)
+        c_uint32, Pattern("83 3D ? ? ? ? ? 0F 84 ? ? ? ? 48 89 9C 24 ? ? ? ? 48 8D 4C 24")
     ]
     mOpenMenus: Annotated[_Pointer[_Pointer[cGcOptionsMenuState]], Pattern("48 8B 05 ? ? ? ? FF C9 48 8B 9D")]
 
@@ -4708,44 +4591,43 @@ class cGcFrontendPageOptions(Structure):
     @function_hook(
         "48 8B C4 55 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 48 89 70 ? 48 8B F1 48 89 78 ? 48 8B 3D"
     )
-    def DoCameraOptions(self, this: "_Pointer[cGcFrontendPageOptions]"): ...
+    def DoCameraOptions(self, this: "c_arg_p[cGcFrontendPageOptions]"): ...
 
     @static_function_hook("40 55 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 83 3D")
     @staticmethod
     def DoOptions(): ...
 
     @function_hook("48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 99")
-    def DoGameSwitcher(self, this: "_Pointer[cGcFrontendPage]"): ...
+    def DoGameSwitcher(self, this: "c_arg_p[cGcFrontendPage]"): ...
 
     @static_function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 8B D9")
     @staticmethod
-    def RequestOptionsPage(leMenu: c_enum32[enums.eOptionsMenu], lUnknown: Annotated[bool, c_bool]): ...
+    def RequestOptionsPage(
+        leMenu: Annotated[enums.eOptionsMenu, c_enum32[enums.eOptionsMenu]],
+        lUnknown: Annotated[bool, c_bool],
+    ): ...
 
 
-@partial_struct
-class cGcFloatOptions(Structure):
+class cGcFloatOptions(PartialStruct):
     mStep1: Annotated[float, Field(c_float, 0x0)]
     mStep2: Annotated[float, Field(c_float, 0x4)]
-    mpacSuffix: Annotated[c_char_p64, 0x8]
+    mpacSuffix: Annotated[c_char_p, 0x8]
     mUnknown: Annotated[int, Field(c_uint64, 0x10)] = 0
 
 
-@partial_struct
-class cGcIntOptions(Structure):
+class cGcIntOptions(PartialStruct):
     mStep1: Annotated[int, Field(c_int32, 0x0)]
     mStep2: Annotated[int, Field(c_int32, 0x4)]
-    mpacSuffix: Annotated[c_char_p64, 0x8]
+    mpacSuffix: Annotated[c_char_p, 0x8]
     mUnknown: Annotated[int, Field(c_uint64, 0x10)] = 0
 
 
-@partial_struct
-class cGcBooleanOptions(Structure):
-    mpacEnabledString: Annotated[c_char_p64, 0x0]
-    mpacDisabledString: Annotated[c_char_p64, 0x8]
+class cGcBooleanOptions(PartialStruct):
+    mpacEnabledString: Annotated[c_char_p, 0x0]
+    mpacDisabledString: Annotated[c_char_p, 0x8]
 
 
-@partial_struct
-class cGcButtonOptions(Structure):
+class cGcButtonOptions(PartialStruct):
     mbRequireLongPress: Annotated[bool, Field(c_bool, 0x0)]
 
 
@@ -4762,114 +4644,114 @@ class cGcOptionsPageUI(Structure):
     )
     def BeginList(
         self,
-        this: "_Pointer[cGcOptionsPageUI]",
-        lpacMainText: c_char_p64,
-        lpacDescriptionText: c_char_p64,
+        this: "c_arg_p[cGcOptionsPageUI]",
+        lpacMainText: Annotated[str, c_char_p],
+        lpacDescriptionText: Annotated[str, c_char_p],
         liCurrentValue: Annotated[int, c_int32],
         liDefaultValue: Annotated[int, c_int32],
-        a6: _Pointer[c_int32],
+        a6: c_arg_p[c_int32],
     ): ...
 
     @static_function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F 57 C0 33 C0")
     @staticmethod
-    def BeginPage(lpOptionsPage: _Pointer[cGcFrontendPageOptions]): ...
+    def BeginPage(lpOptionsPage: c_arg_p[cGcFrontendPageOptions]): ...
 
     @static_function_hook("48 8B C4 55 57 48 8D 68 ? 48 81 EC ? ? ? ? 83 79")
     @staticmethod
-    def EndPage(lpOptionsPage: _Pointer[cGcFrontendPageOptions]): ...
+    def EndPage(lpOptionsPage: c_arg_p[cGcFrontendPageOptions]): ...
 
     @function_hook("4C 8B DC 4D 89 43 ? 49 89 53 ? 49 89 4B ? 53 55 57")
     def QualityOption(
         self,
-        this: "_Pointer[cGcOptionsPageUI]",
-        lpacOptionName: c_char_p64,
-        lpacDescriptionLocKey: c_char_p64,
-        leValue: c_enum32[enums.eGraphicsDetail],
-        leDefaultValue: c_enum32[enums.eGraphicsDetail],
-    ) -> c_uint64: ...
+        this: "c_arg_p[cGcOptionsPageUI]",
+        lpacOptionName: Annotated[str, c_char_p],
+        lpacDescriptionLocKey: Annotated[str, c_char_p],
+        leValue: Annotated[enums.eGraphicsDetail, c_enum32[enums.eGraphicsDetail]],
+        leDefaultValue: Annotated[enums.eGraphicsDetail, c_enum32[enums.eGraphicsDetail]],
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("40 53 48 83 EC ? 48 63 41 ? 48 8D 59")
     def ListOption(
         self,
-        this: "_Pointer[cGcOptionsPageUI]",
-        lpacOptionText: c_char_p64,
+        this: "c_arg_p[cGcOptionsPageUI]",
+        lpacOptionText: Annotated[str, c_char_p],
         liValue: Annotated[int, c_int32],
     ): ...
 
     @static_function_hook("4C 89 44 24 ? 56 57 41 55")
     @staticmethod
     def Boolean(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
-        lpacOptionName: c_char_p64,
-        lpacDescriptionLocKey: c_char_p64,
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
+        lpacOptionName: Annotated[str, c_char_p],
+        lpacDescriptionLocKey: Annotated[str, c_char_p],
         lCurrentValue: Annotated[int, c_uint8],
         lDefaultValue: Annotated[int, c_uint8],
-        lpBooleanOptions: _Pointer[cGcBooleanOptions],
-    ) -> c_bool: ...
+        lpBooleanOptions: c_arg_p[cGcBooleanOptions],
+    ) -> Annotated[bool, c_bool]: ...
 
     @static_function_hook("48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 57 48 81 EC ? ? ? ? 32 DB")
     @staticmethod
     def Button(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
-        lpacOptionName: c_char_p64,
-        lpacDescriptionLocKey: c_char_p64,
-        lpButtonOptions: _Pointer[cGcButtonOptions],
-    ) -> c_bool: ...
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
+        lpacOptionName: Annotated[str, c_char_p],
+        lpacDescriptionLocKey: Annotated[str, c_char_p],
+        lpButtonOptions: c_arg_p[cGcButtonOptions],
+    ) -> Annotated[bool, c_bool]: ...
 
     @static_function_hook("F3 0F 11 5C 24 ? 55 53 41 54")
     @staticmethod
     def Float(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
-        lpacOptionName: c_char_p64,
-        lpacDescriptionLocKey: c_char_p64,
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
+        lpacOptionName: Annotated[str, c_char_p],
+        lpacDescriptionLocKey: Annotated[str, c_char_p],
         lCurrentValue: Annotated[float, c_float],
         lDefaultValue: Annotated[float, c_float],
         lMinValue: Annotated[float, c_float],
         lMaxValue: Annotated[float, c_float],
-        lpFloatOptions: _Pointer[cGcFloatOptions],
-    ) -> c_float: ...
+        lpFloatOptions: c_arg_p[cGcFloatOptions],
+    ) -> Annotated[float, c_float]: ...
 
     @static_function_hook("48 89 5C 24 ? 57 48 83 EC ? 83 79 ? ? 48 8B DA")
     @staticmethod
     def Header(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
-        lpacHeaderName: c_char_p64,
-        lHeaderIndex: c_enum32[enums.cGcOptionsUIHeaderIcons],
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
+        lpacHeaderName: Annotated[str, c_char_p],
+        lHeaderIndex: Annotated[enums.cGcOptionsUIHeaderIcons, c_enum32[enums.cGcOptionsUIHeaderIcons]],
     ): ...
 
     @static_function_hook("44 89 4C 24 ? 4C 89 44 24 ? 55 56 41 57")
     @staticmethod
     def Int(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
-        lpacOptionName: c_char_p64,
-        lpacDescriptionLocKey: c_char_p64,
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
+        lpacOptionName: Annotated[str, c_char_p],
+        lpacDescriptionLocKey: Annotated[str, c_char_p],
         lCurrentValue: Annotated[int, c_int32],
         lDefaultValue: Annotated[int, c_int32],
         lMinValue: Annotated[int, c_int32],
         lMaxValue: Annotated[int, c_int32],
-        lpIntOptions: _Pointer[cGcIntOptions],
-    ) -> c_int32: ...
+        lpIntOptions: c_arg_p[cGcIntOptions],
+    ) -> Annotated[int, c_int32]: ...
 
     @static_function_hook(
         "48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 55 41 56 41 57 48 83 EC ? 48 8B 81 ? ? ? ? 45 33 FF"
     )
     @staticmethod
     def FinalizePage(
-        lpOptionsPage: _Pointer[cGcFrontendPageOptions],
+        lpOptionsPage: c_arg_p[cGcFrontendPageOptions],
         lUknown1: Annotated[bool, c_bool],
         lUknown2: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook(
         "48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 48 8D AC 24"
     )
     def GetOrAddElement(
         self,
-        this: "_Pointer[cGcOptionsPageUI]",
+        this: "c_arg_p[cGcOptionsPageUI]",
         lUnknown: c_uint64,
-        lpacWidgetText: c_char_p64,
-        leWidgetType: c_enum32[eWidget],
-    ) -> c_uint64: ...
+        lpacWidgetText: Annotated[str, c_char_p],
+        leWidgetType: Annotated[eWidget, c_enum32[eWidget]],
+    ) -> Annotated[int, c_uint64]: ...
 
 
 class cGcFrontendPagePortalRunes(Structure):
@@ -4877,16 +4759,16 @@ class cGcFrontendPagePortalRunes(Structure):
     @staticmethod
     def CheckUAIsValid(
         lTargetUA: c_uint64,
-        lModifiedUA: "_Pointer[cGcGalacticVoxelCoordinate]",
+        lModifiedUA: "c_arg_p[cGcGalacticVoxelCoordinate]",
         lbDeterministicRandom: Annotated[bool, c_bool],
         a4: Annotated[bool, c_bool],
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("48 89 54 24 ? 48 89 4C 24 ? 55 57 41 55 41 56 48 8D 6C 24")
     def DoInteraction(
         self,
-        this: "_Pointer[cGcFrontendPagePortalRunes]",
-        lpPage: _Pointer[cGcFrontendPage],
+        this: "c_arg_p[cGcFrontendPagePortalRunes]",
+        lpPage: c_arg_p[cGcFrontendPage],
     ): ...
 
 
@@ -4896,18 +4778,18 @@ class cGcFrontendPageFunctions(Structure):
     )
     @staticmethod
     def DoEmptySlotPopup(
-        lpPage: _Pointer[cGcFrontendPage],
-        lpSlot: _Pointer[cGcNGuiLayer],
+        lpPage: c_arg_p[cGcFrontendPage],
+        lpSlot: c_arg_p[cGcNGuiLayer],
         lEmptySlotActions: c_uint64,  # std::vector<enum ePopupAction,TkSTLAllocatorShim<enum ePopupAction,4,-1> >  # noqa
-        lIndex: _Pointer[nmse.cGcInventoryIndex],
-        lpCurrentInventory: _Pointer[cGcInventoryStore],
+        lIndex: c_arg_p[nmse.cGcInventoryIndex],
+        lpCurrentInventory: c_arg_p[cGcInventoryStore],
     ): ...
 
     @static_function_hook("48 89 74 24 ? 48 89 7C 24 ? 55 48 8B EC 48 83 EC ? 0F B6 0D")
     @staticmethod
     def SetEmptySlotBackground(
-        lpPage: _Pointer[cGcFrontendPage],
-        lpSlot: _Pointer[cGcNGuiLayer],
+        lpPage: c_arg_p[cGcFrontendPage],
+        lpSlot: c_arg_p[cGcNGuiLayer],
         leChoice: Annotated[int, c_uint32],
         lbUseSpecialTechSlot: Annotated[bool, c_bool],
     ): ...
@@ -4918,31 +4800,31 @@ class cGcFrontendPageFunctions(Structure):
     )
     @staticmethod
     def SetPopupBasics(
-        lpParentLayer: _Pointer[cGcFrontendPage],
-        lpacTitle: c_char_p64,
-        lColour: _Pointer[basic.Colour],
-        lpacDescription: _Pointer[basic.cTkFixedString0x200],
-        lpacSubtitle: _Pointer[basic.cTkFixedString0x200],
-        lpacType: c_char_p64,
-        lpacTechTreeCost: c_char_p64,
-        lpacTechTreeCostAlt: c_char_p64,
+        lpParentLayer: c_arg_p[cGcFrontendPage],
+        lpacTitle: Annotated[str, c_char_p],
+        lColour: c_arg_p[basic.Colour],
+        lpacDescription: c_arg_p[basic.cTkFixedString0x200],
+        lpacSubtitle: c_arg_p[basic.cTkFixedString0x200],
+        lpacType: Annotated[str, c_char_p],
+        lpacTechTreeCost: Annotated[str, c_char_p],
+        lpacTechTreeCostAlt: Annotated[str, c_char_p],
         lbSpecialSubtitle: Annotated[bool, c_bool],
         liAmountToShow: Annotated[int, c_int32],
         lLayerIDOverride: c_uint64,  # __m128i *
-    ) -> c_uint64:  # cGcNGuiLayer *
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiLayer *
         ...
 
     @static_function_hook("48 85 D2 0F 84 ? ? ? ? 48 8B C4 4C 89 48 ? 4C 89 40")
     @staticmethod
     def DoInventorySlots(
-        lpPage: _Pointer[cGcFrontendPage],
-        lpInventoryGuiLayer: _Pointer[cGcNGuiLayer],
-        lpInventory: _Pointer[cGcInventoryStore],
+        lpPage: c_arg_p[cGcFrontendPage],
+        lpInventoryGuiLayer: c_arg_p[cGcNGuiLayer],
+        lpInventory: c_arg_p[cGcInventoryStore],
         lEmptySlotActions: c_uint64,  # std::vector<enum ePopupAction,TkSTLAllocatorShim<enum ePopupAction,4,-1> > *  # noqa
         liInventoryRenderSlotsWide: Annotated[int, c_int32],
         lPopupActions: Annotated[int, c_int32],
         lbDisabled: Annotated[bool, c_bool],
-        lMinIndex: _Pointer[nmse.cGcInventoryIndex],
+        lMinIndex: c_arg_p[nmse.cGcInventoryIndex],
         liSlotWidth: Annotated[int, c_int32],
         liSlotHeight: Annotated[int, c_int32],
         lbCanHideSlots: Annotated[bool, c_bool],
@@ -4955,21 +4837,21 @@ class cGcFrontendPageFunctions(Structure):
     @static_function_hook("48 8B C4 44 89 48 ? 4C 89 40 ? 48 89 48 ? 55 48 8D A8")
     @staticmethod
     def DoItemPopup(
-        lpPage: _Pointer[cGcFrontendPage],
-        lpParentSlot: _Pointer[cGcNGuiLayer],
-        lItem: _Pointer[nmse.cGcInventoryElement],
+        lpPage: c_arg_p[cGcFrontendPage],
+        lpParentSlot: c_arg_p[cGcNGuiLayer],
+        lItem: c_arg_p[nmse.cGcInventoryElement],
         leType: Annotated[int, c_int32],
         lbDisabled: Annotated[bool, c_bool],
-        lRecipeId: _Pointer[basic.TkID0x20],
-        lpStore: _Pointer[cGcInventoryStore],
-    ) -> c_uint64:  # cGcNGuiLayer *
+        lRecipeId: c_arg_p[basic.TkID0x20],
+        lpStore: c_arg_p[cGcInventoryStore],
+    ) -> Annotated[int, c_uint64]:  # cGcNGuiLayer *
         ...
 
     @static_function_hook("48 8B C4 48 89 50 ? 55 53 56 48 8D A8")
     @staticmethod
     def DoToolbar(
-        lpPage: _Pointer[cGcFrontendPage],
-        lpParentLayer: _Pointer[cGcNGuiLayer],
+        lpPage: c_arg_p[cGcFrontendPage],
+        lpParentLayer: c_arg_p[cGcNGuiLayer],
         lpPageGroup: c_uint64,  # cGcFrontendManager::PageGroup *
         lbActive: Annotated[bool, c_bool],
     ): ...
@@ -4977,7 +4859,7 @@ class cGcFrontendPageFunctions(Structure):
 
 class cTkSystem(Structure):
     @function_hook("80 B9 ? ? ? ? ? 75 ? 83 3D")
-    def IntegratedGPUActive(self, this: "_Pointer[cTkSystem]") -> c_bool: ...
+    def IntegratedGPUActive(self, this: "c_arg_p[cTkSystem]") -> Annotated[bool, c_bool]: ...
 
     @static_function_hook(
         "40 53 48 83 EC ? 65 48 8B 04 25 ? ? ? ? B9 ? ? ? ? 48 8B 00 8B 04 01 39 05 ? ? ? ? 7F ? 48 8D 05 ? "
@@ -4986,7 +4868,7 @@ class cTkSystem(Structure):
         "CC CC CC CC CC CC CC CC CC CC 8B 11"
     )
     @staticmethod
-    def GetInstance() -> c_uint64: ...
+    def GetInstance() -> Annotated[int, c_uint64]: ...
 
     @static_function_hook("48 89 5C 24 ? 48 89 6C 24 ? 57 48 83 EC ? 48 8B E9 8B FA")
     @staticmethod
@@ -4994,7 +4876,7 @@ class cTkSystem(Structure):
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA")
     def PasteTextFromClipboard(
-        self, this: "_Pointer[cTkSystem]", lpBuffer: c_char_p, liLength: Annotated[int, c_int64]
+        self, this: "c_arg_p[cTkSystem]", lpBuffer: c_char_p, liLength: Annotated[int, c_int64]
     ): ...
 
 
@@ -5002,39 +4884,39 @@ class cTkEngineSettings(Structure):
     @function_hook("48 83 EC ? 83 EA ? 74 ? 83 FA")
     def GetSettingSupport(
         self,
-        this: "_Pointer[cTkEngineSettings]",
+        this: "c_arg_p[cTkEngineSettings]",
         leEngineSetting: c_uint32,  # eEngineSetting
-    ) -> c_bool: ...
+    ) -> Annotated[bool, c_bool]: ...
 
 
 class cTkEngineUtils(Structure):
     @static_function_hook("48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 41 8B F0 48 8B F9")
     @staticmethod
     def GetMasterModelNode(
-        result: _Pointer[basic.TkHandle],
+        result: c_arg_p[basic.TkHandle],
         lNode: basic.TkHandle,
         lDistance: c_int32,
-    ) -> c_uint64:  # TkHandle *
+    ) -> Annotated[int, c_uint64]:  # TkHandle *
         ...
 
     @static_function_hook("48 83 EC ? 49 8B C0 48 85 D2")
     @staticmethod
     def GetMatricesFromNode(
         lHandle: basic.TkHandle,
-        lAbsoluteMatrix: _Pointer[basic.cTkMatrix34],
-        lRelativeMatrix: _Pointer[basic.cTkMatrix34],
+        lAbsoluteMatrix: c_arg_p[basic.cTkMatrix34],
+        lRelativeMatrix: c_arg_p[basic.cTkMatrix34],
     ) -> c_char: ...
 
     @static_function_hook("40 53 48 81 EC ? ? ? ? 66 0F 6F 05 ? ? ? ? 8B D9")
     @staticmethod
-    def RepositionGroupNode(lGroupNode: basic.TkHandle, lDesiredPosition: _Pointer[basic.cTkVector3]): ...
+    def RepositionGroupNode(lGroupNode: basic.TkHandle, lDesiredPosition: c_arg_p[basic.cTkVector3]): ...
 
 
 class cTkMetaDataXML(Structure):
     @static_function_hook("4C 89 4C 24 ? 4C 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 53 48 83 EC")
     @staticmethod
     def Register(
-        lpacName: c_char_p64,
+        lpacName: Annotated[str, c_char_p],
         lWriteFunction: c_uint64,
         lReadFunction: c_uint64,
         lSaveFunction: c_uint64,
@@ -5044,11 +4926,10 @@ class cTkMetaDataXML(Structure):
         "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 48 8B 05 ? ? ? ? 48 8B E9"
     )
     @staticmethod
-    def GetLookup(lpacName: c_char_p64) -> c_uint64: ...
+    def GetLookup(lpacName: Annotated[str, c_char_p]) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
-class cGcNGuiNodeInfo(Structure):
+class cGcNGuiNodeInfo(PartialStruct):
     # Found in cGcNGuiNodeInfo::Get. It's the same as 4.13 other than the maChildren type...
     mNode: Annotated[basic.TkHandle, 0x8]
     mString: Annotated[basic.cTkFixedString0x100, 0xC]
@@ -5056,26 +4937,24 @@ class cGcNGuiNodeInfo(Structure):
     maChildren: Annotated["basic.TkStd.tk_vector[_Pointer[cGcNGuiNodeInfo]]", 0x190]
 
     @function_hook("48 8B C4 53 55 56 57 41 55 48 81 EC ? ? ? ? 4C 89 60")
-    def Get(self, this: "_Pointer[cGcNGuiNodeInfo]", lNode: basic.TkHandle): ...
+    def Get(self, this: "c_arg_p[cGcNGuiNodeInfo]", lNode: basic.TkHandle): ...
 
 
 class cEgNodeAttachment(Structure):
     pass
 
 
-@partial_struct
-class cEgSceneNode(Structure):
+class cEgSceneNode(PartialStruct):
     _total_size_ = 0x38
     mLookupHandle: Annotated[basic.TkHandle, 0x8]
     muNameHash: Annotated[int, Field(c_uint32, 0xC)]
     mResHandle: Annotated[cTkSmartResHandle, 0x10]
     muNetworkId: Annotated[int, Field(c_uint32, 0x14)]
-    msName: Annotated[cTkSharedPtr[c_char_p64], 0x18]  # TODO: This should maybe be a basic.TkStd.tk_string?
+    msName: Annotated[cTkSharedPtr[c_char_p], 0x18]  # TODO: This should maybe be a basic.TkStd.tk_string?
     mpAltId: Annotated[cTkSharedPtr[cTkResourceDescriptor], 0x20]
     mpNodeAttachment: Annotated[_Pointer[cEgNodeAttachment], 0x30]
 
 
-@partial_struct
 class cEgShaderResource(cEgResource):
     pass
 
@@ -5085,26 +4964,22 @@ class cEgShaderResource(cEgResource):
 # if the structure of the exported versions changes then this will too automatically.
 
 
-@partial_struct
-class cTkMaterialUniform_Float(Structure):
+class cTkMaterialUniform_Float(PartialStruct):
     mu64Hash: Annotated[int, Field(c_uint64, 0x0)]
     mMaterialUniform: Annotated[nmse.cTkMaterialUniform_Float, 0x10]
 
 
-@partial_struct
-class cTkMaterialUniform_UInt(Structure):
+class cTkMaterialUniform_UInt(PartialStruct):
     mu64Hash: Annotated[int, Field(c_uint64, 0x0)]
     mMaterialUniform: Annotated[nmse.cTkMaterialUniform_UInt, 0x8]
 
 
-@partial_struct
-class cEgMaterialSampler(Structure):
+class cEgMaterialSampler(PartialStruct):
     _total_size_ = 0x68
     msName: Annotated[basic.TkStd.tk_string, 0x0]
     mpTextureResource: Annotated[cTkTypedSmartResHandle[cEgTextureResource], 0x40]
 
 
-@partial_struct
 class cEgMaterialResource(cEgResource):
     _total_size_ = 0x2C8
     # Found in cEgMaterialResource::ParseNode
@@ -5119,10 +4994,11 @@ class cEgMaterialResource(cEgResource):
     mSamplers: Annotated[std.vector[cEgMaterialSampler], 0x268]
 
     @function_hook("48 89 54 24 ? 48 89 4C 24 ? 55 53 57 41 54 41 55 41 56 48 8D AC 24")
-    def ParseNode(self, this: "_Pointer[cEgMaterialResource]", lData: nmse.cTkMaterialData) -> c_bool: ...
+    def ParseNode(
+        self, this: "c_arg_p[cEgMaterialResource]", lData: nmse.cTkMaterialData
+    ) -> Annotated[bool, c_bool]: ...
 
 
-@partial_struct
 class cEgJointNode(cEgSceneNode):
     _total_size = 0xA0
 
@@ -5135,14 +5011,12 @@ class cEgJointNode(cEgSceneNode):
         return cEgModelNode.from_address(self._mpParentModel)
 
 
-@partial_struct
-class cEgBoundingBox(Structure):
+class cEgBoundingBox(PartialStruct):
     mMin: Annotated[basic.Vector3f, 0x0]
     mMax: Annotated[basic.Vector3f, 0x0]
 
 
-@partial_struct
-class cEgAnimationController(Structure):
+class cEgAnimationController(PartialStruct):
     # Passed into cEgAnimationController::EvalCommandListInternal in cEgModelNode::Animate
     mAdditivePose: Annotated[basic.TkStd.tk_vector[AnimTransform], 0xB0]
     maNodeToJoint: Annotated[basic.TkStd.tk_vector[c_int32], 0xC0]
@@ -5151,27 +5025,23 @@ class cEgAnimationController(Structure):
     mbDirty: Annotated[bool, Field(c_bool, 0x184)]
 
 
-# @partial_struct
 # class cEgRenderableSceneNode(cEgSceneNode):
 #     # These are found in cEgRenderableSceneNode::cEgRenderableSceneNode.
 #     mpMaterialResource: Annotated[cTkTypedSmartResHandle[cEgMaterialResource], 0x38]
 #     _mpParentModel: Annotated[int, Field(c_uint64, 0x48)]
 
 #     @property
-#     def mpParentModel(self) -> "_Pointer[cEgModelNode]":
-#         return map_struct(get_addressof(self._mpParentModel), _Pointer[cEgModelNode])
+#     def mpParentModel(self) -> "c_arg_p[cEgModelNode]":
+#         return map_struct(get_addressof(self._mpParentModel), c_arg_p[cEgModelNode])
 
 
-@partial_struct
 class cEgModelNode(cEgSceneNode):
-    @partial_struct
-    class AnimationWorkBuffer(Structure):
+    class AnimationWorkBuffer(PartialStruct):
         maPose: Annotated[_Pointer[basic.cTkMatrix34], 0x0]
         maRelativeModelMatrix: Annotated[_Pointer[basic.cTkMatrix34], 0x8]
         mLocalAabb: Annotated[cEgBoundingBox, 0x10]
 
-    @partial_struct
-    class cEgSkinningData(Structure):
+    class cEgSkinningData(PartialStruct):
         _total_size_ = 0x20
         mSkinMatrixInds: Annotated[basic.TkStd.tk_vector[c_uint16], 0x0]
         mSkinMatrixRows: Annotated[basic.TkStd.tk_vector[basic.Vector4f], 0x10]
@@ -5191,18 +5061,16 @@ class cEgModelNode(cEgSceneNode):
     mAnimWorkBuf: Annotated[AnimationWorkBuffer, 0x360]
 
     @function_hook("40 55 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 51 ? 48 8B F9 E8")
-    def UpdateGeometry(self, this: "_Pointer[cEgModelNode]") -> c_char: ...
+    def UpdateGeometry(self, this: "c_arg_p[cEgModelNode]") -> c_char: ...
 
     @function_hook("40 55 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 83 B9")
-    def Animate(self, this: "_Pointer[cEgModelNode]"): ...
+    def Animate(self, this: "c_arg_p[cEgModelNode]"): ...
 
 
-@partial_struct
-class cEgMeshNodeTemplate(Structure):
+class cEgMeshNodeTemplate(PartialStruct):
     pass
 
 
-@partial_struct
 class cEgMeshNode(cEgSceneNode):
     _total_size_ = 0xE0
     # These top two are found in cEgRenderableSceneNode::cEgRenderableSceneNode.
@@ -5236,23 +5104,21 @@ class cEgMeshNode(cEgSceneNode):
     @static_function_hook("48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? 4C 8B F9 49 8B E8")
     @staticmethod
     def ParsingFunc(
-        lAttributes: _Pointer[basic.cTkDynamicArray[nmse.cTkSceneNodeAttributeData]],
-        lpResourceDescriptor: _Pointer[cTkResourceDescriptor],
+        lAttributes: c_arg_p[basic.cTkDynamicArray[nmse.cTkSceneNodeAttributeData]],
+        lpResourceDescriptor: c_arg_p[cTkResourceDescriptor],
         lxResourceFlags: Annotated[int, c_int32],
-    ) -> c_uint64:  # cEgMeshNodeTemplate*
+    ) -> Annotated[int, c_uint64]:  # cEgMeshNodeTemplate*
         ...
 
     @function_hook("48 89 5C 24 ? 57 48 83 EC ? 4C 8D 82")
-    def cEgMeshNode(self, this: "_Pointer[cEgMeshNode]", lMeshTpl: _Pointer[cEgMeshNodeTemplate]): ...
+    def cEgMeshNode(self, this: "c_arg_p[cEgMeshNode]", lMeshTpl: c_arg_p[cEgMeshNodeTemplate]): ...
 
 
-@partial_struct
-class cEgRenderQueue(Structure):
+class cEgRenderQueue(PartialStruct):
     pass
 
 
-@partial_struct
-class cTkVertexBufferSlot(Structure):
+class cTkVertexBufferSlot(PartialStruct):
     # Assuming this hasn't changed since 4.13 other than the last 2 fields which can be seen in
     # cEgRenderer::cEgRenderer
     _total_size_ = 0x20
@@ -5264,8 +5130,7 @@ class cTkVertexBufferSlot(Structure):
     miHash: Annotated[int, Field(c_uint64, 0x18)]
 
 
-@partial_struct
-class cEgRBObjects_cTkBuffer(Structure):
+class cEgRBObjects_cTkBuffer(PartialStruct):
     _total_size_ = 0x90
     mObjects: Annotated[basic.TkStd.tk_vector[cTkBuffer], 0x0]
     mFreeList: Annotated[basic.TkStd.tk_vector[c_uint32], 0x10]
@@ -5274,8 +5139,7 @@ class cEgRBObjects_cTkBuffer(Structure):
     mDebugName: Annotated[basic.cTkFixedString0x40, 0x58]
 
 
-@partial_struct
-class cEgRendererBase(Structure):
+class cEgRendererBase(PartialStruct):
     mVertexBufferSlots: Annotated[tuple[cTkVertexBufferSlot, ...], Field(cTkVertexBufferSlot * 0x10, 0x8)]
     mBuffers: Annotated[cEgRBObjects_cTkBuffer, 0x208]
 
@@ -5284,23 +5148,23 @@ class cEgRendererBase(Structure):
     )
     def CreateVertexBuffer(
         self,
-        this: "_Pointer[cEgRendererBase]",
+        this: "c_arg_p[cEgRendererBase]",
         luSize: Annotated[int, c_int32],
         lpData: c_void_p,
-        lVertexDecl: _Pointer[cTkVertexLayoutRT],
+        lVertexDecl: c_arg_p[cTkVertexLayoutRT],
         luVertexCount: Annotated[int, c_uint32],
         a6: Annotated[bool, c_bool],
         lbMappable: Annotated[bool, c_bool],
         lbPersistent: Annotated[bool, c_bool],
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
     @function_hook("44 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 53 55 56 57 41 55")
     def ApplyVertexLayout(
         self,
-        this: "_Pointer[cEgRendererBase]",
-        lVertexLayout: _Pointer[cTkVertexLayoutRT],
+        this: "c_arg_p[cEgRendererBase]",
+        lVertexLayout: c_arg_p[cTkVertexLayoutRT],
         lShader: c_uint64,  # cTkShader *
-        lpRenderData: _Pointer[cEgThreadableRenderCall],
+        lpRenderData: c_arg_p[cEgThreadableRenderCall],
         liSlot: Annotated[int, c_int32],
     ) -> c_char: ...
 
@@ -5309,37 +5173,36 @@ class cEgPipelineCommand(Structure):
     pass
 
 
-@partial_struct
 class cEgRenderer(cEgRendererBase):
     _total_size_ = 0x14C90
 
     @static_function_hook("48 8B C4 44 89 40 ? 48 89 48 ? 55 53 41 56")
     @staticmethod
     def DrawMeshes(
-        lRenderQueue: _Pointer[cEgRenderQueueBuffer],
-        lsShaderContext: _Pointer[basic.TkID0x10],
+        lRenderQueue: c_arg_p[cEgRenderQueueBuffer],
+        lsShaderContext: c_arg_p[basic.TkID0x10],
         liShaderContextVariant: Annotated[int, c_uint32],
         a4: c_uint64,  # Not used?
         leOrder: Annotated[int, c_int32],  # Not used
         lbSinglePassStereo: Annotated[bool, c_bool],
         lFrustum: c_uint64,  # cEgFrustum *
-        lpThreadRenderData: _Pointer[cEgThreadableRenderCall],
+        lpThreadRenderData: c_arg_p[cEgThreadableRenderCall],
     ): ...
 
     @static_function_hook("44 88 4C 24 ? 4C 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 54 41 57")
     @staticmethod
     def DrawRenderables(
-        lRenderQueue: _Pointer[cEgRenderQueue],
+        lRenderQueue: c_arg_p[cEgRenderQueue],
         lFrustum: c_uint64,  # cEgFrustum *
-        lNodeType: _Pointer[basic.TkID0x10],
-        lsMaterialClass: c_char_p64,
-        lsShaderContext: _Pointer[basic.TkID0x10],
+        lNodeType: c_arg_p[basic.TkID0x10],
+        lsMaterialClass: Annotated[str, c_char_p],
+        lsShaderContext: c_arg_p[basic.TkID0x10],
         liShaderContextVariant: Annotated[int, c_uint32],
         a7: c_uint64,
         leOrder: Annotated[int, c_int32],
         liRenderFromIndex: Annotated[int, c_uint32],
         liRenderToIndex: Annotated[int, c_uint32],
-        lpThreadData: _Pointer[cEgThreadableRenderCall],
+        lpThreadData: c_arg_p[cEgThreadableRenderCall],
         lbRenderStereo: Annotated[bool, c_bool],
         lbRenderStereoSinglePass: Annotated[bool, c_bool],
     ): ...
@@ -5347,26 +5210,26 @@ class cEgRenderer(cEgRendererBase):
     @static_function_hook("48 8B C4 48 89 58 ? 44 89 40 ? 55 56 57 41 54 41 57")
     @staticmethod
     def SetupMeshMaterial(
-        lpMaterialResource: _Pointer[cEgMaterialResource],
+        lpMaterialResource: c_arg_p[cEgMaterialResource],
         lShaderContext: c_void_p,  # const TkIDHashed<128> *
         liShaderContextVariant: Annotated[int, c_int32],  # GPU::eContextVariant
-        lMeshRSTransform: _Pointer[basic.cTkMatrix34],
-        lMeshPrevRSTransform: _Pointer[basic.cTkMatrix34],
-        lViewMat: _Pointer[basic.cTkMatrix44],
-        lProjMat: _Pointer[basic.cTkMatrix44],
-        lViewProjMat: _Pointer[basic.cTkMatrix44],
+        lMeshRSTransform: c_arg_p[basic.cTkMatrix34],
+        lMeshPrevRSTransform: c_arg_p[basic.cTkMatrix34],
+        lViewMat: c_arg_p[basic.cTkMatrix44],
+        lProjMat: c_arg_p[basic.cTkMatrix44],
+        lViewProjMat: c_arg_p[basic.cTkMatrix44],
         mUserData: basic.Vector4f,  # TODO: See if this actually needs to be a pointer?
         lfFade: Annotated[float, c_float],
         a11: Annotated[int, c_int32],
         liLodIndex: Annotated[int, c_int32],
         a13: Annotated[int, c_int32],
-        lpSkinMatrixRows: _Pointer[basic.Vector4f],
-        lpPrevSkinMatrixRows: _Pointer[basic.Vector4f],
+        lpSkinMatrixRows: c_arg_p[basic.Vector4f],
+        lpPrevSkinMatrixRows: c_arg_p[basic.Vector4f],
         liNumSkinMatrixRows: Annotated[int, c_int32],
         a17: c_void_p,  # unknown
         a18: Annotated[int, c_uint8],
         lbIsStereo: Annotated[bool, c_bool],
-        lpThreadRenderData: _Pointer[cEgThreadableRenderCall],
+        lpThreadRenderData: c_arg_p[cEgThreadableRenderCall],
         lpShaderBinding: c_void_p,  # cEgShaderUniformBufferBinding *
     ) -> c_char: ...
 
@@ -5374,23 +5237,23 @@ class cEgRenderer(cEgRendererBase):
     @staticmethod
     def SetupMeshGeometry(
         lu64Hash: c_uint64,
-        lpMeshNode: _Pointer[cEgMeshNode],
-        lpGeometryResource: _Pointer[cEgGeometryResource],
-        lpRenderStateCache: _Pointer[cTkRenderStateCache],
-    ) -> c_bool: ...
+        lpMeshNode: c_arg_p[cEgMeshNode],
+        lpGeometryResource: c_arg_p[cEgGeometryResource],
+        lpRenderStateCache: c_arg_p[cTkRenderStateCache],
+    ) -> Annotated[bool, c_bool]: ...
 
     @function_hook("4C 89 4C 24 ? 4C 89 44 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 56 41 54 41 55")
     def ExecutePipelineCommand(
         self,
-        this: "_Pointer[cEgRenderer]",
-        lPipelineCommand: _Pointer[cEgPipelineCommand],
-        lpThreadRenderCall: _Pointer[cEgThreadableRenderCall],
-        lpcPipelineName: c_char_p64,
-        lpcPipelineStageName: c_char_p64,
+        this: "c_arg_p[cEgRenderer]",
+        lPipelineCommand: c_arg_p[cEgPipelineCommand],
+        lpThreadRenderCall: c_arg_p[cEgThreadableRenderCall],
+        lpcPipelineName: Annotated[str, c_char_p],
+        lpcPipelineStageName: Annotated[str, c_char_p],
         lpFlowRunStack: c_void_p,  # cEgFlowRunStack *
-        lpOutCommandIdx: _Pointer[c_uint32],
-        lpOutRenderStateCache: _Pointer[cTkRenderStateCache],
-    ) -> c_uint64: ...
+        lpOutCommandIdx: c_arg_p[c_uint32],
+        lpOutRenderStateCache: c_arg_p[cTkRenderStateCache],
+    ) -> Annotated[int, c_uint64]: ...
 
 
 class cEgStructureIndex(Structure):
@@ -5452,8 +5315,7 @@ class cEgSceneNodeFlags(Structure):
     ]
 
 
-@partial_struct
-class cEgSceneNodeData(Structure):
+class cEgSceneNodeData(PartialStruct):
     # These are found in a few Engine:: functions.
     mpRelativeTransformBuffer: Annotated[_Pointer[basic.cTkMatrix34], 0x48]
     mpPrevRelativeTransformBuffer: Annotated[_Pointer[basic.cTkMatrix34], 0x50]
@@ -5475,14 +5337,13 @@ class cEgSceneNodeData(Structure):
     @function_hook("48 8B 81 ? ? ? ? 81 E2 ? ? ? ? 4C 8B C9")
     def SetRelativeTransform(
         self,
-        this: "_Pointer[cEgSceneNodeData]",
+        this: "c_arg_p[cEgSceneNodeData]",
         lHandle: basic.TkHandle,
-        lValue: _Pointer[basic.cTkMatrix34],
+        lValue: c_arg_p[basic.cTkMatrix34],
     ): ...
 
 
-@partial_struct
-class cEgSceneManager(Structure):
+class cEgSceneManager(PartialStruct):
     _total_size_ = 0x14460
     mData: Annotated[cEgSceneNodeData, 0x0]
 
@@ -5493,24 +5354,23 @@ class EgInstancedModelExtension:
         @staticmethod
         def RenderAsync(
             lRenderQueue: c_void_p,  # cEgRenderQueueBuffer *
-            lsShaderContext: _Pointer[basic.TkID0x10],
+            lsShaderContext: c_arg_p[basic.TkID0x10],
             liShaderContextVariant: Annotated[int, c_int32],
             leOrder: Annotated[int, c_uint8],
             lbUseLightweightGeometry: Annotated[bool, c_bool],
             lbRenderStereo: Annotated[bool, c_bool],
             lpFrustum: c_void_p,  # const cEgFrustum *
-            lpThreadRenderData: _Pointer[cEgThreadableRenderCall],
+            lpThreadRenderData: c_arg_p[cEgThreadableRenderCall],
         ): ...
 
 
-@partial_struct
-class cTkModelResourceRenderer(Structure):
+class cTkModelResourceRenderer(PartialStruct):
     meSyncStage: Annotated[int, Field(c_int32, 0x498)]  # EModelResourceRendererSyncStage
 
     @function_hook("40 55 53 57 41 54 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC")
     def Update(
         self,
-        this: "_Pointer[cTkModelResourceRenderer]",
+        this: "c_arg_p[cTkModelResourceRenderer]",
         lfTimeStep: Annotated[float, c_float],
         lbForceAnimUpdate: Annotated[bool, c_bool],
         a4: c_uint64,  # unknown
@@ -5524,8 +5384,7 @@ class cGcPhotoModeUI(Structure):
         ...
 
 
-@partial_struct
-class cTkClock(Structure):
+class cTkClock(PartialStruct):
     # This is unchanged since 4.13
     mu64StartTime: Annotated[int, Field(c_uint64, 0x0)]
     mu64CurrentTime: Annotated[int, Field(c_uint64, 0x8)]
@@ -5540,7 +5399,7 @@ class cTkClock(Structure):
     mbRealtime: Annotated[bool, Field(c_bool, 0x32)]
 
     @function_hook("40 53 48 83 EC ? 80 79 ? ? 48 8B D9 8B 05")
-    def Update(self, this: "_Pointer[cTkClock]"): ...
+    def Update(self, this: "c_arg_p[cTkClock]"): ...
 
 
 class cTkTimeManager(ContainerStruct):
@@ -5561,7 +5420,7 @@ time_manager = cTkTimeManager()
 class cTkMetaData(ContainerStruct):
     # The list of folders (starting with MODS/) which contain mods.
     # These are iterated over by the game whenever it loads some metadata files and the globals.
-    mgModFolderList: Annotated[basic.TkStd.tk_vector[c_char_p64], Pattern("48 8D 0D ? ? ? ? 41 8B 56")]
+    mgModFolderList: Annotated[basic.TkStd.tk_vector[c_char_p], Pattern("48 8D 0D ? ? ? ? 41 8B 56")]
 
 
 tkMetaData = cTkMetaData()
@@ -5570,21 +5429,21 @@ tkMetaData = cTkMetaData()
 class cEgModules(ContainerStruct):
     # Found in cEgModules::Initialise
     mgpSceneManager: Annotated[
-        _Pointer[cEgSceneManager],
+        c_arg_p[cEgSceneManager],
         Pattern(
             "48 89 05 ? ? ? ? E8 ? ? ? ? 48 39 3D ? ? ? ? 75 ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 89 78 "
             "? 40 88 78 ? 48 89 78 ? 40 88 78"
         ),
     ]
     mgpResourceManager: Annotated[
-        _Pointer[cTkResourceManager],
+        c_arg_p[cTkResourceManager],
         Pattern(
             "48 89 05 ? ? ? ? 48 39 3D ? ? ? ? 75 ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? "
             "48 8B F8"
         ),
     ]
     mgpRenderer: Annotated[
-        _Pointer[cEgRenderer],
+        c_arg_p[cEgRenderer],
         Pattern("48 8B 1D ? ? ? ? FF 15 ? ? ? ? 0F 10 83 ? ? ? ? 48 8D 54 24"),
     ]
     # These are just globals, but we'll store them here for now.
@@ -5611,17 +5470,16 @@ class cGcGalaxyVoxelCache(Structure):
     @function_hook("4C 8B DC 49 89 53 ? 55 57 41 54")
     def SpatialQueryFindNearestAlongDir(
         self,
-        this: "_Pointer[cGcGalaxyVoxelCache]",
-        lFromGCoord: _Pointer[cGcGalacticVoxelCoordinate],
-        lvQueryStartPos: _Pointer[basic.cTkVector3],
-        lvQueryTraceDir: _Pointer[basic.cTkVector3],
-        lQueryResult: _Pointer[SolarQueryResult],
+        this: "c_arg_p[cGcGalaxyVoxelCache]",
+        lFromGCoord: c_arg_p[cGcGalacticVoxelCoordinate],
+        lvQueryStartPos: c_arg_p[basic.cTkVector3],
+        lvQueryTraceDir: c_arg_p[basic.cTkVector3],
+        lQueryResult: c_arg_p[SolarQueryResult],
     ) -> c_char: ...
 
 
 class cGcGalaxyMap(Structure):
-    @partial_struct
-    class Data(Structure):
+    class Data(PartialStruct):
         mVoxelCache: Annotated[cGcGalaxyVoxelCache, 0x50]
         mCurrentGalacticCoordinate: Annotated[cGcGalacticVoxelCoordinate, 0x1504]
         # Passed into SolarQueryResult::ComputeLightyearDistanceBetweenSolarSystems in
@@ -5634,7 +5492,7 @@ class cGcGalaxyMap(Structure):
         )
         def RenderNVG(
             self,
-            this: "_Pointer[cGcGalaxyMap.Data]",
+            this: "c_arg_p[cGcGalaxyMap.Data]",
             a2: c_int64,  # cTkNGuiInput *
             a3: Annotated[bool, c_bool],
         ):
@@ -5645,37 +5503,37 @@ class cGcGalaxyMap(Structure):
             "B7 72"
         )
         def DoSolarPopup(
-            self, this: "_Pointer[cGcGalaxyMap.Data]", lQueryResult: _Pointer[SolarQueryResult]
+            self, this: "c_arg_p[cGcGalaxyMap.Data]", lQueryResult: c_arg_p[SolarQueryResult]
         ): ...
 
         @function_hook("40 55 53 56 57 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 4C 89 A4 24")
-        def Update(self, this: "_Pointer[cGcGalaxyMap.Data]", lfTimeStep: Annotated[float, c_float]): ...
+        def Update(self, this: "c_arg_p[cGcGalaxyMap.Data]", lfTimeStep: Annotated[float, c_float]): ...
 
 
 class cGcGalaxyMapUI(Structure):
     class SolarInfoPanel(Structure):
         @function_hook("48 89 4C 24 ? 55 53 41 55 41 56 48 8D AC 24 ? ? ? ? B8")
-        def UpdatePanelUI(self, this: "_Pointer[cGcGalaxyMapUI.SolarInfoPanel]"): ...
+        def UpdatePanelUI(self, this: "c_arg_p[cGcGalaxyMapUI.SolarInfoPanel]"): ...
 
 
 class cGcPlayerWanted(Structure):
     @function_hook("48 8B C4 F3 0F 11 50 ? 48 89 50 ? 55 53")
     def Update(
         self,
-        this: "_Pointer[cGcPlayerWanted]",
-        lPlayerPos: _Pointer[basic.cTkVector3],
+        this: "c_arg_p[cGcPlayerWanted]",
+        lPlayerPos: c_arg_p[basic.cTkVector3],
         lfTimeStep: Annotated[float, c_float],
     ): ...
     @function_hook("4C 8B DC 49 89 5B ? 57 48 81 EC ? ? ? ? 33 FF 48 89 11")
     def Construct(
         self,
-        this: "_Pointer[cGcPlayerWanted]",
+        this: "c_arg_p[cGcPlayerWanted]",
         lpPlayer: c_uint64,  # Pointer to cGcPlayerCommon
     ): ...
     @function_hook("48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 63 F2")
     def SetWantedLevel(
         self,
-        this: "_Pointer[cGcPlayerWanted]",
+        this: "c_arg_p[cGcPlayerWanted]",
         liLevel: Annotated[int, c_int16],
         lbForce: Annotated[bool, c_bool],
         lbSquadDefeated: Annotated[bool, c_bool],
@@ -5690,46 +5548,41 @@ class cGcFrontendPageClaimBase(Structure):
     @static_function_hook("48 89 5C 24 ? 48 89 54 24 ? 55 57 41 54")
     @staticmethod
     def DoBaseClaimOptions(
-        lpPage: _Pointer[cGcFrontendPage],
+        lpPage: c_arg_p[cGcFrontendPage],
         lapResponses: c_uint64,  # std::array<cGcNGuiLayer *,5> *
         leBaseType: Annotated[int, c_uint32],
         lbInsideOtherBase: Annotated[bool, c_bool],
-        luiLegacyBase: _Pointer[c_uint16],
+        luiLegacyBase: c_arg_p[c_uint16],
         a6: Annotated[bool, c_bool],
     ): ...
 
 
-@partial_struct
-class cTkComponent(Structure):
+class cTkComponent(PartialStruct):
     _total_size_ = 0x30
 
 
-@partial_struct
 class cGcSimpleInteractionComponent(cTkComponent):
     mpData: Annotated[_Pointer[nmse.cGcSimpleInteractionComponentData], 0x30]
     mfActionTimer: Annotated[float, Field(c_float, 0x4C)]
 
     @function_hook("48 8B C4 48 89 48 ? 55 41 56 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 48 89 58 ? 4C 8B F1")
-    def DoAction(self, this: "_Pointer[cGcSimpleInteractionComponent]"): ...
+    def DoAction(self, this: "c_arg_p[cGcSimpleInteractionComponent]"): ...
 
 
-@partial_struct
-class cGcHologramComponent(Structure):
+class cGcHologramComponent(PartialStruct):
     # Found at the top of cGcHologramComponent::GetDesiredHologramResource
     mpData: Annotated[_Pointer[nmse.cGcHologramComponentData], 0x30]
 
     @function_hook("40 53 48 83 EC ? 80 B9 ? ? ? ? ? 48 8B DA 74 ? 8B 81")
     def GetDesiredHologramResource(
         self,
-        this: "_Pointer[cGcHologramComponent]",
+        this: "c_arg_p[cGcHologramComponent]",
         lResult: c_uint64,
-    ) -> c_uint64: ...
+    ) -> Annotated[int, c_uint64]: ...
 
 
-@partial_struct
 class cGcPortalComponent(cTkComponent):
-    @partial_struct
-    class PersistentData(Structure):
+    class PersistentData(PartialStruct):
         # Looks the same as 4.13
         _total_size_ = 0x70
         mWorldMatrix: Annotated[basic.cTkMatrix34, 0x0]
@@ -5744,13 +5597,13 @@ class cGcPortalComponent(cTkComponent):
     mPortalData: Annotated[PersistentData, 0x40]
 
     @function_hook("40 53 48 83 EC ? 33 C0 66 C7 81 ? ? ? ? ? ? 48 89 81")
-    def OnAttached(self, this: "_Pointer[cGcPortalComponent]"): ...
+    def OnAttached(self, this: "c_arg_p[cGcPortalComponent]"): ...
 
     @function_hook("48 8B C4 55 56 48 8D 68 ? 48 81 EC ? ? ? ? 48 8B F1 48 89 58")
-    def Prepare(self, this: "_Pointer[cGcPortalComponent]"): ...
+    def Prepare(self, this: "c_arg_p[cGcPortalComponent]"): ...
 
     @function_hook("40 55 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 80 B9")
-    def WarpPlayer(self, this: "_Pointer[cGcPortalComponent]"):
+    def WarpPlayer(self, this: "c_arg_p[cGcPortalComponent]"):
         """Warps the player to this cGcPortalComponent::PersistentData's mTargetUA,
         if mbActive is set to true.
 
@@ -5760,17 +5613,17 @@ class cGcPortalComponent(cTkComponent):
 
 class cGcApplicationDeathState(Structure):
     @function_hook("48 89 4C 24 ? 55 53 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? B8")
-    def Update(self, this: "_Pointer[cGcApplicationDeathState]", lfTimeStep: Annotated[float, c_float]): ...
+    def Update(self, this: "c_arg_p[cGcApplicationDeathState]", lfTimeStep: Annotated[float, c_float]): ...
 
 
 class cGcUniverseDetailAddressCoderU64(Structure):
     @static_function_hook("48 8B C4 48 89 58 ? 57 48 81 EC ? ? ? ? 0F 10 12 49 8B D8")
     @staticmethod
     def Encode(
-        lpPosition: _Pointer[basic.cTkVector3],
-        lpCameraDirection: _Pointer[basic.cTkVector3],
-        lResult: _Pointer[c_uint64 * 2],
-    ) -> c_uint64:
+        lpPosition: c_arg_p[basic.cTkVector3],
+        lpCameraDirection: c_arg_p[basic.cTkVector3],
+        lResult: c_arg_p[c_uint64 * 2],
+    ) -> Annotated[int, c_uint64]:
         """
         Converts a position and view vector into a size-2 uint64 array, which can be converted
         into a usable Hexadecimal String.
@@ -5790,9 +5643,9 @@ class cGcUniverseDetailAddressCoderU64(Structure):
     @static_function_hook("48 8B C4 53 48 81 EC ? ? ? ? 0F 10 1A 0F 57 C9")
     @staticmethod
     def Decode(
-        lValue: _Pointer[c_uint64 * 2],
-        lpPosition: _Pointer[basic.cTkVector3],
-        lpCameraDirection: _Pointer[basic.cTkVector3],
+        lValue: c_arg_p[c_uint64 * 2],
+        lpPosition: c_arg_p[basic.cTkVector3],
+        lpCameraDirection: c_arg_p[basic.cTkVector3],
     ):
         """
         Converts a size-2 uint64 array into a position and view vector.
@@ -5810,16 +5663,14 @@ class cGcUniverseDetailAddressCoderU64(Structure):
     ...
 
 
-@partial_struct
-class cGcExplosion(Structure):
+class cGcExplosion(PartialStruct):
     # Also found in cGcParticleManager::RetireEffect
     mAudioObject: Annotated[TkAudioObject, 0x410]
     mbIsPermanent: Annotated[bool, Field(c_bool, 0x49C)]
     mbRetired: Annotated[bool, Field(c_bool, 0x4A9)]
 
 
-@partial_struct
-class EffectInstance(Structure):
+class EffectInstance(PartialStruct):
     # Found in cGcParticleManager::RetireEffect. Unchanged from 4.13
     mNodeHandle: Annotated[basic.TkHandle, 0x00]
     mpExplosion: Annotated[_Pointer[cGcExplosion], 0x08]
@@ -5840,11 +5691,11 @@ class cGcParticleManager(Structure):
     )
     def AddPermanentEffect(
         self,
-        this: "_Pointer[cGcParticleManager]",
-        result: _Pointer[EffectInstance],
-        lExplosionID: _Pointer[basic.TkID0x10],
-        lStartMatrix: _Pointer[basic.cTkMatrix34],
-    ) -> c_uint64:  # Pointer to EffectInstance
+        this: "c_arg_p[cGcParticleManager]",
+        result: c_arg_p[EffectInstance],
+        lExplosionID: c_arg_p[basic.TkID0x10],
+        lStartMatrix: c_arg_p[basic.cTkMatrix34],
+    ) -> Annotated[int, c_uint64]:  # Pointer to EffectInstance
         """Enqueue a Permanent Particle Effect by lExplosionID at position lStartMatrix.
 
         Parameters
@@ -5863,13 +5714,13 @@ class cGcParticleManager(Structure):
     @function_hook("4C 8B DC 49 89 5B ? 57 48 81 EC ? ? ? ? 48 8B 84 24 ? ? ? ? 48 8B DA 41 0F 10 00")
     def AddEffect_Internal(
         self,
-        this: "_Pointer[cGcParticleManager]",
-        result: _Pointer[EffectInstance],
-        lExplosionID: _Pointer[basic.TkID0x10],
+        this: "c_arg_p[cGcParticleManager]",
+        result: c_arg_p[EffectInstance],
+        lExplosionID: c_arg_p[basic.TkID0x10],
         lParentNode: basic.TkHandle,
-        lStartMatrix: _Pointer[basic.cTkMatrix34],
+        lStartMatrix: c_arg_p[basic.cTkMatrix34],
         lbPermanent: Annotated[bool, c_bool],
-    ) -> c_uint64:  # Pointer to EffectInstance
+    ) -> Annotated[int, c_uint64]:  # Pointer to EffectInstance
         """Enqueue a Particle Effect by lExplosionID and lParentNode at position lStartMatrix.
 
         Parameters
@@ -5889,13 +5740,17 @@ class cGcParticleManager(Structure):
         ...
 
     @function_hook("40 53 48 83 EC ? 8B 02 48 8B DA")
-    def RetireEffect(self, this: "_Pointer[cGcParticleManager]", lEffect: _Pointer[EffectInstance]) -> c_bool:
+    def RetireEffect(
+        self,
+        this: "c_arg_p[cGcParticleManager]",
+        lEffect: c_arg_p[EffectInstance],
+    ) -> Annotated[bool, c_bool]:
         """Ease out and retire an active Particle Effect by its EffectInstance."""
         ...
 
     @function_hook("48 89 5C 24 ? 57 48 81 EC ? ? ? ? 44 8B C2")
     def RetireEffectsAndDestroyNodeOnCompletion(
-        self, this: "_Pointer[cGcParticleManager]", lNode: basic.TkHandle
+        self, this: "c_arg_p[cGcParticleManager]", lNode: basic.TkHandle
     ):
         """Ease out and retire an active Particle Effect by its Handle. Also destroys the engine node
         post-completion.
@@ -5916,50 +5771,62 @@ class cTkMetaDataManager(Structure):
         "48 83 C4 ? C3 48 8D 0D ? ? ? ? E8 ? ? ? ? 83 3D ? ? ? ? ? 75 ? 33 C0 48 8D 0D ? ? ? ? 48 89 05"
     )
     @staticmethod
-    def GetInstance() -> c_uint64: ...
+    def GetInstance() -> Annotated[int, c_uint64]: ...
 
     @function_hook("48 89 5C 24 ? 56 48 83 EC ? 33 DB 48 8B F1 39 59")
-    def ReloadGlobals(self, this: "_Pointer[cTkMetaDataManager]"): ...
+    def ReloadGlobals(self, this: "c_arg_p[cTkMetaDataManager]"): ...
 
 
 class cGcTerrainEditMenu(Structure):
     @function_hook("48 8B C4 4C 89 40 ? 48 89 48 ? 55 53 56 57 41 56")
     def Update(
         self,
-        this: "_Pointer[cGcTerrainEditMenu]",
+        this: "c_arg_p[cGcTerrainEditMenu]",
         lfTimeStep: Annotated[float, c_float],
-        lOutUpdatedRenderState: _Pointer[QuickMenuRenderState],
+        lOutUpdatedRenderState: c_arg_p[QuickMenuRenderState],
     ): ...
 
 
-@partial_struct
-class cGcPlayerWeaponWheel(Structure):
+class cGcPlayerWeaponWheel(PartialStruct):
     mIsTouchOnlyInterface: Annotated[bool, Field(c_bool, 0x7D)]
 
     @function_hook("40 57 48 81 EC ? ? ? ? 83 79 ? ? 48 8B F9 75")
-    def Open(self, this: "_Pointer[cGcPlayerWeaponWheel]"): ...
+    def Open(self, this: "c_arg_p[cGcPlayerWeaponWheel]"): ...
 
     @function_hook("40 57 41 54 48 83 EC ? 0F 29 74 24")
     def UpdateInternal(
         self,
-        this: "_Pointer[cGcPlayerWeaponWheel]",
+        this: "c_arg_p[cGcPlayerWeaponWheel]",
         a2: c_uint64,
         a3: c_uint64,  # This or the one above is cGcPlayerWeaponWheel::sButtonInput
-    ) -> c_uint32:
+    ) -> Annotated[int, c_uint32]:
         """Internal update call for the weapon wheel. Return value is used for something."""
         ...
 
     @function_hook("48 8B C4 F3 0F 11 50 ? 48 89 50 ? 55 41 54")
     def RenderAt(
         self,
-        this: "_Pointer[cGcPlayerWeaponWheel]",
-        lPosition: _Pointer[basic.Vector2f],
+        this: "c_arg_p[cGcPlayerWeaponWheel]",
+        lPosition: c_arg_p[basic.Vector2f],
         a3: Annotated[float, c_float],
     ): ...
+
+
+class cGcAudioManager(cTkAudioManager):
+    mManagerAudioObject: Annotated[TkAudioObject, 0x448]
+    mManagerAudioObjectField3D: Annotated[TkAudioObject, 0x450]
+    mGameLaunchMusicAudioObject: Annotated[TkAudioObject, 0x458]
+    mFreighterAmbienceAudioObject: Annotated[TkAudioObject, 0x460]
+    mFrigateAmbienceAudioObject: Annotated[TkAudioObject, 0x480]
+    mSettlementAmbienceAudioObject: Annotated[TkAudioObject, 0x490]
+    mUIAudioObject: Annotated[TkAudioObject, 0x498]
+
+    @function_hook("48 8B C4 48 81 EC ? ? ? ? 48 89 58 ? 48 89 68 ? 33 ED")
+    def Construct(self, this: "c_arg_p[cGcAudioManager]"): ...
 
 
 # Dummy values to copy and paste to make adding new things quicker...
 # class name(Structure):
 #     @function_hook("")
-#     def method(self, this: "_Pointer[name]"):
+#     def method(self, this: "c_arg_p[name]"):
 #         ...

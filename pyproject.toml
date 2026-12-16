@@ -2,7 +2,7 @@
 name = "NMSpy"
 description = "No Man's Sky python modding API"
 readme = "README.md"
-requires-python = ">=3.10, <4"
+requires-python = ">=3.10, <3.15"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["hooking", "games", "modding"]
@@ -24,9 +24,9 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = [
-  "pymhf[http_api,gui]==0.2.5"
+  "pymhf[http_api,gui]==0.2.6"
 ]
-version = "187080.0"
+version = "187408.1"
 
 [dependency-groups]
 dev = [

@@ -7,6 +7,7 @@ from typing import Type, TypeVar, Union
 import pymhf.core.caching as cache
 from pymhf.core._internal import BASE_ADDRESS, BINARY_PATH
 from pymhf.core.memutils import map_struct
+from pymhf.core.structs import PartialStruct
 from typing_extensions import get_type_hints
 
 import nmspy.data.exported_types as nms_types
@@ -17,7 +18,7 @@ STATIC_BASE = 0x140000000
 
 
 CTYPES = Union[ctypes._SimpleCData, ctypes.Structure, ctypes._Pointer, ctypes.Array]
-Struct = TypeVar("Struct", bound=CTYPES)
+Struct = TypeVar("Struct", bound=PartialStruct)
 
 
 def _map_struct(offsets: dict[str, int], type_: Type[Struct]) -> Struct:
