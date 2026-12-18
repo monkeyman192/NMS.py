@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["pymhf[gui]>=0.2.3", "nmspy"]
+# dependencies = ["pymhf[gui]>=0.2.5", "nmspy"]
 #
 # [tool.uv.sources]
 # pymhf = { path = "D:/github/windows/pyMHF"}
@@ -70,7 +70,7 @@ class AudioNames(Mod):
             set_main_window_active()
             audioid = nms.TkAudioID()
             audioid.muID = self.state.event_id.value
-            self.audio_manager.Play(event=ctypes.byref(audioid), object=self.state.obj_id)
+            self.audio_manager.Play(ctypes.byref(audioid), nms.TkAudioObject(self.state.obj_id))
 
     @property
     @STRING("Object ID", decimal=True)
@@ -95,7 +95,7 @@ class AudioNames(Mod):
         if self.state.log_sounds:
             event_id = in_ulEventID
             event_name = AUDIO_EVENTS_REV.get(event_id, "unknown event thing...")
-            logger.info(f"Event ID: {in_ulEventID}, Object ID: {in_GameObjID} -> {event_name}")
+            logger.info(f"Event ID: {in_ulEventID}, Object ID: {in_GameObjID:X} -> {event_name}")
 
     @disable
     @AK.SoundEngine.RegisterGameObj.before

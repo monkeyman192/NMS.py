@@ -2197,6 +2197,17 @@
       "name": "cGcPlayer::ResetInSpaceStation",
       "signature": "40 57 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F9",
       "mangled_name": "__ZN9cGcPlayer19ResetInSpaceStationEv"
+    },
+    {
+      "name": "cGcAudioManager::Construct",
+      "signature": "48 8B C4 48 81 EC ? ? ? ? 48 89 58 ? 48 89 68 ? 33 ED",
+      "mangled_name": "?Construct@cGcAudioManager@@QEAAXXZ",
+      "unique_string": "cGcAudioManager::Construct"
+    },
+    {
+      "name": "cTkAudioManager::RegisterNamedAudioObject",
+      "signature": "4C 89 44 24 ? 55 53 56 57 41 55 41 56 48 8D 6C 24",
+      "mangled_name": "?RegisterNamedAudioObject@cTkAudioManager@@QEAA?AVTkAudioObject@@_KPEBD@Z"
     }
   ],
   "global_objects":
@@ -2376,6 +2387,15 @@
           "name": "mPlayerMultitoolOwnership",
           "signature": "48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 48 8D 8E ? ? ? ? E8 ? ? ? ? 44 89 B6",
           "offset": "0x33"
+        },
+        {
+          "name": "mSavedInteractionsManager",
+          "signatures": [
+            "48 81 C1 ? ? ? ? 89 55 ? 48 8D 55",
+            "48 8D 8B ? ? ? ? 44 0F 58 16",
+            "49 8D 8B ? ? ? ? 44 89 85"
+          ],
+          "offset": "-0xEB0"
         }
       ]
     },
@@ -2972,6 +2992,16 @@
             "name": "mMissionMessagePanelBasePos",
             "offset": 8
           }
+        }
+      ]
+    },
+    {
+      "name": "cGcAudioManager",
+      "fields":[
+        {
+          "name": "mManagerAudioObject",
+          "signature": "48 89 8E ? ? ? ? 48 8B CE E8 ? ? ? ? 4C 8D 0D ? ? ? ? 41 B8 ? ? ? ? 48 8D 94 24 ? ? ? ? 48 8B 08 48 89 8E ? ? ? ? 48 8B CE E8 ? ? ? ? 4C 8D 0D ? ? ? ? 41 B8 ? ? ? ? 48 8D 94 24 ? ? ? ? 48 8B 08 48 89 8E ? ? ? ? 48 8B CE E8",
+          "size": 4
         }
       ]
     }

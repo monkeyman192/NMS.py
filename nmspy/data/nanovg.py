@@ -12,7 +12,7 @@ from typing import Annotated
 from pymhf.core.hooking import static_function_hook
 from pymhf.core.memutils import get_addressof
 from pymhf.core.structs import Field, partial_struct
-from pymhf.extensions.ctypes import c_char_p64
+from pymhf.extensions.ctypes import c_char_p
 
 
 @partial_struct
@@ -148,8 +148,8 @@ def nvgText(
     ctx: ctypes._Pointer[NVGcontext],
     x: Annotated[float, ctypes.c_float],
     y: Annotated[float, ctypes.c_float],
-    string: c_char_p64,
-    end: c_char_p64,
+    string: Annotated[str, c_char_p],
+    end: Annotated[str | None, c_char_p],
 ):
     """Draws text string at specified location.
     If end is specified only the sub-string up to the end is drawn."""
@@ -159,8 +159,8 @@ def nvgText(
 @static_function_hook("48 8B C4 48 89 58 ? F3 0F 11 58 ? 4C 89 40 ? 48 89 48")
 def nvgTextBreakLines(
     ctx: ctypes._Pointer[NVGcontext],
-    string: c_char_p64,
-    end: ctypes.c_char_p,
+    string: Annotated[str, c_char_p],
+    end: Annotated[str, c_char_p],
     breakRowWidth: Annotated[float, ctypes.c_float],
     rows: ctypes.c_uint64,  # NVGtextRow *
     maxRows: Annotated[int, ctypes.c_int32],

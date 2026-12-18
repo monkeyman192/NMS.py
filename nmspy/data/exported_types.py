@@ -2,16 +2,14 @@ import ctypes
 from enum import IntEnum
 from typing import Annotated
 
-from pymhf.core.hooking import Structure
-from pymhf.core.structs import Field, partial_struct
+from pymhf.core.structs import Field, PartialStruct
 from pymhf.extensions.ctypes import c_enum8, c_enum32
 
 import nmspy.data.basic_types as basic
 import nmspy.data.enums as enums
 
 
-@partial_struct
-class cAxisSpecification(Structure):
+class cAxisSpecification(PartialStruct):
     _total_size_ = 0x20
     CustomAxis: Annotated[basic.Vector3f, 0x0]
 
@@ -27,8 +25,7 @@ class cAxisSpecification(Structure):
     Axis: Annotated[c_enum32[eAxisEnum], 0x10]
 
 
-@partial_struct
-class cDirectMesh(Structure):
+class cDirectMesh(PartialStruct):
     _total_size_ = 0x58
     NumPointsInDirectMeshI: Annotated[int, Field(ctypes.c_int32, 0x0)]
     NumPointsInDirectMeshJ: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -39,8 +36,7 @@ class cDirectMesh(Structure):
     RenderVertexBasedCloth: Annotated[bool, Field(ctypes.c_bool, 0x54)]
 
 
-@partial_struct
-class cGcAIShipDebugSpawnData(Structure):
+class cGcAIShipDebugSpawnData(PartialStruct):
     _total_size_ = 0x80
     Facing: Annotated[basic.Vector3f, 0x0]
     FlightDir: Annotated[basic.Vector3f, 0x10]
@@ -57,32 +53,27 @@ class cGcAIShipDebugSpawnData(Structure):
     Wingman: Annotated[bool, Field(ctypes.c_bool, 0x78)]
 
 
-@partial_struct
-class cGcAISpaceshipInstanceData(Structure):
+class cGcAISpaceshipInstanceData(PartialStruct):
     _total_size_ = 0x10
     File: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcAISpaceshipMappingData(Structure):
+class cGcAISpaceshipMappingData(PartialStruct):
     _total_size_ = 0x90
     ClassMap: Annotated[tuple[cGcAISpaceshipInstanceData, ...], Field(cGcAISpaceshipInstanceData * 9, 0x0)]
 
 
-@partial_struct
-class cGcAISpaceshipModelDataArray(Structure):
+class cGcAISpaceshipModelDataArray(PartialStruct):
     _total_size_ = 0x10
     Spaceships: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
 
 
-@partial_struct
-class cGcAISpaceshipWeightingData(Structure):
+class cGcAISpaceshipWeightingData(PartialStruct):
     _total_size_ = 0x30
     CivilianClassWeightings: Annotated[tuple[float, ...], Field(ctypes.c_float * 12, 0x0)]
 
 
-@partial_struct
-class cGcAccessibleOverride_Layout(Structure):
+class cGcAccessibleOverride_Layout(PartialStruct):
     _total_size_ = 0x8
 
     class eAccessibleOverride_LayoutEnum(IntEnum):
@@ -96,8 +87,7 @@ class cGcAccessibleOverride_Layout(Structure):
     FloatValue: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcAccessibleOverride_Text(Structure):
+class cGcAccessibleOverride_Text(PartialStruct):
     _total_size_ = 0x8
 
     class eAccessibleOverride_TextEnum(IntEnum):
@@ -107,22 +97,19 @@ class cGcAccessibleOverride_Text(Structure):
     FloatValue: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcActionTrigger(Structure):
+class cGcActionTrigger(PartialStruct):
     _total_size_ = 0x20
     Action: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     Event: Annotated[basic.NMSTemplate, 0x10]
 
 
-@partial_struct
-class cGcActionTriggerState(Structure):
+class cGcActionTriggerState(PartialStruct):
     _total_size_ = 0x20
     StateID: Annotated[basic.TkID0x10, 0x0]
     Triggers: Annotated[basic.cTkDynamicArray[cGcActionTrigger], 0x10]
 
 
-@partial_struct
-class cGcAdvancedTweaks(Structure):
+class cGcAdvancedTweaks(PartialStruct):
     _total_size_ = 0x40
     NodesThatMustBePresent: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x40], 0x0]
     NodesToHide: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x40], 0x10]
@@ -135,21 +122,18 @@ class cGcAdvancedTweaks(Structure):
     LeaveRenderedTrianglesUnaffected: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cGcAlienMoodMissionOverride(Structure):
+class cGcAlienMoodMissionOverride(PartialStruct):
     _total_size_ = 0x18
     Mission: Annotated[basic.TkID0x10, 0x0]
     Mood: Annotated[c_enum32[enums.cGcAlienMood], 0x10]
 
 
-@partial_struct
-class cGcAlienPodAnimParams(Structure):
+class cGcAlienPodAnimParams(PartialStruct):
     _total_size_ = 0x4
     Intensity: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcAlienPodComponentData(Structure):
+class cGcAlienPodComponentData(PartialStruct):
     _total_size_ = 0x44
     AgroMovement: Annotated[float, Field(ctypes.c_float, 0x0)]
     AgroMovementRange: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -170,8 +154,7 @@ class cGcAlienPodComponentData(Structure):
     InstaAgroDistance: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcAlienPuzzleMissionOverride(Structure):
+class cGcAlienPuzzleMissionOverride(PartialStruct):
     _total_size_ = 0x78
     Puzzle: Annotated[basic.TkID0x20, 0x0]
     RequireScanEventActive: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -183,37 +166,32 @@ class cGcAlienPuzzleMissionOverride(Structure):
     RequireMainMissionSelected: Annotated[bool, Field(ctypes.c_bool, 0x72)]
 
 
-@partial_struct
-class cGcAllianceIdSaveData(Structure):
+class cGcAllianceIdSaveData(PartialStruct):
     _total_size_ = 0x10
     Data: Annotated[tuple[int, ...], Field(ctypes.c_uint32 * 4, 0x0)]
 
 
-@partial_struct
-class cGcAnimFrameEvent(Structure):
+class cGcAnimFrameEvent(PartialStruct):
     _total_size_ = 0x18
     Anim: Annotated[basic.TkID0x10, 0x0]
     FrameStart: Annotated[int, Field(ctypes.c_int32, 0x10)]
     StartFromEnd: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcAntagonistEnemy(Structure):
+class cGcAntagonistEnemy(PartialStruct):
     _total_size_ = 0x18
     Perceptions: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     GrudgeFactor: Annotated[float, Field(ctypes.c_float, 0x10)]
     HatredFactor: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcAntagonistFriend(Structure):
+class cGcAntagonistFriend(PartialStruct):
     _total_size_ = 0x18
     Perceptions: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ArticulationFactor: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcAntagonistPerception(Structure):
+class cGcAntagonistPerception(PartialStruct):
     _total_size_ = 0x48
     Id: Annotated[basic.TkID0x10, 0x0]
     Range: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -229,8 +207,7 @@ class cGcAntagonistPerception(Structure):
     Raycast: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcAreaDamageData(Structure):
+class cGcAreaDamageData(PartialStruct):
     _total_size_ = 0x38
     Id: Annotated[basic.TkID0x10, 0x0]
     PlayerDamageId: Annotated[basic.TkID0x10, 0x10]
@@ -243,14 +220,12 @@ class cGcAreaDamageData(Structure):
     InstantKill: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcAreaDamageDataTable(Structure):
+class cGcAreaDamageDataTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcAreaDamageData], 0x0]
 
 
-@partial_struct
-class cGcAsteroidGenerationData(Structure):
+class cGcAsteroidGenerationData(PartialStruct):
     _total_size_ = 0x24
     NoiseRange: Annotated[basic.Vector2f, 0x0]
     ScaleVariance: Annotated[basic.Vector2f, 0x8]
@@ -261,8 +236,7 @@ class cGcAsteroidGenerationData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcAsteroidSystemGenerationData(Structure):
+class cGcAsteroidSystemGenerationData(PartialStruct):
     _total_size_ = 0xB4
     CommonAsteroidData: Annotated[cGcAsteroidGenerationData, 0x0]
     FuelAsteroidData: Annotated[cGcAsteroidGenerationData, 0x24]
@@ -271,8 +245,7 @@ class cGcAsteroidSystemGenerationData(Structure):
     RingAsteroidData: Annotated[cGcAsteroidGenerationData, 0x90]
 
 
-@partial_struct
-class cGcAtlasAllianceStats(Structure):
+class cGcAtlasAllianceStats(PartialStruct):
     _total_size_ = 0x14
 
     class eAnimalsEnum(IntEnum):
@@ -316,8 +289,7 @@ class cGcAtlasAllianceStats(Structure):
     Systems: Annotated[c_enum32[eSystemsEnum], 0x10]
 
 
-@partial_struct
-class cGcAtlasBanner(Structure):
+class cGcAtlasBanner(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x10, 0x0]
     TitleId: Annotated[basic.TkID0x10, 0x10]
@@ -326,14 +298,12 @@ class cGcAtlasBanner(Structure):
     MainColourIndex: Annotated[int, Field(ctypes.c_int32, 0x28)]
 
 
-@partial_struct
-class cGcAtlasDiscoveryMetadata(Structure):
+class cGcAtlasDiscoveryMetadata(PartialStruct):
     _total_size_ = 0x80
     CustomName: Annotated[basic.cTkFixedString0x80, 0x0]
 
 
-@partial_struct
-class cGcAtlasGlobals(Structure):
+class cGcAtlasGlobals(PartialStruct):
     _total_size_ = 0x10
     ChanceOfDisconnect: Annotated[int, Field(ctypes.c_int32, 0x0)]
     TimeoutSecConnection: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -341,15 +311,13 @@ class cGcAtlasGlobals(Structure):
     TimeoutSecSendRecv: Annotated[int, Field(ctypes.c_int32, 0xC)]
 
 
-@partial_struct
-class cGcAtlasMissionProgressTarget(Structure):
+class cGcAtlasMissionProgressTarget(PartialStruct):
     _total_size_ = 0x24
     Total: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MissionName: Annotated[basic.cTkFixedString0x20, 0x4]
 
 
-@partial_struct
-class cGcAtlasMissionProgressTeam(Structure):
+class cGcAtlasMissionProgressTeam(PartialStruct):
     _total_size_ = 0x38
     MissionTypes: Annotated[basic.cTkDynamicArray[cGcAtlasMissionProgressTarget], 0x0]
     TeamSize: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -357,16 +325,14 @@ class cGcAtlasMissionProgressTeam(Structure):
     TeamName: Annotated[basic.cTkFixedString0x20, 0x18]
 
 
-@partial_struct
-class cGcAtlasSendSubmitContribution(Structure):
+class cGcAtlasSendSubmitContribution(PartialStruct):
     _total_size_ = 0x88
     Contribution: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MissionIndex: Annotated[int, Field(ctypes.c_int32, 0x4)]
     MissionTarget: Annotated[basic.cTkFixedString0x80, 0x8]
 
 
-@partial_struct
-class cGcAtmosphereEntryComponentData(Structure):
+class cGcAtmosphereEntryComponentData(PartialStruct):
     _total_size_ = 0x30
     FlareEffect: Annotated[basic.TkID0x10, 0x0]
     ImpactEffect: Annotated[basic.TkID0x10, 0x10]
@@ -376,14 +342,12 @@ class cGcAtmosphereEntryComponentData(Structure):
     AutoEntry: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcAtmosphereList(Structure):
+class cGcAtmosphereList(PartialStruct):
     _total_size_ = 0x10
     Atmospheres: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cGcAttachedNode(Structure):
+class cGcAttachedNode(PartialStruct):
     _total_size_ = 0xA0
     RelativeTransform_Axis0: Annotated[basic.Vector3f, 0x0]
     RelativeTransform_Axis1: Annotated[basic.Vector3f, 0x10]
@@ -398,15 +362,13 @@ class cGcAttachedNode(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x94)]
 
 
-@partial_struct
-class cGcAttachmentPointData(Structure):
+class cGcAttachmentPointData(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     SimP: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcAttachmentPointSet(Structure):
+class cGcAttachmentPointSet(PartialStruct):
     _total_size_ = 0xA8
     AttachmentPoints: Annotated[basic.cTkDynamicArray[cGcAttachmentPointData], 0x0]
     AttractionStartDistance: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -418,8 +380,7 @@ class cGcAttachmentPointSet(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0xA0)]
 
 
-@partial_struct
-class cGcAttractorComponentData(Structure):
+class cGcAttractorComponentData(PartialStruct):
     _total_size_ = 0xC8
     GrabEffect: Annotated[basic.TkID0x10, 0x0]
     AttachAngularSpeedThreshold: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -448,22 +409,19 @@ class cGcAttractorComponentData(Structure):
     DeliverablesOnly: Annotated[bool, Field(ctypes.c_bool, 0xC0)]
 
 
-@partial_struct
-class cGcAudio3PointDopplerData(Structure):
+class cGcAudio3PointDopplerData(PartialStruct):
     _total_size_ = 0xC
     Front: Annotated[float, Field(ctypes.c_float, 0x0)]
     Mid: Annotated[float, Field(ctypes.c_float, 0x4)]
     Rear: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcAudioNPCDoppler(Structure):
+class cGcAudioNPCDoppler(PartialStruct):
     _total_size_ = 0x60
     Config: Annotated[tuple[cGcAudio3PointDopplerData, ...], Field(cGcAudio3PointDopplerData * 8, 0x0)]
 
 
-@partial_struct
-class cGcAudioPulseDemo(Structure):
+class cGcAudioPulseDemo(PartialStruct):
     _total_size_ = 0x2C
     InWarp: Annotated[basic.Vector2f, 0x0]
     Planet: Annotated[basic.Vector2f, 0x8]
@@ -473,8 +431,7 @@ class cGcAudioPulseDemo(Structure):
     MixRateSeconds: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcBaitData(Structure):
+class cGcBaitData(PartialStruct):
     _total_size_ = 0x40
     ProductID: Annotated[basic.TkID0x10, 0x0]
     RarityBoosts: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x10)]
@@ -484,14 +441,12 @@ class cGcBaitData(Structure):
     StormBoost: Annotated[float, Field(ctypes.c_float, 0x3C)]
 
 
-@partial_struct
-class cGcBaitTable(Structure):
+class cGcBaitTable(PartialStruct):
     _total_size_ = 0x10
     Bait: Annotated[basic.cTkDynamicArray[cGcBaitData], 0x0]
 
 
-@partial_struct
-class cGcBarterLoc(Structure):
+class cGcBarterLoc(PartialStruct):
     _total_size_ = 0x260
     AcceptBad: Annotated[basic.cTkFixedString0x20, 0x0]
     AcceptEmpty: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -514,8 +469,7 @@ class cGcBarterLoc(Structure):
     TransferPopupTitle: Annotated[basic.cTkFixedString0x20, 0x240]
 
 
-@partial_struct
-class cGcBaseBuildingEntryCosts(Structure):
+class cGcBaseBuildingEntryCosts(PartialStruct):
     _total_size_ = 0x30
     ID: Annotated[basic.TkID0x10, 0x0]
     Active0AverageFrameTimeCost: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -528,16 +482,14 @@ class cGcBaseBuildingEntryCosts(Structure):
     InactiveTotalNodes: Annotated[int, Field(ctypes.c_int32, 0x2C)]
 
 
-@partial_struct
-class cGcBaseBuildingEntryGroup(Structure):
+class cGcBaseBuildingEntryGroup(PartialStruct):
     _total_size_ = 0x28
     Group: Annotated[basic.TkID0x10, 0x0]
     SubGroupName: Annotated[basic.TkID0x10, 0x10]
     SubGroup: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcBaseBuildingFamily(Structure):
+class cGcBaseBuildingFamily(PartialStruct):
     _total_size_ = 0x28
     ID: Annotated[basic.TkID0x10, 0x0]
     ObjectIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
@@ -552,31 +504,27 @@ class cGcBaseBuildingFamily(Structure):
     FamilyType: Annotated[c_enum32[eFamilyTypeEnum], 0x20]
 
 
-@partial_struct
-class cGcBaseBuildingPartInteractionData(Structure):
+class cGcBaseBuildingPartInteractionData(PartialStruct):
     _total_size_ = 0x30
     AtDir: Annotated[basic.Vector3f, 0x0]
     LocalPos: Annotated[basic.Vector3f, 0x10]
     InteractionID: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcBaseBuildingProperties(Structure):
+class cGcBaseBuildingProperties(PartialStruct):
     _total_size_ = 0x30
     DefaultInBaseObject: Annotated[basic.TkID0x10, 0x0]
     DefaultInFreighterObject: Annotated[basic.TkID0x10, 0x10]
     DefaultOnTerrainObject: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcBaseBuildingSubGroup(Structure):
+class cGcBaseBuildingSubGroup(PartialStruct):
     _total_size_ = 0x30
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcBaseDefenceTrigger(Structure):
+class cGcBaseDefenceTrigger(PartialStruct):
     _total_size_ = 0x28
     LaserEffectId: Annotated[basic.TkID0x10, 0x0]
     PerceptionId: Annotated[basic.TkID0x10, 0x10]
@@ -585,8 +533,7 @@ class cGcBaseDefenceTrigger(Structure):
     ActiveWhenTargetAcquired: Annotated[bool, Field(ctypes.c_bool, 0x22)]
 
 
-@partial_struct
-class cGcBaseMiniPortalComponentData(Structure):
+class cGcBaseMiniPortalComponentData(PartialStruct):
     _total_size_ = 0x58
     CorvetteTeleportInteractionName: Annotated[basic.cTkFixedString0x20, 0x0]
     DestinationGroupID: Annotated[basic.TkID0x10, 0x20]
@@ -613,15 +560,13 @@ class cGcBaseMiniPortalComponentData(Structure):
     TeleportCamera: Annotated[bool, Field(ctypes.c_bool, 0x55)]
 
 
-@partial_struct
-class cGcBaseObjectDescriptorComponentData(Structure):
+class cGcBaseObjectDescriptorComponentData(PartialStruct):
     _total_size_ = 0x18
     ProcSceneFile: Annotated[basic.VariableSizeString, 0x0]
     ForceShowPickUpLabel: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcBasePlacementRule(Structure):
+class cGcBasePlacementRule(PartialStruct):
     _total_size_ = 0xB8
     PartID: Annotated[basic.TkID0x20, 0x0]
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x20]
@@ -638,8 +583,7 @@ class cGcBasePlacementRule(Structure):
     ORConditions: Annotated[bool, Field(ctypes.c_bool, 0xB4)]
 
 
-@partial_struct
-class cGcBaseStatCondition(Structure):
+class cGcBaseStatCondition(PartialStruct):
     _total_size_ = 0x8
 
     class eBaseStatEnum(IntEnum):
@@ -650,8 +594,7 @@ class cGcBaseStatCondition(Structure):
     StatValue: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcBeenShotEvent(Structure):
+class cGcBeenShotEvent(PartialStruct):
     _total_size_ = 0xC
     DamageThreshold: Annotated[int, Field(ctypes.c_int32, 0x0)]
     HealthThreshold: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -664,68 +607,57 @@ class cGcBeenShotEvent(Structure):
     ShotBy: Annotated[c_enum32[eShotByEnum], 0x8]
 
 
-@partial_struct
-class cGcBehaviourAppearData(Structure):
+class cGcBehaviourAppearData(PartialStruct):
     _total_size_ = 0x10
     AppearAnim: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcBehaviourCheckDeathData(Structure):
+class cGcBehaviourCheckDeathData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcBehaviourCooldownBeginData(Structure):
+class cGcBehaviourCooldownBeginData(PartialStruct):
     _total_size_ = 0x10
     Key: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcBehaviourFaceTargetData(Structure):
+class cGcBehaviourFaceTargetData(PartialStruct):
     _total_size_ = 0x18
     TargetKey: Annotated[basic.TkID0x10, 0x0]
     ArriveAngle: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcBehaviourGetTargetData(Structure):
+class cGcBehaviourGetTargetData(PartialStruct):
     _total_size_ = 0x10
     TargetKey: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcBehaviourIdleData(Structure):
+class cGcBehaviourIdleData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcBehaviourIncrementCounter(Structure):
+class cGcBehaviourIncrementCounter(PartialStruct):
     _total_size_ = 0x10
     Key: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcBehaviourPlayAnimTrigger(Structure):
+class cGcBehaviourPlayAnimTrigger(PartialStruct):
     _total_size_ = 0x18
     Trigger: Annotated[basic.TkID0x10, 0x0]
     Frame: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcBehaviourRegisterAttackerData(Structure):
+class cGcBehaviourRegisterAttackerData(PartialStruct):
     _total_size_ = 0x10
     TargetKey: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcBehaviourWaitData(Structure):
+class cGcBehaviourWaitData(PartialStruct):
     _total_size_ = 0x4
     Seconds: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcBiomeCloudSettings(Structure):
+class cGcBiomeCloudSettings(PartialStruct):
     _total_size_ = 0x60
     StormCloudBottomColour: Annotated[basic.Colour, 0x0]
     StormCloudTopColour: Annotated[basic.Colour, 0x10]
@@ -744,15 +676,13 @@ class cGcBiomeCloudSettings(Structure):
     TendencyTowardsBeingCloudy: Annotated[float, Field(ctypes.c_float, 0x50)]
 
 
-@partial_struct
-class cGcBiomeList(Structure):
+class cGcBiomeList(PartialStruct):
     _total_size_ = 0x88
     BiomeProbability: Annotated[tuple[float, ...], Field(ctypes.c_float * 17, 0x0)]
     PrimeBiomeProbability: Annotated[tuple[float, ...], Field(ctypes.c_float * 17, 0x44)]
 
 
-@partial_struct
-class cGcBiomeListPerStarType(Structure):
+class cGcBiomeListPerStarType(PartialStruct):
     _total_size_ = 0x3DC
     StarType: Annotated[tuple[cGcBiomeList, ...], Field(cGcBiomeList * 5, 0x0)]
     AbandonedYellow: Annotated[cGcBiomeList, 0x2A8]
@@ -762,8 +692,7 @@ class cGcBiomeListPerStarType(Structure):
     ConvertDeadToWeird: Annotated[float, Field(ctypes.c_float, 0x3D8)]
 
 
-@partial_struct
-class cGcBirdData(Structure):
+class cGcBirdData(PartialStruct):
     _total_size_ = 0xA4
     FlapAccel: Annotated[float, Field(ctypes.c_float, 0x0)]
     FlapSpeed: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -777,8 +706,7 @@ class cGcBirdData(Structure):
     CircleAttractor: Annotated[basic.cTkFixedString0x80, 0x24]
 
 
-@partial_struct
-class cGcBlackboardIntModifyData(Structure):
+class cGcBlackboardIntModifyData(PartialStruct):
     _total_size_ = 0x18
     Key: Annotated[basic.TkID0x10, 0x0]
 
@@ -790,30 +718,26 @@ class cGcBlackboardIntModifyData(Structure):
     Value: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcBlackboardValueDecoratorData(Structure):
+class cGcBlackboardValueDecoratorData(PartialStruct):
     _total_size_ = 0x28
     Child: Annotated[basic.NMSTemplate, 0x0]
     Key: Annotated[basic.TkID0x10, 0x10]
     ClearOnSuccess: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcBlockedMessage(Structure):
+class cGcBlockedMessage(PartialStruct):
     _total_size_ = 0x80
     MessageId: Annotated[basic.cTkFixedString0x80, 0x0]
 
 
-@partial_struct
-class cGcBlockedUser(Structure):
+class cGcBlockedUser(PartialStruct):
     _total_size_ = 0xA0
     UserId: Annotated[basic.cTkFixedString0x40, 0x0]
     Username: Annotated[basic.cTkFixedString0x40, 0x40]
     Platform: Annotated[basic.cTkFixedString0x20, 0x80]
 
 
-@partial_struct
-class cGcBoidData(Structure):
+class cGcBoidData(PartialStruct):
     _total_size_ = 0x2C
     Alignment: Annotated[float, Field(ctypes.c_float, 0x0)]
     Coherence: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -828,28 +752,24 @@ class cGcBoidData(Structure):
     Spacing: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcBootLogoData(Structure):
+class cGcBootLogoData(PartialStruct):
     _total_size_ = 0x410
     DisplayTime: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
     Textures: Annotated[tuple[basic.cTkFixedString0x100, ...], Field(basic.cTkFixedString0x100 * 4, 0x10)]
 
 
-@partial_struct
-class cGcBuildableSpaceshipComponentData(Structure):
+class cGcBuildableSpaceshipComponentData(PartialStruct):
     _total_size_ = 0x10
     InitialLayouts: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cGcBuildingBlueprint(Structure):
+class cGcBuildingBlueprint(PartialStruct):
     _total_size_ = 0x18
     ProductID: Annotated[basic.TkID0x10, 0x0]
     GroupId: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcBuildingClusterLayoutEntry(Structure):
+class cGcBuildingClusterLayoutEntry(PartialStruct):
     _total_size_ = 0x10
     Max: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Min: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -858,70 +778,60 @@ class cGcBuildingClusterLayoutEntry(Structure):
     FacesCentre: Annotated[bool, Field(ctypes.c_bool, 0xD)]
 
 
-@partial_struct
-class cGcBuildingComponentData(Structure):
+class cGcBuildingComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcBuildingCostPartCount(Structure):
+class cGcBuildingCostPartCount(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     Count: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcBuildingDensity(Structure):
+class cGcBuildingDensity(PartialStruct):
     _total_size_ = 0x4
     BuildingSpacing: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcBuildingDistribution(Structure):
+class cGcBuildingDistribution(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     MaxDistance: Annotated[int, Field(ctypes.c_int32, 0x10)]
     MinDistance: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcBuildingFilename(Structure):
+class cGcBuildingFilename(PartialStruct):
     _total_size_ = 0x60
     LSystem: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 2, 0x0)]
     Scene: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 2, 0x20)]
     WFC: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 2, 0x40)]
 
 
-@partial_struct
-class cGcBuildingFilenameList(Structure):
+class cGcBuildingFilenameList(PartialStruct):
     _total_size_ = 0x17A0
     BuildingFiles: Annotated[tuple[cGcBuildingFilename, ...], Field(cGcBuildingFilename * 63, 0x0)]
 
 
-@partial_struct
-class cGcBuildingModeCondition(Structure):
+class cGcBuildingModeCondition(PartialStruct):
     _total_size_ = 0x14
     ValidBuildingModes: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 5, 0x0)]
 
 
-@partial_struct
-class cGcBuildingOverrideData(Structure):
+class cGcBuildingOverrideData(PartialStruct):
     _total_size_ = 0x30
     Position: Annotated[basic.Vector3f, 0x0]
     Seed: Annotated[basic.GcSeed, 0x10]
     Index: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcBuildingSpawnSlot(Structure):
+class cGcBuildingSpawnSlot(PartialStruct):
     _total_size_ = 0xC
     BuildingDataIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Probability: Annotated[float, Field(ctypes.c_float, 0x4)]
     HasBuilding: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcBuoyancyComponentData(Structure):
+class cGcBuoyancyComponentData(PartialStruct):
     _total_size_ = 0x34
     AirborneSpringTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     AnchorArrivalTime: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -938,16 +848,14 @@ class cGcBuoyancyComponentData(Structure):
     SetAnchorOnPrepare: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcByteBeatJukeboxData(Structure):
+class cGcByteBeatJukeboxData(PartialStruct):
     _total_size_ = 0x108
     Playlist: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 16, 0x0)]
     Playing: Annotated[bool, Field(ctypes.c_bool, 0x100)]
     Shuffle: Annotated[bool, Field(ctypes.c_bool, 0x101)]
 
 
-@partial_struct
-class cGcByteBeatSong(Structure):
+class cGcByteBeatSong(PartialStruct):
     _total_size_ = 0x320
     LocID: Annotated[basic.cTkFixedString0x20, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -959,14 +867,12 @@ class cGcByteBeatSong(Structure):
     Name: Annotated[basic.cTkFixedString0x20, 0x300]
 
 
-@partial_struct
-class cGcByteBeatSwitchComponentData(Structure):
+class cGcByteBeatSwitchComponentData(PartialStruct):
     _total_size_ = 0x4
     Temp: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcCameraAmbientBuildingData(Structure):
+class cGcCameraAmbientBuildingData(PartialStruct):
     _total_size_ = 0x70
     Animation: Annotated[basic.TkID0x10, 0x0]
     DroneAnimation: Annotated[basic.TkID0x10, 0x10]
@@ -977,8 +883,7 @@ class cGcCameraAmbientBuildingData(Structure):
     UseLookAt: Annotated[bool, Field(ctypes.c_bool, 0x6D)]
 
 
-@partial_struct
-class cGcCameraAmbientSpaceData(Structure):
+class cGcCameraAmbientSpaceData(PartialStruct):
     _total_size_ = 0x28
     Animation: Annotated[basic.TkID0x10, 0x0]
     DroneAnimation: Annotated[basic.TkID0x10, 0x10]
@@ -996,8 +901,7 @@ class cGcCameraAmbientSpaceData(Structure):
     Origin: Annotated[c_enum32[eOriginEnum], 0x20]
 
 
-@partial_struct
-class cGcCameraAmbientSpecialData(Structure):
+class cGcCameraAmbientSpecialData(PartialStruct):
     _total_size_ = 0x28
     Animation: Annotated[basic.TkID0x10, 0x0]
     DroneAnimation: Annotated[basic.TkID0x10, 0x10]
@@ -1010,8 +914,7 @@ class cGcCameraAmbientSpecialData(Structure):
     UseLookAt: Annotated[bool, Field(ctypes.c_bool, 0x25)]
 
 
-@partial_struct
-class cGcCameraAnomalySetupData(Structure):
+class cGcCameraAnomalySetupData(PartialStruct):
     _total_size_ = 0x40
     CameraAt: Annotated[basic.Vector4f, 0x0]
     CameraOffset: Annotated[basic.Vector4f, 0x10]
@@ -1019,8 +922,7 @@ class cGcCameraAnomalySetupData(Structure):
     SunDirection: Annotated[basic.Vector4f, 0x30]
 
 
-@partial_struct
-class cGcCameraFollowSettings(Structure):
+class cGcCameraFollowSettings(PartialStruct):
     _total_size_ = 0x110
     Name: Annotated[basic.TkID0x10, 0x0]
     AvoidCollisionLRSpeed: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1094,8 +996,7 @@ class cGcCameraFollowSettings(Structure):
     VertStartLookingDown: Annotated[bool, Field(ctypes.c_bool, 0x108)]
 
 
-@partial_struct
-class cGcCameraFreeSettings(Structure):
+class cGcCameraFreeSettings(PartialStruct):
     _total_size_ = 0x40
     InitialOffset: Annotated[basic.Vector3f, 0x0]
     Offset: Annotated[basic.Vector3f, 0x10]
@@ -1107,16 +1008,14 @@ class cGcCameraFreeSettings(Structure):
     TurnSpeed: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cGcCameraShakeAction(Structure):
+class cGcCameraShakeAction(PartialStruct):
     _total_size_ = 0x18
     Shake: Annotated[basic.TkID0x10, 0x0]
     FalloffMax: Annotated[float, Field(ctypes.c_float, 0x10)]
     FalloffMin: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcCameraShakeCapturedData(Structure):
+class cGcCameraShakeCapturedData(PartialStruct):
     _total_size_ = 0x14
     ShakeFrequency: Annotated[float, Field(ctypes.c_float, 0x0)]
     ShakeStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1125,16 +1024,14 @@ class cGcCameraShakeCapturedData(Structure):
     Active: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcCameraShakeComponentData(Structure):
+class cGcCameraShakeComponentData(PartialStruct):
     _total_size_ = 0x18
     ShakeID: Annotated[basic.TkID0x10, 0x0]
     FalloffDistanceMax: Annotated[float, Field(ctypes.c_float, 0x10)]
     FalloffDistanceMin: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcCameraShakeMechanicalData(Structure):
+class cGcCameraShakeMechanicalData(PartialStruct):
     _total_size_ = 0x70
     ExtraShakeFrequency: Annotated[basic.Vector3f, 0x0]
     ExtraVibrateFrequency: Annotated[basic.Vector3f, 0x10]
@@ -1145,16 +1042,14 @@ class cGcCameraShakeMechanicalData(Structure):
     Active: Annotated[bool, Field(ctypes.c_bool, 0x60)]
 
 
-@partial_struct
-class cGcCameraShakeTriggerData(Structure):
+class cGcCameraShakeTriggerData(PartialStruct):
     _total_size_ = 0x38
     Anim: Annotated[basic.TkID0x10, 0x0]
     FrameStart: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Shake: Annotated[basic.cTkFixedString0x20, 0x14]
 
 
-@partial_struct
-class cGcCameraSpawnSetupData(Structure):
+class cGcCameraSpawnSetupData(PartialStruct):
     _total_size_ = 0x10
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
     HorizontalProportion: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1162,52 +1057,44 @@ class cGcCameraSpawnSetupData(Structure):
     InFrontOfShip: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcChainComponentData(Structure):
+class cGcChainComponentData(PartialStruct):
     _total_size_ = 0x20
     StartBone: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcChairComponentData(Structure):
+class cGcChairComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCharacterAlternateAnimation(Structure):
+class cGcCharacterAlternateAnimation(PartialStruct):
     _total_size_ = 0x20
     Anim: Annotated[basic.TkID0x10, 0x0]
     Replacement: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcCharacterCustomisationBoneScaleData(Structure):
+class cGcCharacterCustomisationBoneScaleData(PartialStruct):
     _total_size_ = 0x18
     BoneName: Annotated[basic.TkID0x10, 0x0]
     Scale: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcCharacterCustomisationTextureOptionData(Structure):
+class cGcCharacterCustomisationTextureOptionData(PartialStruct):
     _total_size_ = 0x30
     TextureOptionName: Annotated[basic.TkID0x20, 0x0]
     TextureOptionGroupName: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcCharacterInterfaceComponentData(Structure):
+class cGcCharacterInterfaceComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCharacterJetpackEffect(Structure):
+class cGcCharacterJetpackEffect(PartialStruct):
     _total_size_ = 0x110
     Effect: Annotated[basic.TkID0x10, 0x0]
     NodeName: Annotated[basic.cTkFixedString0x100, 0x10]
 
 
-@partial_struct
-class cGcCharacterLookAtData(Structure):
+class cGcCharacterLookAtData(PartialStruct):
     _total_size_ = 0x34
     CreatureLookAtRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     InteractionLookAtRadius: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1224,8 +1111,7 @@ class cGcCharacterLookAtData(Structure):
     SpaceshipLookAtRadius: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcCharacterMove(Structure):
+class cGcCharacterMove(PartialStruct):
     _total_size_ = 0x18
     Input: Annotated[basic.TkID0x10, 0x0]
 
@@ -1237,8 +1123,7 @@ class cGcCharacterMove(Structure):
     Strength: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcChildNode(Structure):
+class cGcChildNode(PartialStruct):
     _total_size_ = 0x70
     JointPositionInBone: Annotated[basic.Vector3f, 0x0]
     PositionInBone: Annotated[basic.Vector3f, 0x10]
@@ -1246,8 +1131,7 @@ class cGcChildNode(Structure):
     JointPositionInBoneSet: Annotated[bool, Field(ctypes.c_bool, 0x60)]
 
 
-@partial_struct
-class cGcCloudProperties(Structure):
+class cGcCloudProperties(PartialStruct):
     _total_size_ = 0xE0
     CloudBaseColour: Annotated[basic.Colour, 0x0]
     CloudHeightGradient1: Annotated[basic.Vector4f, 0x10]
@@ -1287,8 +1171,7 @@ class cGcCloudProperties(Structure):
     UseBlueNoiseDithering: Annotated[bool, Field(ctypes.c_bool, 0xD0)]
 
 
-@partial_struct
-class cGcCockpitComponentData(Structure):
+class cGcCockpitComponentData(PartialStruct):
     _total_size_ = 0x20
     Cockpit: Annotated[basic.VariableSizeString, 0x0]
     FoVFixedDistance: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1297,8 +1180,7 @@ class cGcCockpitComponentData(Structure):
     MaxHeadTurn: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcCollisionCapsule(Structure):
+class cGcCollisionCapsule(PartialStruct):
     _total_size_ = 0xC0
     CapsuleAxis: Annotated[cAxisSpecification, 0x0]
     CapsuleCentre: Annotated[basic.Vector3f, 0x20]
@@ -1310,8 +1192,7 @@ class cGcCollisionCapsule(Structure):
     ImproveCollisionForNarrowCapsule: Annotated[bool, Field(ctypes.c_bool, 0xB9)]
 
 
-@partial_struct
-class cGcColourModifier(Structure):
+class cGcColourModifier(PartialStruct):
     _total_size_ = 0x30
     ForceColourTo: Annotated[basic.Colour, 0x0]
     MultiplySaturation: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1321,15 +1202,13 @@ class cGcColourModifier(Structure):
     ForceColour: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcColourPaletteData(Structure):
+class cGcColourPaletteData(PartialStruct):
     _total_size_ = 0x70
     Colours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 5, 0x0)]
     ColourIndices: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 5, 0x50)]
 
 
-@partial_struct
-class cGcColouriseComponentData(Structure):
+class cGcColouriseComponentData(PartialStruct):
     _total_size_ = 0x40
     PrimaryColour: Annotated[basic.Colour, 0x0]
     QuaternaryColour: Annotated[basic.Colour, 0x10]
@@ -1337,8 +1216,7 @@ class cGcColouriseComponentData(Structure):
     TernaryColour: Annotated[basic.Colour, 0x30]
 
 
-@partial_struct
-class cGcColourisePalette(Structure):
+class cGcColourisePalette(PartialStruct):
     _total_size_ = 0x40
     PrimaryColour: Annotated[basic.Colour, 0x0]
     QuaternaryColour: Annotated[basic.Colour, 0x10]
@@ -1346,8 +1224,7 @@ class cGcColourisePalette(Structure):
     TernaryColour: Annotated[basic.Colour, 0x30]
 
 
-@partial_struct
-class cGcCombatEffectsProperties(Structure):
+class cGcCombatEffectsProperties(PartialStruct):
     _total_size_ = 0xC
     DamageMultiplier: Annotated[float, Field(ctypes.c_float, 0x0)]
     DurationMultiplier: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1356,8 +1233,7 @@ class cGcCombatEffectsProperties(Structure):
     IsAffected: Annotated[bool, Field(ctypes.c_bool, 0xA)]
 
 
-@partial_struct
-class cGcConstraintsToCreateSpec(Structure):
+class cGcConstraintsToCreateSpec(PartialStruct):
     _total_size_ = 0x34
     PushingStrength_Diagonal_1x1_0011: Annotated[float, Field(ctypes.c_float, 0x0)]
     PushingStrength_Diagonal_1x1_0110: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1381,33 +1257,28 @@ class cGcConstraintsToCreateSpec(Structure):
     Vertical_2x0: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcConstructionPart(Structure):
+class cGcConstructionPart(PartialStruct):
     _total_size_ = 0x18
     Part: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcConstructionPartGroup(Structure):
+class cGcConstructionPartGroup(PartialStruct):
     _total_size_ = 0x10
     ValidParts: Annotated[basic.cTkDynamicArray[cGcConstructionPart], 0x0]
 
 
-@partial_struct
-class cGcCostAdvanceSettlementBuilding(Structure):
+class cGcCostAdvanceSettlementBuilding(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcCostAllianceTextFormatter(Structure):
+class cGcCostAllianceTextFormatter(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostAnyCookedProduct(Structure):
+class cGcCostAnyCookedProduct(PartialStruct):
     _total_size_ = 0x48
     CostString: Annotated[basic.cTkFixedString0x20, 0x0]
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -1416,97 +1287,79 @@ class cGcCostAnyCookedProduct(Structure):
     PreferBetterItems: Annotated[bool, Field(ctypes.c_bool, 0x45)]
 
 
-@partial_struct
-class cGcCostBuildingParts(Structure):
+class cGcCostBuildingParts(PartialStruct):
     _total_size_ = 0x30
     Description: Annotated[basic.cTkFixedString0x20, 0x0]
     RequiredParts: Annotated[basic.cTkDynamicArray[cGcBuildingCostPartCount], 0x20]
 
 
-@partial_struct
-class cGcCostCanAddShip(Structure):
+class cGcCostCanAddShip(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanAdoptCreature(Structure):
+class cGcCostCanAdoptCreature(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanCustomiseCreature(Structure):
+class cGcCostCanCustomiseCreature(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanDispatchFleetExpeditions(Structure):
+class cGcCostCanDispatchFleetExpeditions(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanFreighterMegaWarp(Structure):
+class cGcCostCanFreighterMegaWarp(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanMilkCreature(Structure):
+class cGcCostCanMilkCreature(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanRideCreature(Structure):
+class cGcCostCanRideCreature(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanUseCorvetteWorkshop(Structure):
+class cGcCostCanUseCorvetteWorkshop(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCanUseShipPad(Structure):
+class cGcCostCanUseShipPad(PartialStruct):
     _total_size_ = 0x1
     ShipPadAvalible: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcCostCargo(Structure):
+class cGcCostCargo(PartialStruct):
     _total_size_ = 0x4
     Slots: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcCostCorvetteDockedForEdit(Structure):
+class cGcCostCorvetteDockedForEdit(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCorvetteDraftInProgress(Structure):
+class cGcCostCorvetteDraftInProgress(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCorvetteDraftValidOnThisPlatform(Structure):
+class cGcCostCorvetteDraftValidOnThisPlatform(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostCreatureCanLayEggs(Structure):
+class cGcCostCreatureCanLayEggs(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostFossilComponent(Structure):
+class cGcCostFossilComponent(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostFrigateCargo(Structure):
+class cGcCostFrigateCargo(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostGameTableVacancyStatus(Structure):
+class cGcCostGameTableVacancyStatus(PartialStruct):
     _total_size_ = 0x4
     CheckGameHasSpaces: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     CheckGameIsRegistered: Annotated[bool, Field(ctypes.c_bool, 0x1)]
@@ -1514,33 +1367,28 @@ class cGcCostGameTableVacancyStatus(Structure):
     RequiresGameIsRegistered: Annotated[bool, Field(ctypes.c_bool, 0x3)]
 
 
-@partial_struct
-class cGcCostHasActiveScanEvent(Structure):
+class cGcCostHasActiveScanEvent(PartialStruct):
     _total_size_ = 0x40
     OptionalEventID: Annotated[basic.cTkFixedString0x20, 0x0]
     Text: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cGcCostHasCorvetteProduct(Structure):
+class cGcCostHasCorvetteProduct(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostHasFireteamMember(Structure):
+class cGcCostHasFireteamMember(PartialStruct):
     _total_size_ = 0x8
     Index: Annotated[int, Field(ctypes.c_int32, 0x0)]
     BlockIfCannotAccessTheirPurpleSystem: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcCostHealth(Structure):
+class cGcCostHealth(PartialStruct):
     _total_size_ = 0x4
     HealthUnits: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcCostInstalledTech(Structure):
+class cGcCostInstalledTech(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
 
@@ -1557,14 +1405,12 @@ class cGcCostInstalledTech(Structure):
     BurnCharge: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcCostInteractionNeedsMaintenance(Structure):
+class cGcCostInteractionNeedsMaintenance(PartialStruct):
     _total_size_ = 0x20
     CantAffordLocID: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcCostItemFromList(Structure):
+class cGcCostItemFromList(PartialStruct):
     _total_size_ = 0x38
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x0]
     ItemList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -1572,8 +1418,7 @@ class cGcCostItemFromList(Structure):
     Index: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcCostItemFromListOfValue(Structure):
+class cGcCostItemFromListOfValue(PartialStruct):
     _total_size_ = 0x38
     CostText: Annotated[basic.cTkFixedString0x20, 0x0]
     ItemList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -1581,8 +1426,7 @@ class cGcCostItemFromListOfValue(Structure):
     UseDefaultAmount: Annotated[bool, Field(ctypes.c_bool, 0x34)]
 
 
-@partial_struct
-class cGcCostItemListIndexed(Structure):
+class cGcCostItemListIndexed(PartialStruct):
     _total_size_ = 0x20
     Costs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -1603,81 +1447,69 @@ class cGcCostItemListIndexed(Structure):
     AssertIfOutOfBounds: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcCostJourneyMilestone(Structure):
+class cGcCostJourneyMilestone(PartialStruct):
     _total_size_ = 0x10
     RequiredMilestone: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcCostJourneyStatLevel(Structure):
+class cGcCostJourneyStatLevel(PartialStruct):
     _total_size_ = 0x18
     StatName: Annotated[basic.TkID0x10, 0x0]
     RequiredLevel: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcCostLocalMissionAvailable(Structure):
+class cGcCostLocalMissionAvailable(PartialStruct):
     _total_size_ = 0x20
     TextOverride: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcCostMissionActive(Structure):
+class cGcCostMissionActive(PartialStruct):
     _total_size_ = 0x30
     CostString: Annotated[basic.cTkFixedString0x20, 0x0]
     MissionID: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcCostMissionComplete(Structure):
+class cGcCostMissionComplete(PartialStruct):
     _total_size_ = 0x38
     TextOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     Cost: Annotated[basic.TkID0x10, 0x20]
     HideIfCompleted: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcCostOwnSettlement(Structure):
+class cGcCostOwnSettlement(PartialStruct):
     _total_size_ = 0x1
     NumRequired: Annotated[int, Field(ctypes.c_int8, 0x0)]
 
 
-@partial_struct
-class cGcCostPendingSettlementJudgement(Structure):
+class cGcCostPendingSettlementJudgement(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostPirateTribute(Structure):
+class cGcCostPirateTribute(PartialStruct):
     _total_size_ = 0x8
     CargoValuePercent: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinimumValue: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcCostPoliceCargoBribe(Structure):
+class cGcCostPoliceCargoBribe(PartialStruct):
     _total_size_ = 0x8
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     IncludeNipNip: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     OnlyCargoProbeInventories: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcCostPoliceCargoComply(Structure):
+class cGcCostPoliceCargoComply(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostRaceItemCombo(Structure):
+class cGcCostRaceItemCombo(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     AlienRace: Annotated[c_enum32[enums.cGcAlienRace], 0x10]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcCostSalvageShip(Structure):
+class cGcCostSalvageShip(PartialStruct):
     _total_size_ = 0x308
     CustomErrorMessageOSD: Annotated[
         tuple[basic.cTkFixedString0x20, ...], Field(basic.cTkFixedString0x20 * 12, 0x0)
@@ -1689,49 +1521,41 @@ class cGcCostSalvageShip(Structure):
     WillGiveShipParts: Annotated[bool, Field(ctypes.c_bool, 0x301)]
 
 
-@partial_struct
-class cGcCostSalvageTool(Structure):
+class cGcCostSalvageTool(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostSentinelBlockStatus(Structure):
+class cGcCostSentinelBlockStatus(PartialStruct):
     _total_size_ = 0x1
     CanAffordIfSentinelsDisabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcCostSettlementBuildingUpgrade(Structure):
+class cGcCostSettlementBuildingUpgrade(PartialStruct):
     _total_size_ = 0x4
     LevelRequired: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcCostShipLowSpeed(Structure):
+class cGcCostShipLowSpeed(PartialStruct):
     _total_size_ = 0x4
     MaxShipSpeed: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcCostShipUpgradeable(Structure):
+class cGcCostShipUpgradeable(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostSpecificCreatureBait(Structure):
+class cGcCostSpecificCreatureBait(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcCostStanding(Structure):
+class cGcCostStanding(PartialStruct):
     _total_size_ = 0xC
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
     RequiredStanding: Annotated[int, Field(ctypes.c_int32, 0x4)]
     UseCurrentRankString: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcCostStat(Structure):
+class cGcCostStat(PartialStruct):
     _total_size_ = 0x48
     CostAsString: Annotated[basic.cTkFixedString0x20, 0x0]
     Stat: Annotated[basic.TkID0x10, 0x20]
@@ -1739,8 +1563,7 @@ class cGcCostStat(Structure):
     Value: Annotated[int, Field(ctypes.c_int32, 0x40)]
 
 
-@partial_struct
-class cGcCostStatCompare(Structure):
+class cGcCostStatCompare(PartialStruct):
     _total_size_ = 0x70
     CostStringCanAfford: Annotated[basic.cTkFixedString0x20, 0x0]
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -1749,8 +1572,7 @@ class cGcCostStatCompare(Structure):
     CoreStat: Annotated[basic.TkID0x10, 0x60]
 
 
-@partial_struct
-class cGcCostTableEntry(Structure):
+class cGcCostTableEntry(PartialStruct):
     _total_size_ = 0x80
     CannotAffordOSDMsg: Annotated[basic.cTkFixedString0x20, 0x0]
     CommunityContributionCapLocID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -1768,8 +1590,7 @@ class cGcCostTableEntry(Structure):
     RemoveOptionIfCantAfford: Annotated[bool, Field(ctypes.c_bool, 0x7B)]
 
 
-@partial_struct
-class cGcCostWordKnowledge(Structure):
+class cGcCostWordKnowledge(PartialStruct):
     _total_size_ = 0x8
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
 
@@ -1780,8 +1601,7 @@ class cGcCostWordKnowledge(Structure):
     Requirement: Annotated[c_enum32[eRequirementEnum], 0x4]
 
 
-@partial_struct
-class cGcCreatureAttractorComponentData(Structure):
+class cGcCreatureAttractorComponentData(PartialStruct):
     _total_size_ = 0xC
     ArriveDist: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -1794,8 +1614,7 @@ class cGcCreatureAttractorComponentData(Structure):
     Universal: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcCreatureBaitComponentData(Structure):
+class cGcCreatureBaitComponentData(PartialStruct):
     _total_size_ = 0x20
     AttractList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     BaitRadius: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1804,21 +1623,18 @@ class cGcCreatureBaitComponentData(Structure):
     InducesRage: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cGcCreatureBehaviourTreeData(Structure):
+class cGcCreatureBehaviourTreeData(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     Nodes: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x10]
 
 
-@partial_struct
-class cGcCreatureBehaviourTrees(Structure):
+class cGcCreatureBehaviourTrees(PartialStruct):
     _total_size_ = 0x10
     BehaviourTree: Annotated[basic.cTkDynamicArray[cGcCreatureBehaviourTreeData], 0x0]
 
 
-@partial_struct
-class cGcCreatureDebugWaypoint(Structure):
+class cGcCreatureDebugWaypoint(PartialStruct):
     _total_size_ = 0x30
     Position: Annotated[basic.Vector3f, 0x0]
     Anim: Annotated[basic.TkID0x10, 0x10]
@@ -1832,8 +1648,7 @@ class cGcCreatureDebugWaypoint(Structure):
     WaypointType: Annotated[c_enum32[eWaypointTypeEnum], 0x24]
 
 
-@partial_struct
-class cGcCreatureDestroyInstancesData(Structure):
+class cGcCreatureDestroyInstancesData(PartialStruct):
     _total_size_ = 0x20
     Offset: Annotated[basic.Vector3f, 0x0]
     MinInstanceRadius: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1841,16 +1656,14 @@ class cGcCreatureDestroyInstancesData(Structure):
     DebugDraw: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcCreatureDiscoveryThumbnailOverride(Structure):
+class cGcCreatureDiscoveryThumbnailOverride(PartialStruct):
     _total_size_ = 0x40
     DiscoveryUIOffset: Annotated[basic.Vector3f, 0x0]
     ContainsDescriptor: Annotated[basic.TkID0x20, 0x10]
     DiscoveryUIScaler: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcCreatureEffectTrigger(Structure):
+class cGcCreatureEffectTrigger(PartialStruct):
     _total_size_ = 0x40
     Anim: Annotated[basic.TkID0x10, 0x0]
     Effect: Annotated[basic.TkID0x10, 0x10]
@@ -1860,21 +1673,18 @@ class cGcCreatureEffectTrigger(Structure):
     GroundTint: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cGcCreatureEffectTriggerRequirementCreatureSize(Structure):
+class cGcCreatureEffectTriggerRequirementCreatureSize(PartialStruct):
     _total_size_ = 0x8
     MaxCreatureSize: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinCreatureSize: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcCreatureEggComponentData(Structure):
+class cGcCreatureEggComponentData(PartialStruct):
     _total_size_ = 0x10
     Id: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcCreatureFiendAttackData(Structure):
+class cGcCreatureFiendAttackData(PartialStruct):
     _total_size_ = 0x168
     PushBackAttackAnim: Annotated[basic.TkID0x10, 0x0]
     PushBackDamageID: Annotated[basic.TkID0x10, 0x10]
@@ -1916,22 +1726,19 @@ class cGcCreatureFiendAttackData(Structure):
     AOESpitAttack: Annotated[bool, Field(ctypes.c_bool, 0x161)]
 
 
-@partial_struct
-class cGcCreatureFilename(Structure):
+class cGcCreatureFilename(PartialStruct):
     _total_size_ = 0x30
     ExtraFilename: Annotated[basic.VariableSizeString, 0x0]
     Filename: Annotated[basic.VariableSizeString, 0x10]
     ID: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcCreatureFilenameTable(Structure):
+class cGcCreatureFilenameTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcCreatureFilename], 0x0]
 
 
-@partial_struct
-class cGcCreatureFlockMovementData(Structure):
+class cGcCreatureFlockMovementData(PartialStruct):
     _total_size_ = 0x60
     BankTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     FlockAlign: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -1959,16 +1766,14 @@ class cGcCreatureFlockMovementData(Structure):
     MoveInFacingStrength: Annotated[float, Field(ctypes.c_float, 0x5C)]
 
 
-@partial_struct
-class cGcCreatureFoodList(Structure):
+class cGcCreatureFoodList(PartialStruct):
     _total_size_ = 0x30
     DebrisEffect: Annotated[basic.TkID0x10, 0x0]
     FoodProduct: Annotated[basic.TkID0x10, 0x10]
     ResourceFile: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cGcCreatureFootParticleSingleData(Structure):
+class cGcCreatureFootParticleSingleData(PartialStruct):
     _total_size_ = 0x20
     EffectName: Annotated[basic.TkID0x10, 0x0]
     MaxCreatureSize: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -1983,22 +1788,19 @@ class cGcCreatureFootParticleSingleData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcCreatureGenerationDomainEntry(Structure):
+class cGcCreatureGenerationDomainEntry(PartialStruct):
     _total_size_ = 0x18
     File: Annotated[basic.VariableSizeString, 0x0]
     DensityModifier: Annotated[c_enum32[enums.cGcCreatureGenerationDensity], 0x10]
 
 
-@partial_struct
-class cGcCreatureGenerationWeightedListDomainEntry(Structure):
+class cGcCreatureGenerationWeightedListDomainEntry(PartialStruct):
     _total_size_ = 0x18
     Archetype: Annotated[basic.TkID0x10, 0x0]
     Weight: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcCreatureGroupDescription(Structure):
+class cGcCreatureGroupDescription(PartialStruct):
     _total_size_ = 0x20
     Group: Annotated[basic.TkID0x10, 0x0]
     GroupsPerSquareKm: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2006,15 +1808,13 @@ class cGcCreatureGroupDescription(Structure):
     MinGroupSize: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcCreatureGroupProbability(Structure):
+class cGcCreatureGroupProbability(PartialStruct):
     _total_size_ = 0x18
     Group: Annotated[basic.TkID0x10, 0x0]
     Probability: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcCreatureHarvestSubstanceList(Structure):
+class cGcCreatureHarvestSubstanceList(PartialStruct):
     _total_size_ = 0xA8
     CreatureType: Annotated[basic.TkID0x10, 0x0]
     Item: Annotated[basic.TkID0x10, 0x10]
@@ -2022,8 +1822,7 @@ class cGcCreatureHarvestSubstanceList(Structure):
     Desc: Annotated[basic.cTkFixedString0x80, 0x24]
 
 
-@partial_struct
-class cGcCreatureHealthData(Structure):
+class cGcCreatureHealthData(PartialStruct):
     _total_size_ = 0x68
     DeathAnim: Annotated[basic.TkID0x10, 0x0]
     DeathAudio: Annotated[basic.TkID0x10, 0x10]
@@ -2034,8 +1833,7 @@ class cGcCreatureHealthData(Structure):
     DespawnOnDeath: Annotated[bool, Field(ctypes.c_bool, 0x60)]
 
 
-@partial_struct
-class cGcCreatureHoverTintableEffect(Structure):
+class cGcCreatureHoverTintableEffect(PartialStruct):
     _total_size_ = 0x120
     TintColour: Annotated[basic.Colour, 0x0]
     LightStrength: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2043,8 +1841,7 @@ class cGcCreatureHoverTintableEffect(Structure):
     EffectNode: Annotated[basic.cTkFixedString0x100, 0x18]
 
 
-@partial_struct
-class cGcCreatureJellyBossAttackData(Structure):
+class cGcCreatureJellyBossAttackData(PartialStruct):
     _total_size_ = 0x70
     BroodSpawnID: Annotated[basic.TkID0x10, 0x0]
     OrbAttackProjectile: Annotated[basic.TkID0x10, 0x10]
@@ -2071,14 +1868,12 @@ class cGcCreatureJellyBossAttackData(Structure):
     IsSpooky: Annotated[bool, Field(ctypes.c_bool, 0x6F)]
 
 
-@partial_struct
-class cGcCreatureLegIKComponentData(Structure):
+class cGcCreatureLegIKComponentData(PartialStruct):
     _total_size_ = 0x4
     Stuff: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcCreatureMoveAnimData(Structure):
+class cGcCreatureMoveAnimData(PartialStruct):
     _total_size_ = 0x50
     Anim: Annotated[basic.TkID0x10, 0x0]
     AnimLeft: Annotated[basic.TkID0x10, 0x10]
@@ -2093,8 +1888,7 @@ class cGcCreatureMoveAnimData(Structure):
     AnimMoveSpeedCached: Annotated[bool, Field(ctypes.c_bool, 0x4C)]
 
 
-@partial_struct
-class cGcCreatureMovementData(Structure):
+class cGcCreatureMovementData(PartialStruct):
     _total_size_ = 0x38
     Anims: Annotated[basic.cTkDynamicArray[cGcCreatureMoveAnimData], 0x0]
     HeightMax: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2110,8 +1904,7 @@ class cGcCreatureMovementData(Structure):
     LimitHeightRange: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcCreatureParticleEffectDataEntry(Structure):
+class cGcCreatureParticleEffectDataEntry(PartialStruct):
     _total_size_ = 0x38
     EffectLocator: Annotated[basic.VariableSizeString, 0x0]
     EffectName: Annotated[basic.TkID0x10, 0x10]
@@ -2121,42 +1914,36 @@ class cGcCreatureParticleEffectDataEntry(Structure):
     DetachOnRetire: Annotated[bool, Field(ctypes.c_bool, 0x35)]
 
 
-@partial_struct
-class cGcCreaturePetAccessorySlot(Structure):
+class cGcCreaturePetAccessorySlot(PartialStruct):
     _total_size_ = 0x110
     AccessoryGroup: Annotated[basic.TkID0x10, 0x0]
     AttachLocator: Annotated[basic.cTkFixedString0x100, 0x10]
 
 
-@partial_struct
-class cGcCreaturePetPartHider(Structure):
+class cGcCreaturePetPartHider(PartialStruct):
     _total_size_ = 0x110
     PartName: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
     AccessorySlot: Annotated[basic.cTkFixedString0x100, 0x10]
 
 
-@partial_struct
-class cGcCreaturePetTraitRange(Structure):
+class cGcCreaturePetTraitRange(PartialStruct):
     _total_size_ = 0x8
     Max: Annotated[float, Field(ctypes.c_float, 0x0)]
     Min: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcCreaturePetTraitRanges(Structure):
+class cGcCreaturePetTraitRanges(PartialStruct):
     _total_size_ = 0x18
     TraitRanges: Annotated[tuple[cGcCreaturePetTraitRange, ...], Field(cGcCreaturePetTraitRange * 3, 0x0)]
 
 
-@partial_struct
-class cGcCreatureRidingAnimation(Structure):
+class cGcCreatureRidingAnimation(PartialStruct):
     _total_size_ = 0x20
     MovementAnim: Annotated[basic.TkID0x10, 0x0]
     RidingAnim: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcCreatureRidingPartModifier(Structure):
+class cGcCreatureRidingPartModifier(PartialStruct):
     _total_size_ = 0x2B0
     AnimOffset: Annotated[basic.Vector3f, 0x0]
     Offset: Annotated[basic.Vector3f, 0x10]
@@ -2177,21 +1964,18 @@ class cGcCreatureRidingPartModifier(Structure):
     RelativeOffset: Annotated[bool, Field(ctypes.c_bool, 0x2A2)]
 
 
-@partial_struct
-class cGcCreatureRoleFilename(Structure):
+class cGcCreatureRoleFilename(PartialStruct):
     _total_size_ = 0x20
     File: Annotated[basic.VariableSizeString, 0x0]
     BiomeProbability: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x10)]
 
 
-@partial_struct
-class cGcCreatureRoleFilenameList(Structure):
+class cGcCreatureRoleFilenameList(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[cGcCreatureRoleFilename], 0x0]
 
 
-@partial_struct
-class cGcCreatureRoleFilenameTable(Structure):
+class cGcCreatureRoleFilenameTable(PartialStruct):
     _total_size_ = 0x380
     WeirdBiomeFiles: Annotated[
         tuple[cGcCreatureRoleFilenameList, ...], Field(cGcCreatureRoleFilenameList * 32, 0x0)
@@ -2208,8 +1992,7 @@ class cGcCreatureRoleFilenameTable(Structure):
     RoleFrequencyModifiers: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x370)]
 
 
-@partial_struct
-class cGcCreatureSpookFiendAttackData(Structure):
+class cGcCreatureSpookFiendAttackData(PartialStruct):
     _total_size_ = 0xE0
     SpitAttackAnim: Annotated[basic.TkID0x10, 0x0]
     DespawnSpookGoneTime: Annotated[basic.Vector2f, 0x10]
@@ -2251,30 +2034,26 @@ class cGcCreatureSpookFiendAttackData(Structure):
     UseSpookMeterOutsidePermanentSpook: Annotated[bool, Field(ctypes.c_bool, 0xDD)]
 
 
-@partial_struct
-class cGcCreatureStupidName(Structure):
+class cGcCreatureStupidName(PartialStruct):
     _total_size_ = 0x28
     Id: Annotated[basic.TkID0x10, 0x0]
     Names: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x10]
     Count: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcCreatureStupidNameTable(Structure):
+class cGcCreatureStupidNameTable(PartialStruct):
     _total_size_ = 0x90
     Table: Annotated[basic.cTkDynamicArray[cGcCreatureStupidName], 0x0]
     StupidUserName: Annotated[basic.cTkFixedString0x80, 0x10]
 
 
-@partial_struct
-class cGcCreatureSubstanceList(Structure):
+class cGcCreatureSubstanceList(PartialStruct):
     _total_size_ = 0x20
     CreatureType: Annotated[basic.TkID0x10, 0x0]
     Item: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcCreatureSwarmDataParams(Structure):
+class cGcCreatureSwarmDataParams(PartialStruct):
     _total_size_ = 0xD8
     AnimThrustCycleAnim: Annotated[basic.TkID0x10, 0x0]
     ValidDescriptors: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x10]
@@ -2329,15 +2108,13 @@ class cGcCreatureSwarmDataParams(Structure):
     UseAnimThrustCycle: Annotated[bool, Field(ctypes.c_bool, 0xD1)]
 
 
-@partial_struct
-class cGcCreatureTagAndRarity(Structure):
+class cGcCreatureTagAndRarity(PartialStruct):
     _total_size_ = 0x18
     Tag: Annotated[basic.TkID0x10, 0x0]
     RarityOverride: Annotated[c_enum32[enums.cGcCreatureRarity], 0x10]
 
 
-@partial_struct
-class cGcCreatureVocalSoundData(Structure):
+class cGcCreatureVocalSoundData(PartialStruct):
     _total_size_ = 0x28
     Id: Annotated[basic.TkID0x10, 0x0]
     MaxCooldown: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2361,8 +2138,7 @@ class cGcCreatureVocalSoundData(Structure):
     PlayOnlyOnce: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcCreatureVocalTestData(Structure):
+class cGcCreatureVocalTestData(PartialStruct):
     _total_size_ = 0x38
     Id: Annotated[basic.TkID0x10, 0x0]
     Size: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2370,8 +2146,7 @@ class cGcCreatureVocalTestData(Structure):
     Genus: Annotated[basic.cTkFixedString0x20, 0x18]
 
 
-@partial_struct
-class cGcCreatureWeirdMovementData(Structure):
+class cGcCreatureWeirdMovementData(PartialStruct):
     _total_size_ = 0x128
     FeetNames: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x100], 0x0]
     BobAmount: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -2388,44 +2163,38 @@ class cGcCreatureWeirdMovementData(Structure):
     Node: Annotated[basic.cTkFixedString0x100, 0x24]
 
 
-@partial_struct
-class cGcCustomNotifyTimerOptions(Structure):
+class cGcCustomNotifyTimerOptions(PartialStruct):
     _total_size_ = 0xC
     NotifyDisplayTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     NotifyPauseTime: Annotated[float, Field(ctypes.c_float, 0x4)]
     HasCustomNotifyTimer: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcCustomSpaceStormComponentData(Structure):
+class cGcCustomSpaceStormComponentData(PartialStruct):
     _total_size_ = 0x10
     StormId: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcCustomVehicleCockpitOption(Structure):
+class cGcCustomVehicleCockpitOption(PartialStruct):
     _total_size_ = 0x20
     AssociatedDescriptorGroup: Annotated[basic.TkID0x10, 0x0]
     CockpitFile: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcCustomisationBackpackData(Structure):
+class cGcCustomisationBackpackData(PartialStruct):
     _total_size_ = 0x30
     ActiveJetOffset: Annotated[basic.Vector3f, 0x0]
     NodeName: Annotated[basic.cTkFixedString0x20, 0x10]
 
 
-@partial_struct
-class cGcCustomisationBoneScales(Structure):
+class cGcCustomisationBoneScales(PartialStruct):
     _total_size_ = 0x40
     GroupTitle: Annotated[basic.cTkFixedString0x20, 0x0]
     Positions: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x20]
     ScaleBoneName: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcCustomisationCameraData(Structure):
+class cGcCustomisationCameraData(PartialStruct):
     _total_size_ = 0x34
     InteractionCameraIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MaxPitch: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -2435,15 +2204,13 @@ class cGcCustomisationCameraData(Structure):
     InteracttionCameraFocusJoint: Annotated[basic.cTkFixedString0x20, 0x14]
 
 
-@partial_struct
-class cGcCustomisationColourPaletteExtraData(Structure):
+class cGcCustomisationColourPaletteExtraData(PartialStruct):
     _total_size_ = 0x20
     ProductToUnlock: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     TipText: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x10]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroup(Structure):
+class cGcCustomisationDescriptorGroup(PartialStruct):
     _total_size_ = 0x108
     Tip: Annotated[basic.cTkFixedString0x20, 0x0]
     Title: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -2455,15 +2222,13 @@ class cGcCustomisationDescriptorGroup(Structure):
     HiddenInCustomiser: Annotated[bool, Field(ctypes.c_bool, 0x100)]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroupFallbackData(Structure):
+class cGcCustomisationDescriptorGroupFallbackData(PartialStruct):
     _total_size_ = 0x20
     DescriptorGroupID: Annotated[basic.TkID0x10, 0x0]
     FallbackPriorityList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroupSet(Structure):
+class cGcCustomisationDescriptorGroupSet(PartialStruct):
     _total_size_ = 0x38
     DescriptorGroups: Annotated[basic.cTkDynamicArray[cGcCustomisationDescriptorGroup], 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
@@ -2471,44 +2236,38 @@ class cGcCustomisationDescriptorGroupSet(Structure):
     GroupsAreMutuallyExclusive: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcCustomisationDescriptorList(Structure):
+class cGcCustomisationDescriptorList(PartialStruct):
     _total_size_ = 0x10
     Descriptors: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
 
 
-@partial_struct
-class cGcCustomisationDescriptorVisualEffect(Structure):
+class cGcCustomisationDescriptorVisualEffect(PartialStruct):
     _total_size_ = 0x30
     Effect: Annotated[basic.TkID0x10, 0x0]
     AttachTo: Annotated[basic.cTkFixedString0x20, 0x10]
 
 
-@partial_struct
-class cGcCustomisationDescriptorVisualEffects(Structure):
+class cGcCustomisationDescriptorVisualEffects(PartialStruct):
     _total_size_ = 0x30
     DescriptorId: Annotated[basic.TkID0x20, 0x0]
     Effects: Annotated[basic.cTkDynamicArray[cGcCustomisationDescriptorVisualEffect], 0x20]
 
 
-@partial_struct
-class cGcCustomisationHeadToRace(Structure):
+class cGcCustomisationHeadToRace(PartialStruct):
     _total_size_ = 0x28
     HeadDescriptor: Annotated[basic.TkID0x20, 0x0]
     HeadAnimationRace: Annotated[c_enum32[enums.cGcAlienRace], 0x20]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x24]
 
 
-@partial_struct
-class cGcCustomisationMultiTextureSubOption(Structure):
+class cGcCustomisationMultiTextureSubOption(PartialStruct):
     _total_size_ = 0x40
     Option: Annotated[basic.TkID0x20, 0x0]
     Group: Annotated[basic.TkID0x10, 0x20]
     Layer: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcCustomisationTextureGroup(Structure):
+class cGcCustomisationTextureGroup(PartialStruct):
     _total_size_ = 0x48
     Title: Annotated[basic.cTkFixedString0x20, 0x0]
     GroupID: Annotated[basic.TkID0x10, 0x20]
@@ -2516,8 +2275,7 @@ class cGcCustomisationTextureGroup(Structure):
     ShowDefaultOptionAsCross: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcCustomisationTextureOption(Structure):
+class cGcCustomisationTextureOption(PartialStruct):
     _total_size_ = 0x68
     Group: Annotated[basic.TkID0x10, 0x0]
     Layer: Annotated[basic.TkID0x10, 0x10]
@@ -2528,14 +2286,12 @@ class cGcCustomisationTextureOption(Structure):
     AllowAllColoursWithNoMarkings: Annotated[bool, Field(ctypes.c_bool, 0x60)]
 
 
-@partial_struct
-class cGcCustomiseShipInteractionData(Structure):
+class cGcCustomiseShipInteractionData(PartialStruct):
     _total_size_ = 0x1
     IsSettlementPad: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcCutSceneClouds(Structure):
+class cGcCutSceneClouds(PartialStruct):
     _total_size_ = 0x60
     BottomColour: Annotated[basic.Colour, 0x0]
     InitialOffsetWorldSpace: Annotated[basic.Vector3f, 0x10]
@@ -2552,8 +2308,7 @@ class cGcCutSceneClouds(Structure):
     ControlClouds: Annotated[bool, Field(ctypes.c_bool, 0x5C)]
 
 
-@partial_struct
-class cGcCutSceneTriggerActionData(Structure):
+class cGcCutSceneTriggerActionData(PartialStruct):
     _total_size_ = 0x40
     Action: Annotated[basic.TkID0x10, 0x0]
     GroupFilter: Annotated[basic.TkID0x10, 0x10]
@@ -2561,8 +2316,7 @@ class cGcCutSceneTriggerActionData(Structure):
     Parameter: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcCutSceneTriggerInputData(Structure):
+class cGcCutSceneTriggerInputData(PartialStruct):
     _total_size_ = 0x18
     Actions: Annotated[basic.cTkDynamicArray[cGcCutSceneTriggerActionData], 0x0]
 
@@ -2584,24 +2338,21 @@ class cGcCutSceneTriggerInputData(Structure):
     CutSceneKeyPress: Annotated[c_enum32[eCutSceneKeyPressEnum], 0x10]
 
 
-@partial_struct
-class cGcDailyRecurrence(Structure):
+class cGcDailyRecurrence(PartialStruct):
     _total_size_ = 0x88
     RecurrenceHour: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RecurrenceMinute: Annotated[int, Field(ctypes.c_int32, 0x4)]
     DebugText: Annotated[basic.cTkFixedString0x80, 0x8]
 
 
-@partial_struct
-class cGcDeathQuote(Structure):
+class cGcDeathQuote(PartialStruct):
     _total_size_ = 0x120
     QuoteLine1: Annotated[basic.cTkFixedString0x80, 0x0]
     QuoteLine2: Annotated[basic.cTkFixedString0x80, 0x80]
     Author: Annotated[basic.cTkFixedString0x20, 0x100]
 
 
-@partial_struct
-class cGcDebugCameraEntry(Structure):
+class cGcDebugCameraEntry(PartialStruct):
     _total_size_ = 0x50
     Facing: Annotated[basic.Vector3f, 0x0]
     Local: Annotated[basic.Vector3f, 0x10]
@@ -2612,8 +2363,7 @@ class cGcDebugCameraEntry(Structure):
     SpeedModifier: Annotated[float, Field(ctypes.c_float, 0x48)]
 
 
-@partial_struct
-class cGcDebugEditorGlobals(Structure):
+class cGcDebugEditorGlobals(PartialStruct):
     _total_size_ = 0xB0
     AtAxisColour: Annotated[basic.Colour, 0x0]
     CentreHandleColour: Annotated[basic.Colour, 0x10]
@@ -2642,8 +2392,7 @@ class cGcDebugEditorGlobals(Structure):
     TransformRotationSpeed: Annotated[float, Field(ctypes.c_float, 0xA8)]
 
 
-@partial_struct
-class cGcDebugObjectDecoration(Structure):
+class cGcDebugObjectDecoration(PartialStruct):
     _total_size_ = 0x70
     Facing: Annotated[basic.Vector3f, 0x0]
     Local: Annotated[basic.Vector3f, 0x10]
@@ -2654,15 +2403,13 @@ class cGcDebugObjectDecoration(Structure):
     Resource: Annotated[basic.GcResource, 0x60]
 
 
-@partial_struct
-class cGcDebugPlanetPos(Structure):
+class cGcDebugPlanetPos(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     OverridePosition: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcDebugShipTravelLine(Structure):
+class cGcDebugShipTravelLine(PartialStruct):
     _total_size_ = 0x30
     Dir: Annotated[basic.Vector3f, 0x0]
     Origin: Annotated[basic.Vector3f, 0x10]
@@ -2670,61 +2417,52 @@ class cGcDebugShipTravelLine(Structure):
     Length: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcDecorationComponentData(Structure):
+class cGcDecorationComponentData(PartialStruct):
     _total_size_ = 0x8
     MaxTestRange: Annotated[float, Field(ctypes.c_float, 0x0)]
     StartOffset: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcDefaultMissionProduct(Structure):
+class cGcDefaultMissionProduct(PartialStruct):
     _total_size_ = 0x10
     Product: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcDefaultMissionSubstance(Structure):
+class cGcDefaultMissionSubstance(PartialStruct):
     _total_size_ = 0x10
     Substance: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcDeliverableReward(Structure):
+class cGcDeliverableReward(PartialStruct):
     _total_size_ = 0x10
     RewardID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcDeprecatedAssetsTable(Structure):
+class cGcDeprecatedAssetsTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x0]
 
 
-@partial_struct
-class cGcDestroyAction(Structure):
+class cGcDestroyAction(PartialStruct):
     _total_size_ = 0x18
     PlayEffect: Annotated[basic.TkID0x10, 0x0]
     DestroyAll: Annotated[bool, Field(ctypes.c_bool, 0x10)]
     UseDestructables: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcDialogClearanceInfo(Structure):
+class cGcDialogClearanceInfo(PartialStruct):
     _total_size_ = 0x38
     GlobalDialogID: Annotated[basic.cTkFixedString0x20, 0x0]
     AssociatedMission: Annotated[basic.TkID0x10, 0x20]
     AlwaysForceClearThisPair: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcDialogClearanceTable(Structure):
+class cGcDialogClearanceTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcDialogClearanceInfo], 0x0]
 
 
-@partial_struct
-class cGcDifficultyCurrencyCostOptionData(Structure):
+class cGcDifficultyCurrencyCostOptionData(PartialStruct):
     _total_size_ = 0x18
     Multipliers: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x0)]
     TradeBuyPriceMarkupMod: Annotated[float, Field(ctypes.c_float, 0xC)]
@@ -2733,15 +2471,13 @@ class cGcDifficultyCurrencyCostOptionData(Structure):
     InteractionsCostsAreFree: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcDifficultyFuelUseTechOverride(Structure):
+class cGcDifficultyFuelUseTechOverride(PartialStruct):
     _total_size_ = 0x18
     TechID: Annotated[basic.TkID0x10, 0x0]
     Multiplier: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcDifficultyInventoryStackSizeOptionData(Structure):
+class cGcDifficultyInventoryStackSizeOptionData(PartialStruct):
     _total_size_ = 0x70
     MaxProductStackSizes: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 13, 0x0)]
     MaxSubstanceStackSizes: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 13, 0x34)]
@@ -2749,22 +2485,19 @@ class cGcDifficultyInventoryStackSizeOptionData(Structure):
     SubstanceStackLimit: Annotated[int, Field(ctypes.c_int32, 0x6C)]
 
 
-@partial_struct
-class cGcDifficultySettingLocData(Structure):
+class cGcDifficultySettingLocData(PartialStruct):
     _total_size_ = 0x40
     DescriptionLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     TitleLocID: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cGcDifficultySettingUIOption(Structure):
+class cGcDifficultySettingUIOption(PartialStruct):
     _total_size_ = 0x18
     AlsoChangeOptions: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcDifficultySettingEnum]], 0x0]
     MainOption: Annotated[c_enum32[enums.cGcDifficultySettingEnum], 0x10]
 
 
-@partial_struct
-class cGcDifficultySettingsReplicatedState(Structure):
+class cGcDifficultySettingsReplicatedState(PartialStruct):
     _total_size_ = 0x14
     EasiestUsedPreset: Annotated[c_enum32[enums.cGcDifficultyPresetType], 0x0]
     HardestUsedPreset: Annotated[c_enum32[enums.cGcDifficultyPresetType], 0x4]
@@ -2774,16 +2507,14 @@ class cGcDifficultySettingsReplicatedState(Structure):
     IsPermadeath: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcDiscoveryHelperTimings(Structure):
+class cGcDiscoveryHelperTimings(PartialStruct):
     _total_size_ = 0xC
     DiscoverPlanetMessageTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     DiscoverPlanetMessageWait: Annotated[float, Field(ctypes.c_float, 0x4)]
     DiscoverPlanetTotalTime: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcDiscoveryOwner(Structure):
+class cGcDiscoveryOwner(PartialStruct):
     _total_size_ = 0x104
     Timestamp: Annotated[int, Field(ctypes.c_int32, 0x0)]
     LocalID: Annotated[basic.cTkFixedString0x40, 0x4]
@@ -2792,30 +2523,26 @@ class cGcDiscoveryOwner(Structure):
     Username: Annotated[basic.cTkFixedString0x40, 0xC4]
 
 
-@partial_struct
-class cGcDiscoveryRewardLookup(Structure):
+class cGcDiscoveryRewardLookup(PartialStruct):
     _total_size_ = 0x130
     BiomeSpecific: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 17, 0x0)]
     Id: Annotated[basic.TkID0x10, 0x110]
     Secondary: Annotated[basic.TkID0x10, 0x120]
 
 
-@partial_struct
-class cGcDiscoveryRewardLookupTable(Structure):
+class cGcDiscoveryRewardLookupTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcDiscoveryRewardLookup], 0x0]
 
 
-@partial_struct
-class cGcDiscoveryWorth(Structure):
+class cGcDiscoveryWorth(PartialStruct):
     _total_size_ = 0x1C
     OnScan: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 3, 0x0)]
     Record: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 3, 0xC)]
     Mission: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcDisplayText(Structure):
+class cGcDisplayText(PartialStruct):
     _total_size_ = 0x318
     ChooseRandomTextOptions: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
 
@@ -2833,15 +2560,13 @@ class cGcDisplayText(Structure):
     Title: Annotated[basic.cTkFixedString0x100, 0x218]
 
 
-@partial_struct
-class cGcDissolveEffectComponentData(Structure):
+class cGcDissolveEffectComponentData(PartialStruct):
     _total_size_ = 0x8
     DissolveBeginHeight: Annotated[float, Field(ctypes.c_float, 0x0)]
     DissolveEndHeight: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcDistanceScaleComponentData(Structure):
+class cGcDistanceScaleComponentData(PartialStruct):
     _total_size_ = 0x18
     MaxDistance: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxHeight: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -2852,13 +2577,11 @@ class cGcDistanceScaleComponentData(Structure):
     UseGlobals: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcDoShipClearCommunication(Structure):
+class cGcDoShipClearCommunication(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcDoShipFlybyClose(Structure):
+class cGcDoShipFlybyClose(PartialStruct):
     _total_size_ = 0x10
     LockOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
     LockSpread: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -2867,55 +2590,47 @@ class cGcDoShipFlybyClose(Structure):
     StayCloseAtLowSpeed: Annotated[bool, Field(ctypes.c_bool, 0xD)]
 
 
-@partial_struct
-class cGcDoShipFlybyIntercept(Structure):
+class cGcDoShipFlybyIntercept(PartialStruct):
     _total_size_ = 0x8
     Speed: Annotated[float, Field(ctypes.c_float, 0x0)]
     Time: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcDoShipFlybyMineAsteroids(Structure):
+class cGcDoShipFlybyMineAsteroids(PartialStruct):
     _total_size_ = 0x4
     Time: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcDoShipFlybyOverhead(Structure):
+class cGcDoShipFlybyOverhead(PartialStruct):
     _total_size_ = 0x8
     Length: Annotated[float, Field(ctypes.c_float, 0x0)]
     Offset: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcDoShipHoldPosition(Structure):
+class cGcDoShipHoldPosition(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     Radius: Annotated[float, Field(ctypes.c_float, 0x10)]
     RepositionTime: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcDoShipLandNextToPlayer(Structure):
+class cGcDoShipLandNextToPlayer(PartialStruct):
     _total_size_ = 0x8
     Length: Annotated[float, Field(ctypes.c_float, 0x0)]
     Offset: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcDoShipReceiveHail(Structure):
+class cGcDoShipReceiveHail(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcDrainedTerrainResourceDeposit(Structure):
+class cGcDrainedTerrainResourceDeposit(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     GalacticAddress: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcDroneControlData(Structure):
+class cGcDroneControlData(PartialStruct):
     _total_size_ = 0x38
     DirectionBrake: Annotated[float, Field(ctypes.c_float, 0x0)]
     HeightAdjustDownStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -2933,8 +2648,7 @@ class cGcDroneControlData(Structure):
     Strength: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cGcDroneGun(Structure):
+class cGcDroneGun(PartialStruct):
     _total_size_ = 0x48
     Anim: Annotated[basic.TkID0x10, 0x0]
     RequiredDestructibles: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x10]
@@ -2943,14 +2657,12 @@ class cGcDroneGun(Structure):
     MirrorAnim: Annotated[bool, Field(ctypes.c_bool, 0x41)]
 
 
-@partial_struct
-class cGcDroneResource(Structure):
+class cGcDroneResource(PartialStruct):
     _total_size_ = 0x10
     Resource: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcDroneWeaponData(Structure):
+class cGcDroneWeaponData(PartialStruct):
     _total_size_ = 0x58
     Id: Annotated[basic.TkID0x10, 0x0]
     Projectile: Annotated[basic.TkID0x10, 0x10]
@@ -2970,55 +2682,47 @@ class cGcDroneWeaponData(Structure):
     ChangeBarrelEachShot: Annotated[bool, Field(ctypes.c_bool, 0x54)]
 
 
-@partial_struct
-class cGcDungeonQuestParams(Structure):
+class cGcDungeonQuestParams(PartialStruct):
     _total_size_ = 0x18
     QuestItems: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Probability: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcDungeonRoomParams(Structure):
+class cGcDungeonRoomParams(PartialStruct):
     _total_size_ = 0x18
     RoomId: Annotated[basic.TkID0x10, 0x0]
     BranchProbability: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcEasyRagdollSetUpBodyDimensions(Structure):
+class cGcEasyRagdollSetUpBodyDimensions(PartialStruct):
     _total_size_ = 0x40
     Centre: Annotated[basic.Vector3f, 0x0]
     Size: Annotated[basic.Vector3f, 0x10]
     Joint: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cGcEasyRagdollSetUpData(Structure):
+class cGcEasyRagdollSetUpData(PartialStruct):
     _total_size_ = 0x30
     ChainEnds: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
     ExcludeJoints: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x10]
     ForceBodyDimensions: Annotated[basic.cTkDynamicArray[cGcEasyRagdollSetUpBodyDimensions], 0x20]
 
 
-@partial_struct
-class cGcEncounterStateComponentData(Structure):
+class cGcEncounterStateComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcEncyclopediaComponentData(Structure):
+class cGcEncyclopediaComponentData(PartialStruct):
     _total_size_ = 0x4
     Type: Annotated[c_enum32[enums.cGcDiscoveryType], 0x0]
 
 
-@partial_struct
-class cGcEngineComponentData(Structure):
+class cGcEngineComponentData(PartialStruct):
     _total_size_ = 0x4
     Type: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcEntitlementRewardData(Structure):
+class cGcEntitlementRewardData(PartialStruct):
     _total_size_ = 0x60
     Error: Annotated[basic.cTkFixedString0x20, 0x0]
     Name: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -3026,14 +2730,12 @@ class cGcEntitlementRewardData(Structure):
     RewardId: Annotated[basic.TkID0x10, 0x50]
 
 
-@partial_struct
-class cGcEntitlementRewardsTable(Structure):
+class cGcEntitlementRewardsTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcEntitlementRewardData], 0x0]
 
 
-@partial_struct
-class cGcEnvironmentProperties(Structure):
+class cGcEnvironmentProperties(PartialStruct):
     _total_size_ = 0x7C
     SkyHeight: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x0)]
     AsteroidFadeHeightMax: Annotated[float, Field(ctypes.c_float, 0x14)]
@@ -3064,49 +2766,42 @@ class cGcEnvironmentProperties(Structure):
     StratosphereHeight: Annotated[float, Field(ctypes.c_float, 0x78)]
 
 
-@partial_struct
-class cGcExactResource(Structure):
+class cGcExactResource(PartialStruct):
     _total_size_ = 0x20
     Filename: Annotated[basic.VariableSizeString, 0x0]
     GenerationSeed: Annotated[basic.GcSeed, 0x10]
 
 
-@partial_struct
-class cGcExpeditionCategoryStrength(Structure):
+class cGcExpeditionCategoryStrength(PartialStruct):
     _total_size_ = 0x14
     OccurranceChance: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 5, 0x0)]
 
 
-@partial_struct
-class cGcExpeditionDebriefPunctuation(Structure):
+class cGcExpeditionDebriefPunctuation(PartialStruct):
     _total_size_ = 0x24
     Delay: Annotated[float, Field(ctypes.c_float, 0x0)]
     Punctuation: Annotated[basic.cTkFixedString0x20, 0x4]
 
 
-@partial_struct
-class cGcExpeditionDifficultyKeyframe(Structure):
+class cGcExpeditionDifficultyKeyframe(PartialStruct):
     _total_size_ = 0x8
     Difficulty: Annotated[float, Field(ctypes.c_float, 0x0)]
     EventNumber: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcExpeditionDurationValues(Structure):
+class cGcExpeditionDurationValues(PartialStruct):
     _total_size_ = 0x14
     Duration: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 5, 0x0)]
 
 
-@partial_struct
-class cGcExpeditionEventOccurrenceRate(Structure):
+class cGcExpeditionEventOccurrenceRate(PartialStruct):
     _total_size_ = 0x64
     ExpeditionCategory: Annotated[
         tuple[cGcExpeditionCategoryStrength, ...], Field(cGcExpeditionCategoryStrength * 5, 0x0)
     ]
 
 
-@partial_struct
-class cGcExpeditionEventSaveData(Structure):
+class cGcExpeditionEventSaveData(PartialStruct):
     _total_size_ = 0x100
     EventID: Annotated[basic.TkID0x20, 0x0]
     InterventionEventID: Annotated[basic.TkID0x20, 0x20]
@@ -3124,8 +2819,7 @@ class cGcExpeditionEventSaveData(Structure):
     WhaleEvent: Annotated[bool, Field(ctypes.c_bool, 0xFB)]
 
 
-@partial_struct
-class cGcExpeditionHologramComponentData(Structure):
+class cGcExpeditionHologramComponentData(PartialStruct):
     _total_size_ = 0x20
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     CaptainScale: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -3133,15 +2827,13 @@ class cGcExpeditionHologramComponentData(Structure):
     HologramRotationSpeedDegPerSec: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcExpeditionPaymentToken(Structure):
+class cGcExpeditionPaymentToken(PartialStruct):
     _total_size_ = 0x18
     TokenName: Annotated[basic.TkID0x10, 0x0]
     TokenValue: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcExperienceTimers(Structure):
+class cGcExperienceTimers(PartialStruct):
     _total_size_ = 0x20
     High: Annotated[basic.Vector2f, 0x0]
     Low: Annotated[basic.Vector2f, 0x8]
@@ -3150,15 +2842,13 @@ class cGcExperienceTimers(Structure):
     LowChance: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cGcFiendCrimeAction(Structure):
+class cGcFiendCrimeAction(PartialStruct):
     _total_size_ = 0x8
     FiendCrimeModifier: Annotated[float, Field(ctypes.c_float, 0x0)]
     FiendCrimeType: Annotated[c_enum32[enums.cGcFiendCrime], 0x4]
 
 
-@partial_struct
-class cGcFiendCrimeSpawnData(Structure):
+class cGcFiendCrimeSpawnData(PartialStruct):
     _total_size_ = 0x2C
     MaxNum: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x0)]
     MinNum: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x10)]
@@ -3167,21 +2857,18 @@ class cGcFiendCrimeSpawnData(Structure):
     Type: Annotated[c_enum32[enums.cGcCreatureTypes], 0x28]
 
 
-@partial_struct
-class cGcFiendCrimeSpawnTable(Structure):
+class cGcFiendCrimeSpawnTable(PartialStruct):
     _total_size_ = 0x18
     Spawns: Annotated[basic.cTkDynamicArray[cGcFiendCrimeSpawnData], 0x0]
     Crime: Annotated[c_enum32[enums.cGcFiendCrime], 0x10]
     ResponseRate: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcFireSimpleInteractionAction(Structure):
+class cGcFireSimpleInteractionAction(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcFishSizeProbability(Structure):
+class cGcFishSizeProbability(PartialStruct):
     _total_size_ = 0x10
     BaseWeight: Annotated[int, Field(ctypes.c_int32, 0x0)]
     DepthModifier: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -3189,44 +2876,38 @@ class cGcFishSizeProbability(Structure):
     DepthRangeMin: Annotated[int, Field(ctypes.c_int32, 0xC)]
 
 
-@partial_struct
-class cGcFishSizeProbabilityBiomeOverride(Structure):
+class cGcFishSizeProbabilityBiomeOverride(PartialStruct):
     _total_size_ = 0x44
     SizeWeights: Annotated[tuple[cGcFishSizeProbability, ...], Field(cGcFishSizeProbability * 4, 0x0)]
     Biome: Annotated[c_enum32[enums.cGcBiomeType], 0x40]
 
 
-@partial_struct
-class cGcFishableAreaComponentData(Structure):
+class cGcFishableAreaComponentData(PartialStruct):
     _total_size_ = 0x8
     Radius: Annotated[float, Field(ctypes.c_float, 0x0)]
     SourceFishBasedOnSettlementBuildingLevel: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcFishingRecord(Structure):
+class cGcFishingRecord(PartialStruct):
     _total_size_ = 0x1800
     ProductList: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 256, 0x0)]
     LargestCatchList: Annotated[tuple[float, ...], Field(ctypes.c_float * 256, 0x1000)]
     ProductCountList: Annotated[tuple[int, ...], Field(ctypes.c_uint32 * 256, 0x1400)]
 
 
-@partial_struct
-class cGcFishingRodData(Structure):
+class cGcFishingRodData(PartialStruct):
     _total_size_ = 0x20
     DescriptorGroupID: Annotated[basic.TkID0x10, 0x0]
     TechID: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcFishingRodTable(Structure):
+class cGcFishingRodTable(PartialStruct):
     _total_size_ = 0x20
     FishingRodResource: Annotated[basic.VariableSizeString, 0x0]
     FishingRods: Annotated[basic.cTkDynamicArray[cGcFishingRodData], 0x10]
 
 
-@partial_struct
-class cGcFleetExpeditionSaveData(Structure):
+class cGcFleetExpeditionSaveData(PartialStruct):
     _total_size_ = 0x1E0
     SpawnPosition: Annotated[basic.Vector3f, 0x0]
     TerminalPosition: Annotated[basic.Vector3f, 0x10]
@@ -3252,13 +2933,11 @@ class cGcFleetExpeditionSaveData(Structure):
     InterventionPhoneCallActivated: Annotated[bool, Field(ctypes.c_bool, 0x1D8)]
 
 
-@partial_struct
-class cGcFleetHologramComponentData(Structure):
+class cGcFleetHologramComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcFlyingSnakeData(Structure):
+class cGcFlyingSnakeData(PartialStruct):
     _total_size_ = 0x40
     AirThickness: Annotated[float, Field(ctypes.c_float, 0x0)]
     AltitudeSinAmp: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3278,21 +2957,18 @@ class cGcFlyingSnakeData(Structure):
     WindForce: Annotated[float, Field(ctypes.c_float, 0x3C)]
 
 
-@partial_struct
-class cGcFoliageComponentData(Structure):
+class cGcFoliageComponentData(PartialStruct):
     _total_size_ = 0x4
     Radius: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcFontData(Structure):
+class cGcFontData(PartialStruct):
     _total_size_ = 0x18
     File: Annotated[basic.VariableSizeString, 0x0]
     MinCharWidth: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcFontTableEntry(Structure):
+class cGcFontTableEntry(PartialStruct):
     _total_size_ = 0x48
     Filename: Annotated[basic.VariableSizeString, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
@@ -3301,28 +2977,24 @@ class cGcFontTableEntry(Structure):
     Spacing: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcFreighterBaseOption(Structure):
+class cGcFreighterBaseOption(PartialStruct):
     _total_size_ = 0x18
     BaseDataFile: Annotated[basic.VariableSizeString, 0x0]
     ProbabilityWeighting: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcFreighterBaseOptions(Structure):
+class cGcFreighterBaseOptions(PartialStruct):
     _total_size_ = 0x10
     FreighterBases: Annotated[basic.cTkDynamicArray[cGcFreighterBaseOption], 0x0]
 
 
-@partial_struct
-class cGcFreighterBaseRoom(Structure):
+class cGcFreighterBaseRoom(PartialStruct):
     _total_size_ = 0x30
     Palette: Annotated[basic.cTkFixedString0x20, 0x0]
     Name: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcFreighterCargoOption(Structure):
+class cGcFreighterCargoOption(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     MaxAmount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -3330,54 +3002,46 @@ class cGcFreighterCargoOption(Structure):
     PercentChance: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcFreighterDungeonChoice(Structure):
+class cGcFreighterDungeonChoice(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     Weighting: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcFreighterNPCSpawnPriority(Structure):
+class cGcFreighterNPCSpawnPriority(PartialStruct):
     _total_size_ = 0x10
     PriorityScale: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x0]
 
 
-@partial_struct
-class cGcFreighterRoomNPCData(Structure):
+class cGcFreighterRoomNPCData(PartialStruct):
     _total_size_ = 0x38
     RoomID: Annotated[basic.TkID0x10, 0x0]
     POISelectionWeight: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x10)]
     SpawnCapacity: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x24)]
 
 
-@partial_struct
-class cGcFreighterRoomNPCSpawnCapacityEntry(Structure):
+class cGcFreighterRoomNPCSpawnCapacityEntry(PartialStruct):
     _total_size_ = 0x18
     RoomID: Annotated[basic.TkID0x10, 0x0]
     SpawnCapacity: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcFreighterSyncComponentData(Structure):
+class cGcFreighterSyncComponentData(PartialStruct):
     _total_size_ = 0x1
     Dummy: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcFriendlyDroneVocabularyEntry(Structure):
+class cGcFriendlyDroneVocabularyEntry(PartialStruct):
     _total_size_ = 0x20
     GenericFallback: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcFrigateClassCost(Structure):
+class cGcFrigateClassCost(PartialStruct):
     _total_size_ = 0x2C
     Cost: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 11, 0x0)]
 
 
-@partial_struct
-class cGcFrigateFlybyOption(Structure):
+class cGcFrigateFlybyOption(PartialStruct):
     _total_size_ = 0x10
     FrigateClass: Annotated[c_enum32[enums.cGcFrigateClass], 0x0]
     MaxCount: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -3385,8 +3049,7 @@ class cGcFrigateFlybyOption(Structure):
     Weight: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcFrigateInteractionAction(Structure):
+class cGcFrigateInteractionAction(PartialStruct):
     _total_size_ = 0x28
     CommunicatorDialog: Annotated[basic.TkID0x20, 0x0]
 
@@ -3398,42 +3061,36 @@ class cGcFrigateInteractionAction(Structure):
     ActionType: Annotated[c_enum32[eActionTypeEnum], 0x20]
 
 
-@partial_struct
-class cGcFrigateStatRange(Structure):
+class cGcFrigateStatRange(PartialStruct):
     _total_size_ = 0x8
     Maximum: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Minimum: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcFrigateStats(Structure):
+class cGcFrigateStats(PartialStruct):
     _total_size_ = 0x68
     InitialTrait: Annotated[basic.TkID0x10, 0x0]
     Stats: Annotated[tuple[cGcFrigateStatRange, ...], Field(cGcFrigateStatRange * 11, 0x10)]
 
 
-@partial_struct
-class cGcFrigateStatsByClass(Structure):
+class cGcFrigateStatsByClass(PartialStruct):
     _total_size_ = 0x478
     FrigateClass: Annotated[tuple[cGcFrigateStats, ...], Field(cGcFrigateStats * 11, 0x0)]
 
 
-@partial_struct
-class cGcFrigateTraitIcons(Structure):
+class cGcFrigateTraitIcons(PartialStruct):
     _total_size_ = 0xB0
     Icons: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 11, 0x0)]
 
 
-@partial_struct
-class cGcFrigateTraitStrengthValues(Structure):
+class cGcFrigateTraitStrengthValues(PartialStruct):
     _total_size_ = 0x50
     StatLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     StatAlteration: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 10, 0x20)]
     StatDisplaysPositive: Annotated[bool, Field(ctypes.c_bool, 0x48)]
 
 
-@partial_struct
-class cGcFrigateUITraitLines(Structure):
+class cGcFrigateUITraitLines(PartialStruct):
     _total_size_ = 0x14
     Line0: Annotated[float, Field(ctypes.c_float, 0x0)]
     Line1: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3442,8 +3099,7 @@ class cGcFrigateUITraitLines(Structure):
     Line4: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcGalacticAddressData(Structure):
+class cGcGalacticAddressData(PartialStruct):
     _total_size_ = 0x14
     PlanetIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     SolarSystemIndex: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -3452,8 +3108,7 @@ class cGcGalacticAddressData(Structure):
     VoxelZ: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcGalaxyAudioSetupData(Structure):
+class cGcGalaxyAudioSetupData(PartialStruct):
     _total_size_ = 0x44
     EventAddWaypoint: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x0]
     EventMapEnter: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x4]
@@ -3474,8 +3129,7 @@ class cGcGalaxyAudioSetupData(Structure):
     WhooshMultiplier: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcGalaxyCameraData(Structure):
+class cGcGalaxyCameraData(PartialStruct):
     _total_size_ = 0x70
     CameraFOV: Annotated[float, Field(ctypes.c_float, 0x0)]
     CameraShakeDriftClip: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3507,8 +3161,7 @@ class cGcGalaxyCameraData(Structure):
     ZoomOutSpin: Annotated[float, Field(ctypes.c_float, 0x6C)]
 
 
-@partial_struct
-class cGcGalaxyGenerationSetupData(Structure):
+class cGcGalaxyGenerationSetupData(PartialStruct):
     _total_size_ = 0x180
     InnerSectorColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 10, 0x0)]
     InnerFieldScales: Annotated[basic.Vector4f, 0xA0]
@@ -3544,8 +3197,7 @@ class cGcGalaxyGenerationSetupData(Structure):
     StarHighlightChance: Annotated[float, Field(ctypes.c_float, 0x178)]
 
 
-@partial_struct
-class cGcGalaxyMarkerSettings(Structure):
+class cGcGalaxyMarkerSettings(PartialStruct):
     _total_size_ = 0xB0
     Colours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 3, 0x0)]
     OutlineColour: Annotated[basic.Colour, 0x30]
@@ -3565,8 +3217,7 @@ class cGcGalaxyMarkerSettings(Structure):
     MarkerLabel: Annotated[basic.cTkFixedString0x20, 0x88]
 
 
-@partial_struct
-class cGcGalaxyRenderAnostreakData(Structure):
+class cGcGalaxyRenderAnostreakData(PartialStruct):
     _total_size_ = 0x30
     InnerColour: Annotated[basic.Colour, 0x0]
     OuterColour: Annotated[basic.Colour, 0x10]
@@ -3575,8 +3226,7 @@ class cGcGalaxyRenderAnostreakData(Structure):
     VerticalCompression: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcGalaxyRenderSetupData(Structure):
+class cGcGalaxyRenderSetupData(PartialStruct):
     _total_size_ = 0x340
     MapLargeAreaPrimaryDefaultColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 10, 0x0)]
     MapLargeAreaPrimaryHighContrastColours: Annotated[
@@ -3622,8 +3272,7 @@ class cGcGalaxyRenderSetupData(Structure):
     VignetteSizeIncreaseSelected: Annotated[float, Field(ctypes.c_float, 0x33C)]
 
 
-@partial_struct
-class cGcGalaxySolarSystemOrbitParams(Structure):
+class cGcGalaxySolarSystemOrbitParams(PartialStruct):
     _total_size_ = 0x1C
     FirstOrbitRadiusMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     FirstOrbitRadiusMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3634,8 +3283,7 @@ class cGcGalaxySolarSystemOrbitParams(Structure):
     OrbitRotationSpeedMin: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcGalaxySolarSystemParams(Structure):
+class cGcGalaxySolarSystemParams(PartialStruct):
     _total_size_ = 0x5C
     MoonParameters: Annotated[cGcGalaxySolarSystemOrbitParams, 0x0]
     PlanetParameters: Annotated[cGcGalaxySolarSystemOrbitParams, 0x1C]
@@ -3646,14 +3294,12 @@ class cGcGalaxySolarSystemParams(Structure):
     VisitedPlanetAlpha: Annotated[float, Field(ctypes.c_float, 0x58)]
 
 
-@partial_struct
-class cGcGalaxyStarColours(Structure):
+class cGcGalaxyStarColours(PartialStruct):
     _total_size_ = 0x50
     ColourByStarType: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 5, 0x0)]
 
 
-@partial_struct
-class cGcGalaxyVoxelAttributesData(Structure):
+class cGcGalaxyVoxelAttributesData(PartialStruct):
     _total_size_ = 0x90
     AtlasStationIndices: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 12, 0x0)]
     BlackholeIndices: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 12, 0x30)]
@@ -3670,34 +3316,29 @@ class cGcGalaxyVoxelAttributesData(Structure):
     InsideGoalGap: Annotated[bool, Field(ctypes.c_bool, 0x8C)]
 
 
-@partial_struct
-class cGcGameTableAIPlayerConfig(Structure):
+class cGcGameTableAIPlayerConfig(PartialStruct):
     _total_size_ = 0x38
     Id: Annotated[basic.TkID0x20, 0x0]
     GameConfig: Annotated[basic.NMSTemplate, 0x20]
     Difficulty: Annotated[c_enum32[enums.cGcGameTableAIDifficulty], 0x30]
 
 
-@partial_struct
-class cGcGameTableAIPlayerConfigDiceGame(Structure):
+class cGcGameTableAIPlayerConfigDiceGame(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGameTableComponentData(Structure):
+class cGcGameTableComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGameTableConfig(Structure):
+class cGcGameTableConfig(PartialStruct):
     _total_size_ = 0x60
     GameConfigId: Annotated[basic.TkID0x20, 0x0]
     Id: Annotated[basic.TkID0x20, 0x20]
     SpawnDataId: Annotated[basic.TkID0x20, 0x40]
 
 
-@partial_struct
-class cGcGameTableDiceAutoRollParams(Structure):
+class cGcGameTableDiceAutoRollParams(PartialStruct):
     _total_size_ = 0x40
     BaseShakeMagnitude: Annotated[float, Field(ctypes.c_float, 0x0)]
     FixedPitchAdjust: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3717,28 +3358,24 @@ class cGcGameTableDiceAutoRollParams(Structure):
     SyncedPitchAdjust: Annotated[float, Field(ctypes.c_float, 0x3C)]
 
 
-@partial_struct
-class cGcGameTableDiceComponentData(Structure):
+class cGcGameTableDiceComponentData(PartialStruct):
     _total_size_ = 0x20
     ConfigId: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcGameTableDiceConfigFaceData(Structure):
+class cGcGameTableDiceConfigFaceData(PartialStruct):
     _total_size_ = 0x40
     FaceNormalDir: Annotated[basic.Vector3f, 0x0]
     Result: Annotated[basic.NMSTemplate, 0x10]
     Locator: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cGcGameTableDiceData(Structure):
+class cGcGameTableDiceData(PartialStruct):
     _total_size_ = 0x20
     DiceResourceId: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcGameTableDiceResourceData(Structure):
+class cGcGameTableDiceResourceData(PartialStruct):
     _total_size_ = 0x58
     Id: Annotated[basic.TkID0x20, 0x0]
     Descriptors: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x20]
@@ -3747,67 +3384,56 @@ class cGcGameTableDiceResourceData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x50)]
 
 
-@partial_struct
-class cGcGameTableDiceResultId(Structure):
+class cGcGameTableDiceResultId(PartialStruct):
     _total_size_ = 0x10
     ResultId: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcGameTableDiceResultIdProc(Structure):
+class cGcGameTableDiceResultIdProc(PartialStruct):
     _total_size_ = 0x20
     DescriptorPrefix: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcGameTableDiceShakerComponentData(Structure):
+class cGcGameTableDiceShakerComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGameTableLocatorComponentData(Structure):
+class cGcGameTableLocatorComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGameTableNPCSpawnData(Structure):
+class cGcGameTableNPCSpawnData(PartialStruct):
     _total_size_ = 0x40
     NameOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     AvailableTitles: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x20]
     NPCPlacementId: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcGameTableParticipantComponentData(Structure):
+class cGcGameTableParticipantComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGameTablePetPrerequisite(Structure):
+class cGcGameTablePetPrerequisite(PartialStruct):
     _total_size_ = 0x10
     Rules: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
 
 
-@partial_struct
-class cGcGameTablePetPrerequisiteAllowedBiomes(Structure):
+class cGcGameTablePetPrerequisiteAllowedBiomes(PartialStruct):
     _total_size_ = 0x10
     Biomes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcBiomeType]], 0x0]
 
 
-@partial_struct
-class cGcGameTablePetPrerequisiteDisallowedBiomes(Structure):
+class cGcGameTablePetPrerequisiteDisallowedBiomes(PartialStruct):
     _total_size_ = 0x10
     Biomes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcBiomeType]], 0x0]
 
 
-@partial_struct
-class cGcGameTablePlacementComponentData(Structure):
+class cGcGameTablePlacementComponentData(PartialStruct):
     _total_size_ = 0x20
     GameTableConfig: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcGameTableSpawnData(Structure):
+class cGcGameTableSpawnData(PartialStruct):
     _total_size_ = 0x48
     Id: Annotated[basic.TkID0x20, 0x0]
     NPCSpawns: Annotated[basic.cTkDynamicArray[cGcGameTableNPCSpawnData], 0x20]
@@ -3815,43 +3441,37 @@ class cGcGameTableSpawnData(Structure):
     AllowedInAbandonedSystems: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcGameTableSpectatorComponentData(Structure):
+class cGcGameTableSpectatorComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcGasGiantAtmosphereSetting(Structure):
+class cGcGasGiantAtmosphereSetting(PartialStruct):
     _total_size_ = 0x30
     DiscoveryPlanetColour: Annotated[basic.Colour, 0x0]
     AtmosphereID: Annotated[basic.TkID0x10, 0x10]
     GradientMapResource: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cGcGasGiantAtmosphereSettingsList(Structure):
+class cGcGasGiantAtmosphereSettingsList(PartialStruct):
     _total_size_ = 0x30
     LookUps: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
     Normals: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x10]
     Settings: Annotated[basic.cTkDynamicArray[cGcGasGiantAtmosphereSetting], 0x20]
 
 
-@partial_struct
-class cGcGaussianCurveData(Structure):
+class cGcGaussianCurveData(PartialStruct):
     _total_size_ = 0x8
     Mean: Annotated[float, Field(ctypes.c_float, 0x0)]
     StdDev: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcGeneratedBaseLockDoorPair(Structure):
+class cGcGeneratedBaseLockDoorPair(PartialStruct):
     _total_size_ = 0x20
     Door: Annotated[basic.TkID0x10, 0x0]
     Lock: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcGeneratedBasePruningRule(Structure):
+class cGcGeneratedBasePruningRule(PartialStruct):
     _total_size_ = 0x38
     NodeName: Annotated[basic.TkID0x10, 0x0]
     RoomFilters: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
@@ -3860,8 +3480,7 @@ class cGcGeneratedBasePruningRule(Structure):
     MaxPerRoom: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcGeneratedBaseRoomTemplate(Structure):
+class cGcGeneratedBaseRoomTemplate(PartialStruct):
     _total_size_ = 0xA0
     PrimaryColour: Annotated[basic.Colour, 0x0]
     QuaternaryColour: Annotated[basic.Colour, 0x10]
@@ -3878,36 +3497,31 @@ class cGcGeneratedBaseRoomTemplate(Structure):
     ShrinkFactor: Annotated[float, Field(ctypes.c_float, 0x94)]
 
 
-@partial_struct
-class cGcGeneratedBaseThemeTemplate(Structure):
+class cGcGeneratedBaseThemeTemplate(PartialStruct):
     _total_size_ = 0x20
     DecorationTemplates: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcGeneratedShipCounts(Structure):
+class cGcGeneratedShipCounts(PartialStruct):
     _total_size_ = 0x24
     Counts: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 9, 0x0)]
 
 
-@partial_struct
-class cGcGenericMissionVersionProgress(Structure):
+class cGcGenericMissionVersionProgress(PartialStruct):
     _total_size_ = 0x8
     Progress: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Version: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcGoToStateAction(Structure):
+class cGcGoToStateAction(PartialStruct):
     _total_size_ = 0x18
     State: Annotated[basic.TkID0x10, 0x0]
     BroadcastLevel: Annotated[c_enum32[enums.cGcBroadcastLevel], 0x10]
     Broadcast: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcGrabPlayerComponentData(Structure):
+class cGcGrabPlayerComponentData(PartialStruct):
     _total_size_ = 0x310
     GrabOffset: Annotated[basic.Vector3f, 0x0]
     DamageType: Annotated[basic.TkID0x10, 0x10]
@@ -3950,15 +3564,13 @@ class cGcGrabPlayerComponentData(Structure):
     LookJoint: Annotated[basic.cTkFixedString0x100, 0x210]
 
 
-@partial_struct
-class cGcGravityGunTableItem(Structure):
+class cGcGravityGunTableItem(PartialStruct):
     _total_size_ = 0x20
     DescriptorGroupID: Annotated[basic.TkID0x10, 0x0]
     TechID: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcGravityVolumeData(Structure):
+class cGcGravityVolumeData(PartialStruct):
     _total_size_ = 0x10
     CornerRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     FalloffDistance: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -3966,21 +3578,18 @@ class cGcGravityVolumeData(Structure):
     BlendGravityWithFalloff: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcGravityVolumeLocator(Structure):
+class cGcGravityVolumeLocator(PartialStruct):
     _total_size_ = 0x20
     NodeNameStartsWith: Annotated[basic.TkID0x10, 0x0]
     GravityVolumeData: Annotated[cGcGravityVolumeData, 0x10]
 
 
-@partial_struct
-class cGcGravityVolumeType(Structure):
+class cGcGravityVolumeType(PartialStruct):
     _total_size_ = 0x10
     VolumeType: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cGcGravityVolumesComponentData(Structure):
+class cGcGravityVolumesComponentData(PartialStruct):
     _total_size_ = 0x18
     GravityVolumeTypes: Annotated[basic.cTkDynamicArray[cGcGravityVolumeType], 0x0]
 
@@ -3993,8 +3602,7 @@ class cGcGravityVolumesComponentData(Structure):
     DeactivateOnModelHide: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcGroundWormComponentData(Structure):
+class cGcGroundWormComponentData(PartialStruct):
     _total_size_ = 0x2F0
     AttackDamageType: Annotated[basic.TkID0x10, 0x0]
     EmergeEffect: Annotated[basic.TkID0x10, 0x10]
@@ -4042,15 +3650,13 @@ class cGcGroundWormComponentData(Structure):
     LookJoint: Annotated[basic.cTkFixedString0x100, 0x1F0]
 
 
-@partial_struct
-class cGcGroupCondition(Structure):
+class cGcGroupCondition(PartialStruct):
     _total_size_ = 0x18
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     ORConditions: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcGyroSettingsData(Structure):
+class cGcGyroSettingsData(PartialStruct):
     _total_size_ = 0x78
     Acceleration: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -4165,8 +3771,7 @@ class cGcGyroSettingsData(Structure):
     ZoomScalesSensitivity: Annotated[bool, Field(ctypes.c_bool, 0x76)]
 
 
-@partial_struct
-class cGcHUDComponent(Structure):
+class cGcHUDComponent(PartialStruct):
     _total_size_ = 0x28
     ID: Annotated[basic.TkID0x10, 0x0]
 
@@ -4184,39 +3789,34 @@ class cGcHUDComponent(Structure):
     Width: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcHUDImageData(Structure):
+class cGcHUDImageData(PartialStruct):
     _total_size_ = 0x50
     Colour: Annotated[basic.Colour, 0x0]
     Data: Annotated[cGcHUDComponent, 0x10]
     Image: Annotated[basic.VariableSizeString, 0x38]
 
 
-@partial_struct
-class cGcHUDLayerData(Structure):
+class cGcHUDLayerData(PartialStruct):
     _total_size_ = 0x38
     Data: Annotated[cGcHUDComponent, 0x0]
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x28]
 
 
-@partial_struct
-class cGcHUDMarkerData(Structure):
+class cGcHUDMarkerData(PartialStruct):
     _total_size_ = 0x30
     Distance: Annotated[basic.VariableSizeString, 0x0]
     Icon: Annotated[basic.VariableSizeString, 0x10]
     IconBehind: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cGcHUDStartup(Structure):
+class cGcHUDStartup(PartialStruct):
     _total_size_ = 0x18
     RequiresTechBroken: Annotated[basic.TkID0x10, 0x0]
     Audio: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x10]
     Time: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcHUDStartupTable(Structure):
+class cGcHUDStartupTable(PartialStruct):
     _total_size_ = 0x150
     HUDStartup: Annotated[tuple[cGcHUDStartup, ...], Field(cGcHUDStartup * 13, 0x0)]
     BackgroundAlpha: Annotated[float, Field(ctypes.c_float, 0x138)]
@@ -4227,21 +3827,18 @@ class cGcHUDStartupTable(Structure):
     StartHoldTime: Annotated[float, Field(ctypes.c_float, 0x14C)]
 
 
-@partial_struct
-class cGcHarvestPlantAction(Structure):
+class cGcHarvestPlantAction(PartialStruct):
     _total_size_ = 0x4
     Radius: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcHazardValues(Structure):
+class cGcHazardValues(PartialStruct):
     _total_size_ = 0x8
     Extreme: Annotated[float, Field(ctypes.c_float, 0x0)]
     Normal: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcHeavyAirColourData(Structure):
+class cGcHeavyAirColourData(PartialStruct):
     _total_size_ = 0x40
     Colour1: Annotated[basic.Colour, 0x0]
     Colour2: Annotated[basic.Colour, 0x10]
@@ -4249,20 +3846,17 @@ class cGcHeavyAirColourData(Structure):
     ExtremeColour2: Annotated[basic.Colour, 0x30]
 
 
-@partial_struct
-class cGcHeavyAirList(Structure):
+class cGcHeavyAirList(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cGcHeightAdjustComponentData(Structure):
+class cGcHeightAdjustComponentData(PartialStruct):
     _total_size_ = 0x4
     HeightOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcHeroLightData(Structure):
+class cGcHeroLightData(PartialStruct):
     _total_size_ = 0xB0
     DayColour: Annotated[basic.Colour, 0x0]
     NightColour: Annotated[basic.Colour, 0x10]
@@ -4272,20 +3866,17 @@ class cGcHeroLightData(Structure):
     LightName: Annotated[basic.cTkFixedString0x80, 0x2C]
 
 
-@partial_struct
-class cGcID256Enum(Structure):
+class cGcID256Enum(PartialStruct):
     _total_size_ = 0x10
     Values: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
 
 
-@partial_struct
-class cGcIDEnum(Structure):
+class cGcIDEnum(PartialStruct):
     _total_size_ = 0x10
     Values: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcIDLookupPath(Structure):
+class cGcIDLookupPath(PartialStruct):
     _total_size_ = 0xA28
     Id: Annotated[basic.TkID0x20, 0x0]
     Path: Annotated[basic.cTkFixedString0x800, 0x20]
@@ -4297,35 +3888,30 @@ class cGcIDLookupPath(Structure):
     GlobalSort: Annotated[bool, Field(ctypes.c_bool, 0xA21)]
 
 
-@partial_struct
-class cGcIDLookupPaths(Structure):
+class cGcIDLookupPaths(PartialStruct):
     _total_size_ = 0x10
     Paths: Annotated[basic.cTkDynamicArray[cGcIDLookupPath], 0x0]
 
 
-@partial_struct
-class cGcIDPair(Structure):
+class cGcIDPair(PartialStruct):
     _total_size_ = 0x20
     Item1: Annotated[basic.TkID0x10, 0x0]
     Item2: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcId256List(Structure):
+class cGcId256List(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x20, 0x0]
     IdList: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x20]
 
 
-@partial_struct
-class cGcIkPistonData(Structure):
+class cGcIkPistonData(PartialStruct):
     _total_size_ = 0x200
     Joint1Name: Annotated[basic.cTkFixedString0x100, 0x0]
     Joint2Name: Annotated[basic.cTkFixedString0x100, 0x100]
 
 
-@partial_struct
-class cGcImpactCombatEffectData(Structure):
+class cGcImpactCombatEffectData(PartialStruct):
     _total_size_ = 0x10
     CombatEffectType: Annotated[c_enum32[enums.cGcCombatEffectType], 0x0]
     CurrentDuration: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4333,23 +3919,20 @@ class cGcImpactCombatEffectData(Structure):
     TotalDuration: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcInWorldUIScreenData(Structure):
+class cGcInWorldUIScreenData(PartialStruct):
     _total_size_ = 0x30
     ScreenOffset: Annotated[basic.Vector3f, 0x0]
     ScreenRotation: Annotated[basic.Vector4f, 0x10]
     ScreenScale: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcInputActionMapping(Structure):
+class cGcInputActionMapping(PartialStruct):
     _total_size_ = 0x8
     RemappedKey: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RemappedPad: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcInputActionMapping2(Structure):
+class cGcInputActionMapping2(PartialStruct):
     _total_size_ = 0xA0
     Action: Annotated[basic.cTkFixedString0x40, 0x0]
     ActionSet: Annotated[basic.cTkFixedString0x20, 0x40]
@@ -4357,8 +3940,7 @@ class cGcInputActionMapping2(Structure):
     Button: Annotated[basic.cTkFixedString0x20, 0x80]
 
 
-@partial_struct
-class cGcInteractionActivationCost(Structure):
+class cGcInteractionActivationCost(PartialStruct):
     _total_size_ = 0x68
     AltIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     OnlyChargeDuringSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -4370,23 +3952,20 @@ class cGcInteractionActivationCost(Structure):
     Repeat: Annotated[bool, Field(ctypes.c_bool, 0x64)]
 
 
-@partial_struct
-class cGcInteractionBaseBuildingState(Structure):
+class cGcInteractionBaseBuildingState(PartialStruct):
     _total_size_ = 0x18
     TriggerAction: Annotated[basic.TkID0x10, 0x0]
     Time: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcInteractionData(Structure):
+class cGcInteractionData(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector4f, 0x0]
     GalacticAddress: Annotated[int, Field(ctypes.c_uint64, 0x10)]
     Value: Annotated[int, Field(ctypes.c_uint64, 0x18)]
 
 
-@partial_struct
-class cGcInteractionDof(Structure):
+class cGcInteractionDof(PartialStruct):
     _total_size_ = 0x14
     FarFadeDistance: Annotated[float, Field(ctypes.c_float, 0x0)]
     FarPlane: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4396,27 +3975,23 @@ class cGcInteractionDof(Structure):
     UseGlobals: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcInventoryBaseStatEntry(Structure):
+class cGcInventoryBaseStatEntry(PartialStruct):
     _total_size_ = 0x18
     BaseStatID: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcInventoryClassCostMultiplier(Structure):
+class cGcInventoryClassCostMultiplier(PartialStruct):
     _total_size_ = 0x10
     Multiplier: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
 
 
-@partial_struct
-class cGcInventoryClassProbabilities(Structure):
+class cGcInventoryClassProbabilities(PartialStruct):
     _total_size_ = 0x10
     ClassProbabilities: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
 
 
-@partial_struct
-class cGcInventoryCostDataEntry(Structure):
+class cGcInventoryCostDataEntry(PartialStruct):
     _total_size_ = 0x28
     ClassMultiplier: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
     CoolMultiplier: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -4427,8 +4002,7 @@ class cGcInventoryCostDataEntry(Structure):
     TradeInMultiplier: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcInventoryGenerationBaseStatDataEntry(Structure):
+class cGcInventoryGenerationBaseStatDataEntry(PartialStruct):
     _total_size_ = 0x20
     BaseStatID: Annotated[basic.TkID0x10, 0x0]
     Max: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -4437,23 +4011,20 @@ class cGcInventoryGenerationBaseStatDataEntry(Structure):
     MinFixedAdd: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcInventoryIndex(Structure):
+class cGcInventoryIndex(PartialStruct):
     _total_size_ = 0x8
     X: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Y: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcInventoryLayout(Structure):
+class cGcInventoryLayout(PartialStruct):
     _total_size_ = 0x18
     Seed: Annotated[basic.GcSeed, 0x0]
     Level: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Slots: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcInventoryLayoutGenerationBounds(Structure):
+class cGcInventoryLayoutGenerationBounds(PartialStruct):
     _total_size_ = 0x18
     MaxHeightLarge: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MaxHeightSmall: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -4463,8 +4034,7 @@ class cGcInventoryLayoutGenerationBounds(Structure):
     MaxWidthStandard: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcInventoryLayoutGenerationDataEntry(Structure):
+class cGcInventoryLayoutGenerationDataEntry(PartialStruct):
     _total_size_ = 0x54
     Bounds: Annotated[cGcInventoryLayoutGenerationBounds, 0x0]
     TechBounds: Annotated[cGcInventoryLayoutGenerationBounds, 0x18]
@@ -4478,8 +4048,7 @@ class cGcInventoryLayoutGenerationDataEntry(Structure):
     MinTechSlots: Annotated[int, Field(ctypes.c_int32, 0x50)]
 
 
-@partial_struct
-class cGcInventoryStoreBalance(Structure):
+class cGcInventoryStoreBalance(PartialStruct):
     _total_size_ = 0x14
     DeconstructRefundPercentage: Annotated[float, Field(ctypes.c_float, 0x0)]
     PlayerPersonalInventoryCargoHeight: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -4488,8 +4057,7 @@ class cGcInventoryStoreBalance(Structure):
     PlayerPersonalInventoryTechWidth: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcInventoryTableEntry(Structure):
+class cGcInventoryTableEntry(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     LayoutSizeType: Annotated[c_enum32[enums.cGcInventoryLayoutSizeType], 0x10]
@@ -4497,8 +4065,7 @@ class cGcInventoryTableEntry(Structure):
     MinSize: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcInventoryTechProbability(Structure):
+class cGcInventoryTechProbability(PartialStruct):
     _total_size_ = 0x18
     Tech: Annotated[basic.TkID0x10, 0x0]
 
@@ -4511,8 +4078,7 @@ class cGcInventoryTechProbability(Structure):
     DesiredTechProbability: Annotated[c_enum32[eDesiredTechProbabilityEnum], 0x10]
 
 
-@partial_struct
-class cGcInventoryValueData(Structure):
+class cGcInventoryValueData(PartialStruct):
     _total_size_ = 0x1C
     BaseCostPerSlot: Annotated[float, Field(ctypes.c_float, 0x0)]
     BaseMaxValue: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4523,15 +4089,13 @@ class cGcInventoryValueData(Structure):
     ValueToCost: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcItemAmountCostPair(Structure):
+class cGcItemAmountCostPair(PartialStruct):
     _total_size_ = 0x18
     ItemId: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcItemCostData(Structure):
+class cGcItemCostData(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     ChangePerSale: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -4540,67 +4104,57 @@ class cGcItemCostData(Structure):
     MinCost: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcItemCostTable(Structure):
+class cGcItemCostTable(PartialStruct):
     _total_size_ = 0x30
     Items: Annotated[basic.HashMap[cGcItemCostData], 0x0]
 
 
-@partial_struct
-class cGcItemDescriptionOverride(Structure):
+class cGcItemDescriptionOverride(PartialStruct):
     _total_size_ = 0x40
     NewDescription: Annotated[basic.cTkFixedString0x20, 0x0]
     ItemID: Annotated[basic.TkID0x10, 0x20]
     MissionID: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcItemDescriptionOverrideTable(Structure):
+class cGcItemDescriptionOverrideTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcItemDescriptionOverride], 0x0]
 
 
-@partial_struct
-class cGcItemFilterData(Structure):
+class cGcItemFilterData(PartialStruct):
     _total_size_ = 0x10
     Root: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cGcItemFilterDataTableEntry(Structure):
+class cGcItemFilterDataTableEntry(PartialStruct):
     _total_size_ = 0x20
     Filter: Annotated[cGcItemFilterData, 0x0]
     ID: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcItemFilterStageDataAcceptAll(Structure):
+class cGcItemFilterStageDataAcceptAll(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcItemFilterStageDataIsType(Structure):
+class cGcItemFilterStageDataIsType(PartialStruct):
     _total_size_ = 0x28
     DisabledMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     Type: Annotated[c_enum32[enums.cGcInventoryType], 0x20]
 
 
-@partial_struct
-class cGcItemFilterStageDataMatchID(Structure):
+class cGcItemFilterStageDataMatchID(PartialStruct):
     _total_size_ = 0x38
     DisabledMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     ValidIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
     MatchType: Annotated[c_enum32[enums.cGcItemFilterMatchIDType], 0x30]
 
 
-@partial_struct
-class cGcItemFilterStageDataNegation(Structure):
+class cGcItemFilterStageDataNegation(PartialStruct):
     _total_size_ = 0x10
     Child: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cGcItemFilterStageDataStageGroup(Structure):
+class cGcItemFilterStageDataStageGroup(PartialStruct):
     _total_size_ = 0x18
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
 
@@ -4611,14 +4165,12 @@ class cGcItemFilterStageDataStageGroup(Structure):
     FilterStageGroupOperator: Annotated[c_enum32[eFilterStageGroupOperatorEnum], 0x10]
 
 
-@partial_struct
-class cGcItemFilterStageDataTechPack(Structure):
+class cGcItemFilterStageDataTechPack(PartialStruct):
     _total_size_ = 0x20
     DisabledMessage: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcItemPriceModifiers(Structure):
+class cGcItemPriceModifiers(PartialStruct):
     _total_size_ = 0x14
     BuyBaseMarkup: Annotated[float, Field(ctypes.c_float, 0x0)]
     BuyMarkupMod: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4627,14 +4179,12 @@ class cGcItemPriceModifiers(Structure):
     SpaceStationMarkup: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcItemShopAvailabilityDifficultyOptionData(Structure):
+class cGcItemShopAvailabilityDifficultyOptionData(PartialStruct):
     _total_size_ = 0x10
     NeverSoldItems: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcJourneyMedalTiers(Structure):
+class cGcJourneyMedalTiers(PartialStruct):
     _total_size_ = 0x10
     Bronze: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Gold: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -4642,8 +4192,7 @@ class cGcJourneyMedalTiers(Structure):
     Silver: Annotated[int, Field(ctypes.c_int32, 0xC)]
 
 
-@partial_struct
-class cGcJourneyMilestoneData(Structure):
+class cGcJourneyMilestoneData(PartialStruct):
     _total_size_ = 0x58
     JourneyMilestoneTitle: Annotated[basic.cTkFixedString0x20, 0x0]
     JourneyMilestoneTitleLower: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -4651,35 +4200,30 @@ class cGcJourneyMilestoneData(Structure):
     PointsToUnlock: Annotated[int, Field(ctypes.c_int32, 0x50)]
 
 
-@partial_struct
-class cGcJourneyMilestoneTable(Structure):
+class cGcJourneyMilestoneTable(PartialStruct):
     _total_size_ = 0x10
     JourneyMilestoneTable: Annotated[basic.cTkDynamicArray[cGcJourneyMilestoneData], 0x0]
 
 
-@partial_struct
-class cGcJudgementMessageOptions(Structure):
+class cGcJudgementMessageOptions(PartialStruct):
     _total_size_ = 0x180
     MessageInSettlement: Annotated[basic.cTkFixedString0x80, 0x0]
     MessageInSettlementSystem: Annotated[basic.cTkFixedString0x80, 0x80]
     MessageOutOfSettlementSystem: Annotated[basic.cTkFixedString0x80, 0x100]
 
 
-@partial_struct
-class cGcLadderComponentData(Structure):
+class cGcLadderComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcLandingHelperComponentData(Structure):
+class cGcLandingHelperComponentData(PartialStruct):
     _total_size_ = 0xC
     ActiveDistanceMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     ActiveDistanceMin: Annotated[float, Field(ctypes.c_float, 0x4)]
     LandPoint: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcLegacyItem(Structure):
+class cGcLegacyItem(PartialStruct):
     _total_size_ = 0x28
     ConvertID: Annotated[basic.TkID0x10, 0x0]
     ID: Annotated[basic.TkID0x10, 0x10]
@@ -4688,22 +4232,19 @@ class cGcLegacyItem(Structure):
     RemoveOldRecipe: Annotated[bool, Field(ctypes.c_bool, 0x25)]
 
 
-@partial_struct
-class cGcLegacyItemTable(Structure):
+class cGcLegacyItemTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcLegacyItem], 0x0]
 
 
-@partial_struct
-class cGcLightProperties(Structure):
+class cGcLightProperties(PartialStruct):
     _total_size_ = 0x30
     BounceColour: Annotated[basic.Colour, 0x0]
     LightColour: Annotated[basic.Colour, 0x10]
     SunColour: Annotated[basic.Colour, 0x20]
 
 
-@partial_struct
-class cGcLightShaftProperties(Structure):
+class cGcLightShaftProperties(PartialStruct):
     _total_size_ = 0x30
     LightShaftColourBottom: Annotated[basic.Colour, 0x0]
     LightShaftColourTop: Annotated[basic.Colour, 0x10]
@@ -4713,8 +4254,7 @@ class cGcLightShaftProperties(Structure):
     LightShaftTop: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcLightingRigComponentData(Structure):
+class cGcLightingRigComponentData(PartialStruct):
     _total_size_ = 0x28
     LightData: Annotated[basic.cTkDynamicArray[cGcHeroLightData], 0x0]
     BlendTime: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -4730,8 +4270,7 @@ class cGcLightingRigComponentData(Structure):
     DynamicLightRigAllocation: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcLocalLimitFollowerEntry(Structure):
+class cGcLocalLimitFollowerEntry(PartialStruct):
     _total_size_ = 0x21C
     MaxAngleX: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxAngleY: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4746,14 +4285,12 @@ class cGcLocalLimitFollowerEntry(Structure):
     LimitAngleZ: Annotated[bool, Field(ctypes.c_bool, 0x21A)]
 
 
-@partial_struct
-class cGcLodAction(Structure):
+class cGcLodAction(PartialStruct):
     _total_size_ = 0x4
     LodOverride: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcLookAtComponentData(Structure):
+class cGcLookAtComponentData(PartialStruct):
     _total_size_ = 0x2C
 
     class eLookAtTypeEnum(IntEnum):
@@ -4765,8 +4302,7 @@ class cGcLookAtComponentData(Structure):
     NodeName: Annotated[basic.cTkFixedString0x20, 0xC]
 
 
-@partial_struct
-class cGcLootComponentData(Structure):
+class cGcLootComponentData(PartialStruct):
     _total_size_ = 0x38
     Reward: Annotated[basic.TkID0x10, 0x0]
     TimeOutEffect: Annotated[basic.TkID0x10, 0x10]
@@ -4778,8 +4314,7 @@ class cGcLootComponentData(Structure):
     PhysicsControlled: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcMaintenanceGroupEntry(Structure):
+class cGcMaintenanceGroupEntry(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     OverrideAmount: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -4787,8 +4322,7 @@ class cGcMaintenanceGroupEntry(Structure):
     Type: Annotated[c_enum32[enums.cGcInventoryType], 0x18]
 
 
-@partial_struct
-class cGcMaintenanceGroupInstallData(Structure):
+class cGcMaintenanceGroupInstallData(PartialStruct):
     _total_size_ = 0x90
     InstallSubtitle: Annotated[basic.cTkFixedString0x20, 0x0]
     InstallTitle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -4802,38 +4336,33 @@ class cGcMaintenanceGroupInstallData(Structure):
     InstallIsFree: Annotated[bool, Field(ctypes.c_bool, 0x8E)]
 
 
-@partial_struct
-class cGcMaintenanceSaveKey(Structure):
+class cGcMaintenanceSaveKey(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     Location: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcMechMeshPartTypeData(Structure):
+class cGcMechMeshPartTypeData(PartialStruct):
     _total_size_ = 0x20
     DescriptorGroupID: Annotated[basic.TkID0x10, 0x0]
     RequiredTechs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
 
 
-@partial_struct
-class cGcMechPartAudioEventOverride(Structure):
+class cGcMechPartAudioEventOverride(PartialStruct):
     _total_size_ = 0xC
     MeshPart: Annotated[c_enum32[enums.cGcMechMeshPart], 0x0]
     MeshType: Annotated[c_enum32[enums.cGcMechMeshType], 0x4]
     OverrideEvent: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x8]
 
 
-@partial_struct
-class cGcMechPartEffectOverride(Structure):
+class cGcMechPartEffectOverride(PartialStruct):
     _total_size_ = 0x18
     OverrideEffect: Annotated[basic.TkID0x10, 0x0]
     MeshPart: Annotated[c_enum32[enums.cGcMechMeshPart], 0x10]
     MeshType: Annotated[c_enum32[enums.cGcMechMeshType], 0x14]
 
 
-@partial_struct
-class cGcMechTargetSelectionWeightingSettings(Structure):
+class cGcMechTargetSelectionWeightingSettings(PartialStruct):
     _total_size_ = 0x30
     CloseDistance: Annotated[float, Field(ctypes.c_float, 0x0)]
     CloseDistanceWeightFactorExponent: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -4849,14 +4378,12 @@ class cGcMechTargetSelectionWeightingSettings(Structure):
     VeryFarDistanceWeightFactorExponent: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcMechWeaponLocationPriority(Structure):
+class cGcMechWeaponLocationPriority(PartialStruct):
     _total_size_ = 0x10
     MechWeaponLocationPriority: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcMechWeaponLocation]], 0x0]
 
 
-@partial_struct
-class cGcMeltdownComponentData(Structure):
+class cGcMeltdownComponentData(PartialStruct):
     _total_size_ = 0xF0
     WarningMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     AreaDamage: Annotated[basic.TkID0x10, 0x20]
@@ -4879,8 +4406,7 @@ class cGcMeltdownComponentData(Structure):
     SpinLightNodeName: Annotated[basic.cTkFixedString0x20, 0xD0]
 
 
-@partial_struct
-class cGcMessageCrime(Structure):
+class cGcMessageCrime(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
 
@@ -4905,8 +4431,7 @@ class cGcMessageCrime(Structure):
     Victim: Annotated[basic.GcNodeID, 0x1C]
 
 
-@partial_struct
-class cGcMessageCutSceneAction(Structure):
+class cGcMessageCutSceneAction(PartialStruct):
     _total_size_ = 0x50
     Facing: Annotated[basic.Vector3f, 0x0]
     Local: Annotated[basic.Vector3f, 0x10]
@@ -4915,8 +4440,7 @@ class cGcMessageCutSceneAction(Structure):
     Action: Annotated[basic.TkID0x10, 0x40]
 
 
-@partial_struct
-class cGcMessageFiendCrime(Structure):
+class cGcMessageFiendCrime(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     FiendCrimeType: Annotated[c_enum32[enums.cGcFiendCrime], 0x10]
@@ -4924,8 +4448,7 @@ class cGcMessageFiendCrime(Structure):
     Victim: Annotated[basic.GcNodeID, 0x18]
 
 
-@partial_struct
-class cGcMessageNPCGameTableEvent(Structure):
+class cGcMessageNPCGameTableEvent(PartialStruct):
     _total_size_ = 0x18
     GameTableLocatorAttachmentPtr: Annotated[int, Field(ctypes.c_int64, 0x0)]
     EventScale: Annotated[float, Field(ctypes.c_float, 0x8)]
@@ -4933,38 +4456,32 @@ class cGcMessageNPCGameTableEvent(Structure):
     TriggerOwner: Annotated[c_enum32[enums.cGcGameTableNPCEventTriggerOwner], 0x10]
 
 
-@partial_struct
-class cGcMessageProjectileLaunch(Structure):
+class cGcMessageProjectileLaunch(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMessageRequestTakeOff(Structure):
+class cGcMessageRequestTakeOff(PartialStruct):
     _total_size_ = 0x8
     Delay: Annotated[float, Field(ctypes.c_float, 0x0)]
     ImmediatelyDissolveNPC: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMessageRequestWarp(Structure):
+class cGcMessageRequestWarp(PartialStruct):
     _total_size_ = 0x4
     Delay: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcMessageSubstanceMined(Structure):
+class cGcMessageSubstanceMined(PartialStruct):
     _total_size_ = 0x18
     Substance: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcMessageTitanFall(Structure):
+class cGcMessageTitanFall(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMessageTrackTargetAlert(Structure):
+class cGcMessageTrackTargetAlert(PartialStruct):
     _total_size_ = 0x20
     AlertPos: Annotated[basic.Vector3f, 0x0]
     Attacker: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -4972,15 +4489,13 @@ class cGcMessageTrackTargetAlert(Structure):
     Primary: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcMessageUpdateFrigateSpeed(Structure):
+class cGcMessageUpdateFrigateSpeed(PartialStruct):
     _total_size_ = 0x8
     StartSpeed: Annotated[float, Field(ctypes.c_float, 0x0)]
     TargetSpeed: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcMetaBallComponentData(Structure):
+class cGcMetaBallComponentData(PartialStruct):
     _total_size_ = 0x60
     MaxSize: Annotated[basic.Vector3f, 0x0]
     MinSize: Annotated[basic.Vector3f, 0x10]
@@ -4989,241 +4504,203 @@ class cGcMetaBallComponentData(Structure):
     Root: Annotated[basic.cTkFixedString0x20, 0x34]
 
 
-@partial_struct
-class cGcMinMaxFloat(Structure):
+class cGcMinMaxFloat(PartialStruct):
     _total_size_ = 0x8
     Max: Annotated[float, Field(ctypes.c_float, 0x0)]
     Min: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcMinimumUseConstraint(Structure):
+class cGcMinimumUseConstraint(PartialStruct):
     _total_size_ = 0x28
     Group: Annotated[basic.TkID0x10, 0x0]
     Modules: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
     MinUses: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcMiningComponentData(Structure):
+class cGcMiningComponentData(PartialStruct):
     _total_size_ = 0x8
     Range: Annotated[float, Field(ctypes.c_float, 0x0)]
     Speed: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcMissileComponentData(Structure):
+class cGcMissileComponentData(PartialStruct):
     _total_size_ = 0x28
     Explosion: Annotated[basic.TkID0x10, 0x0]
     Trail: Annotated[basic.TkID0x10, 0x10]
     NoTargetLife: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcMissionCommunityMissionData(Structure):
+class cGcMissionCommunityMissionData(PartialStruct):
     _total_size_ = 0x1
     ShowTimeToDeadline: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionAbandonedFreighterExplored(Structure):
+class cGcMissionConditionAbandonedFreighterExplored(PartialStruct):
     _total_size_ = 0x4
     TargetRooms: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionAbandonedMode(Structure):
+class cGcMissionConditionAbandonedMode(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionAimingTeleporter(Structure):
+class cGcMissionConditionAimingTeleporter(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionAlienPodAggroed(Structure):
+class cGcMissionConditionAlienPodAggroed(PartialStruct):
     _total_size_ = 0x4
     Threshold: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionAlienWordsKnown(Structure):
+class cGcMissionConditionAlienWordsKnown(PartialStruct):
     _total_size_ = 0x4
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionAllMilestonesComplete(Structure):
+class cGcMissionConditionAllMilestonesComplete(PartialStruct):
     _total_size_ = 0x8
     ForStage: Annotated[int, Field(ctypes.c_int32, 0x0)]
     SubtractOneMilestoneFromTest: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     UseSeasonOverrideMessage: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionAllSystemPlanetsDiscovered(Structure):
+class cGcMissionConditionAllSystemPlanetsDiscovered(PartialStruct):
     _total_size_ = 0x8
     DisplayNumberOffset: Annotated[int, Field(ctypes.c_int32, 0x0)]
     OnlyMoons: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionAreAllGrabbablesGrabbed(Structure):
+class cGcMissionConditionAreAllGrabbablesGrabbed(PartialStruct):
     _total_size_ = 0x20
     ControllingScanEvent: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionAreDroneHivePartsDestroyed(Structure):
+class cGcMissionConditionAreDroneHivePartsDestroyed(PartialStruct):
     _total_size_ = 0x20
     ControllingScanEvent: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionAutoPowerEnabled(Structure):
+class cGcMissionConditionAutoPowerEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionBasePartNear(Structure):
+class cGcMissionConditionBasePartNear(PartialStruct):
     _total_size_ = 0x18
     PartID: Annotated[basic.TkID0x10, 0x0]
     Distance: Annotated[float, Field(ctypes.c_float, 0x10)]
     TakeIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionConditionBasePowerGenerated(Structure):
+class cGcMissionConditionBasePowerGenerated(PartialStruct):
     _total_size_ = 0x8
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MustBeSpare: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionBaseRequiresPower(Structure):
+class cGcMissionConditionBaseRequiresPower(PartialStruct):
     _total_size_ = 0x4
     MinNumPowerUsingParts: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionBinocsActive(Structure):
+class cGcMissionConditionBinocsActive(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionBiomeType(Structure):
+class cGcMissionConditionBiomeType(PartialStruct):
     _total_size_ = 0x8
     Type: Annotated[c_enum32[enums.cGcBiomeType], 0x0]
     AnyInfested: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     AnyRuins: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionBlackHolesRevealed(Structure):
+class cGcMissionConditionBlackHolesRevealed(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionBuildMenuOpen(Structure):
+class cGcMissionConditionBuildMenuOpen(PartialStruct):
     _total_size_ = 0x8
     SecondaryMode: Annotated[c_enum32[enums.cGcBaseBuildingSecondaryMode], 0x0]
     CheckSecondaryMode: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionBuildMode(Structure):
+class cGcMissionConditionBuildMode(PartialStruct):
     _total_size_ = 0x4
     Mode: Annotated[c_enum32[enums.cGcBaseBuildingMode], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionCameraControlStealing(Structure):
+class cGcMissionConditionCameraControlStealing(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCanEmergencySpaceSummon(Structure):
+class cGcMissionConditionCanEmergencySpaceSummon(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCanLevelBattlePet(Structure):
+class cGcMissionConditionCanLevelBattlePet(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCanMakeFossil(Structure):
+class cGcMissionConditionCanMakeFossil(PartialStruct):
     _total_size_ = 0x8
     NearbyDisplayDistance: Annotated[float, Field(ctypes.c_float, 0x0)]
     ConsiderItemsInNearbyDisplays: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionCanMakeItem(Structure):
+class cGcMissionConditionCanMakeItem(PartialStruct):
     _total_size_ = 0x18
     TargetItem: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcMissionConditionCanPayCost(Structure):
+class cGcMissionConditionCanPayCost(PartialStruct):
     _total_size_ = 0x10
     CostID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionCanReceiveReward(Structure):
+class cGcMissionConditionCanReceiveReward(PartialStruct):
     _total_size_ = 0x10
     Reward: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionCanRenameDiscovery(Structure):
+class cGcMissionConditionCanRenameDiscovery(PartialStruct):
     _total_size_ = 0x1
     ValueToReturnWhileSearchActive: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionCanSpaceDock(Structure):
+class cGcMissionConditionCanSpaceDock(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCheckScanEventMissionState(Structure):
+class cGcMissionConditionCheckScanEventMissionState(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     RequiredState: Annotated[c_enum32[enums.cGcInteractionMissionState], 0x20]
     AlsoAcceptMaintenanceDone: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionConditionClaimStationPageOpen(Structure):
+class cGcMissionConditionClaimStationPageOpen(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCommunityTeam(Structure):
+class cGcMissionConditionCommunityTeam(PartialStruct):
     _total_size_ = 0x1
     TeamID: Annotated[c_enum8[enums.cGcCommunityTeam], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionCompanionRegisterPageOpen(Structure):
+class cGcMissionConditionCompanionRegisterPageOpen(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionConvertedFromSeason(Structure):
+class cGcMissionConditionConvertedFromSeason(PartialStruct):
     _total_size_ = 0x4
     Season: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionCookingSearch(Structure):
+class cGcMissionConditionCookingSearch(PartialStruct):
     _total_size_ = 0x18
     Product: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -5232,50 +4709,42 @@ class cGcMissionConditionCookingSearch(Structure):
     SetIcon: Annotated[bool, Field(ctypes.c_bool, 0x16)]
 
 
-@partial_struct
-class cGcMissionConditionCreatureReadyToHatch(Structure):
+class cGcMissionConditionCreatureReadyToHatch(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCreatureReadyToLay(Structure):
+class cGcMissionConditionCreatureReadyToLay(PartialStruct):
     _total_size_ = 0x1
     PrimaryCreatureOnly: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionCreatureSummoned(Structure):
+class cGcMissionConditionCreatureSummoned(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionCriticalMissionsDone(Structure):
+class cGcMissionConditionCriticalMissionsDone(PartialStruct):
     _total_size_ = 0x2
     OnlyCheckSeasonalCriticals: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     Warped: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcMissionConditionCurrentPlanetVisited(Structure):
+class cGcMissionConditionCurrentPlanetVisited(PartialStruct):
     _total_size_ = 0x1
     JustTestSeasonStartPlanetHack: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionDamagedFrigateAtHome(Structure):
+class cGcMissionConditionDamagedFrigateAtHome(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionDefaultItem(Structure):
+class cGcMissionConditionDefaultItem(PartialStruct):
     _total_size_ = 0x18
     ID: Annotated[basic.TkID0x10, 0x0]
     ProductType: Annotated[c_enum32[enums.cGcDefaultMissionProductEnum], 0x10]
     SubstanceType: Annotated[c_enum32[enums.cGcDefaultMissionSubstanceEnum], 0x14]
 
 
-@partial_struct
-class cGcMissionConditionDeliverableStatus(Structure):
+class cGcMissionConditionDeliverableStatus(PartialStruct):
     _total_size_ = 0x28
     TextTagForCurrent: Annotated[basic.VariableSizeString, 0x0]
     TextTagForTarget: Annotated[basic.VariableSizeString, 0x10]
@@ -5286,127 +4755,106 @@ class cGcMissionConditionDeliverableStatus(Structure):
     PassIfExists: Annotated[bool, Field(ctypes.c_bool, 0x27)]
 
 
-@partial_struct
-class cGcMissionConditionDiscoveryPendingUpload(Structure):
+class cGcMissionConditionDiscoveryPendingUpload(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionEggMachinePageOpen(Structure):
+class cGcMissionConditionEggMachinePageOpen(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionElevation(Structure):
+class cGcMissionConditionElevation(PartialStruct):
     _total_size_ = 0x8
     HeightAboveSea: Annotated[float, Field(ctypes.c_float, 0x0)]
     AllowInShip: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionEventRequiresRGB(Structure):
+class cGcMissionConditionEventRequiresRGB(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     StarType: Annotated[c_enum32[enums.cGcGalaxyStarTypes], 0x20]
     IgnoreIfPlayerHasAccess: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionConditionExocraftMoving(Structure):
+class cGcMissionConditionExocraftMoving(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionExpeditionCaptainRace(Structure):
+class cGcMissionConditionExpeditionCaptainRace(PartialStruct):
     _total_size_ = 0x4
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionExpeditionContainsReward(Structure):
+class cGcMissionConditionExpeditionContainsReward(PartialStruct):
     _total_size_ = 0x10
     RewardID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionExpeditionNearlyOver(Structure):
+class cGcMissionConditionExpeditionNearlyOver(PartialStruct):
     _total_size_ = 0x8
     RemainingTimeToStartWarning: Annotated[int, Field(ctypes.c_uint64, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionExpeditionProgress(Structure):
+class cGcMissionConditionExpeditionProgress(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionExtraSuitSlots(Structure):
+class cGcMissionConditionExtraSuitSlots(PartialStruct):
     _total_size_ = 0x4
     Count: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionFeedingCreatures(Structure):
+class cGcMissionConditionFeedingCreatures(PartialStruct):
     _total_size_ = 0x8
     MinCreatures: Annotated[int, Field(ctypes.c_int32, 0x0)]
     TakeNumFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionFirstPurpleSystemValid(Structure):
+class cGcMissionConditionFirstPurpleSystemValid(PartialStruct):
     _total_size_ = 0x1
     CheckDistance: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionForceHideMultiplayer(Structure):
+class cGcMissionConditionForceHideMultiplayer(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionFormatStat(Structure):
+class cGcMissionConditionFormatStat(PartialStruct):
     _total_size_ = 0x20
     Stat: Annotated[basic.TkID0x10, 0x0]
     TextTagToUse: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionConditionGameMode(Structure):
+class cGcMissionConditionGameMode(PartialStruct):
     _total_size_ = 0x4
     Mode: Annotated[c_enum32[enums.cGcGameMode], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionGrabbingPackageOfType(Structure):
+class cGcMissionConditionGrabbingPackageOfType(PartialStruct):
     _total_size_ = 0x8
     RequiredType: Annotated[c_enum32[enums.cGcDeliverableType], 0x0]
     TestForMissionSeed: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionGunOut(Structure):
+class cGcMissionConditionGunOut(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasActiveDetailMessage(Structure):
+class cGcMissionConditionHasActiveDetailMessage(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasActiveStatsMessage(Structure):
+class cGcMissionConditionHasActiveStatsMessage(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasAnySettlementBuildingInProgress(Structure):
+class cGcMissionConditionHasAnySettlementBuildingInProgress(PartialStruct):
     _total_size_ = 0x1
     IgnoreIfTimerActive: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionHasBait(Structure):
+class cGcMissionConditionHasBait(PartialStruct):
     _total_size_ = 0x18
     SpecificID: Annotated[basic.TkID0x10, 0x0]
     OnlyPrimaryBait: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -5414,16 +4862,14 @@ class cGcMissionConditionHasBait(Structure):
     TakeSpecificBaitIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcMissionConditionHasCommunicatorSignal(Structure):
+class cGcMissionConditionHasCommunicatorSignal(PartialStruct):
     _total_size_ = 0x28
     SpecificSignalID: Annotated[basic.cTkFixedString0x20, 0x0]
     CallMustBePending: Annotated[bool, Field(ctypes.c_bool, 0x20)]
     SpecificSignalIsCurrentIntervention: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcMissionConditionHasCreatureEggItem(Structure):
+class cGcMissionConditionHasCreatureEggItem(PartialStruct):
     _total_size_ = 0x8
 
     class eEggItemTypeEnum(IntEnum):
@@ -5434,55 +4880,46 @@ class cGcMissionConditionHasCreatureEggItem(Structure):
     IncludeEggMachineInventoryInSearch: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionHasEndpointForEvent(Structure):
+class cGcMissionConditionHasEndpointForEvent(PartialStruct):
     _total_size_ = 0x28
     EventID: Annotated[basic.TkID0x20, 0x0]
     MaxDistance: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcMissionConditionHasEntitlement(Structure):
+class cGcMissionConditionHasEntitlement(PartialStruct):
     _total_size_ = 0x10
     Entitlement: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasFossilComponent(Structure):
+class cGcMissionConditionHasFossilComponent(PartialStruct):
     _total_size_ = 0x4
     SpecificCategory: Annotated[c_enum32[enums.cGcFossilCategory], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasFuelForTakeoff(Structure):
+class cGcMissionConditionHasFuelForTakeoff(PartialStruct):
     _total_size_ = 0x1
     FormatTextAsPercentage: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionHasGrabbableTarget(Structure):
+class cGcMissionConditionHasGrabbableTarget(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasGrave(Structure):
+class cGcMissionConditionHasGrave(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasIllegalGoods(Structure):
+class cGcMissionConditionHasIllegalGoods(PartialStruct):
     _total_size_ = 0x1
     IncludeNipNip: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionHasIncompleteOptionalMilestones(Structure):
+class cGcMissionConditionHasIncompleteOptionalMilestones(PartialStruct):
     _total_size_ = 0x4
     ForStageIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionHasIngredientsForItem(Structure):
+class cGcMissionConditionHasIngredientsForItem(PartialStruct):
     _total_size_ = 0x40
     TakeTargetItemsFromScanEvent: Annotated[basic.cTkFixedString0x20, 0x0]
     TargetItems: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -5495,21 +4932,18 @@ class cGcMissionConditionHasIngredientsForItem(Structure):
     TakeTargetFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x3F)]
 
 
-@partial_struct
-class cGcMissionConditionHasItemFromListOfValue(Structure):
+class cGcMissionConditionHasItemFromListOfValue(PartialStruct):
     _total_size_ = 0x18
     ItemList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     UnitValue: Annotated[int, Field(ctypes.c_int32, 0x10)]
     UseDefaultAmount: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionConditionHasLegacyBasePending(Structure):
+class cGcMissionConditionHasLegacyBasePending(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasLocalSubstance(Structure):
+class cGcMissionConditionHasLocalSubstance(PartialStruct):
     _total_size_ = 0x38
     UseScanEventToDetermineLocation: Annotated[basic.cTkFixedString0x20, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x20)]
@@ -5521,58 +4955,49 @@ class cGcMissionConditionHasLocalSubstance(Structure):
     UseRandomPlanetIndex: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcMissionConditionHasMessageWithTitle(Structure):
+class cGcMissionConditionHasMessageWithTitle(PartialStruct):
     _total_size_ = 0x20
     TitleLocId: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasMilestoneThatCouldRewardItem(Structure):
+class cGcMissionConditionHasMilestoneThatCouldRewardItem(PartialStruct):
     _total_size_ = 0x20
     Item: Annotated[basic.TkID0x10, 0x0]
     Recipe: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcMissionConditionHasMoney(Structure):
+class cGcMissionConditionHasMoney(PartialStruct):
     _total_size_ = 0xC
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     TestCurrency: Annotated[c_enum32[enums.cGcCurrency], 0x4]
     ApplyDifficultyScaling: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionHasPendingSettlementJudgement(Structure):
+class cGcMissionConditionHasPendingSettlementJudgement(PartialStruct):
     _total_size_ = 0x10
     SpecificID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasPlatformReward(Structure):
+class cGcMissionConditionHasPlatformReward(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasProcTechnology(Structure):
+class cGcMissionConditionHasProcTechnology(PartialStruct):
     _total_size_ = 0x28
     ProcTechGroupID: Annotated[basic.cTkFixedString0x20, 0x0]
     Count: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcMissionConditionHasSeasonalReward(Structure):
+class cGcMissionConditionHasSeasonalReward(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasSettlement(Structure):
+class cGcMissionConditionHasSettlement(PartialStruct):
     _total_size_ = 0x4
     SpecificAlienRace: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasSettlementBuilding(Structure):
+class cGcMissionConditionHasSettlementBuilding(PartialStruct):
     _total_size_ = 0x8
     MinimumClass: Annotated[c_enum32[enums.cGcInventoryClass], 0x0]
     AnyBuildingClass: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -5581,23 +5006,19 @@ class cGcMissionConditionHasSettlementBuilding(Structure):
     RequireComplete: Annotated[bool, Field(ctypes.c_bool, 0x7)]
 
 
-@partial_struct
-class cGcMissionConditionHasSettlementLocal(Structure):
+class cGcMissionConditionHasSettlementLocal(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasSettlementProductPending(Structure):
+class cGcMissionConditionHasSettlementProductPending(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasSpareProcTech(Structure):
+class cGcMissionConditionHasSpareProcTech(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasSubstance(Structure):
+class cGcMissionConditionHasSubstance(PartialStruct):
     _total_size_ = 0x28
     Substance: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -5609,14 +5030,12 @@ class cGcMissionConditionHasSubstance(Structure):
     UseDefaultAmount: Annotated[bool, Field(ctypes.c_bool, 0x22)]
 
 
-@partial_struct
-class cGcMissionConditionHasSwarmMissionsAvailable(Structure):
+class cGcMissionConditionHasSwarmMissionsAvailable(PartialStruct):
     _total_size_ = 0x10
     HasMainContextMessage: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasTechnology(Structure):
+class cGcMissionConditionHasTechnology(PartialStruct):
     _total_size_ = 0x18
     Technology: Annotated[basic.TkID0x10, 0x0]
     AllowedToSetPageHint: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -5625,18 +5044,15 @@ class cGcMissionConditionHasTechnology(Structure):
     TeachIfNotKnown: Annotated[bool, Field(ctypes.c_bool, 0x13)]
 
 
-@partial_struct
-class cGcMissionConditionHasTwitchReward(Structure):
+class cGcMissionConditionHasTwitchReward(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasUnlockedPurpleSystems(Structure):
+class cGcMissionConditionHasUnlockedPurpleSystems(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionHasWeapons(Structure):
+class cGcMissionConditionHasWeapons(PartialStruct):
     _total_size_ = 0x8
     CountForInstalledTests: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
@@ -5652,14 +5068,12 @@ class cGcMissionConditionHasWeapons(Structure):
     WeaponTest: Annotated[c_enum32[eWeaponTestEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionHazardsEnabled(Structure):
+class cGcMissionConditionHazardsEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionInCombat(Structure):
+class cGcMissionConditionInCombat(PartialStruct):
     _total_size_ = 0x28
     OverrideOSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
 
@@ -5683,14 +5097,12 @@ class cGcMissionConditionInCombat(Structure):
     SpaceCombatTextCountsSentinels: Annotated[bool, Field(ctypes.c_bool, 0x27)]
 
 
-@partial_struct
-class cGcMissionConditionInMultiplayer(Structure):
+class cGcMissionConditionInMultiplayer(PartialStruct):
     _total_size_ = 0x1
     MustBeInFireteam: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionInSeasonalUA(Structure):
+class cGcMissionConditionInSeasonalUA(PartialStruct):
     _total_size_ = 0x8
     SpecificRendevousPlanetIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     CompleteIfRendezvousDone: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -5699,15 +5111,13 @@ class cGcMissionConditionInSeasonalUA(Structure):
     TakeIndexFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x7)]
 
 
-@partial_struct
-class cGcMissionConditionInUA(Structure):
+class cGcMissionConditionInUA(PartialStruct):
     _total_size_ = 0x108
     UA: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     UA_cTkFixedString0x100: Annotated[basic.cTkFixedString0x100, 0x8]
 
 
-@partial_struct
-class cGcMissionConditionInVR(Structure):
+class cGcMissionConditionInVR(PartialStruct):
     _total_size_ = 0x5
     NeedsHandControllers: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     NeedsNoHandControllers: Annotated[bool, Field(ctypes.c_bool, 0x1)]
@@ -5716,122 +5126,104 @@ class cGcMissionConditionInVR(Structure):
     NeedsTeleportOn: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionInteractionIndexChanged(Structure):
+class cGcMissionConditionInteractionIndexChanged(PartialStruct):
     _total_size_ = 0x8
     InteractionType: Annotated[c_enum32[enums.cGcInteractionType], 0x0]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionInventoryOpen(Structure):
+class cGcMissionConditionInventoryOpen(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionIsAnomalyLoaded(Structure):
+class cGcMissionConditionIsAnomalyLoaded(PartialStruct):
     _total_size_ = 0x8
     Anomaly: Annotated[c_enum32[enums.cGcGalaxyStarAnomaly], 0x0]
     RequireCurrentlyInWorld: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionIsCurrentMission(Structure):
+class cGcMissionConditionIsCurrentMission(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionIsDepotDestroyed(Structure):
+class cGcMissionConditionIsDepotDestroyed(PartialStruct):
     _total_size_ = 0x20
     ControllingScanEvent: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionIsFirstPurpleSystemLocal(Structure):
+class cGcMissionConditionIsFirstPurpleSystemLocal(PartialStruct):
     _total_size_ = 0x20
     DifferentGalaxyTeleporterMessage: Annotated[basic.VariableSizeString, 0x0]
     SameGalaxyTeleporterMessage: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionConditionIsFishing(Structure):
+class cGcMissionConditionIsFishing(PartialStruct):
     _total_size_ = 0x8
     MinimumDepth: Annotated[float, Field(ctypes.c_float, 0x0)]
     TakeDepthFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionIsFrigateFlybyActive(Structure):
+class cGcMissionConditionIsFrigateFlybyActive(PartialStruct):
     _total_size_ = 0x4
     FrigateFlybyType: Annotated[c_enum32[enums.cGcFrigateFlybyType], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionIsGrabbed(Structure):
+class cGcMissionConditionIsGrabbed(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionIsLookingAtAnomaly(Structure):
+class cGcMissionConditionIsLookingAtAnomaly(PartialStruct):
     _total_size_ = 0x8
     FOV: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxDistance: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionIsMissionInProgress(Structure):
+class cGcMissionConditionIsMissionInProgress(PartialStruct):
     _total_size_ = 0x18
     MissionID: Annotated[basic.TkID0x10, 0x0]
     MustBeSelectedMission: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcMissionConditionIsPartyPlanetUnlocked(Structure):
+class cGcMissionConditionIsPartyPlanetUnlocked(PartialStruct):
     _total_size_ = 0x8
     SpecificRendevousPlanetIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     TakeIndexFromMilestoneStage: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     TakeIndexFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionIsScanEventActive(Structure):
+class cGcMissionConditionIsScanEventActive(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     MustMatchThisMissionIDSeed: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcMissionConditionIsScanEventLocal(Structure):
+class cGcMissionConditionIsScanEventLocal(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     BlockMissionRestart: Annotated[bool, Field(ctypes.c_bool, 0x20)]
     RequiresFullFireteam: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcMissionConditionIsScanEventLocalOrNear(Structure):
+class cGcMissionConditionIsScanEventLocalOrNear(PartialStruct):
     _total_size_ = 0x30
     Local: Annotated[cGcMissionConditionIsScanEventLocal, 0x0]
     MaxDistance: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcMissionConditionIsScanEventOnCurrentPlanet(Structure):
+class cGcMissionConditionIsScanEventOnCurrentPlanet(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     AllowInShip: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcMissionConditionIsScanEventRepaired(Structure):
+class cGcMissionConditionIsScanEventRepaired(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     CheckForAllRepairsInBuilding: Annotated[bool, Field(ctypes.c_bool, 0x20)]
     OnlyCheckRequiresEmptySlotTypes: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcMissionConditionIsSurveying(Structure):
+class cGcMissionConditionIsSurveying(PartialStruct):
     _total_size_ = 0x8
 
     class eForHotspotTypeEnum(IntEnum):
@@ -5844,54 +5236,46 @@ class cGcMissionConditionIsSurveying(Structure):
     RequireAlreadyAnalysed: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionItemCostsEnabled(Structure):
+class cGcMissionConditionItemCostsEnabled(PartialStruct):
     _total_size_ = 0x8
     Purpose: Annotated[c_enum32[enums.cGcItemNeedPurpose], 0x0]
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionItemRewardedBySeason(Structure):
+class cGcMissionConditionItemRewardedBySeason(PartialStruct):
     _total_size_ = 0x18
     ItemID: Annotated[basic.TkID0x10, 0x0]
     TakeIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcMissionConditionLifeSupportEnabled(Structure):
+class cGcMissionConditionLifeSupportEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionLocalScanActive(Structure):
+class cGcMissionConditionLocalScanActive(PartialStruct):
     _total_size_ = 0x4
     AlsoTrueWhenScanWasWithinSeconds: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionLocalSystemHasTradeSurgeGoods(Structure):
+class cGcMissionConditionLocalSystemHasTradeSurgeGoods(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionMeltdownStatus(Structure):
+class cGcMissionConditionMeltdownStatus(PartialStruct):
     _total_size_ = 0x8
     TimeRemainingLessThan: Annotated[float, Field(ctypes.c_float, 0x0)]
     Active: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionMessageBeaconsQuery(Structure):
+class cGcMissionConditionMessageBeaconsQuery(PartialStruct):
     _total_size_ = 0xC
     MaxPartsFound: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MinPartsFound: Annotated[int, Field(ctypes.c_int32, 0x4)]
     SearchDistanceLimit: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionMissionCompleted(Structure):
+class cGcMissionConditionMissionCompleted(PartialStruct):
     _total_size_ = 0x20
     MissionID: Annotated[basic.TkID0x10, 0x0]
     CalculateSeasonalSeedFromStageIndexOffset: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -5900,49 +5284,41 @@ class cGcMissionConditionMissionCompleted(Structure):
     TakeIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cGcMissionConditionMissionMessage(Structure):
+class cGcMissionConditionMissionMessage(PartialStruct):
     _total_size_ = 0x20
     Message: Annotated[basic.TkID0x10, 0x0]
     MessageToFormatSeasonalIDInto: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionConditionMissionMessagePortal(Structure):
+class cGcMissionConditionMissionMessagePortal(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionMissionMessageWarp(Structure):
+class cGcMissionConditionMissionMessageWarp(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionMissionSelected(Structure):
+class cGcMissionConditionMissionSelected(PartialStruct):
     _total_size_ = 0x10
     MissionID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionMultiplayerFreighterAvailable(Structure):
+class cGcMissionConditionMultiplayerFreighterAvailable(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionNearFossilDisplay(Structure):
+class cGcMissionConditionNearFossilDisplay(PartialStruct):
     _total_size_ = 0x8
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
     MustBeComplete: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionNearGrabbablePhysicsObject(Structure):
+class cGcMissionConditionNearGrabbablePhysicsObject(PartialStruct):
     _total_size_ = 0x4
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionNearPole(Structure):
+class cGcMissionConditionNearPole(PartialStruct):
     _total_size_ = 0x8
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -5953,16 +5329,14 @@ class cGcMissionConditionNearPole(Structure):
     PoleCondition: Annotated[c_enum32[ePoleConditionEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionNearRobotSite(Structure):
+class cGcMissionConditionNearRobotSite(PartialStruct):
     _total_size_ = 0x8
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
     RequireNPCs: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     RequireRevealTech: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionNearScanEvent(Structure):
+class cGcMissionConditionNearScanEvent(PartialStruct):
     _total_size_ = 0x28
     Event: Annotated[basic.TkID0x20, 0x0]
     Distance: Annotated[float, Field(ctypes.c_float, 0x20)]
@@ -5972,16 +5346,14 @@ class cGcMissionConditionNearScanEvent(Structure):
     ReturnTrueIfMarkerGone: Annotated[bool, Field(ctypes.c_bool, 0x27)]
 
 
-@partial_struct
-class cGcMissionConditionNearSettlement(Structure):
+class cGcMissionConditionNearSettlement(PartialStruct):
     _total_size_ = 0x8
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
     AllowBuildersSettlement: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     MustMatchThisMissionSeed: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcMissionConditionNearestBuilding(Structure):
+class cGcMissionConditionNearestBuilding(PartialStruct):
     _total_size_ = 0x20
     AdditionalBuildings: Annotated[basic.cTkDynamicArray[c_enum8[enums.cGcBuildingClassification]], 0x0]
     Distance: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -5989,50 +5361,42 @@ class cGcMissionConditionNearestBuilding(Structure):
     Building: Annotated[c_enum8[enums.cGcBuildingClassification], 0x18]
 
 
-@partial_struct
-class cGcMissionConditionNexusEnabled(Structure):
+class cGcMissionConditionNexusEnabled(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionNexusNearby(Structure):
+class cGcMissionConditionNexusNearby(PartialStruct):
     _total_size_ = 0x4
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionOnFootCombatEnabled(Structure):
+class cGcMissionConditionOnFootCombatEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionOnMultiplayerMission(Structure):
+class cGcMissionConditionOnMultiplayerMission(PartialStruct):
     _total_size_ = 0x1
     IncludeCorvetteMissions: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionOnOtherSideOfPortal(Structure):
+class cGcMissionConditionOnOtherSideOfPortal(PartialStruct):
     _total_size_ = 0x2
     TestForRegularPortal: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     TestForStoryPortal: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcMissionConditionOnPlanetWithSandwormsOverriden(Structure):
+class cGcMissionConditionOnPlanetWithSandwormsOverriden(PartialStruct):
     _total_size_ = 0x2
     AcceptMatchingSystem: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     AllowInShip: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcMissionConditionPadActive(Structure):
+class cGcMissionConditionPadActive(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionPercentageChance(Structure):
+class cGcMissionConditionPercentageChance(PartialStruct):
     _total_size_ = 0x8
     Percent: Annotated[int, Field(ctypes.c_int32, 0x0)]
     OverrideMissionSeedWithRandomSeed: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -6040,44 +5404,37 @@ class cGcMissionConditionPercentageChance(Structure):
     Seeded: Annotated[bool, Field(ctypes.c_bool, 0x6)]
 
 
-@partial_struct
-class cGcMissionConditionPirateFreighterSurrendered(Structure):
+class cGcMissionConditionPirateFreighterSurrendered(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionPirateSystem(Structure):
+class cGcMissionConditionPirateSystem(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionPlanetAttackPiratesActive(Structure):
+class cGcMissionConditionPlanetAttackPiratesActive(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionPlanetCorruptSentinelGeneration(Structure):
+class cGcMissionConditionPlanetCorruptSentinelGeneration(PartialStruct):
     _total_size_ = 0x1
     PlanetMustHaveNPCs: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionPlanetDiscoveries(Structure):
+class cGcMissionConditionPlanetDiscoveries(PartialStruct):
     _total_size_ = 0xC
     DiscoveryType: Annotated[c_enum32[enums.cGcDiscoveryType], 0x0]
     PercentDiscovered: Annotated[float, Field(ctypes.c_float, 0x4)]
     DeepSearchDoneDiscos: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionPlanetHasBuilding(Structure):
+class cGcMissionConditionPlanetHasBuilding(PartialStruct):
     _total_size_ = 0x18
     AdditionalBuildings: Annotated[basic.cTkDynamicArray[c_enum8[enums.cGcBuildingClassification]], 0x0]
     Building: Annotated[c_enum8[enums.cGcBuildingClassification], 0x10]
 
 
-@partial_struct
-class cGcMissionConditionPlanetResourceHint(Structure):
+class cGcMissionConditionPlanetResourceHint(PartialStruct):
     _total_size_ = 0x40
     UseScanEventToDetermineLocalResource: Annotated[basic.cTkFixedString0x20, 0x0]
     ResourceHint: Annotated[basic.TkID0x10, 0x20]
@@ -6089,8 +5446,7 @@ class cGcMissionConditionPlanetResourceHint(Structure):
     UseRandomPlanetIndexForLocalResource: Annotated[bool, Field(ctypes.c_bool, 0x3B)]
 
 
-@partial_struct
-class cGcMissionConditionProductKnown(Structure):
+class cGcMissionConditionProductKnown(PartialStruct):
     _total_size_ = 0x18
     Product: Annotated[basic.TkID0x10, 0x0]
     Default: Annotated[c_enum32[enums.cGcDefaultMissionProductEnum], 0x10]
@@ -6098,8 +5454,7 @@ class cGcMissionConditionProductKnown(Structure):
     TakeProductFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionConditionPulseEncounterActive(Structure):
+class cGcMissionConditionPulseEncounterActive(PartialStruct):
     _total_size_ = 0x18
     SpecificObjectID: Annotated[basic.TkID0x10, 0x0]
 
@@ -6117,26 +5472,22 @@ class cGcMissionConditionPulseEncounterActive(Structure):
     ReturnFalseIfPulseDriveEngaged: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionConditionPulseEncounterOverriden(Structure):
+class cGcMissionConditionPulseEncounterOverriden(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionReadyToSpawnPirates(Structure):
+class cGcMissionConditionReadyToSpawnPirates(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionRefinerActive(Structure):
+class cGcMissionConditionRefinerActive(PartialStruct):
     _total_size_ = 0x28
     ActiveRecipe: Annotated[basic.cTkFixedString0x20, 0x0]
     AmountToMake: Annotated[int, Field(ctypes.c_int32, 0x20)]
     HasFuel: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionConditionRefinerHasInput(Structure):
+class cGcMissionConditionRefinerHasInput(PartialStruct):
     _total_size_ = 0x18
     InputProduct: Annotated[basic.TkID0x10, 0x0]
     InputAmount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -6144,8 +5495,7 @@ class cGcMissionConditionRefinerHasInput(Structure):
     MustBeCorvetteModule: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionConditionRefinerHasOutput(Structure):
+class cGcMissionConditionRefinerHasOutput(PartialStruct):
     _total_size_ = 0x18
     OutputProduct: Annotated[basic.TkID0x10, 0x0]
     OutputAmount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -6154,159 +5504,132 @@ class cGcMissionConditionRefinerHasOutput(Structure):
     UseDefaultAmount: Annotated[bool, Field(ctypes.c_bool, 0x16)]
 
 
-@partial_struct
-class cGcMissionConditionRequestedPhoto(Structure):
+class cGcMissionConditionRequestedPhoto(PartialStruct):
     _total_size_ = 0x4
     Biome: Annotated[c_enum32[enums.cGcBiomeType], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionRidingCreature(Structure):
+class cGcMissionConditionRidingCreature(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSeasonAvailable(Structure):
+class cGcMissionConditionSeasonAvailable(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSeasonNumber(Structure):
+class cGcMissionConditionSeasonNumber(PartialStruct):
     _total_size_ = 0x18
     IncludeOtherSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     ActiveSeason: Annotated[int, Field(ctypes.c_int32, 0x10)]
     IncludeRemix: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionConditionSeasonRewardUnlocked(Structure):
+class cGcMissionConditionSeasonRewardUnlocked(PartialStruct):
     _total_size_ = 0x10
     SpecialID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionSeasonRewardsRecipe(Structure):
+class cGcMissionConditionSeasonRewardsRecipe(PartialStruct):
     _total_size_ = 0x10
     RecipeID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionSentinelsDisabled(Structure):
+class cGcMissionConditionSentinelsDisabled(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSettlementBuildingsAllStarted(Structure):
+class cGcMissionConditionSettlementBuildingsAllStarted(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSettlementMatchesSeed(Structure):
+class cGcMissionConditionSettlementMatchesSeed(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSettlementsEnabled(Structure):
+class cGcMissionConditionSettlementsEnabled(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSettlementsHaveEverBeenDisabled(Structure):
+class cGcMissionConditionSettlementsHaveEverBeenDisabled(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionShieldDown(Structure):
+class cGcMissionConditionShieldDown(PartialStruct):
     _total_size_ = 0x1
     RequireOnFoot: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionSolarSystemMapOpen(Structure):
+class cGcMissionConditionSolarSystemMapOpen(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSpaceCombatEnabled(Structure):
+class cGcMissionConditionSpaceCombatEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionSpecialKnown(Structure):
+class cGcMissionConditionSpecialKnown(PartialStruct):
     _total_size_ = 0x10
     SpecialID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionStartWithAllPartsKnown(Structure):
+class cGcMissionConditionStartWithAllPartsKnown(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionStatChange(Structure):
+class cGcMissionConditionStatChange(PartialStruct):
     _total_size_ = 0x20
     Stat: Annotated[basic.TkID0x10, 0x0]
     StatGroup: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcMissionConditionSystemHasCorruptedPlanet(Structure):
+class cGcMissionConditionSystemHasCorruptedPlanet(PartialStruct):
     _total_size_ = 0x2
     AllowNexus: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     PlanetMustHaveNPCs: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcMissionConditionSystemHasCreatureType(Structure):
+class cGcMissionConditionSystemHasCreatureType(PartialStruct):
     _total_size_ = 0x18
     CreatureID: Annotated[basic.TkID0x10, 0x0]
     AllowInNexus: Annotated[bool, Field(ctypes.c_bool, 0x10)]
     RequireOnPlanet: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcMissionConditionSystemHasGasGiant(Structure):
+class cGcMissionConditionSystemHasGasGiant(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSystemHasInfestedPlanet(Structure):
+class cGcMissionConditionSystemHasInfestedPlanet(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSystemHasRobotCreatures(Structure):
+class cGcMissionConditionSystemHasRobotCreatures(PartialStruct):
     _total_size_ = 0x1
     RequireOnPlanet: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionSystemHasRuinsPlanet(Structure):
+class cGcMissionConditionSystemHasRuinsPlanet(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionSystemRace(Structure):
+class cGcMissionConditionSystemRace(PartialStruct):
     _total_size_ = 0x4
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionSystemStarClass(Structure):
+class cGcMissionConditionSystemStarClass(PartialStruct):
     _total_size_ = 0x4
     Class: Annotated[c_enum32[enums.cGcGalaxyStarTypes], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionTakingDamage(Structure):
+class cGcMissionConditionTakingDamage(PartialStruct):
     _total_size_ = 0x18
     DamageID: Annotated[basic.TkID0x10, 0x0]
     RequireShieldDown: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcMissionConditionTechGroupCount(Structure):
+class cGcMissionConditionTechGroupCount(PartialStruct):
     _total_size_ = 0x18
     TechGroups: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
     TargetCount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -6314,38 +5637,32 @@ class cGcMissionConditionTechGroupCount(Structure):
     TestDraftCorvette: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionConditionTechnologyKnown(Structure):
+class cGcMissionConditionTechnologyKnown(PartialStruct):
     _total_size_ = 0x18
     Technology: Annotated[basic.TkID0x10, 0x0]
     DependentOnSeasonMilestone: Annotated[bool, Field(ctypes.c_bool, 0x10)]
     TakeTechFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcMissionConditionTetheredToCorvette(Structure):
+class cGcMissionConditionTetheredToCorvette(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionThisMissionStageIndex(Structure):
+class cGcMissionConditionThisMissionStageIndex(PartialStruct):
     _total_size_ = 0x4
     StageIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionTotalWarpsNumber(Structure):
+class cGcMissionConditionTotalWarpsNumber(PartialStruct):
     _total_size_ = 0x4
     WarpsNumber: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionTouchControlled(Structure):
+class cGcMissionConditionTouchControlled(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionTradeSurge(Structure):
+class cGcMissionConditionTradeSurge(PartialStruct):
     _total_size_ = 0x28
     ControllingScanEvent: Annotated[basic.cTkFixedString0x20, 0x0]
 
@@ -6358,25 +5675,21 @@ class cGcMissionConditionTradeSurge(Structure):
     TimeToCompleteInMinutes: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcMissionConditionTrial(Structure):
+class cGcMissionConditionTrial(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionTutorialEnabled(Structure):
+class cGcMissionConditionTutorialEnabled(PartialStruct):
     _total_size_ = 0x1
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionUnclaimedStageReward(Structure):
+class cGcMissionConditionUnclaimedStageReward(PartialStruct):
     _total_size_ = 0x10
     OptionalSpecificProductID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConditionUnderwaterDepth(Structure):
+class cGcMissionConditionUnderwaterDepth(PartialStruct):
     _total_size_ = 0x8
     Depth: Annotated[float, Field(ctypes.c_float, 0x0)]
     InBaseCanCountAsUnderwater: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -6384,49 +5697,41 @@ class cGcMissionConditionUnderwaterDepth(Structure):
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x6)]
 
 
-@partial_struct
-class cGcMissionConditionUsingGravityGun(Structure):
+class cGcMissionConditionUsingGravityGun(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionUsingInteraction(Structure):
+class cGcMissionConditionUsingInteraction(PartialStruct):
     _total_size_ = 0xC
     InteractionType: Annotated[c_enum32[enums.cGcInteractionType], 0x0]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x4]
     MustBeSelectedMission: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionVisorActive(Structure):
+class cGcMissionConditionVisorActive(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionWaitForTime(Structure):
+class cGcMissionConditionWaitForTime(PartialStruct):
     _total_size_ = 0x10
     WaitTimeInSeconds: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     ThisConditionWillSetMissionUserDataIsThatOk: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionWarping(Structure):
+class cGcMissionConditionWarping(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionWaterInSystem(Structure):
+class cGcMissionConditionWaterInSystem(PartialStruct):
     _total_size_ = 0x1
     WaterworldSpecific: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcMissionConditionWaterPlanet(Structure):
+class cGcMissionConditionWaterPlanet(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConditionWristMenuOpen(Structure):
+class cGcMissionConditionWristMenuOpen(PartialStruct):
     _total_size_ = 0x4
     GunHandOnly: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     InventoryOnly: Annotated[bool, Field(ctypes.c_bool, 0x1)]
@@ -6434,15 +5739,13 @@ class cGcMissionConditionWristMenuOpen(Structure):
     QuickMenuOnly: Annotated[bool, Field(ctypes.c_bool, 0x3)]
 
 
-@partial_struct
-class cGcMissionConsequenceAudioEvent(Structure):
+class cGcMissionConsequenceAudioEvent(PartialStruct):
     _total_size_ = 0x8
     AudioEvent: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x0]
     UseFrontendAudioObject: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConsequenceBroadcastMessage(Structure):
+class cGcMissionConsequenceBroadcastMessage(PartialStruct):
     _total_size_ = 0x18
     MessageID: Annotated[basic.TkID0x10, 0x0]
     BroadcastToActiveMultiplayerMission: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -6452,54 +5755,45 @@ class cGcMissionConsequenceBroadcastMessage(Structure):
     SendToAllMatchingSeeds: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionConsequenceClearDetailMessages(Structure):
+class cGcMissionConsequenceClearDetailMessages(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConsequenceGiveReward(Structure):
+class cGcMissionConsequenceGiveReward(PartialStruct):
     _total_size_ = 0x10
     Reward: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcMissionConsequenceRemoveCommunicatorMessage(Structure):
+class cGcMissionConsequenceRemoveCommunicatorMessage(PartialStruct):
     _total_size_ = 0x20
     Comms: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConsequenceRemoveCommunicatorTakeOffMessage(Structure):
+class cGcMissionConsequenceRemoveCommunicatorTakeOffMessage(PartialStruct):
     _total_size_ = 0x20
     Comms: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConsequenceRemoveScanEvent(Structure):
+class cGcMissionConsequenceRemoveScanEvent(PartialStruct):
     _total_size_ = 0x20
     Event: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcMissionConsequenceResetPulseEncounterOverride(Structure):
+class cGcMissionConsequenceResetPulseEncounterOverride(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConsequenceResetStoryPortal(Structure):
+class cGcMissionConsequenceResetStoryPortal(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionConsequenceSetMissionStat(Structure):
+class cGcMissionConsequenceSetMissionStat(PartialStruct):
     _total_size_ = 0x8
     ValueToAdd: Annotated[int, Field(ctypes.c_int32, 0x0)]
     ValueToSet: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcMissionFishData(Structure):
+class cGcMissionFishData(PartialStruct):
     _total_size_ = 0x30
     SpecificFish: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Quality: Annotated[c_enum32[enums.cGcItemQuality], 0x10]
@@ -6509,23 +5803,20 @@ class cGcMissionFishData(Structure):
     NeedsStorm: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcMissionIDEpochPair(Structure):
+class cGcMissionIDEpochPair(PartialStruct):
     _total_size_ = 0x18
     MissionID: Annotated[basic.TkID0x10, 0x0]
     RecurrenceDeadline: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcMissionSequenceAudioEvent(Structure):
+class cGcMissionSequenceAudioEvent(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     AudioEvent: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x10]
     UseFrontendAudioObject: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionSequenceBounty(Structure):
+class cGcMissionSequenceBounty(PartialStruct):
     _total_size_ = 0x50
     Bounty: Annotated[basic.TkID0x10, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x10]
@@ -6534,8 +5825,7 @@ class cGcMissionSequenceBounty(Structure):
     MessageGetToSpace: Annotated[basic.VariableSizeString, 0x40]
 
 
-@partial_struct
-class cGcMissionSequenceBroadcastMessage(Structure):
+class cGcMissionSequenceBroadcastMessage(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     MessageID: Annotated[basic.TkID0x10, 0x10]
@@ -6546,21 +5836,18 @@ class cGcMissionSequenceBroadcastMessage(Structure):
     SendToAllMatchingSeeds: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceCancelMission(Structure):
+class cGcMissionSequenceCancelMission(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Mission: Annotated[basic.TkID0x10, 0x10]
     UseSeed: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceClearInventoryHistory(Structure):
+class cGcMissionSequenceClearInventoryHistory(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionSequenceCloseMenu(Structure):
+class cGcMissionSequenceCloseMenu(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Delay: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -6574,8 +5861,7 @@ class cGcMissionSequenceCloseMenu(Structure):
     MenuToClose: Annotated[c_enum32[eMenuToCloseEnum], 0x14]
 
 
-@partial_struct
-class cGcMissionSequenceCollectLocalSubstance(Structure):
+class cGcMissionSequenceCollectLocalSubstance(PartialStruct):
     _total_size_ = 0x58
     UseScanEventToDetermineLocation: Annotated[basic.cTkFixedString0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -6593,8 +5879,7 @@ class cGcMissionSequenceCollectLocalSubstance(Structure):
     WaitForSelected: Annotated[bool, Field(ctypes.c_bool, 0x56)]
 
 
-@partial_struct
-class cGcMissionSequenceCollectMoney(Structure):
+class cGcMissionSequenceCollectMoney(PartialStruct):
     _total_size_ = 0x40
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     ForItemID: Annotated[basic.TkID0x10, 0x10]
@@ -6607,8 +5892,7 @@ class cGcMissionSequenceCollectMoney(Structure):
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x3E)]
 
 
-@partial_struct
-class cGcMissionSequenceCollectProduct(Structure):
+class cGcMissionSequenceCollectProduct(PartialStruct):
     _total_size_ = 0x70
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     ForBuild: Annotated[basic.TkID0x10, 0x10]
@@ -6631,8 +5915,7 @@ class cGcMissionSequenceCollectProduct(Structure):
     WaitForSelected: Annotated[bool, Field(ctypes.c_bool, 0x69)]
 
 
-@partial_struct
-class cGcMissionSequenceCollectSubstance(Structure):
+class cGcMissionSequenceCollectSubstance(PartialStruct):
     _total_size_ = 0x70
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     ForBuild: Annotated[basic.TkID0x10, 0x10]
@@ -6653,21 +5936,18 @@ class cGcMissionSequenceCollectSubstance(Structure):
     WaitForSelected: Annotated[bool, Field(ctypes.c_bool, 0x6A)]
 
 
-@partial_struct
-class cGcMissionSequenceCompleteMission(Structure):
+class cGcMissionSequenceCompleteMission(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Mission: Annotated[basic.TkID0x10, 0x10]
     UseSeed: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceCompleteSeasonalMilestone(Structure):
+class cGcMissionSequenceCompleteSeasonalMilestone(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcMissionSequenceCompleteSettlementJudgement(Structure):
+class cGcMissionSequenceCompleteSettlementJudgement(PartialStruct):
     _total_size_ = 0x1398
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     MessageOptions: Annotated[
@@ -6677,8 +5957,7 @@ class cGcMissionSequenceCompleteSettlementJudgement(Structure):
     FormatObjectives: Annotated[bool, Field(ctypes.c_bool, 0x1390)]
 
 
-@partial_struct
-class cGcMissionSequenceConditionalReward(Structure):
+class cGcMissionSequenceConditionalReward(PartialStruct):
     _total_size_ = 0x48
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x10]
@@ -6687,8 +5966,7 @@ class cGcMissionSequenceConditionalReward(Structure):
     ConditionTest: Annotated[c_enum32[enums.cGcMissionConditionTest], 0x40]
 
 
-@partial_struct
-class cGcMissionSequenceConstructSettlementBuildingWithScanEvent(Structure):
+class cGcMissionSequenceConstructSettlementBuildingWithScanEvent(PartialStruct):
     _total_size_ = 0x88
     ScanEvent: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -6700,8 +5978,7 @@ class cGcMissionSequenceConstructSettlementBuildingWithScanEvent(Structure):
     ForceCompleteSequenceAtStagePercentage: Annotated[float, Field(ctypes.c_float, 0x80)]
 
 
-@partial_struct
-class cGcMissionSequenceCorvetteAutopilot(Structure):
+class cGcMissionSequenceCorvetteAutopilot(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     MessageAutopiloting: Annotated[basic.VariableSizeString, 0x10]
@@ -6711,8 +5988,7 @@ class cGcMissionSequenceCorvetteAutopilot(Structure):
     TakeTimeFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cGcMissionSequenceCraftProduct(Structure):
+class cGcMissionSequenceCraftProduct(PartialStruct):
     _total_size_ = 0xB0
     MessageCanCraft: Annotated[basic.cTkFixedString0x20, 0x0]
     MessageLearnPreReqs: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -6729,8 +6005,7 @@ class cGcMissionSequenceCraftProduct(Structure):
     WaitForSelected: Annotated[bool, Field(ctypes.c_bool, 0xA9)]
 
 
-@partial_struct
-class cGcMissionSequenceCreateSpecificPulseEncounter(Structure):
+class cGcMissionSequenceCreateSpecificPulseEncounter(PartialStruct):
     _total_size_ = 0xB0
     ShipHUDOverrideWhenReady: Annotated[basic.cTkFixedString0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -6750,8 +6025,7 @@ class cGcMissionSequenceCreateSpecificPulseEncounter(Structure):
     TakeEncounterIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xA9)]
 
 
-@partial_struct
-class cGcMissionSequenceDetailMessagePoint(Structure):
+class cGcMissionSequenceDetailMessagePoint(PartialStruct):
     _total_size_ = 0x38
     Text: Annotated[basic.cTkFixedString0x20, 0x0]
     InsertItemName: Annotated[basic.TkID0x10, 0x20]
@@ -6764,8 +6038,7 @@ class cGcMissionSequenceDetailMessagePoint(Structure):
     PointState: Annotated[c_enum32[ePointStateEnum], 0x30]
 
 
-@partial_struct
-class cGcMissionSequenceDiscover(Structure):
+class cGcMissionSequenceDiscover(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6782,8 +6055,7 @@ class cGcMissionSequenceDiscover(Structure):
     TakeAmountFromSeasonalData: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcMissionSequenceDiscoverOnPlanet(Structure):
+class cGcMissionSequenceDiscoverOnPlanet(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6797,22 +6069,19 @@ class cGcMissionSequenceDiscoverOnPlanet(Structure):
     PercentToDiscover: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceDisplaySeasonRewardReminder(Structure):
+class cGcMissionSequenceDisplaySeasonRewardReminder(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Time: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcMissionSequenceEndScanEvent(Structure):
+class cGcMissionSequenceEndScanEvent(PartialStruct):
     _total_size_ = 0x30
     Event: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceEnsureBarrelsAtPlayerSettlement(Structure):
+class cGcMissionSequenceEnsureBarrelsAtPlayerSettlement(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6820,8 +6089,7 @@ class cGcMissionSequenceEnsureBarrelsAtPlayerSettlement(Structure):
     NumBarrels: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceExplorationLogSpecial(Structure):
+class cGcMissionSequenceExplorationLogSpecial(PartialStruct):
     _total_size_ = 0x90
     CustomPlanetLog: Annotated[basic.cTkFixedString0x20, 0x0]
     CustomPlanetMessage: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -6830,8 +6098,7 @@ class cGcMissionSequenceExplorationLogSpecial(Structure):
     DebugText: Annotated[basic.VariableSizeString, 0x80]
 
 
-@partial_struct
-class cGcMissionSequenceExploreAbandonedFreighter(Structure):
+class cGcMissionSequenceExploreAbandonedFreighter(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6839,8 +6106,7 @@ class cGcMissionSequenceExploreAbandonedFreighter(Structure):
     RequireAllRoomsDone: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceFeed(Structure):
+class cGcMissionSequenceFeed(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6849,21 +6115,18 @@ class cGcMissionSequenceFeed(Structure):
     RequireSpecificBait: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcMissionSequenceFindPurpleSystem(Structure):
+class cGcMissionSequenceFindPurpleSystem(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceFinishSummonAnomaly(Structure):
+class cGcMissionSequenceFinishSummonAnomaly(PartialStruct):
     _total_size_ = 0x10
     DebugText: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcMissionSequenceFish(Structure):
+class cGcMissionSequenceFish(PartialStruct):
     _total_size_ = 0xD0
     TargetFishInfo: Annotated[cGcMissionFishData, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x30]
@@ -6887,15 +6150,13 @@ class cGcMissionSequenceFish(Structure):
     TakeDepthFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xCF)]
 
 
-@partial_struct
-class cGcMissionSequenceFreighterDefend(Structure):
+class cGcMissionSequenceFreighterDefend(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceFreighterEngage(Structure):
+class cGcMissionSequenceFreighterEngage(PartialStruct):
     _total_size_ = 0x60
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     MessageEngage: Annotated[basic.VariableSizeString, 0x10]
@@ -6907,8 +6168,7 @@ class cGcMissionSequenceFreighterEngage(Structure):
     TimeAfterWarp: Annotated[float, Field(ctypes.c_float, 0x58)]
 
 
-@partial_struct
-class cGcMissionSequenceGatherForBuild(Structure):
+class cGcMissionSequenceGatherForBuild(PartialStruct):
     _total_size_ = 0x40
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     GatherResource: Annotated[basic.TkID0x10, 0x10]
@@ -6916,15 +6176,13 @@ class cGcMissionSequenceGatherForBuild(Structure):
     TargetTech: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcMissionSequenceGetInShip(Structure):
+class cGcMissionSequenceGetInShip(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceGetToExpedition(Structure):
+class cGcMissionSequenceGetToExpedition(PartialStruct):
     _total_size_ = 0x68
     Event: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -6935,32 +6193,28 @@ class cGcMissionSequenceGetToExpedition(Structure):
     Timeout: Annotated[float, Field(ctypes.c_float, 0x64)]
 
 
-@partial_struct
-class cGcMissionSequenceGetUnits(Structure):
+class cGcMissionSequenceGetUnits(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceGetUnitsToBuyItem(Structure):
+class cGcMissionSequenceGetUnitsToBuyItem(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Item: Annotated[basic.TkID0x10, 0x10]
     Message: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceGoToGalacticPoint(Structure):
+class cGcMissionSequenceGoToGalacticPoint(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     Target: Annotated[c_enum32[enums.cGcMissionGalacticPoint], 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceKill(Structure):
+class cGcMissionSequenceKill(PartialStruct):
     _total_size_ = 0x40
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -6997,8 +6251,7 @@ class cGcMissionSequenceKill(Structure):
     WriteProgressToMissionStat: Annotated[bool, Field(ctypes.c_bool, 0x3A)]
 
 
-@partial_struct
-class cGcMissionSequenceKillEncounter(Structure):
+class cGcMissionSequenceKillEncounter(PartialStruct):
     _total_size_ = 0x48
     EncounterComponentScanEvent: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -7006,16 +6259,14 @@ class cGcMissionSequenceKillEncounter(Structure):
     AllowedToEscape: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcMissionSequenceLearnWords(Structure):
+class cGcMissionSequenceLearnWords(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceLeaveNexusMP(Structure):
+class cGcMissionSequenceLeaveNexusMP(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7023,8 +6274,7 @@ class cGcMissionSequenceLeaveNexusMP(Structure):
     Timeout: Annotated[int, Field(ctypes.c_uint64, 0x30)]
 
 
-@partial_struct
-class cGcMissionSequenceOpenSettlementBuildingWithScanEvent(Structure):
+class cGcMissionSequenceOpenSettlementBuildingWithScanEvent(PartialStruct):
     _total_size_ = 0x70
     ScanEvent: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -7034,15 +6284,13 @@ class cGcMissionSequenceOpenSettlementBuildingWithScanEvent(Structure):
     UpgradeMessageWhenDistant: Annotated[basic.VariableSizeString, 0x60]
 
 
-@partial_struct
-class cGcMissionSequencePinProductSurrogate(Structure):
+class cGcMissionSequencePinProductSurrogate(PartialStruct):
     _total_size_ = 0x18
     ProductID: Annotated[basic.TkID0x10, 0x0]
     TakeProductFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcMissionSequencePirates(Structure):
+class cGcMissionSequencePirates(PartialStruct):
     _total_size_ = 0x50
     RewardMessageOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     AttackDefinition: Annotated[basic.TkID0x10, 0x20]
@@ -7060,8 +6308,7 @@ class cGcMissionSequencePirates(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x4D)]
 
 
-@partial_struct
-class cGcMissionSequenceProductAmountNeeded(Structure):
+class cGcMissionSequenceProductAmountNeeded(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Item: Annotated[basic.TkID0x10, 0x10]
@@ -7070,8 +6317,7 @@ class cGcMissionSequenceProductAmountNeeded(Structure):
     IsRepair: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcMissionSequenceQuickWarp(Structure):
+class cGcMissionSequenceQuickWarp(PartialStruct):
     _total_size_ = 0x70
     ScanEventToWarpTo: Annotated[basic.TkID0x20, 0x0]
     CameraShakeID: Annotated[basic.TkID0x10, 0x20]
@@ -7085,22 +6331,19 @@ class cGcMissionSequenceQuickWarp(Structure):
     WarpingBackFromPortal: Annotated[bool, Field(ctypes.c_bool, 0x6A)]
 
 
-@partial_struct
-class cGcMissionSequenceRepairTech(Structure):
+class cGcMissionSequenceRepairTech(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     TechsToRepair: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceRestorePurpleSystemStats(Structure):
+class cGcMissionSequenceRestorePurpleSystemStats(PartialStruct):
     _total_size_ = 0x10
     DebugText: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcMissionSequenceReward(Structure):
+class cGcMissionSequenceReward(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7118,8 +6361,7 @@ class cGcMissionSequenceReward(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x35)]
 
 
-@partial_struct
-class cGcMissionSequenceScan(Structure):
+class cGcMissionSequenceScan(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7130,15 +6372,13 @@ class cGcMissionSequenceScan(Structure):
     RequiresMissionActive: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcMissionSequenceSendChatMessage(Structure):
+class cGcMissionSequenceSendChatMessage(PartialStruct):
     _total_size_ = 0x30
     CustomText: Annotated[basic.cTkFixedString0x20, 0x0]
     StatusMessageId: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceSetCurrentMission(Structure):
+class cGcMissionSequenceSetCurrentMission(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     MissionID: Annotated[basic.TkID0x10, 0x10]
@@ -7147,8 +6387,7 @@ class cGcMissionSequenceSetCurrentMission(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x22)]
 
 
-@partial_struct
-class cGcMissionSequenceShowHintMessage(Structure):
+class cGcMissionSequenceShowHintMessage(PartialStruct):
     _total_size_ = 0x70
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     InventoryHint: Annotated[basic.TkID0x10, 0x10]
@@ -7162,8 +6401,7 @@ class cGcMissionSequenceShowHintMessage(Structure):
     AllowedWhileInDanger: Annotated[bool, Field(ctypes.c_bool, 0x6C)]
 
 
-@partial_struct
-class cGcMissionSequenceShowMessage(Structure):
+class cGcMissionSequenceShowMessage(PartialStruct):
     _total_size_ = 0xA0
     OSDMessageColour: Annotated[basic.Colour, 0x0]
     CameraShakeID: Annotated[basic.TkID0x10, 0x10]
@@ -7194,8 +6432,7 @@ class cGcMissionSequenceShowMessage(Structure):
     OSDUseMissionIcon: Annotated[bool, Field(ctypes.c_bool, 0x9C)]
 
 
-@partial_struct
-class cGcMissionSequenceShowMissionUpdateMessage(Structure):
+class cGcMissionSequenceShowMissionUpdateMessage(PartialStruct):
     _total_size_ = 0x60
     CustomMessageLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     CustomObjectiveLocID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -7220,31 +6457,27 @@ class cGcMissionSequenceShowMissionUpdateMessage(Structure):
     WaitForMessageOver: Annotated[bool, Field(ctypes.c_bool, 0x5B)]
 
 
-@partial_struct
-class cGcMissionSequenceShowPodMessage(Structure):
+class cGcMissionSequenceShowPodMessage(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceShowSeasonTimeWarning(Structure):
+class cGcMissionSequenceShowSeasonTimeWarning(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     TimeToShow: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceSignalGalacticPoint(Structure):
+class cGcMissionSequenceSignalGalacticPoint(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     Target: Annotated[c_enum32[enums.cGcMissionGalacticPoint], 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceStartMission(Structure):
+class cGcMissionSequenceStartMission(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7254,22 +6487,19 @@ class cGcMissionSequenceStartMission(Structure):
     Restart: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcMissionSequenceStartPartyEventForStage(Structure):
+class cGcMissionSequenceStartPartyEventForStage(PartialStruct):
     _total_size_ = 0x10
     DebugText: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcMissionSequenceStartSummonAnomaly(Structure):
+class cGcMissionSequenceStartSummonAnomaly(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Anomaly: Annotated[c_enum32[enums.cGcGalaxyStarAnomaly], 0x10]
     SummonInFrontDistance: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcMissionSequenceStartSwarmDroneEncounter(Structure):
+class cGcMissionSequenceStartSwarmDroneEncounter(PartialStruct):
     _total_size_ = 0x50
     RewardMessageOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     AttackDefinition: Annotated[basic.TkID0x10, 0x20]
@@ -7281,38 +6511,33 @@ class cGcMissionSequenceStartSwarmDroneEncounter(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x4D)]
 
 
-@partial_struct
-class cGcMissionSequenceStop(Structure):
+class cGcMissionSequenceStop(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceSummonNexus(Structure):
+class cGcMissionSequenceSummonNexus(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     IgnorePlanetRadiusAndForceSpawn: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceSuppressMarkers(Structure):
+class cGcMissionSequenceSuppressMarkers(PartialStruct):
     _total_size_ = 0x2
     Suppressed: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     SuppressedAfterNextWarp: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcMissionSequenceVehicleScan(Structure):
+class cGcMissionSequenceVehicleScan(PartialStruct):
     _total_size_ = 0x40
     ScanEventID: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
     Message: Annotated[basic.VariableSizeString, 0x30]
 
 
-@partial_struct
-class cGcMissionSequenceVisitPlanets(Structure):
+class cGcMissionSequenceVisitPlanets(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7324,8 +6549,7 @@ class cGcMissionSequenceVisitPlanets(Structure):
     TakeNumberFromSeasonalData: Annotated[bool, Field(ctypes.c_bool, 0x46)]
 
 
-@partial_struct
-class cGcMissionSequenceWait(Structure):
+class cGcMissionSequenceWait(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Time: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -7333,8 +6557,7 @@ class cGcMissionSequenceWait(Structure):
     SuppressMessages: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForAbandFreighterDoorOpen(Structure):
+class cGcMissionSequenceWaitForAbandFreighterDoorOpen(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7342,16 +6565,14 @@ class cGcMissionSequenceWaitForAbandFreighterDoorOpen(Structure):
     MinTime: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForBuild(Structure):
+class cGcMissionSequenceWaitForBuild(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     TargetTech: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForCompletionMessage(Structure):
+class cGcMissionSequenceWaitForCompletionMessage(PartialStruct):
     _total_size_ = 0x70
     MessageWhenInterstellar: Annotated[basic.cTkFixedString0x20, 0x0]
     ReturnToOptionalScanEvent: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -7360,8 +6581,7 @@ class cGcMissionSequenceWaitForCompletionMessage(Structure):
     Message: Annotated[basic.VariableSizeString, 0x60]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForDepots(Structure):
+class cGcMissionSequenceWaitForDepots(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7369,8 +6589,7 @@ class cGcMissionSequenceWaitForDepots(Structure):
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForFreighterPods(Structure):
+class cGcMissionSequenceWaitForFreighterPods(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7378,8 +6597,7 @@ class cGcMissionSequenceWaitForFreighterPods(Structure):
     TakeAmountFromPulseEncounter: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForFriendlyDroneScanEvent(Structure):
+class cGcMissionSequenceWaitForFriendlyDroneScanEvent(PartialStruct):
     _total_size_ = 0x70
     Event: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -7389,8 +6607,7 @@ class cGcMissionSequenceWaitForFriendlyDroneScanEvent(Structure):
     MessageUnsummoned: Annotated[basic.VariableSizeString, 0x60]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForMessage(Structure):
+class cGcMissionSequenceWaitForMessage(PartialStruct):
     _total_size_ = 0x60
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7399,8 +6616,7 @@ class cGcMissionSequenceWaitForMessage(Structure):
     FormatMessageWithSeasonData: Annotated[basic.cTkFixedString0x20, 0x40]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForPortalWarp(Structure):
+class cGcMissionSequenceWaitForPortalWarp(PartialStruct):
     _total_size_ = 0x58
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7411,8 +6627,7 @@ class cGcMissionSequenceWaitForPortalWarp(Structure):
     WarpToSpace: Annotated[bool, Field(ctypes.c_bool, 0x52)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForSettlementActivity(Structure):
+class cGcMissionSequenceWaitForSettlementActivity(PartialStruct):
     _total_size_ = 0x60
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7422,15 +6637,13 @@ class cGcMissionSequenceWaitForSettlementActivity(Structure):
     MessageWhileBuilding: Annotated[basic.VariableSizeString, 0x50]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForSettlementMiniMission(Structure):
+class cGcMissionSequenceWaitForSettlementMiniMission(PartialStruct):
     _total_size_ = 0x20
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForStat(Structure):
+class cGcMissionSequenceWaitForStat(PartialStruct):
     _total_size_ = 0x50
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7441,8 +6654,7 @@ class cGcMissionSequenceWaitForStat(Structure):
     WriteProgressToMissionStat: Annotated[bool, Field(ctypes.c_bool, 0x48)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForStatMilestone(Structure):
+class cGcMissionSequenceWaitForStatMilestone(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7457,8 +6669,7 @@ class cGcMissionSequenceWaitForStatMilestone(Structure):
     EveryMilestone: Annotated[bool, Field(ctypes.c_bool, 0x34)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForStatSeasonal(Structure):
+class cGcMissionSequenceWaitForStatSeasonal(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -7470,22 +6681,19 @@ class cGcMissionSequenceWaitForStatSeasonal(Structure):
     TakeAmountFromSeasonalData: Annotated[bool, Field(ctypes.c_bool, 0x46)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForSuitUpgrade(Structure):
+class cGcMissionSequenceWaitForSuitUpgrade(PartialStruct):
     _total_size_ = 0x10
     DebugText: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForWarps(Structure):
+class cGcMissionSequenceWaitForWarps(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitRealTime(Structure):
+class cGcMissionSequenceWaitRealTime(PartialStruct):
     _total_size_ = 0x40
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     DisplayStat: Annotated[basic.TkID0x10, 0x10]
@@ -7496,8 +6704,7 @@ class cGcMissionSequenceWaitRealTime(Structure):
     TakeDisplayStatTargetFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x3D)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitRealTimeCombat(Structure):
+class cGcMissionSequenceWaitRealTimeCombat(PartialStruct):
     _total_size_ = 0x50
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     DisplayStat: Annotated[basic.TkID0x10, 0x10]
@@ -7508,8 +6715,7 @@ class cGcMissionSequenceWaitRealTimeCombat(Structure):
     StatFromNow: Annotated[bool, Field(ctypes.c_bool, 0x4C)]
 
 
-@partial_struct
-class cGcModSettingsInfo(Structure):
+class cGcModSettingsInfo(PartialStruct):
     _total_size_ = 0x130
     Dependencies: Annotated[basic.cTkDynamicArray[ctypes.c_uint64], 0x0]
     AuthorID: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -7522,8 +6728,7 @@ class cGcModSettingsInfo(Structure):
     EnabledVR: Annotated[bool, Field(ctypes.c_bool, 0x12B)]
 
 
-@partial_struct
-class cGcModelExplosionRule(Structure):
+class cGcModelExplosionRule(PartialStruct):
     _total_size_ = 0x50
     AxisMultiplier: Annotated[basic.Vector3f, 0x0]
     Offset: Annotated[basic.Vector3f, 0x10]
@@ -7553,23 +6758,20 @@ class cGcModelExplosionRule(Structure):
     String: Annotated[basic.cTkFixedString0x20, 0x30]
 
 
-@partial_struct
-class cGcModelExplosionRules(Structure):
+class cGcModelExplosionRules(PartialStruct):
     _total_size_ = 0x50
     Rules: Annotated[basic.cTkDynamicArray[cGcModelExplosionRule], 0x0]
     ShipSalvageDisplayScales: Annotated[tuple[float, ...], Field(ctypes.c_float * 12, 0x10)]
     UseRules: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 12, 0x40)]
 
 
-@partial_struct
-class cGcModelSpaceFollowerBoneEntry(Structure):
+class cGcModelSpaceFollowerBoneEntry(PartialStruct):
     _total_size_ = 0x120
     Axis: Annotated[cAxisSpecification, 0x0]
     Name: Annotated[basic.cTkFixedString0x100, 0x20]
 
 
-@partial_struct
-class cGcModelSpaceFollowerEntry(Structure):
+class cGcModelSpaceFollowerEntry(PartialStruct):
     _total_size_ = 0x1A0
     FollowingJointRotateAxis: Annotated[cAxisSpecification, 0x0]
     ReferenceAxis: Annotated[cAxisSpecification, 0x20]
@@ -7593,14 +6795,12 @@ class cGcModelSpaceFollowerEntry(Structure):
     FollowingJoint: Annotated[basic.cTkFixedString0x100, 0x94]
 
 
-@partial_struct
-class cGcModularCustomisationDescriptorGroupData(Structure):
+class cGcModularCustomisationDescriptorGroupData(PartialStruct):
     _total_size_ = 0x10
     ActivatedDescriptorGroupID: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcModularCustomisationEffectsData(Structure):
+class cGcModularCustomisationEffectsData(PartialStruct):
     _total_size_ = 0x8
     EffectTime: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -7612,14 +6812,12 @@ class cGcModularCustomisationEffectsData(Structure):
     ModularCustomisationEffectMode: Annotated[c_enum32[eModularCustomisationEffectModeEnum], 0x4]
 
 
-@partial_struct
-class cGcModularCustomisationProductLookupList(Structure):
+class cGcModularCustomisationProductLookupList(PartialStruct):
     _total_size_ = 0x10
     ProductLookupList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcModularCustomisationSlotItemData(Structure):
+class cGcModularCustomisationSlotItemData(PartialStruct):
     _total_size_ = 0x40
     DescriptorGroupData: Annotated[basic.cTkDynamicArray[cGcModularCustomisationDescriptorGroupData], 0x0]
     ItemID: Annotated[basic.TkID0x10, 0x10]
@@ -7636,28 +6834,24 @@ class cGcModularCustomisationSlotItemData(Structure):
     UseAltCamera: Annotated[bool, Field(ctypes.c_bool, 0x3D)]
 
 
-@partial_struct
-class cGcModularCustomisationSlotItemDataTable(Structure):
+class cGcModularCustomisationSlotItemDataTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcModularCustomisationSlotItemData], 0x0]
 
 
-@partial_struct
-class cGcModularCustomisationSlottableItemList(Structure):
+class cGcModularCustomisationSlottableItemList(PartialStruct):
     _total_size_ = 0x20
     ListID: Annotated[basic.TkID0x10, 0x0]
     SlottableItems: Annotated[basic.cTkDynamicArray[cGcModularCustomisationSlotItemData], 0x10]
 
 
-@partial_struct
-class cGcModularCustomisationTextureGroup(Structure):
+class cGcModularCustomisationTextureGroup(PartialStruct):
     _total_size_ = 0x30
     Title: Annotated[basic.cTkFixedString0x20, 0x0]
     TextureOptionGroup: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcMonthlyRecurrence(Structure):
+class cGcMonthlyRecurrence(PartialStruct):
     _total_size_ = 0x8C
     RecurrenceDay: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RecurrenceHour: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -7665,8 +6859,7 @@ class cGcMonthlyRecurrence(Structure):
     DebugText: Annotated[basic.cTkFixedString0x80, 0xC]
 
 
-@partial_struct
-class cGcMoveableObjectComponentData(Structure):
+class cGcMoveableObjectComponentData(PartialStruct):
     _total_size_ = 0x150
     GravGunGrabRotationTarget: Annotated[basic.Vector3f, 0x0]
     TipLocIdGrab: Annotated[basic.cTkFixedString0x20, 0x10]
@@ -7712,20 +6905,17 @@ class cGcMoveableObjectComponentData(Structure):
     UseHighlightEffect: Annotated[bool, Field(ctypes.c_bool, 0x14B)]
 
 
-@partial_struct
-class cGcMultiColouriseComponentData(Structure):
+class cGcMultiColouriseComponentData(PartialStruct):
     _total_size_ = 0x10
     Palettes: Annotated[basic.cTkDynamicArray[cGcColourisePalette], 0x0]
 
 
-@partial_struct
-class cGcMultiTextureComponentData(Structure):
+class cGcMultiTextureComponentData(PartialStruct):
     _total_size_ = 0x4
     MultiTextureIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcNGuiActionData(Structure):
+class cGcNGuiActionData(PartialStruct):
     _total_size_ = 0x28
     Data: Annotated[basic.VariableSizeString, 0x0]
     LayerID: Annotated[basic.TkID0x10, 0x10]
@@ -7739,14 +6929,12 @@ class cGcNGuiActionData(Structure):
     Action: Annotated[c_enum32[eActionEnum], 0x20]
 
 
-@partial_struct
-class cGcNGuiFileBrowserRecents(Structure):
+class cGcNGuiFileBrowserRecents(PartialStruct):
     _total_size_ = 0xA00
     Recents: Annotated[tuple[basic.cTkFixedString0x100, ...], Field(basic.cTkFixedString0x100 * 10, 0x0)]
 
 
-@partial_struct
-class cGcNGuiSpecialTextImageData(Structure):
+class cGcNGuiSpecialTextImageData(PartialStruct):
     _total_size_ = 0x38
     Name: Annotated[basic.TkID0x10, 0x0]
     Path: Annotated[basic.VariableSizeString, 0x10]
@@ -7756,35 +6944,30 @@ class cGcNGuiSpecialTextImageData(Structure):
     UseFontColour: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcNGuiSpecialTextImages(Structure):
+class cGcNGuiSpecialTextImages(PartialStruct):
     _total_size_ = 0x10
     SpecialImages: Annotated[basic.cTkDynamicArray[cGcNGuiSpecialTextImageData], 0x0]
 
 
-@partial_struct
-class cGcNGuiStyleAnimationKeyframeData(Structure):
+class cGcNGuiStyleAnimationKeyframeData(PartialStruct):
     _total_size_ = 0x18
     StyleProperties: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     Position: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcNPCColourGroup(Structure):
+class cGcNPCColourGroup(PartialStruct):
     _total_size_ = 0x30
     Primary: Annotated[basic.Colour, 0x0]
     Secondary: Annotated[basic.cTkDynamicArray[basic.Colour], 0x10]
     Rarity: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcNPCColourTable(Structure):
+class cGcNPCColourTable(PartialStruct):
     _total_size_ = 0x10
     Groups: Annotated[basic.cTkDynamicArray[cGcNPCColourGroup], 0x0]
 
 
-@partial_struct
-class cGcNPCComponentData(Structure):
+class cGcNPCComponentData(PartialStruct):
     _total_size_ = 0x38
     AlternateAnims: Annotated[basic.cTkDynamicArray[cGcCharacterAlternateAnimation], 0x0]
     HologramEffect: Annotated[basic.TkID0x10, 0x10]
@@ -7795,8 +6978,7 @@ class cGcNPCComponentData(Structure):
     IsOldStyleNPC: Annotated[bool, Field(ctypes.c_bool, 0x36)]
 
 
-@partial_struct
-class cGcNPCInteractiveObjectStateTransition(Structure):
+class cGcNPCInteractiveObjectStateTransition(PartialStruct):
     _total_size_ = 0x58
     ExcludeTags: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ForceIfMood: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcAlienMood]], 0x10]
@@ -7813,8 +6995,7 @@ class cGcNPCInteractiveObjectStateTransition(Structure):
     RequireMode: Annotated[c_enum32[eRequireModeEnum], 0x54]
 
 
-@partial_struct
-class cGcNPCNavSubgraphNodeTypeConnectivity(Structure):
+class cGcNPCNavSubgraphNodeTypeConnectivity(PartialStruct):
     _total_size_ = 0x10
     ConnectionToPOI: Annotated[float, Field(ctypes.c_float, 0x0)]
     ExternalConnection: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -7822,8 +7003,7 @@ class cGcNPCNavSubgraphNodeTypeConnectivity(Structure):
     PathToPOI: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcNPCNavigationAreaComponentData(Structure):
+class cGcNPCNavigationAreaComponentData(PartialStruct):
     _total_size_ = 0x20
     ConnectionLengthFactor: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxNeighbourSlope: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -7847,8 +7027,7 @@ class cGcNPCNavigationAreaComponentData(Structure):
     LimitPOIConnections: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcNPCPlacementComponentData(Structure):
+class cGcNPCPlacementComponentData(PartialStruct):
     _total_size_ = 0x18
     PlacementInfosToApply: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     PlaceInAbandonedSystems: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -7856,8 +7035,7 @@ class cGcNPCPlacementComponentData(Structure):
     WaitToPlace: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcNPCProbabilityAnimationData(Structure):
+class cGcNPCProbabilityAnimationData(PartialStruct):
     _total_size_ = 0x38
     ExcludeRace: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcAlienRace]], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
@@ -7873,65 +7051,56 @@ class cGcNPCProbabilityAnimationData(Structure):
     Probability: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cGcNPCProbabilityWordReactionData(Structure):
+class cGcNPCProbabilityWordReactionData(PartialStruct):
     _total_size_ = 0x28
     NextInteraction: Annotated[basic.TkID0x20, 0x0]
     Probability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcNPCRaceProbabilityModifierData(Structure):
+class cGcNPCRaceProbabilityModifierData(PartialStruct):
     _total_size_ = 0x8
     Modifier: Annotated[float, Field(ctypes.c_float, 0x0)]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x4]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourAreaPropertyWeightEntry(Structure):
+class cGcNPCSettlementBehaviourAreaPropertyWeightEntry(PartialStruct):
     _total_size_ = 0xC
     AreaProperty: Annotated[c_enum32[enums.cGcNPCSettlementBehaviourAreaProperty], 0x0]
     EntryWeight: Annotated[float, Field(ctypes.c_float, 0x4)]
     ExitWeight: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourBuildingClassCapacityEntry(Structure):
+class cGcNPCSettlementBehaviourBuildingClassCapacityEntry(PartialStruct):
     _total_size_ = 0x8
     Capacity: Annotated[int, Field(ctypes.c_int32, 0x0)]
     BuildingClass: Annotated[c_enum8[enums.cGcBuildingClassification], 0x4]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourBuildingClassWeightEntry(Structure):
+class cGcNPCSettlementBehaviourBuildingClassWeightEntry(PartialStruct):
     _total_size_ = 0xC
     EntryWeight: Annotated[float, Field(ctypes.c_float, 0x0)]
     ExitWeight: Annotated[float, Field(ctypes.c_float, 0x4)]
     BuildingClass: Annotated[c_enum8[enums.cGcBuildingClassification], 0x8]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourObjectTypeWeightEntry(Structure):
+class cGcNPCSettlementBehaviourObjectTypeWeightEntry(PartialStruct):
     _total_size_ = 0x8
     ObjectType: Annotated[c_enum32[enums.cGcNPCInteractiveObjectType], 0x0]
     Weight: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcNPCWordReactionList(Structure):
+class cGcNPCWordReactionList(PartialStruct):
     _total_size_ = 0x10
     Reactions: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityWordReactionData], 0x0]
 
 
-@partial_struct
-class cGcNameGeneratorWord(Structure):
+class cGcNameGeneratorWord(PartialStruct):
     _total_size_ = 0x28
     Word: Annotated[basic.cTkFixedString0x20, 0x0]
     NumOptions: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcNetworkInterpolationComponentData(Structure):
+class cGcNetworkInterpolationComponentData(PartialStruct):
     _total_size_ = 0x8
 
     class eSynchroniseScaleEnum(IntEnum):
@@ -7944,13 +7113,11 @@ class cGcNetworkInterpolationComponentData(Structure):
     UpdateWhileInactive: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcNetworkPlayerMarkerComponentData(Structure):
+class cGcNetworkPlayerMarkerComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcNodeActivationAction(Structure):
+class cGcNodeActivationAction(PartialStruct):
     _total_size_ = 0xA0
     SceneToAdd: Annotated[basic.VariableSizeString, 0x0]
 
@@ -7973,15 +7140,13 @@ class cGcNodeActivationAction(Structure):
     UseMasterModel: Annotated[bool, Field(ctypes.c_bool, 0x9A)]
 
 
-@partial_struct
-class cGcNumberedTextList(Structure):
+class cGcNumberedTextList(PartialStruct):
     _total_size_ = 0x18
     Format: Annotated[basic.VariableSizeString, 0x0]
     Count: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcObjectDefinitionData(Structure):
+class cGcObjectDefinitionData(PartialStruct):
     _total_size_ = 0x30
     Filename: Annotated[basic.VariableSizeString, 0x0]
 
@@ -8036,8 +7201,7 @@ class cGcObjectDefinitionData(Structure):
     MatchGroundColour: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcObjectPlacementComponentData(Structure):
+class cGcObjectPlacementComponentData(PartialStruct):
     _total_size_ = 0x38
 
     class eActivationTypeEnum(IntEnum):
@@ -8055,8 +7219,7 @@ class cGcObjectPlacementComponentData(Structure):
     UseRaycast: Annotated[bool, Field(ctypes.c_bool, 0x35)]
 
 
-@partial_struct
-class cGcObjectSpawnDataVariant(Structure):
+class cGcObjectSpawnDataVariant(PartialStruct):
     _total_size_ = 0x48
     ID: Annotated[basic.TkID0x10, 0x0]
     LodDistances: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x10)]
@@ -8071,16 +7234,14 @@ class cGcObjectSpawnDataVariant(Structure):
     SlopeMultiplier: Annotated[float, Field(ctypes.c_float, 0x44)]
 
 
-@partial_struct
-class cGcObjectiveTextFormatOptions(Structure):
+class cGcObjectiveTextFormatOptions(PartialStruct):
     _total_size_ = 0x48
     FormattableObjective: Annotated[basic.cTkFixedString0x20, 0x0]
     FormattableObjectiveTip: Annotated[basic.cTkFixedString0x20, 0x20]
     ObjectivesCanBeFormattedBySequences: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcOutSnapSocketCondition(Structure):
+class cGcOutSnapSocketCondition(PartialStruct):
     _total_size_ = 0x120
     ObjectId: Annotated[basic.TkID0x10, 0x0]
     OutSocketIndex: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -8090,15 +7251,13 @@ class cGcOutSnapSocketCondition(Structure):
     SnapPoint: Annotated[basic.cTkFixedString0x80, 0x9C]
 
 
-@partial_struct
-class cGcOutpostLSystemPair(Structure):
+class cGcOutpostLSystemPair(PartialStruct):
     _total_size_ = 0xB0
     LSystems: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 9, 0x0)]
     Locator: Annotated[basic.cTkFixedString0x20, 0x90]
 
 
-@partial_struct
-class cGcOverlayTexture(Structure):
+class cGcOverlayTexture(PartialStruct):
     _total_size_ = 0x38
     OverlayDiffuse: Annotated[basic.VariableSizeString, 0x0]
     OverlayMasks: Annotated[basic.VariableSizeString, 0x10]
@@ -8106,8 +7265,7 @@ class cGcOverlayTexture(Structure):
     OverlayMaskIdx: Annotated[int, Field(ctypes.c_int32, 0x30)]
 
 
-@partial_struct
-class cGcPainAction(Structure):
+class cGcPainAction(PartialStruct):
     _total_size_ = 0x20
     Damage: Annotated[basic.TkID0x10, 0x0]
     Radius: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -8116,8 +7274,7 @@ class cGcPainAction(Structure):
     RadiusBasedDamage: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cGcPaletteData(Structure):
+class cGcPaletteData(PartialStruct):
     _total_size_ = 0x410
     Colours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 64, 0x0)]
 
@@ -8132,14 +7289,12 @@ class cGcPaletteData(Structure):
     NumColours: Annotated[c_enum32[eNumColoursEnum], 0x400]
 
 
-@partial_struct
-class cGcPaletteList(Structure):
+class cGcPaletteList(PartialStruct):
     _total_size_ = 0x10C20
     Palettes: Annotated[tuple[cGcPaletteData, ...], Field(cGcPaletteData * 66, 0x0)]
 
 
-@partial_struct
-class cGcParticleAction(Structure):
+class cGcParticleAction(PartialStruct):
     _total_size_ = 0x38
     Effect: Annotated[basic.TkID0x10, 0x0]
     FindRange: Annotated[c_enum32[enums.cGcBroadcastLevel], 0x10]
@@ -8147,8 +7302,7 @@ class cGcParticleAction(Structure):
     Exact: Annotated[bool, Field(ctypes.c_bool, 0x34)]
 
 
-@partial_struct
-class cGcPassiveFrigateIncome(Structure):
+class cGcPassiveFrigateIncome(PartialStruct):
     _total_size_ = 0x20
     IncomeId: Annotated[basic.TkID0x10, 0x0]
     AmountOfIncomeRewarded: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -8156,14 +7310,12 @@ class cGcPassiveFrigateIncome(Structure):
     IncomeType: Annotated[c_enum32[enums.cGcInventoryType], 0x18]
 
 
-@partial_struct
-class cGcPassiveFrigateIncomeArray(Structure):
+class cGcPassiveFrigateIncomeArray(PartialStruct):
     _total_size_ = 0x160
     Array: Annotated[tuple[cGcPassiveFrigateIncome, ...], Field(cGcPassiveFrigateIncome * 11, 0x0)]
 
 
-@partial_struct
-class cGcPerformanceFlyby(Structure):
+class cGcPerformanceFlyby(PartialStruct):
     _total_size_ = 0x18
     Length: Annotated[float, Field(ctypes.c_float, 0x0)]
     LockOffset: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8173,22 +7325,19 @@ class cGcPerformanceFlyby(Structure):
     Locked: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcPersistedStatData(Structure):
+class cGcPersistedStatData(PartialStruct):
     _total_size_ = 0x20
     GroupId: Annotated[basic.TkID0x10, 0x0]
     StatId: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcPersistencyMissionOverride(Structure):
+class cGcPersistencyMissionOverride(PartialStruct):
     _total_size_ = 0x18
     Mission: Annotated[basic.TkID0x10, 0x0]
     Buffer: Annotated[c_enum32[enums.cGcInteractionBufferType], 0x10]
 
 
-@partial_struct
-class cGcPersistentBBObjectData(Structure):
+class cGcPersistentBBObjectData(PartialStruct):
     _total_size_ = 0x60
     At: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -8200,8 +7349,7 @@ class cGcPersistentBBObjectData(Structure):
     UserData: Annotated[int, Field(ctypes.c_uint64, 0x58)]
 
 
-@partial_struct
-class cGcPersistentBaseDifficultyData(Structure):
+class cGcPersistentBaseDifficultyData(PartialStruct):
     _total_size_ = 0x8
     DifficultyPreset: Annotated[c_enum32[enums.cGcDifficultyPresetType], 0x0]
 
@@ -8212,8 +7360,7 @@ class cGcPersistentBaseDifficultyData(Structure):
     PersistentBaseDifficultyFlags: Annotated[c_enum32[ePersistentBaseDifficultyFlagsEnum], 0x4]
 
 
-@partial_struct
-class cGcPersistentBaseEntry(Structure):
+class cGcPersistentBaseEntry(PartialStruct):
     _total_size_ = 0x90
     At: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -8224,20 +7371,17 @@ class cGcPersistentBaseEntry(Structure):
     Message: Annotated[basic.cTkFixedString0x40, 0x50]
 
 
-@partial_struct
-class cGcPetAccessoryInfo(Structure):
+class cGcPetAccessoryInfo(PartialStruct):
     _total_size_ = 0x20
     Descriptor: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcPetActionMoodModifier(Structure):
+class cGcPetActionMoodModifier(PartialStruct):
     _total_size_ = 0x8
     MoodModifiers: Annotated[tuple[float, ...], Field(ctypes.c_float * 2, 0x0)]
 
 
-@partial_struct
-class cGcPetBattleCameraPose(Structure):
+class cGcPetBattleCameraPose(PartialStruct):
     _total_size_ = 0x18
     CamOrientPitch: Annotated[float, Field(ctypes.c_float, 0x0)]
     CamOrientRoll: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8247,65 +7391,54 @@ class cGcPetBattleCameraPose(Structure):
     Yaw: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcPetBattleCameraSet(Structure):
+class cGcPetBattleCameraSet(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
 
 
-@partial_struct
-class cGcPetBattleTeamMemberData(Structure):
+class cGcPetBattleTeamMemberData(PartialStruct):
     _total_size_ = 0x4
     PetIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerAIBuffsOnTarget(Structure):
+class cGcPetBattlerAIBuffsOnTarget(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerAIDebuffsOnSelf(Structure):
+class cGcPetBattlerAIDebuffsOnSelf(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerAIRampBuilding(Structure):
+class cGcPetBattlerAIRampBuilding(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerAISacrifice(Structure):
+class cGcPetBattlerAISacrifice(PartialStruct):
     _total_size_ = 0x4
     HealthFactorCutoff: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerAISelectCriteriaLowHealth(Structure):
+class cGcPetBattlerAISelectCriteriaLowHealth(PartialStruct):
     _total_size_ = 0x4
     HealthFactorCutoff: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerAffinityTableItem(Structure):
+class cGcPetBattlerAffinityTableItem(PartialStruct):
     _total_size_ = 0x24
     TargetPetAffinity: Annotated[tuple[float, ...], Field(ctypes.c_float * 9, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerCoreStatRangeData(Structure):
+class cGcPetBattlerCoreStatRangeData(PartialStruct):
     _total_size_ = 0x20
     Range: Annotated[tuple[basic.Vector2f, ...], Field(basic.Vector2f * 4, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerCoreStatRollData(Structure):
+class cGcPetBattlerCoreStatRollData(PartialStruct):
     _total_size_ = 0x10
     Roll: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerEffectData(Structure):
+class cGcPetBattlerEffectData(PartialStruct):
     _total_size_ = 0x38
     ImpactEffect: Annotated[basic.TkID0x10, 0x0]
     LaunchEffect: Annotated[basic.TkID0x10, 0x10]
@@ -8314,43 +7447,37 @@ class cGcPetBattlerEffectData(Structure):
     ProjectileFlightTime: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cGcPetBattlerEffectTable(Structure):
+class cGcPetBattlerEffectTable(PartialStruct):
     _total_size_ = 0x1F8
     EffectData: Annotated[tuple[cGcPetBattlerEffectData, ...], Field(cGcPetBattlerEffectData * 9, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerFlyerOffsetOverride(Structure):
+class cGcPetBattlerFlyerOffsetOverride(PartialStruct):
     _total_size_ = 0x28
     ContainsDescriptor: Annotated[basic.TkID0x20, 0x0]
     FlyerOffset: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcPetBattlerHitStandard(Structure):
+class cGcPetBattlerHitStandard(PartialStruct):
     _total_size_ = 0x8
     MissChanceModifier: Annotated[float, Field(ctypes.c_float, 0x0)]
     MissChanceAffectsPayloadScore: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcPetBattlerMoveInitData(Structure):
+class cGcPetBattlerMoveInitData(PartialStruct):
     _total_size_ = 0x18
     MoveTemplateID: Annotated[basic.TkID0x10, 0x0]
     Cooldown: Annotated[int, Field(ctypes.c_int32, 0x10)]
     ScoreBoost: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcPetBattlerMoveSetSelection(Structure):
+class cGcPetBattlerMoveSetSelection(PartialStruct):
     _total_size_ = 0x18
     MoveSet: Annotated[basic.TkID0x10, 0x0]
     Weighting: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcPetBattlerMoveSlotOption(Structure):
+class cGcPetBattlerMoveSlotOption(PartialStruct):
     _total_size_ = 0x20
     Template: Annotated[basic.TkID0x10, 0x0]
     CooldownMax: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -8358,25 +7485,21 @@ class cGcPetBattlerMoveSlotOption(Structure):
     Weighting: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPetBattlerMoveSlotOptions(Structure):
+class cGcPetBattlerMoveSlotOptions(PartialStruct):
     _total_size_ = 0x10
     AllowedMoveTemplates: Annotated[basic.cTkDynamicArray[cGcPetBattlerMoveSlotOption], 0x0]
 
 
-@partial_struct
-class cGcPetBattlerMovesOnCooldown(Structure):
+class cGcPetBattlerMovesOnCooldown(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerPayloadAbsorbData(Structure):
+class cGcPetBattlerPayloadAbsorbData(PartialStruct):
     _total_size_ = 0x1
     FullBlock: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadAffinity(Structure):
+class cGcPetBattlerPayloadAffinity(PartialStruct):
     _total_size_ = 0x8
 
     class ePetPayloadAffinityEnum(IntEnum):
@@ -8388,81 +7511,68 @@ class cGcPetBattlerPayloadAffinity(Structure):
     SpecificAffinity: Annotated[c_enum8[enums.cGcPetBattlerAffinity], 0x4]
 
 
-@partial_struct
-class cGcPetBattlerPayloadChangeAffinityData(Structure):
+class cGcPetBattlerPayloadChangeAffinityData(PartialStruct):
     _total_size_ = 0x8
     Affinity: Annotated[cGcPetBattlerPayloadAffinity, 0x0]
 
 
-@partial_struct
-class cGcPetBattlerPayloadDealDamageData(Structure):
+class cGcPetBattlerPayloadDealDamageData(PartialStruct):
     _total_size_ = 0x8
     Affinity: Annotated[cGcPetBattlerPayloadAffinity, 0x0]
 
 
-@partial_struct
-class cGcPetBattlerPayloadDispelData(Structure):
+class cGcPetBattlerPayloadDispelData(PartialStruct):
     _total_size_ = 0x1
     DispelNegativeEffects: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadDoTData(Structure):
+class cGcPetBattlerPayloadDoTData(PartialStruct):
     _total_size_ = 0xC
     Affinity: Annotated[cGcPetBattlerPayloadAffinity, 0x0]
     ApplyOnTurnBegin: Annotated[bool, Field(ctypes.c_bool, 0x8)]
     ApplyOnTurnEnd: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadHealData(Structure):
+class cGcPetBattlerPayloadHealData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerPayloadHoTData(Structure):
+class cGcPetBattlerPayloadHoTData(PartialStruct):
     _total_size_ = 0x2
     ApplyOnTurnBegin: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     ApplyOnTurnEnd: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadRampDamageData(Structure):
+class cGcPetBattlerPayloadRampDamageData(PartialStruct):
     _total_size_ = 0xC
     Affinity: Annotated[cGcPetBattlerPayloadAffinity, 0x0]
     ApplyTheDamage: Annotated[bool, Field(ctypes.c_bool, 0x8)]
     BuildTheCharge: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadReflectData(Structure):
+class cGcPetBattlerPayloadReflectData(PartialStruct):
     _total_size_ = 0x1
     FullBlock: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadResetCooldownsData(Structure):
+class cGcPetBattlerPayloadResetCooldownsData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerPayloadReviveData(Structure):
+class cGcPetBattlerPayloadReviveData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBattlerPayloadShieldData(Structure):
+class cGcPetBattlerPayloadShieldData(PartialStruct):
     _total_size_ = 0x1
     FullBlock: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadStunData(Structure):
+class cGcPetBattlerPayloadStunData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPetBehaviourMoodModifier(Structure):
+class cGcPetBehaviourMoodModifier(PartialStruct):
     _total_size_ = 0x1C
     CooldownModifierMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     CooldownModifierMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8473,8 +7583,7 @@ class cGcPetBehaviourMoodModifier(Structure):
     WeightModifierMin: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPetBehaviourTraitModifier(Structure):
+class cGcPetBehaviourTraitModifier(PartialStruct):
     _total_size_ = 0x1C
     CooldownModifierMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     CooldownModifierMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8485,8 +7594,7 @@ class cGcPetBehaviourTraitModifier(Structure):
     WeightModifierMin: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPetData(Structure):
+class cGcPetData(PartialStruct):
     _total_size_ = 0x2F8
     PetBattlerMoveList: Annotated[
         tuple[cGcPetBattlerMoveInitData, ...], Field(cGcPetBattlerMoveInitData * 5, 0x0)
@@ -8529,8 +7637,7 @@ class cGcPetData(Structure):
     Predator: Annotated[bool, Field(ctypes.c_bool, 0x2F1)]
 
 
-@partial_struct
-class cGcPetEggSpeciesOverrideData(Structure):
+class cGcPetEggSpeciesOverrideData(PartialStruct):
     _total_size_ = 0x20
     CreatureID: Annotated[basic.TkID0x10, 0x0]
     MaxScaleOverride: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -8541,14 +7648,12 @@ class cGcPetEggSpeciesOverrideData(Structure):
     CanChangeTraits: Annotated[bool, Field(ctypes.c_bool, 0x1B)]
 
 
-@partial_struct
-class cGcPetEggSpeciesOverrideTable(Structure):
+class cGcPetEggSpeciesOverrideTable(PartialStruct):
     _total_size_ = 0x10
     SpeciesOverrides: Annotated[basic.cTkDynamicArray[cGcPetEggSpeciesOverrideData], 0x0]
 
 
-@partial_struct
-class cGcPetEggTraitModifierOverrideData(Structure):
+class cGcPetEggTraitModifierOverrideData(PartialStruct):
     _total_size_ = 0x30
     ProductID: Annotated[basic.TkID0x10, 0x0]
     SubstanceID: Annotated[basic.TkID0x10, 0x10]
@@ -8557,14 +7662,12 @@ class cGcPetEggTraitModifierOverrideData(Structure):
     IncreasesTrait: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcPetEggTraitModifierOverrideTable(Structure):
+class cGcPetEggTraitModifierOverrideTable(PartialStruct):
     _total_size_ = 0x10
     TraitModifiers: Annotated[basic.cTkDynamicArray[cGcPetEggTraitModifierOverrideData], 0x0]
 
 
-@partial_struct
-class cGcPetFollowUpBehaviour(Structure):
+class cGcPetFollowUpBehaviour(PartialStruct):
     _total_size_ = 0x1C
     Behaviour: Annotated[c_enum32[enums.cGcPetBehaviours], 0x0]
     Trait: Annotated[c_enum32[enums.cGcCreaturePetTraits], 0x4]
@@ -8575,8 +7678,7 @@ class cGcPetFollowUpBehaviour(Structure):
     TraitBased: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcPetMoodStaminaModifier(Structure):
+class cGcPetMoodStaminaModifier(PartialStruct):
     _total_size_ = 0x1C
     Mood: Annotated[c_enum32[enums.cGcCreaturePetMood], 0x0]
     MoodMax: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8587,8 +7689,7 @@ class cGcPetMoodStaminaModifier(Structure):
     StaminaRechargeModifierMin: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPetShopItem(Structure):
+class cGcPetShopItem(PartialStruct):
     _total_size_ = 0x38
     LinkedRewardID: Annotated[basic.TkID0x10, 0x0]
     ProductID: Annotated[basic.TkID0x10, 0x10]
@@ -8597,14 +7698,12 @@ class cGcPetShopItem(Structure):
     RequiredStatTier: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcPetShopItemTable(Structure):
+class cGcPetShopItemTable(PartialStruct):
     _total_size_ = 0x10
     Items: Annotated[basic.cTkDynamicArray[cGcPetShopItem], 0x0]
 
 
-@partial_struct
-class cGcPetTraitMoodModifier(Structure):
+class cGcPetTraitMoodModifier(PartialStruct):
     _total_size_ = 0x10
     MoodIncreaseMultiplierMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     MoodIncreaseMultiplierMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8612,14 +7711,12 @@ class cGcPetTraitMoodModifier(Structure):
     TraitMin: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcPetTraitMoodModifierList(Structure):
+class cGcPetTraitMoodModifierList(PartialStruct):
     _total_size_ = 0x20
     Modifiers: Annotated[tuple[cGcPetTraitMoodModifier, ...], Field(cGcPetTraitMoodModifier * 2, 0x0)]
 
 
-@partial_struct
-class cGcPetTraitStaminaModifier(Structure):
+class cGcPetTraitStaminaModifier(PartialStruct):
     _total_size_ = 0x1C
     StaminaDrainModifierMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     StaminaDrainModifierMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -8630,24 +7727,21 @@ class cGcPetTraitStaminaModifier(Structure):
     TraitMin: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPetVocabularyTraitEntry(Structure):
+class cGcPetVocabularyTraitEntry(PartialStruct):
     _total_size_ = 0x48
     Negative: Annotated[basic.cTkFixedString0x20, 0x0]
     Positive: Annotated[basic.cTkFixedString0x20, 0x20]
     Trait: Annotated[c_enum32[enums.cGcCreaturePetTraits], 0x40]
 
 
-@partial_struct
-class cGcPhotoBuildings(Structure):
+class cGcPhotoBuildings(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
     BuildingType: Annotated[c_enum32[enums.cGcPhotoBuilding], 0x8]
 
 
-@partial_struct
-class cGcPhotoFauna(Structure):
+class cGcPhotoFauna(PartialStruct):
     _total_size_ = 0x10
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -8655,8 +7749,7 @@ class cGcPhotoFauna(Structure):
     MustBePet: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcPhotoModeSettings(Structure):
+class cGcPhotoModeSettings(PartialStruct):
     _total_size_ = 0x50
     SunDir: Annotated[basic.Vector4f, 0x0]
     Bloom: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -8681,16 +7774,14 @@ class cGcPhotoModeSettings(Structure):
     Vignette: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcPhotoShips(Structure):
+class cGcPhotoShips(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
     ShipType: Annotated[c_enum32[enums.cGcPhotoShip], 0x8]
 
 
-@partial_struct
-class cGcPlacementGlobals(Structure):
+class cGcPlacementGlobals(PartialStruct):
     _total_size_ = 0x88
     LodDistancesDetail: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x0)]
     LodDistancesDistant: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x14)]
@@ -8712,8 +7803,7 @@ class cGcPlacementGlobals(Structure):
     MultiplyLodDistance: Annotated[float, Field(ctypes.c_float, 0x84)]
 
 
-@partial_struct
-class cGcPlanetCloudProperties(Structure):
+class cGcPlanetCloudProperties(PartialStruct):
     _total_size_ = 0x48
     Seed: Annotated[basic.GcSeed, 0x0]
     CoverageRange: Annotated[basic.Vector2f, 0x10]
@@ -8735,21 +7825,18 @@ class cGcPlanetCloudProperties(Structure):
     SecondaryRateOfChange: Annotated[float, Field(ctypes.c_float, 0x44)]
 
 
-@partial_struct
-class cGcPlanetColourData(Structure):
+class cGcPlanetColourData(PartialStruct):
     _total_size_ = 0x1CE0
     Palettes: Annotated[tuple[cGcColourPaletteData, ...], Field(cGcColourPaletteData * 66, 0x0)]
 
 
-@partial_struct
-class cGcPlanetDataResourceHint(Structure):
+class cGcPlanetDataResourceHint(PartialStruct):
     _total_size_ = 0x20
     Hint: Annotated[basic.TkID0x10, 0x0]
     Icon: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcPlanetHazardData(Structure):
+class cGcPlanetHazardData(PartialStruct):
     _total_size_ = 0x78
     LifeSupportDrain: Annotated[tuple[float, ...], Field(ctypes.c_float * 6, 0x0)]
     Radiation: Annotated[tuple[float, ...], Field(ctypes.c_float * 6, 0x18)]
@@ -8758,15 +7845,13 @@ class cGcPlanetHazardData(Structure):
     Toxicity: Annotated[tuple[float, ...], Field(ctypes.c_float * 6, 0x60)]
 
 
-@partial_struct
-class cGcPlanetHeavyAirData(Structure):
+class cGcPlanetHeavyAirData(PartialStruct):
     _total_size_ = 0x150
     Colours: Annotated[tuple[cGcHeavyAirColourData, ...], Field(cGcHeavyAirColourData * 5, 0x0)]
     Filename: Annotated[basic.VariableSizeString, 0x140]
 
 
-@partial_struct
-class cGcPlanetInfo(Structure):
+class cGcPlanetInfo(PartialStruct):
     _total_size_ = 0x506
     SentinelsPerDifficulty: Annotated[
         tuple[basic.cTkFixedString0x80, ...], Field(basic.cTkFixedString0x80 * 4, 0x0)
@@ -8782,8 +7867,7 @@ class cGcPlanetInfo(Structure):
     SpecialFauna: Annotated[bool, Field(ctypes.c_bool, 0x505)]
 
 
-@partial_struct
-class cGcPlanetRingData(Structure):
+class cGcPlanetRingData(PartialStruct):
     _total_size_ = 0x60
     Colour1: Annotated[basic.Colour, 0x0]
     Colour2: Annotated[basic.Colour, 0x10]
@@ -8799,16 +7883,14 @@ class cGcPlanetRingData(Structure):
     HasRings: Annotated[bool, Field(ctypes.c_bool, 0x50)]
 
 
-@partial_struct
-class cGcPlanetSectionData(Structure):
+class cGcPlanetSectionData(PartialStruct):
     _total_size_ = 0x10
     DiscovererUID: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     DiscovererPlatform: Annotated[tuple[bytes, ...], Field(ctypes.c_byte * 2, 0x8)]
     DiscoveredState: Annotated[bool, Field(ctypes.c_bool, 0xA)]
 
 
-@partial_struct
-class cGcPlanetWaterColourData(Structure):
+class cGcPlanetWaterColourData(PartialStruct):
     _total_size_ = 0x80
     CausticsColour: Annotated[basic.Colour, 0x0]
     EmissionColour: Annotated[basic.Colour, 0x10]
@@ -8825,8 +7907,7 @@ class cGcPlanetWaterColourData(Structure):
     SurfaceAbsorptionMultiplier: Annotated[float, Field(ctypes.c_float, 0x78)]
 
 
-@partial_struct
-class cGcPlanetWeatherColourData(Structure):
+class cGcPlanetWeatherColourData(PartialStruct):
     _total_size_ = 0xE0
     CloudColour1: Annotated[basic.Colour, 0x0]
     CloudColour2: Annotated[basic.Colour, 0x10]
@@ -8845,8 +7926,7 @@ class cGcPlanetWeatherColourData(Structure):
     SelectionWeighting: Annotated[float, Field(ctypes.c_float, 0xD4)]
 
 
-@partial_struct
-class cGcPlanetWeatherColourIndex(Structure):
+class cGcPlanetWeatherColourIndex(PartialStruct):
     _total_size_ = 0x8
     Index: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
@@ -8857,8 +7937,7 @@ class cGcPlanetWeatherColourIndex(Structure):
     WeatherColourSet: Annotated[c_enum32[eWeatherColourSetEnum], 0x4]
 
 
-@partial_struct
-class cGcPlanetaryBuildingRestrictions(Structure):
+class cGcPlanetaryBuildingRestrictions(PartialStruct):
     _total_size_ = 0x4
     RequiresCorruptSentinels: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     RequiresRelicWorld: Annotated[bool, Field(ctypes.c_bool, 0x1)]
@@ -8866,44 +7945,38 @@ class cGcPlanetaryBuildingRestrictions(Structure):
     RequiresWater: Annotated[bool, Field(ctypes.c_bool, 0x3)]
 
 
-@partial_struct
-class cGcPlanetaryMappingData(Structure):
+class cGcPlanetaryMappingData(PartialStruct):
     _total_size_ = 0x18
     SectionsData: Annotated[basic.cTkDynamicArray[cGcPlanetSectionData], 0x0]
     UA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcPlanetaryMappingValues(Structure):
+class cGcPlanetaryMappingValues(PartialStruct):
     _total_size_ = 0x8
     PlanetSize: Annotated[c_enum32[enums.cGcPlanetSize], 0x0]
     PolesPerSection: Annotated[int, Field(ctypes.c_uint16, 0x4)]
     SectionPerSide: Annotated[int, Field(ctypes.c_uint16, 0x6)]
 
 
-@partial_struct
-class cGcPlanetaryNavMeshBuildParams(Structure):
+class cGcPlanetaryNavMeshBuildParams(PartialStruct):
     _total_size_ = 0x8
     CellsPerVoxelHeight: Annotated[int, Field(ctypes.c_int32, 0x0)]
     CellsPerVoxelWidth: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcPlayAnimAction(Structure):
+class cGcPlayAnimAction(PartialStruct):
     _total_size_ = 0x10
     Anim: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcPlayAudioAction(Structure):
+class cGcPlayAudioAction(PartialStruct):
     _total_size_ = 0x88
     OcclusionRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     Sound: Annotated[basic.cTkFixedString0x80, 0x4]
     UseOcclusion: Annotated[bool, Field(ctypes.c_bool, 0x84)]
 
 
-@partial_struct
-class cGcPlayerAttributesEvent(Structure):
+class cGcPlayerAttributesEvent(PartialStruct):
     _total_size_ = 0x28
     CheckPlayerIsInOneOfTheseEnvironments: Annotated[
         basic.cTkDynamicArray[c_enum32[enums.cGcEnvironmentLocation]], 0x0
@@ -8915,16 +7988,14 @@ class cGcPlayerAttributesEvent(Structure):
     IsSpaceWalking: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcPlayerCharacterIKOverrideData(Structure):
+class cGcPlayerCharacterIKOverrideData(PartialStruct):
     _total_size_ = 0x20
     RotStrengths: Annotated[basic.Vector3f, 0x0]
     Strength: Annotated[float, Field(ctypes.c_float, 0x10)]
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcPlayerCharacterStateData(Structure):
+class cGcPlayerCharacterStateData(PartialStruct):
     _total_size_ = 0x108
     AimTree1HPitch: Annotated[basic.TkID0x10, 0x0]
     AimTree1HYaw: Annotated[basic.TkID0x10, 0x10]
@@ -8945,16 +8016,14 @@ class cGcPlayerCharacterStateData(Structure):
     KeepHeadForward: Annotated[bool, Field(ctypes.c_bool, 0x100)]
 
 
-@partial_struct
-class cGcPlayerCharacterStateTable(Structure):
+class cGcPlayerCharacterStateTable(PartialStruct):
     _total_size_ = 0x16B0
     CharacterStates: Annotated[
         tuple[cGcPlayerCharacterStateData, ...], Field(cGcPlayerCharacterStateData * 22, 0x0)
     ]
 
 
-@partial_struct
-class cGcPlayerCommunicatorMessage(Structure):
+class cGcPlayerCommunicatorMessage(PartialStruct):
     _total_size_ = 0x50
     Dialog: Annotated[basic.cTkFixedString0x20, 0x0]
     ShipHUDOverride: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -8982,15 +8051,13 @@ class cGcPlayerCommunicatorMessage(Structure):
     ShowHologram: Annotated[bool, Field(ctypes.c_bool, 0x4C)]
 
 
-@partial_struct
-class cGcPlayerCommunicatorMessageWeighted(Structure):
+class cGcPlayerCommunicatorMessageWeighted(PartialStruct):
     _total_size_ = 0x58
     Message: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     Weight: Annotated[int, Field(ctypes.c_int32, 0x50)]
 
 
-@partial_struct
-class cGcPlayerControlInput(Structure):
+class cGcPlayerControlInput(PartialStruct):
     _total_size_ = 0x38
     Inputs: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     InterceptInputBlackList: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcInputActions]], 0x10]
@@ -8998,8 +8065,7 @@ class cGcPlayerControlInput(Structure):
     InterceptAllInputs: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcPlayerControlInputAxis(Structure):
+class cGcPlayerControlInputAxis(PartialStruct):
     _total_size_ = 0x30
     Output: Annotated[basic.TkID0x10, 0x0]
     OutputLength: Annotated[basic.TkID0x10, 0x10]
@@ -9009,8 +8075,7 @@ class cGcPlayerControlInputAxis(Structure):
     Validity: Annotated[c_enum32[enums.cGcCharacterControlInputValidity], 0x2C]
 
 
-@partial_struct
-class cGcPlayerControlInputMouse(Structure):
+class cGcPlayerControlInputMouse(PartialStruct):
     _total_size_ = 0x30
     Output: Annotated[basic.TkID0x10, 0x0]
     OutputLength: Annotated[basic.TkID0x10, 0x10]
@@ -9023,8 +8088,7 @@ class cGcPlayerControlInputMouse(Structure):
     Validity: Annotated[c_enum32[enums.cGcCharacterControlInputValidity], 0x28]
 
 
-@partial_struct
-class cGcPlayerControlInputRemap(Structure):
+class cGcPlayerControlInputRemap(PartialStruct):
     _total_size_ = 0x10
     Action: Annotated[c_enum32[enums.cGcInputActions], 0x0]
     CanBeTriggeredBy: Annotated[c_enum32[enums.cGcInputActions], 0x4]
@@ -9037,8 +8101,7 @@ class cGcPlayerControlInputRemap(Structure):
     Validity: Annotated[c_enum32[enums.cGcCharacterControlInputValidity], 0xC]
 
 
-@partial_struct
-class cGcPlayerControlState(Structure):
+class cGcPlayerControlState(PartialStruct):
     _total_size_ = 0x70
     OverrideInput: Annotated[cGcPlayerControlInput, 0x0]
     Data: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x38]
@@ -9047,16 +8110,14 @@ class cGcPlayerControlState(Structure):
     StickToGround: Annotated[bool, Field(ctypes.c_bool, 0x68)]
 
 
-@partial_struct
-class cGcPlayerEffectsComponentData(Structure):
+class cGcPlayerEffectsComponentData(PartialStruct):
     _total_size_ = 0xC
     VehicleInOutDissolveDelay: Annotated[float, Field(ctypes.c_float, 0x0)]
     VehicleInOutEffectDelay: Annotated[float, Field(ctypes.c_float, 0x4)]
     VehicleInOutTime: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcPlayerExperienceAsteroidCreatureSpawnData(Structure):
+class cGcPlayerExperienceAsteroidCreatureSpawnData(PartialStruct):
     _total_size_ = 0x30
     ID: Annotated[basic.TkID0x10, 0x0]
     LargeMinMax: Annotated[basic.Vector2f, 0x10]
@@ -9065,8 +8126,7 @@ class cGcPlayerExperienceAsteroidCreatureSpawnData(Structure):
     Weight: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcPlayerExperienceAsteroidCreatureSpawnTable(Structure):
+class cGcPlayerExperienceAsteroidCreatureSpawnTable(PartialStruct):
     _total_size_ = 0x40
     LargeAsteroidSpawns: Annotated[basic.cTkDynamicArray[cGcPlayerExperienceAsteroidCreatureSpawnData], 0x0]
     MediumAsteroidSpawns: Annotated[basic.cTkDynamicArray[cGcPlayerExperienceAsteroidCreatureSpawnData], 0x10]
@@ -9076,8 +8136,7 @@ class cGcPlayerExperienceAsteroidCreatureSpawnTable(Structure):
     SmallAsteroidSpawnPercent: Annotated[float, Field(ctypes.c_float, 0x38)]
 
 
-@partial_struct
-class cGcPlayerExperienceSpawnArchetypeData(Structure):
+class cGcPlayerExperienceSpawnArchetypeData(PartialStruct):
     _total_size_ = 0xC0
     AppearAnim: Annotated[basic.TkID0x10, 0x0]
     BehaviourOverrides: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x10]
@@ -9099,8 +8158,7 @@ class cGcPlayerExperienceSpawnArchetypeData(Structure):
     AllowSpawnInAir: Annotated[bool, Field(ctypes.c_bool, 0xBC)]
 
 
-@partial_struct
-class cGcPlayerExperienceSpawnData(Structure):
+class cGcPlayerExperienceSpawnData(PartialStruct):
     _total_size_ = 0x88
     SpawnLocatorScanEvent: Annotated[basic.TkID0x20, 0x0]
     AppearAnim: Annotated[basic.TkID0x10, 0x20]
@@ -9122,8 +8180,7 @@ class cGcPlayerExperienceSpawnData(Structure):
     PlayerFacingOffsetMax: Annotated[float, Field(ctypes.c_float, 0x80)]
 
 
-@partial_struct
-class cGcPlayerExperienceSpawnTable(Structure):
+class cGcPlayerExperienceSpawnTable(PartialStruct):
     _total_size_ = 0x38
     Event: Annotated[basic.TkID0x10, 0x0]
     Spawns: Annotated[basic.cTkDynamicArray[cGcPlayerExperienceSpawnData], 0x10]
@@ -9139,8 +8196,7 @@ class cGcPlayerExperienceSpawnTable(Structure):
     Destroy: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcPlayerMissionProgressMapEntry(Structure):
+class cGcPlayerMissionProgressMapEntry(PartialStruct):
     _total_size_ = 0x20
     Mission: Annotated[basic.TkID0x10, 0x0]
     MaxProgress: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -9148,14 +8204,12 @@ class cGcPlayerMissionProgressMapEntry(Structure):
     NewProgress: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcPlayerMissionProgressMapTable(Structure):
+class cGcPlayerMissionProgressMapTable(PartialStruct):
     _total_size_ = 0x10
     MissionProgressTable: Annotated[basic.cTkDynamicArray[cGcPlayerMissionProgressMapEntry], 0x0]
 
 
-@partial_struct
-class cGcPlayerMissionUpgradeMapEntry(Structure):
+class cGcPlayerMissionUpgradeMapEntry(PartialStruct):
     _total_size_ = 0x38
     CompletedMissions: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Mission: Annotated[basic.TkID0x10, 0x10]
@@ -9164,14 +8218,12 @@ class cGcPlayerMissionUpgradeMapEntry(Structure):
     MinProgress: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcPlayerMissionUpgradeMapTable(Structure):
+class cGcPlayerMissionUpgradeMapTable(PartialStruct):
     _total_size_ = 0x10
     MissionProgressTable: Annotated[basic.cTkDynamicArray[cGcPlayerMissionUpgradeMapEntry], 0x0]
 
 
-@partial_struct
-class cGcPlayerNearbyEvent(Structure):
+class cGcPlayerNearbyEvent(PartialStruct):
     _total_size_ = 0x30
     MustAffordCostID: Annotated[basic.TkID0x10, 0x0]
     Angle: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -9203,8 +8255,7 @@ class cGcPlayerNearbyEvent(Structure):
     TeleporterCountsAsPlayer: Annotated[bool, Field(ctypes.c_bool, 0x2E)]
 
 
-@partial_struct
-class cGcPlayerSpaceshipAim(Structure):
+class cGcPlayerSpaceshipAim(PartialStruct):
     _total_size_ = 0x18
     AimAngleMin: Annotated[float, Field(ctypes.c_float, 0x0)]
     AimAngleRange: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -9214,8 +8265,7 @@ class cGcPlayerSpaceshipAim(Structure):
     AimDistanceRange: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcPlayerSpaceshipClassBonuses(Structure):
+class cGcPlayerSpaceshipClassBonuses(PartialStruct):
     _total_size_ = 0x30
     BoostingTurnDampMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     BoostingTurnDampMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -9231,8 +8281,7 @@ class cGcPlayerSpaceshipClassBonuses(Structure):
     TurnStrengthMin: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcPlayerSpaceshipEngineData(Structure):
+class cGcPlayerSpaceshipEngineData(PartialStruct):
     _total_size_ = 0x74
     BalanceTimeMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     BalanceTimeMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -9265,8 +8314,7 @@ class cGcPlayerSpaceshipEngineData(Structure):
     TurnStrength: Annotated[float, Field(ctypes.c_float, 0x70)]
 
 
-@partial_struct
-class cGcPlayerSpawnStateData(Structure):
+class cGcPlayerSpawnStateData(PartialStruct):
     _total_size_ = 0xE0
     AbandonedFreighterPositionInSystem: Annotated[basic.Vector4f, 0x0]
     AbandonedFreighterTransformAt: Annotated[basic.Vector4f, 0x10]
@@ -9298,8 +8346,7 @@ class cGcPlayerSpawnStateData(Structure):
     ShipHovering: Annotated[bool, Field(ctypes.c_bool, 0xD4)]
 
 
-@partial_struct
-class cGcPlayerStickData(Structure):
+class cGcPlayerStickData(PartialStruct):
     _total_size_ = 0x1C
     Accelerate: Annotated[float, Field(ctypes.c_float, 0x0)]
     AccelerateAngle: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -9310,8 +8357,7 @@ class cGcPlayerStickData(Structure):
     TurnFast: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPlayerTitle(Structure):
+class cGcPlayerTitle(PartialStruct):
     _total_size_ = 0xF8
     AlreadyUnlockedDescription: Annotated[basic.cTkFixedString0x20, 0x0]
     Title: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -9332,26 +8378,22 @@ class cGcPlayerTitle(Structure):
     UnlockedByInteractionOnlyTestMainRaces: Annotated[bool, Field(ctypes.c_bool, 0xF4)]
 
 
-@partial_struct
-class cGcPlayerTitleData(Structure):
+class cGcPlayerTitleData(PartialStruct):
     _total_size_ = 0x30
     Titles: Annotated[basic.HashMap[cGcPlayerTitle], 0x0]
 
 
-@partial_struct
-class cGcPlayerWeaponComponentData(Structure):
+class cGcPlayerWeaponComponentData(PartialStruct):
     _total_size_ = 0x1
     IsGravityGun: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcPlayerWeaponData(Structure):
+class cGcPlayerWeaponData(PartialStruct):
     _total_size_ = 0x10
     Reticle: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcPlayfabMatchmakingAttributes(Structure):
+class cGcPlayfabMatchmakingAttributes(PartialStruct):
     _total_size_ = 0x30C
     gameProgress: Annotated[int, Field(ctypes.c_int32, 0x0)]
     isBackfilling: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -9364,51 +8406,44 @@ class cGcPlayfabMatchmakingAttributes(Structure):
     UA: Annotated[basic.cTkFixedString0x40, 0x2CC]
 
 
-@partial_struct
-class cGcPortalComponentData(Structure):
+class cGcPortalComponentData(PartialStruct):
     _total_size_ = 0x4
     Temp: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcPortalData(Structure):
+class cGcPortalData(PartialStruct):
     _total_size_ = 0x8
     RuneRotateTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     KnowAllRunes: Annotated[bool, Field(ctypes.c_bool, 0x4)]
     SkipRuneEntry: Annotated[bool, Field(ctypes.c_bool, 0x5)]
 
 
-@partial_struct
-class cGcPortalSaveData(Structure):
+class cGcPortalSaveData(PartialStruct):
     _total_size_ = 0x20
     PortalSeed: Annotated[basic.GcSeed, 0x0]
     LastPortalUA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
     IsStoryPortal: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcPowerStateAction(Structure):
+class cGcPowerStateAction(PartialStruct):
     _total_size_ = 0x2
     SetConnectionEnabled: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     SetRateEnabled: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcPresetTextureData(Structure):
+class cGcPresetTextureData(PartialStruct):
     _total_size_ = 0x180
     Filename: Annotated[basic.cTkFixedString0x100, 0x0]
     Name: Annotated[basic.cTkFixedString0x80, 0x100]
 
 
-@partial_struct
-class cGcProceduralProductDeployable(Structure):
+class cGcProceduralProductDeployable(PartialStruct):
     _total_size_ = 0x18
     BaseID: Annotated[basic.TkID0x10, 0x0]
     Variants: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcProceduralProductWord(Structure):
+class cGcProceduralProductWord(PartialStruct):
     _total_size_ = 0x98
     RareWord: Annotated[cGcNameGeneratorWord, 0x0]
     UncommonWord: Annotated[cGcNameGeneratorWord, 0x28]
@@ -9416,21 +8451,18 @@ class cGcProceduralProductWord(Structure):
     ReplaceKey: Annotated[basic.cTkFixedString0x20, 0x78]
 
 
-@partial_struct
-class cGcProceduralTextureColourIndices(Structure):
+class cGcProceduralTextureColourIndices(PartialStruct):
     _total_size_ = 0x20
     Alts: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 8, 0x0)]
 
 
-@partial_struct
-class cGcProductToCollect(Structure):
+class cGcProductToCollect(PartialStruct):
     _total_size_ = 0x18
     Product: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcProjectorOffsetData(Structure):
+class cGcProjectorOffsetData(PartialStruct):
     _total_size_ = 0x70
     Active: Annotated[cGcInWorldUIScreenData, 0x0]
     Inactive: Annotated[cGcInWorldUIScreenData, 0x30]
@@ -9438,21 +8470,18 @@ class cGcProjectorOffsetData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x68)]
 
 
-@partial_struct
-class cGcProtectedLocation(Structure):
+class cGcProtectedLocation(PartialStruct):
     _total_size_ = 0x20
     Location: Annotated[basic.Vector3f, 0x0]
     Radius: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnAlienFreighter(Structure):
+class cGcPulseEncounterSpawnAlienFreighter(PartialStruct):
     _total_size_ = 0x20
     HailingPuzzleID: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnConditions(Structure):
+class cGcPulseEncounterSpawnConditions(PartialStruct):
     _total_size_ = 0x70
     BlockDuringSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     RequiresMissionActive: Annotated[basic.TkID0x10, 0x10]
@@ -9472,8 +8501,7 @@ class cGcPulseEncounterSpawnConditions(Structure):
     StandardEncounter: Annotated[bool, Field(ctypes.c_bool, 0x69)]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnFrigateFlyby(Structure):
+class cGcPulseEncounterSpawnFrigateFlyby(PartialStruct):
     _total_size_ = 0x78
     CommunicatorMessage: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     CommunicatorOSDLocId: Annotated[basic.cTkFixedString0x20, 0x50]
@@ -9481,13 +8509,11 @@ class cGcPulseEncounterSpawnFrigateFlyby(Structure):
     RangeOverride: Annotated[float, Field(ctypes.c_float, 0x74)]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnPirates(Structure):
+class cGcPulseEncounterSpawnPirates(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcPulseEncounterSpawnSwarmHive(Structure):
+class cGcPulseEncounterSpawnSwarmHive(PartialStruct):
     _total_size_ = 0x30
     AttackDefinition: Annotated[basic.TkID0x10, 0x0]
     LeaveIfPlayerThisClose: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -9503,35 +8529,30 @@ class cGcPulseEncounterSpawnSwarmHive(Structure):
     WarpOut: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcPunctuationDelay(Structure):
+class cGcPunctuationDelay(PartialStruct):
     _total_size_ = 0x24
     Delay: Annotated[float, Field(ctypes.c_float, 0x0)]
     Punctuation: Annotated[basic.cTkFixedString0x20, 0x4]
 
 
-@partial_struct
-class cGcPunctuationDelayData(Structure):
+class cGcPunctuationDelayData(PartialStruct):
     _total_size_ = 0x18
     PunctuationList: Annotated[basic.cTkDynamicArray[cGcPunctuationDelay], 0x0]
     DefaultDelay: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcPunctuationDelayTable(Structure):
+class cGcPunctuationDelayTable(PartialStruct):
     _total_size_ = 0x90
     PunctuationDelays: Annotated[tuple[cGcPunctuationDelayData, ...], Field(cGcPunctuationDelayData * 6, 0x0)]
 
 
-@partial_struct
-class cGcPurchaseableBuildingBlueprints(Structure):
+class cGcPurchaseableBuildingBlueprints(PartialStruct):
     _total_size_ = 0x20
     GroupMaxItems: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     Table: Annotated[basic.cTkDynamicArray[cGcBuildingBlueprint], 0x10]
 
 
-@partial_struct
-class cGcPurchaseableSpecial(Structure):
+class cGcPurchaseableSpecial(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     MissionTier: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -9539,14 +8560,12 @@ class cGcPurchaseableSpecial(Structure):
     IsConsumable: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcPurchaseableSpecials(Structure):
+class cGcPurchaseableSpecials(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcPurchaseableSpecial], 0x0]
 
 
-@partial_struct
-class cGcPuzzleTextFlow(Structure):
+class cGcPuzzleTextFlow(PartialStruct):
     _total_size_ = 0x90
     DisablingConditionId: Annotated[basic.cTkFixedString0x20, 0x0]
     Text: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -9575,8 +8594,7 @@ class cGcPuzzleTextFlow(Structure):
     ShowHologram: Annotated[bool, Field(ctypes.c_bool, 0x8A)]
 
 
-@partial_struct
-class cGcQuestItemPlacementRule(Structure):
+class cGcQuestItemPlacementRule(PartialStruct):
     _total_size_ = 0x48
     MustBeAfterQuestItem: Annotated[basic.TkID0x10, 0x0]
     MustBeBeforeQuestItem: Annotated[basic.TkID0x10, 0x10]
@@ -9586,8 +8604,7 @@ class cGcQuestItemPlacementRule(Structure):
     MinRoomIndex: Annotated[int, Field(ctypes.c_int32, 0x44)]
 
 
-@partial_struct
-class cGcRagdolCollisionObject(Structure):
+class cGcRagdolCollisionObject(PartialStruct):
     _total_size_ = 0x90
     CentreInBone: Annotated[basic.Vector3f, 0x0]
     CentreInNode: Annotated[basic.Vector3f, 0x10]
@@ -9603,8 +8620,7 @@ class cGcRagdolCollisionObject(Structure):
     UseCollisionDataInNodeFrame: Annotated[bool, Field(ctypes.c_bool, 0x8C)]
 
 
-@partial_struct
-class cGcRagdollBone(Structure):
+class cGcRagdollBone(PartialStruct):
     _total_size_ = 0x250
     LimitedPlaneAxis: Annotated[cAxisSpecification, 0x0]
     LimitedTwistAxis: Annotated[cAxisSpecification, 0x20]
@@ -9650,8 +8666,7 @@ class cGcRagdollBone(Structure):
     UseBoneTransformsInNodes: Annotated[bool, Field(ctypes.c_bool, 0x245)]
 
 
-@partial_struct
-class cGcRagdollComponentData(Structure):
+class cGcRagdollComponentData(PartialStruct):
     _total_size_ = 0x2C8
     EasySetUpData: Annotated[cGcEasyRagdollSetUpData, 0x0]
     OtherKnownAnimations: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x40], 0x30]
@@ -9682,22 +8697,19 @@ class cGcRagdollComponentData(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x2C5)]
 
 
-@partial_struct
-class cGcRealitySubstanceCraftingMix(Structure):
+class cGcRealitySubstanceCraftingMix(PartialStruct):
     _total_size_ = 0x18
     ID: Annotated[basic.TkID0x10, 0x0]
     Ratio: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcRecyclableReward(Structure):
+class cGcRecyclableReward(PartialStruct):
     _total_size_ = 0x20
     RecycleEffectOverride: Annotated[basic.TkID0x10, 0x0]
     RewardID: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcRecyclerComponentData(Structure):
+class cGcRecyclerComponentData(PartialStruct):
     _total_size_ = 0x30
     PlayerDamage: Annotated[basic.TkID0x10, 0x0]
     RecycleEffect: Annotated[basic.TkID0x10, 0x10]
@@ -9706,23 +8718,20 @@ class cGcRecyclerComponentData(Structure):
     RewardInventoryOverride: Annotated[c_enum32[enums.cGcInventoryChoice], 0x28]
 
 
-@partial_struct
-class cGcRefinerRecipeElement(Structure):
+class cGcRefinerRecipeElement(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Type: Annotated[c_enum32[enums.cGcInventoryType], 0x14]
 
 
-@partial_struct
-class cGcRegionHotspotBiomeGases(Structure):
+class cGcRegionHotspotBiomeGases(PartialStruct):
     _total_size_ = 0x20
     Gas1Id: Annotated[basic.TkID0x10, 0x0]
     Gas2Id: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcRegionHotspotData(Structure):
+class cGcRegionHotspotData(PartialStruct):
     _total_size_ = 0x30
     ClassStrengths: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
     ClassWeightings: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x10)]
@@ -9732,16 +8741,14 @@ class cGcRegionHotspotData(Structure):
     ProbabilityWeighting: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcRegionHotspotSubstance(Structure):
+class cGcRegionHotspotSubstance(PartialStruct):
     _total_size_ = 0x18
     SubstanceId: Annotated[basic.TkID0x10, 0x0]
     AmountCost: Annotated[int, Field(ctypes.c_int32, 0x10)]
     SubstanceYeild: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcRegionHotspotsTable(Structure):
+class cGcRegionHotspotsTable(PartialStruct):
     _total_size_ = 0x368
     RegionHotspotBiomeGases: Annotated[
         tuple[cGcRegionHotspotBiomeGases, ...], Field(cGcRegionHotspotBiomeGases * 17, 0x0)
@@ -9755,8 +8762,7 @@ class cGcRegionHotspotsTable(Structure):
     RegionHotspotsPoleSpacing: Annotated[float, Field(ctypes.c_float, 0x360)]
 
 
-@partial_struct
-class cGcRepShopDonation(Structure):
+class cGcRepShopDonation(PartialStruct):
     _total_size_ = 0x48
     AltIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ProductID: Annotated[basic.TkID0x10, 0x10]
@@ -9765,8 +8771,7 @@ class cGcRepShopDonation(Structure):
     ValidProcProdCategories: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 28, 0x28)]
 
 
-@partial_struct
-class cGcRepShopItem(Structure):
+class cGcRepShopItem(PartialStruct):
     _total_size_ = 0x30
     AltIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ProductID: Annotated[basic.TkID0x10, 0x10]
@@ -9776,15 +8781,13 @@ class cGcRepShopItem(Structure):
     RepLevelRequired: Annotated[int, Field(ctypes.c_int32, 0x2C)]
 
 
-@partial_struct
-class cGcReplacementEffectData(Structure):
+class cGcReplacementEffectData(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     ReplaceWith: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcReportedAlliance(Structure):
+class cGcReportedAlliance(PartialStruct):
     _total_size_ = 0x82
     AllianceId: Annotated[basic.cTkFixedString0x40, 0x0]
     OriginalName: Annotated[basic.cTkFixedString0x20, 0x40]
@@ -9793,13 +8796,11 @@ class cGcReportedAlliance(Structure):
     TagReported: Annotated[bool, Field(ctypes.c_bool, 0x81)]
 
 
-@partial_struct
-class cGcResetSimpleInteractionAction(Structure):
+class cGcResetSimpleInteractionAction(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcResourceCollectEffect(Structure):
+class cGcResourceCollectEffect(PartialStruct):
     _total_size_ = 0x34
     OffsetMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     OffsetMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -9816,26 +8817,22 @@ class cGcResourceCollectEffect(Structure):
     TimeMin: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcRewardAbortTakeoff(Structure):
+class cGcRewardAbortTakeoff(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardAction(Structure):
+class cGcRewardAction(PartialStruct):
     _total_size_ = 0x10
     Reward: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardActivateEncounterSentinels(Structure):
+class cGcRewardActivateEncounterSentinels(PartialStruct):
     _total_size_ = 0x30
     EncounterComponentScanEvent: Annotated[basic.TkID0x20, 0x0]
     EncounterOverride: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcRewardActivateFiends(Structure):
+class cGcRewardActivateFiends(PartialStruct):
     _total_size_ = 0x58
     ActiveFailureOSD: Annotated[basic.cTkFixedString0x20, 0x0]
     WaterFailureOSD: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -9845,14 +8842,12 @@ class cGcRewardActivateFiends(Structure):
     FailIfAlreadyActive: Annotated[bool, Field(ctypes.c_bool, 0x55)]
 
 
-@partial_struct
-class cGcRewardAdvancePortalState(Structure):
+class cGcRewardAdvancePortalState(PartialStruct):
     _total_size_ = 0x20
     PortalScanEvent: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcRewardAssessCookedProduct(Structure):
+class cGcRewardAssessCookedProduct(PartialStruct):
     _total_size_ = 0x18
     AmountAverage: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountBad: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -9862,48 +8857,40 @@ class cGcRewardAssessCookedProduct(Structure):
     AmountWorst: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcRewardBeginSettlementBuilding(Structure):
+class cGcRewardBeginSettlementBuilding(PartialStruct):
     _total_size_ = 0x18
     ValidBuildings: Annotated[basic.cTkDynamicArray[c_enum8[enums.cGcBuildingClassification]], 0x0]
     IsUpgrade: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardBuildersKnown(Structure):
+class cGcRewardBuildersKnown(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardCargo(Structure):
+class cGcRewardCargo(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardClaimStation(Structure):
+class cGcRewardClaimStation(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardCleanUpPulseEncounter(Structure):
+class cGcRewardCleanUpPulseEncounter(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardClosePortal(Structure):
+class cGcRewardClosePortal(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardCommunicatorMessage(Structure):
+class cGcRewardCommunicatorMessage(PartialStruct):
     _total_size_ = 0x90
     Comms: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     FailureMessageBusy: Annotated[basic.cTkFixedString0x20, 0x50]
     FailureMessageNotInShip: Annotated[basic.cTkFixedString0x20, 0x70]
 
 
-@partial_struct
-class cGcRewardCommunityContribution(Structure):
+class cGcRewardCommunityContribution(PartialStruct):
     _total_size_ = 0xB0
     OtherStat: Annotated[basic.TkID0x10, 0x0]
     Stat: Annotated[basic.TkID0x10, 0x10]
@@ -9919,25 +8906,21 @@ class cGcRewardCommunityContribution(Structure):
     DoTeamScorePopup: Annotated[bool, Field(ctypes.c_bool, 0xAD)]
 
 
-@partial_struct
-class cGcRewardCompleteMission(Structure):
+class cGcRewardCompleteMission(PartialStruct):
     _total_size_ = 0x10
     Mission: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardCompleteMultiMission(Structure):
+class cGcRewardCompleteMultiMission(PartialStruct):
     _total_size_ = 0x10
     Missions: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcRewardCompleteSpacePOI(Structure):
+class cGcRewardCompleteSpacePOI(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardConditionalUnlockSpecial(Structure):
+class cGcRewardConditionalUnlockSpecial(PartialStruct):
     _total_size_ = 0x60
     Message: Annotated[basic.cTkFixedString0x20, 0x0]
     MilestoneRewardOverrideText: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -9954,8 +8937,7 @@ class cGcRewardConditionalUnlockSpecial(Structure):
     UseSpecialFormatting: Annotated[bool, Field(ctypes.c_bool, 0x58)]
 
 
-@partial_struct
-class cGcRewardCorvetteProduct(Structure):
+class cGcRewardCorvetteProduct(PartialStruct):
     _total_size_ = 0x10
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -9963,19 +8945,16 @@ class cGcRewardCorvetteProduct(Structure):
     ForceSpecialMessage: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcRewardCrashSiteFly(Structure):
+class cGcRewardCrashSiteFly(PartialStruct):
     _total_size_ = 0x20
     NPCScanEvent: Annotated[basic.TkID0x20, 0x0]
 
 
-@partial_struct
-class cGcRewardCrashSiteRepair(Structure):
+class cGcRewardCrashSiteRepair(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardCreateJoinGameTable(Structure):
+class cGcRewardCreateJoinGameTable(PartialStruct):
     _total_size_ = 0x28
     GameConfigOverride: Annotated[basic.TkID0x20, 0x0]
 
@@ -9987,8 +8966,7 @@ class cGcRewardCreateJoinGameTable(Structure):
     Mode: Annotated[c_enum32[enums.cGcGameTableMode], 0x24]
 
 
-@partial_struct
-class cGcRewardCustomExpeditionLogEntry(Structure):
+class cGcRewardCustomExpeditionLogEntry(PartialStruct):
     _total_size_ = 0x38
     LocID: Annotated[basic.cTkFixedString0x20, 0x0]
     RewardID: Annotated[basic.TkID0x10, 0x20]
@@ -9996,63 +8974,53 @@ class cGcRewardCustomExpeditionLogEntry(Structure):
     WhaleEvent: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcRewardCustomPlayerControl(Structure):
+class cGcRewardCustomPlayerControl(PartialStruct):
     _total_size_ = 0x10
     RequestedMode: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardDamage(Structure):
+class cGcRewardDamage(PartialStruct):
     _total_size_ = 0x20
     CombatEffects: Annotated[basic.cTkDynamicArray[cGcImpactCombatEffectData], 0x0]
     PlayerDamage: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcRewardDeactivateFiends(Structure):
+class cGcRewardDeactivateFiends(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardDestructEntry(Structure):
+class cGcRewardDestructEntry(PartialStruct):
     _total_size_ = 0x4
     HealthFactor: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcRewardDestructRarities(Structure):
+class cGcRewardDestructRarities(PartialStruct):
     _total_size_ = 0xC
     Rarities: Annotated[tuple[cGcRewardDestructEntry, ...], Field(cGcRewardDestructEntry * 3, 0x0)]
 
 
-@partial_struct
-class cGcRewardDestructTable(Structure):
+class cGcRewardDestructTable(PartialStruct):
     _total_size_ = 0x6C
     Categories: Annotated[tuple[cGcRewardDestructRarities, ...], Field(cGcRewardDestructRarities * 9, 0x0)]
 
 
-@partial_struct
-class cGcRewardDisableOrbMode(Structure):
+class cGcRewardDisableOrbMode(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardDisableSentinels(Structure):
+class cGcRewardDisableSentinels(PartialStruct):
     _total_size_ = 0x48
     OSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     WantedBarMessage: Annotated[basic.cTkFixedString0x20, 0x20]
     Duration: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcRewardDiscoverRune(Structure):
+class cGcRewardDiscoverRune(PartialStruct):
     _total_size_ = 0x1
     AllRunes: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardDisguisedProduct(Structure):
+class cGcRewardDisguisedProduct(PartialStruct):
     _total_size_ = 0x40
     AwardDisplayIDDuringMission: Annotated[basic.TkID0x10, 0x0]
     DisplayAs: Annotated[basic.TkID0x10, 0x10]
@@ -10063,8 +9031,7 @@ class cGcRewardDisguisedProduct(Structure):
     UseDisplayIDWhenInShip: Annotated[bool, Field(ctypes.c_bool, 0x3C)]
 
 
-@partial_struct
-class cGcRewardDisplayTechWindow(Structure):
+class cGcRewardDisplayTechWindow(PartialStruct):
     _total_size_ = 0x18
     TechID: Annotated[basic.TkID0x10, 0x0]
     Damaged: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -10072,43 +9039,36 @@ class cGcRewardDisplayTechWindow(Structure):
     NeedsInstall: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcRewardDummyLocID(Structure):
+class cGcRewardDummyLocID(PartialStruct):
     _total_size_ = 0x28
     LocID: Annotated[basic.cTkFixedString0x20, 0x0]
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x20)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcRewardEnableInteractionClass(Structure):
+class cGcRewardEnableInteractionClass(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardEnableSentinels(Structure):
+class cGcRewardEnableSentinels(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardEndFrigateFlyby(Structure):
+class cGcRewardEndFrigateFlyby(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardEndScanEvent(Structure):
+class cGcRewardEndScanEvent(PartialStruct):
     _total_size_ = 0x20
     EventID: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cGcRewardEnergy(Structure):
+class cGcRewardEnergy(PartialStruct):
     _total_size_ = 0x4
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRewardExchangeProduct(Structure):
+class cGcRewardExchangeProduct(PartialStruct):
     _total_size_ = 0x30
     IDToGive: Annotated[basic.TkID0x10, 0x0]
     IDToTake: Annotated[basic.TkID0x10, 0x10]
@@ -10119,13 +9079,11 @@ class cGcRewardExchangeProduct(Structure):
     HideNewProduct: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcRewardExitEditShipInteraction(Structure):
+class cGcRewardExitEditShipInteraction(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardFactionStanding(Structure):
+class cGcRewardFactionStanding(PartialStruct):
     _total_size_ = 0x10
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10134,8 +9092,7 @@ class cGcRewardFactionStanding(Structure):
     TryToUseMissionBoardOriginUA: Annotated[bool, Field(ctypes.c_bool, 0xD)]
 
 
-@partial_struct
-class cGcRewardFillInventoryWithBrokenSlots(Structure):
+class cGcRewardFillInventoryWithBrokenSlots(PartialStruct):
     _total_size_ = 0x30
     CustomTechCount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     CustomTechOffset: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10154,95 +9111,80 @@ class cGcRewardFillInventoryWithBrokenSlots(Structure):
     CustomTechFormat: Annotated[basic.cTkFixedString0x20, 0x10]
 
 
-@partial_struct
-class cGcRewardFishRelease(Structure):
+class cGcRewardFishRelease(PartialStruct):
     _total_size_ = 0x4
     Rarity: Annotated[c_enum32[enums.cGcItemQuality], 0x0]
 
 
-@partial_struct
-class cGcRewardForceDiscoverSystem(Structure):
+class cGcRewardForceDiscoverSystem(PartialStruct):
     _total_size_ = 0x1
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardForceMeltdownAtCurrentPOI(Structure):
+class cGcRewardForceMeltdownAtCurrentPOI(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardForceOpenGalaxyMap(Structure):
+class cGcRewardForceOpenGalaxyMap(PartialStruct):
     _total_size_ = 0x1
     BlockWarp: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardForgetSpecificProductRecipe(Structure):
+class cGcRewardForgetSpecificProductRecipe(PartialStruct):
     _total_size_ = 0x10
     ProductList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcRewardForgetSpecificTechRecipe(Structure):
+class cGcRewardForgetSpecificTechRecipe(PartialStruct):
     _total_size_ = 0x10
     TechList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcRewardFreeStamina(Structure):
+class cGcRewardFreeStamina(PartialStruct):
     _total_size_ = 0x4
     Duration: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcRewardFreighterBaseReset(Structure):
+class cGcRewardFreighterBaseReset(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardFreighterMegaWarp(Structure):
+class cGcRewardFreighterMegaWarp(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardFreighterSlot(Structure):
+class cGcRewardFreighterSlot(PartialStruct):
     _total_size_ = 0x10
     Cost: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardHazard(Structure):
+class cGcRewardHazard(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcRewardHealth(Structure):
+class cGcRewardHealth(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
     SilentUnlessShieldAtMax: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcRewardIncrementInteractionIndex(Structure):
+class cGcRewardIncrementInteractionIndex(PartialStruct):
     _total_size_ = 0x8
     InteractionToIncrement: Annotated[c_enum32[enums.cGcInteractionType], 0x0]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x4]
 
 
-@partial_struct
-class cGcRewardIncrementStat(Structure):
+class cGcRewardIncrementStat(PartialStruct):
     _total_size_ = 0x18
     Stat: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcRewardInstallTech(Structure):
+class cGcRewardInstallTech(PartialStruct):
     _total_size_ = 0x30
     ReplaceExistingTech: Annotated[basic.TkID0x10, 0x0]
     TechId: Annotated[basic.TkID0x10, 0x10]
@@ -10262,14 +9204,12 @@ class cGcRewardInstallTech(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcRewardInteractionSketchBroadcast(Structure):
+class cGcRewardInteractionSketchBroadcast(PartialStruct):
     _total_size_ = 0x10
     BroadcastValue: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardInterventionResponse(Structure):
+class cGcRewardInterventionResponse(PartialStruct):
     _total_size_ = 0x18
     InterveneWithMissionID: Annotated[basic.TkID0x10, 0x0]
     BasePercentOfMissionChanceSuccess: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -10285,14 +9225,12 @@ class cGcRewardInterventionResponse(Structure):
     ResponseType: Annotated[c_enum32[eResponseTypeEnum], 0x14]
 
 
-@partial_struct
-class cGcRewardInventorySlots(Structure):
+class cGcRewardInventorySlots(PartialStruct):
     _total_size_ = 0x4
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRewardJetpackBoost(Structure):
+class cGcRewardJetpackBoost(PartialStruct):
     _total_size_ = 0x10
     Duration: Annotated[float, Field(ctypes.c_float, 0x0)]
     ForwardBoost: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -10300,8 +9238,7 @@ class cGcRewardJetpackBoost(Structure):
     UpBoost: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcRewardMission(Structure):
+class cGcRewardMission(PartialStruct):
     _total_size_ = 0x38
     AlreadyActiveFailureMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     Mission: Annotated[basic.TkID0x10, 0x20]
@@ -10310,15 +9247,13 @@ class cGcRewardMission(Structure):
     SetAsSelected: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcRewardMissionMessage(Structure):
+class cGcRewardMissionMessage(PartialStruct):
     _total_size_ = 0x18
     MessageID: Annotated[basic.TkID0x10, 0x0]
     BroadcastInMultiplayer: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardMissionMessageSeeded(Structure):
+class cGcRewardMissionMessageSeeded(PartialStruct):
     _total_size_ = 0x28
     MessageID: Annotated[basic.TkID0x10, 0x0]
     SpecificMissionID: Annotated[basic.TkID0x10, 0x10]
@@ -10326,15 +9261,13 @@ class cGcRewardMissionMessageSeeded(Structure):
     BroadcastToActiveMultiplayerMission: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcRewardMissionMessageToMatchingSeeds(Structure):
+class cGcRewardMissionMessageToMatchingSeeds(PartialStruct):
     _total_size_ = 0x18
     MessageID: Annotated[basic.TkID0x10, 0x0]
     BroadcastInMultiplayer: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardMissionOverride(Structure):
+class cGcRewardMissionOverride(PartialStruct):
     _total_size_ = 0x40
     ForceLocalMissionSelection: Annotated[basic.TkID0x10, 0x0]
     Mission: Annotated[basic.TkID0x10, 0x10]
@@ -10342,8 +9275,7 @@ class cGcRewardMissionOverride(Structure):
     Reward: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcRewardMissionSeeded(Structure):
+class cGcRewardMissionSeeded(PartialStruct):
     _total_size_ = 0x38
     Mission: Annotated[basic.TkID0x10, 0x0]
     MissionNoGroundCombat: Annotated[basic.TkID0x10, 0x10]
@@ -10353,8 +9285,7 @@ class cGcRewardMissionSeeded(Structure):
     SelectMissionAsLocalMissionBoard: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcRewardMoney(Structure):
+class cGcRewardMoney(PartialStruct):
     _total_size_ = 0x10
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10362,8 +9293,7 @@ class cGcRewardMoney(Structure):
     RoundNumber: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcRewardMultiSpecificProductRecipes(Structure):
+class cGcRewardMultiSpecificProductRecipes(PartialStruct):
     _total_size_ = 0x48
     SetName: Annotated[basic.cTkFixedString0x20, 0x0]
     DisplayProductId: Annotated[basic.TkID0x10, 0x20]
@@ -10371,8 +9301,7 @@ class cGcRewardMultiSpecificProductRecipes(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcRewardMultiSpecificProducts(Structure):
+class cGcRewardMultiSpecificProducts(PartialStruct):
     _total_size_ = 0x38
     SetName: Annotated[basic.cTkFixedString0x20, 0x0]
     ProductIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -10380,8 +9309,7 @@ class cGcRewardMultiSpecificProducts(Structure):
     UseListPopup: Annotated[bool, Field(ctypes.c_bool, 0x34)]
 
 
-@partial_struct
-class cGcRewardMultiSpecificTechRecipes(Structure):
+class cGcRewardMultiSpecificTechRecipes(PartialStruct):
     _total_size_ = 0x48
     SetName: Annotated[basic.cTkFixedString0x20, 0x0]
     DisplayTechId: Annotated[basic.TkID0x10, 0x20]
@@ -10389,29 +9317,25 @@ class cGcRewardMultiSpecificTechRecipes(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcRewardNetworkPlayer(Structure):
+class cGcRewardNetworkPlayer(PartialStruct):
     _total_size_ = 0x40
     RewardWord: Annotated[basic.cTkFixedString0x40, 0x0]
 
 
-@partial_struct
-class cGcRewardNexus(Structure):
+class cGcRewardNexus(PartialStruct):
     _total_size_ = 0x28
     SeasonRewardsString: Annotated[basic.cTkFixedString0x20, 0x0]
     Allow: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcRewardOpenFreeFreighter(Structure):
+class cGcRewardOpenFreeFreighter(PartialStruct):
     _total_size_ = 0x48
     NextInteractionIfBought: Annotated[basic.TkID0x20, 0x0]
     NextInteractionIfNotBought: Annotated[basic.TkID0x20, 0x20]
     ReinteractWhenBought: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcRewardOpenPage(Structure):
+class cGcRewardOpenPage(PartialStruct):
     _total_size_ = 0x8
 
     class ePageToOpenEnum(IntEnum):
@@ -10449,14 +9373,12 @@ class cGcRewardOpenPage(Structure):
     ReinteractWhenComplete: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcRewardOverridePulseEncounterChance(Structure):
+class cGcRewardOverridePulseEncounterChance(PartialStruct):
     _total_size_ = 0x4
     Chance: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcRewardPetAction(Structure):
+class cGcRewardPetAction(PartialStruct):
     _total_size_ = 0x38
     EffectID: Annotated[basic.TkID0x10, 0x0]
     PlayerEmoteID: Annotated[basic.TkID0x10, 0x10]
@@ -10465,33 +9387,28 @@ class cGcRewardPetAction(Structure):
     SpecialHarvestMul: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcRewardPetEgg(Structure):
+class cGcRewardPetEgg(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardPetEggHatch(Structure):
+class cGcRewardPetEggHatch(PartialStruct):
     _total_size_ = 0x4
     EggIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRewardPirateAttack(Structure):
+class cGcRewardPirateAttack(PartialStruct):
     _total_size_ = 0x18
     AttackDefinition: Annotated[basic.TkID0x10, 0x0]
     NumSquads: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Instant: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardPirateProbeSignal(Structure):
+class cGcRewardPirateProbeSignal(PartialStruct):
     _total_size_ = 0x1
     Attack: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardPlanetSubstance(Structure):
+class cGcRewardPlanetSubstance(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10500,14 +9417,12 @@ class cGcRewardPlanetSubstance(Structure):
     UseFuelMultiplier: Annotated[bool, Field(ctypes.c_bool, 0xA)]
 
 
-@partial_struct
-class cGcRewardPoliceScanSignal(Structure):
+class cGcRewardPoliceScanSignal(PartialStruct):
     _total_size_ = 0x1
     Attack: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardProcTechProduct(Structure):
+class cGcRewardProcTechProduct(PartialStruct):
     _total_size_ = 0x38
     Group: Annotated[basic.cTkFixedString0x20, 0x0]
     WeightedChanceEpic: Annotated[int, Field(ctypes.c_int32, 0x20)]
@@ -10519,8 +9434,7 @@ class cGcRewardProcTechProduct(Structure):
     ForceRelevant: Annotated[bool, Field(ctypes.c_bool, 0x32)]
 
 
-@partial_struct
-class cGcRewardProceduralProduct(Structure):
+class cGcRewardProceduralProduct(PartialStruct):
     _total_size_ = 0x30
     OSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     FreighterTechQualityOverride: Annotated[int, Field(ctypes.c_int32, 0x20)]
@@ -10530,19 +9444,16 @@ class cGcRewardProceduralProduct(Structure):
     SubIfPlayerAlreadyHasOne: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcRewardProceduralProductFromBiome(Structure):
+class cGcRewardProceduralProductFromBiome(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardProceduralTechnology(Structure):
+class cGcRewardProceduralTechnology(PartialStruct):
     _total_size_ = 0x4
     Type: Annotated[c_enum32[enums.cGcProceduralTechnologyCategory], 0x0]
 
 
-@partial_struct
-class cGcRewardProduct(Structure):
+class cGcRewardProduct(PartialStruct):
     _total_size_ = 0x20
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10552,8 +9463,7 @@ class cGcRewardProduct(Structure):
     AllowedProductTypes: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 12, 0x14)]
 
 
-@partial_struct
-class cGcRewardProductRecipe(Structure):
+class cGcRewardProductRecipe(PartialStruct):
     _total_size_ = 0x1C
     ItemCatagory: Annotated[c_enum32[enums.cGcRealitySubstanceCategory], 0x0]
     ItemLevel: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10562,29 +9472,25 @@ class cGcRewardProductRecipe(Structure):
     IgnoreRarity: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcRewardPurpleSystems(Structure):
+class cGcRewardPurpleSystems(PartialStruct):
     _total_size_ = 0x1
     Allow: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardRechargeTech(Structure):
+class cGcRewardRechargeTech(PartialStruct):
     _total_size_ = 0x18
     TechID: Annotated[basic.TkID0x10, 0x0]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardRecycleAllObjInVolume(Structure):
+class cGcRewardRecycleAllObjInVolume(PartialStruct):
     _total_size_ = 0x18
     ExtraStats: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Value: Annotated[int, Field(ctypes.c_int32, 0x10)]
     DestroyObjectWhenFinished: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardRecycleSpecificObject(Structure):
+class cGcRewardRecycleSpecificObject(PartialStruct):
     _total_size_ = 0x48
     RewardMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     ExtraStats: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -10592,8 +9498,7 @@ class cGcRewardRecycleSpecificObject(Structure):
     Value: Annotated[int, Field(ctypes.c_int32, 0x40)]
 
 
-@partial_struct
-class cGcRewardRefreshHazProt(Structure):
+class cGcRewardRefreshHazProt(PartialStruct):
     _total_size_ = 0x10
     Amount: Annotated[float, Field(ctypes.c_float, 0x0)]
     RechargeDelay: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -10602,8 +9507,7 @@ class cGcRewardRefreshHazProt(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0xD)]
 
 
-@partial_struct
-class cGcRewardReinitialise(Structure):
+class cGcRewardReinitialise(PartialStruct):
     _total_size_ = 0x38
     OverrideMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     OverrideStartWithIntroQuizID: Annotated[basic.TkID0x10, 0x20]
@@ -10611,38 +9515,32 @@ class cGcRewardReinitialise(Structure):
     ShowPlanetDiscoveryMessage: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcRewardRemoveSettlementJobPerk(Structure):
+class cGcRewardRemoveSettlementJobPerk(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardRequirementsForRecipe(Structure):
+class cGcRewardRequirementsForRecipe(PartialStruct):
     _total_size_ = 0x18
     RecipeID: Annotated[basic.TkID0x10, 0x0]
     RewardInCreative: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardSalvageMultitool(Structure):
+class cGcRewardSalvageMultitool(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSalvageShip(Structure):
+class cGcRewardSalvageShip(PartialStruct):
     _total_size_ = 0xC8
     SpecificCustomisationSlotIDs: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 12, 0x0)]
     RewardShipParts: Annotated[bool, Field(ctypes.c_bool, 0xC0)]
 
 
-@partial_struct
-class cGcRewardScan(Structure):
+class cGcRewardScan(PartialStruct):
     _total_size_ = 0x10
     ScanDataId: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcRewardScanEvent(Structure):
+class cGcRewardScanEvent(PartialStruct):
     _total_size_ = 0x50
     Event: Annotated[basic.TkID0x20, 0x0]
     FailureOSD: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -10664,30 +9562,26 @@ class cGcRewardScanEvent(Structure):
     UseStartDelayWhenNoAerialScan: Annotated[bool, Field(ctypes.c_bool, 0x4C)]
 
 
-@partial_struct
-class cGcRewardScanEventNearestBuilding(Structure):
+class cGcRewardScanEventNearestBuilding(PartialStruct):
     _total_size_ = 0x2
     DoAerialScan: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     IncludeVisited: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcRewardSecondarySubstance(Structure):
+class cGcRewardSecondarySubstance(PartialStruct):
     _total_size_ = 0x18
     ID: Annotated[basic.TkID0x10, 0x0]
     AmountFactor: Annotated[float, Field(ctypes.c_float, 0x10)]
     RewardAsBlobs: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardSendChatMessage(Structure):
+class cGcRewardSendChatMessage(PartialStruct):
     _total_size_ = 0x30
     CustomText: Annotated[basic.cTkFixedString0x20, 0x0]
     StatusMessageId: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcRewardSetAbandonedFreighterMissionState(Structure):
+class cGcRewardSetAbandonedFreighterMissionState(PartialStruct):
     _total_size_ = 0x8
 
     class eAbandonedFreighterMissionStateEnum(IntEnum):
@@ -10702,42 +9596,36 @@ class cGcRewardSetAbandonedFreighterMissionState(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcRewardSetAtlasMissionActive(Structure):
+class cGcRewardSetAtlasMissionActive(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSetCurrentMission(Structure):
+class cGcRewardSetCurrentMission(PartialStruct):
     _total_size_ = 0x18
     Mission: Annotated[basic.TkID0x10, 0x0]
     Seeded: Annotated[bool, Field(ctypes.c_bool, 0x10)]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcRewardSetFirstPurpleSystemUA(Structure):
+class cGcRewardSetFirstPurpleSystemUA(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSetInteractionMissionState(Structure):
+class cGcRewardSetInteractionMissionState(PartialStruct):
     _total_size_ = 0xC
     MissionState: Annotated[c_enum32[enums.cGcInteractionMissionState], 0x0]
     SetForInteractionClassInMyBuilding: Annotated[c_enum32[enums.cGcInteractionType], 0x4]
     SetForThisInteraction: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcRewardSetInteractionSeenBitmask(Structure):
+class cGcRewardSetInteractionSeenBitmask(PartialStruct):
     _total_size_ = 0x18
     Stat: Annotated[basic.TkID0x10, 0x0]
     InteractionType: Annotated[c_enum32[enums.cGcInteractionType], 0x10]
     OverrideIndex: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcRewardSetMissionStat(Structure):
+class cGcRewardSetMissionStat(PartialStruct):
     _total_size_ = 0x30
     AddStatValue: Annotated[basic.TkID0x10, 0x0]
     SetToStatValue: Annotated[basic.TkID0x10, 0x10]
@@ -10747,20 +9635,17 @@ class cGcRewardSetMissionStat(Structure):
     SetAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcRewardSetNexusExitWarpTargetToFireteamMemberUA(Structure):
+class cGcRewardSetNexusExitWarpTargetToFireteamMemberUA(PartialStruct):
     _total_size_ = 0x4
     FireteamMemberIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRewardSetWeaponSuppressed(Structure):
+class cGcRewardSetWeaponSuppressed(PartialStruct):
     _total_size_ = 0x1
     WeaponSuppressed: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardSettlementCustomJudgement(Structure):
+class cGcRewardSettlementCustomJudgement(PartialStruct):
     _total_size_ = 0x18
     CustomJudgement: Annotated[basic.TkID0x10, 0x0]
     AwardToClosestSettlement: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -10768,28 +9653,24 @@ class cGcRewardSettlementCustomJudgement(Structure):
     DisplaySettlementJudgementAlert: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcRewardSettlementJobGift(Structure):
+class cGcRewardSettlementJobGift(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSettlementParty(Structure):
+class cGcRewardSettlementParty(PartialStruct):
     _total_size_ = 0x28
     OSD: Annotated[basic.cTkFixedString0x20, 0x0]
     FireworksDuration: Annotated[float, Field(ctypes.c_float, 0x20)]
     FireworksFrequency: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcRewardSettlementProgress(Structure):
+class cGcRewardSettlementProgress(PartialStruct):
     _total_size_ = 0x2
     BuildingType: Annotated[c_enum8[enums.cGcBuildingClassification], 0x0]
     UseInteractionBuildingType: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cGcRewardShield(Structure):
+class cGcRewardShield(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10797,8 +9678,7 @@ class cGcRewardShield(Structure):
     ShowOSDOnSuccess: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcRewardShipAssistance(Structure):
+class cGcRewardShipAssistance(PartialStruct):
     _total_size_ = 0x8
 
     class eAssistanceTypeEnum(IntEnum):
@@ -10809,8 +9689,7 @@ class cGcRewardShipAssistance(Structure):
     Time: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcRewardShipSlot(Structure):
+class cGcRewardShipSlot(PartialStruct):
     _total_size_ = 0x18
     Cost: Annotated[basic.TkID0x10, 0x0]
     NumTokens: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -10819,27 +9698,23 @@ class cGcRewardShipSlot(Structure):
     IsAlien: Annotated[bool, Field(ctypes.c_bool, 0x16)]
 
 
-@partial_struct
-class cGcRewardShowBlackHoles(Structure):
+class cGcRewardShowBlackHoles(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSpawnObject(Structure):
+class cGcRewardSpawnObject(PartialStruct):
     _total_size_ = 0x10
     Filename: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcRewardSpecialFromList(Structure):
+class cGcRewardSpecialFromList(PartialStruct):
     _total_size_ = 0x40
     TextFormat: Annotated[basic.cTkFixedString0x20, 0x0]
     FallbackList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
     PriorityList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x30]
 
 
-@partial_struct
-class cGcRewardSpecificCommunityTierProduct(Structure):
+class cGcRewardSpecificCommunityTierProduct(PartialStruct):
     _total_size_ = 0x30
     ProductList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     RequiresTech: Annotated[basic.TkID0x10, 0x10]
@@ -10848,8 +9723,7 @@ class cGcRewardSpecificCommunityTierProduct(Structure):
     ForceSpecialMessage: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcRewardSpecificFrigate(Structure):
+class cGcRewardSpecificFrigate(PartialStruct):
     _total_size_ = 0x50
     NameOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     PrimaryTrait: Annotated[basic.TkID0x10, 0x20]
@@ -10864,8 +9738,7 @@ class cGcRewardSpecificFrigate(Structure):
     UseSeedFromCommunicator: Annotated[bool, Field(ctypes.c_bool, 0x4C)]
 
 
-@partial_struct
-class cGcRewardSpecificPetEgg(Structure):
+class cGcRewardSpecificPetEgg(PartialStruct):
     _total_size_ = 0x310
     EggData: Annotated[cGcPetData, 0x0]
     SpecialMessageProdID: Annotated[basic.TkID0x10, 0x2F8]
@@ -10873,8 +9746,7 @@ class cGcRewardSpecificPetEgg(Structure):
     ImmediatelyHatchable: Annotated[bool, Field(ctypes.c_bool, 0x309)]
 
 
-@partial_struct
-class cGcRewardSpecificProduct(Structure):
+class cGcRewardSpecificProduct(PartialStruct):
     _total_size_ = 0x50
     SeasonRewardListFormat: Annotated[basic.cTkFixedString0x20, 0x0]
     ID: Annotated[basic.TkID0x10, 0x20]
@@ -10888,8 +9760,7 @@ class cGcRewardSpecificProduct(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x4F)]
 
 
-@partial_struct
-class cGcRewardSpecificProductFromList(Structure):
+class cGcRewardSpecificProductFromList(PartialStruct):
     _total_size_ = 0x30
     IncrementGlobalStatOnSuccess: Annotated[basic.TkID0x10, 0x0]
     ProductList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
@@ -10898,8 +9769,7 @@ class cGcRewardSpecificProductFromList(Structure):
     ForceSpecialMessage: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcRewardSpecificProductRecipe(Structure):
+class cGcRewardSpecificProductRecipe(PartialStruct):
     _total_size_ = 0x38
     SeasonRewardFormat: Annotated[basic.cTkFixedString0x20, 0x0]
     ID: Annotated[basic.TkID0x10, 0x20]
@@ -10907,8 +9777,7 @@ class cGcRewardSpecificProductRecipe(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcRewardSpecificProductRecipeFromList(Structure):
+class cGcRewardSpecificProductRecipeFromList(PartialStruct):
     _total_size_ = 0x18
     ProductList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
@@ -10922,8 +9791,7 @@ class cGcRewardSpecificProductRecipeFromList(Structure):
     FailIfAllKnown: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardSpecificSeasonalSubstance(Structure):
+class cGcRewardSpecificSeasonalSubstance(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -10932,8 +9800,7 @@ class cGcRewardSpecificSeasonalSubstance(Structure):
     SeasonNumber: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cGcRewardSpecificSpecial(Structure):
+class cGcRewardSpecificSpecial(PartialStruct):
     _total_size_ = 0x58
     Message: Annotated[basic.cTkFixedString0x20, 0x0]
     MilestoneRewardOverrideText: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -10944,8 +9811,7 @@ class cGcRewardSpecificSpecial(Structure):
     UseSpecialFormatting: Annotated[bool, Field(ctypes.c_bool, 0x53)]
 
 
-@partial_struct
-class cGcRewardSpecificSubstance(Structure):
+class cGcRewardSpecificSubstance(PartialStruct):
     _total_size_ = 0x28
     ID: Annotated[basic.TkID0x10, 0x0]
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -10958,8 +9824,7 @@ class cGcRewardSpecificSubstance(Structure):
     UseMissionBoardDifficultyScale: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcRewardSpecificTech(Structure):
+class cGcRewardSpecificTech(PartialStruct):
     _total_size_ = 0x18
     TechId: Annotated[basic.TkID0x10, 0x0]
     AutoPin: Annotated[bool, Field(ctypes.c_bool, 0x10)]
@@ -10967,8 +9832,7 @@ class cGcRewardSpecificTech(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcRewardSpecificTechFromList(Structure):
+class cGcRewardSpecificTechFromList(PartialStruct):
     _total_size_ = 0x18
     TechList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
@@ -10981,8 +9845,7 @@ class cGcRewardSpecificTechFromList(Structure):
     FailIfAllKnown: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardStanding(Structure):
+class cGcRewardStanding(PartialStruct):
     _total_size_ = 0x10
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -10990,25 +9853,21 @@ class cGcRewardStanding(Structure):
     UseExpeditionEventSystemRace: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcRewardStartPurchase(Structure):
+class cGcRewardStartPurchase(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardStartSettlementExpedition(Structure):
+class cGcRewardStartSettlementExpedition(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardStatCompareAndSet(Structure):
+class cGcRewardStatCompareAndSet(PartialStruct):
     _total_size_ = 0x20
     CompareAndSetStat: Annotated[basic.TkID0x10, 0x0]
     CoreStat: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcRewardStatDiff(Structure):
+class cGcRewardStatDiff(PartialStruct):
     _total_size_ = 0x40
     CompareAndSetStat: Annotated[basic.TkID0x10, 0x0]
     CoreStat: Annotated[basic.TkID0x10, 0x10]
@@ -11019,14 +9878,12 @@ class cGcRewardStatDiff(Structure):
     OKToGiveZero: Annotated[bool, Field(ctypes.c_bool, 0x3C)]
 
 
-@partial_struct
-class cGcRewardStationTeleportEndpoint(Structure):
+class cGcRewardStationTeleportEndpoint(PartialStruct):
     _total_size_ = 0x1
     FailPeekIfCannotAdd: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcRewardSubstance(Structure):
+class cGcRewardSubstance(PartialStruct):
     _total_size_ = 0x18
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -11038,13 +9895,11 @@ class cGcRewardSubstance(Structure):
     UseFuelMultiplier: Annotated[bool, Field(ctypes.c_bool, 0x16)]
 
 
-@partial_struct
-class cGcRewardSwapMultiTool(Structure):
+class cGcRewardSwapMultiTool(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardSystemSpecificProductFromList(Structure):
+class cGcRewardSystemSpecificProductFromList(PartialStruct):
     _total_size_ = 0x20
     ProductList: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -11052,24 +9907,21 @@ class cGcRewardSystemSpecificProductFromList(Structure):
     ForceSpecialMessage: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcRewardTableEntitlementItem(Structure):
+class cGcRewardTableEntitlementItem(PartialStruct):
     _total_size_ = 0x30
     EntitlementId: Annotated[basic.TkID0x10, 0x0]
     Reward: Annotated[basic.NMSTemplate, 0x10]
     RewardId: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcRewardTableItem(Structure):
+class cGcRewardTableItem(PartialStruct):
     _total_size_ = 0x28
     LabelID: Annotated[basic.VariableSizeString, 0x0]
     Reward: Annotated[basic.NMSTemplate, 0x10]
     PercentageChance: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcRewardTableItemList(Structure):
+class cGcRewardTableItemList(PartialStruct):
     _total_size_ = 0x28
     IncrementStat: Annotated[basic.TkID0x10, 0x0]
     List: Annotated[basic.cTkDynamicArray[cGcRewardTableItem], 0x10]
@@ -11094,8 +9946,7 @@ class cGcRewardTableItemList(Structure):
     UseInventoryChoiceOverride: Annotated[bool, Field(ctypes.c_bool, 0x25)]
 
 
-@partial_struct
-class cGcRewardTeachSpecificWords(Structure):
+class cGcRewardTeachSpecificWords(PartialStruct):
     _total_size_ = 0x40
     CustomOSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     SpecificWordGroups: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x20]
@@ -11104,44 +9955,37 @@ class cGcRewardTeachSpecificWords(Structure):
     SuppressOSDMessage: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cGcRewardTimeWarp(Structure):
+class cGcRewardTimeWarp(PartialStruct):
     _total_size_ = 0x8
     Duration: Annotated[float, Field(ctypes.c_float, 0x0)]
     TimeMul: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcRewardTraderFlyby(Structure):
+class cGcRewardTraderFlyby(PartialStruct):
     _total_size_ = 0x4
     ExperienceSpawnIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRewardTrigger(Structure):
+class cGcRewardTrigger(PartialStruct):
     _total_size_ = 0x18
     Trigger: Annotated[basic.TkID0x10, 0x0]
     UseMasterModel: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardTriggerMaintenance(Structure):
+class cGcRewardTriggerMaintenance(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardTriggerSettlementJudgement(Structure):
+class cGcRewardTriggerSettlementJudgement(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardTriggerStorm(Structure):
+class cGcRewardTriggerStorm(PartialStruct):
     _total_size_ = 0x4
     Duration: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcRewardUnlockSeasonReward(Structure):
+class cGcRewardUnlockSeasonReward(PartialStruct):
     _total_size_ = 0x38
     EncryptedText: Annotated[basic.cTkFixedString0x20, 0x0]
     ProductID: Annotated[basic.TkID0x10, 0x20]
@@ -11151,8 +9995,7 @@ class cGcRewardUnlockSeasonReward(Structure):
     UseSpecialFormatting: Annotated[bool, Field(ctypes.c_bool, 0x33)]
 
 
-@partial_struct
-class cGcRewardUnlockTitle(Structure):
+class cGcRewardUnlockTitle(PartialStruct):
     _total_size_ = 0x38
     SeasonRewardsString: Annotated[basic.cTkFixedString0x20, 0x0]
     TitleID: Annotated[basic.TkID0x10, 0x20]
@@ -11160,8 +10003,7 @@ class cGcRewardUnlockTitle(Structure):
     ShowEvenIfAlreadyUnlocked: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcRewardUpgradeBase(Structure):
+class cGcRewardUpgradeBase(PartialStruct):
     _total_size_ = 0x18
     MatchingBaseTypes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcPersistentBaseTypes]], 0x0]
 
@@ -11172,8 +10014,7 @@ class cGcRewardUpgradeBase(Structure):
     UpgradeBaseType: Annotated[c_enum32[eUpgradeBaseTypeEnum], 0x10]
 
 
-@partial_struct
-class cGcRewardUpgradeShipClass(Structure):
+class cGcRewardUpgradeShipClass(PartialStruct):
     _total_size_ = 0x8
     ForceToSpecificClass: Annotated[c_enum32[enums.cGcInventoryClass], 0x0]
     MatchClassToCommunityTier: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -11181,28 +10022,24 @@ class cGcRewardUpgradeShipClass(Structure):
     SilentlyMoveOnAtMaxClass: Annotated[bool, Field(ctypes.c_bool, 0x6)]
 
 
-@partial_struct
-class cGcRewardUpgradeWeaponClass(Structure):
+class cGcRewardUpgradeWeaponClass(PartialStruct):
     _total_size_ = 0x3
     MatchClassToCommunityTier: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x1)]
     SilentlyMoveOnAtMaxClass: Annotated[bool, Field(ctypes.c_bool, 0x2)]
 
 
-@partial_struct
-class cGcRewardUploadBase(Structure):
+class cGcRewardUploadBase(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcRewardWantedLevel(Structure):
+class cGcRewardWantedLevel(PartialStruct):
     _total_size_ = 0x28
     Message: Annotated[basic.cTkFixedString0x20, 0x0]
     Level: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcRewardWeapon(Structure):
+class cGcRewardWeapon(PartialStruct):
     _total_size_ = 0x24
     PoolTypeProbabilities: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x0)]
     ItemLevel: Annotated[int, Field(ctypes.c_int32, 0x14)]
@@ -11215,29 +10052,25 @@ class cGcRewardWeapon(Structure):
     UsePlanetSeed: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcRewardWeaponSlot(Structure):
+class cGcRewardWeaponSlot(PartialStruct):
     _total_size_ = 0x18
     Cost: Annotated[basic.TkID0x10, 0x0]
     NumTokens: Annotated[int, Field(ctypes.c_int32, 0x10)]
     AwardCostAndOpenWindow: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardWikiTopic(Structure):
+class cGcRewardWikiTopic(PartialStruct):
     _total_size_ = 0x28
     Topic: Annotated[basic.cTkFixedString0x20, 0x0]
     CentreMessage: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcRewardWorker(Structure):
+class cGcRewardWorker(PartialStruct):
     _total_size_ = 0x4
     NPCHabitationType: Annotated[c_enum32[enums.cGcNPCHabitationType], 0x0]
 
 
-@partial_struct
-class cGcRichPresenceGlobals(Structure):
+class cGcRichPresenceGlobals(PartialStruct):
     _total_size_ = 0x24
     EvaluationPeriod: Annotated[float, Field(ctypes.c_float, 0x0)]
     GameModePriority: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -11250,8 +10083,7 @@ class cGcRichPresenceGlobals(Structure):
     ShowOnScreen: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcRobotLaserData(Structure):
+class cGcRobotLaserData(PartialStruct):
     _total_size_ = 0x50
     LaserColour: Annotated[basic.Colour, 0x0]
     LaserLightOffset: Annotated[basic.Vector3f, 0x10]
@@ -11265,22 +10097,19 @@ class cGcRobotLaserData(Structure):
     LaserTime: Annotated[float, Field(ctypes.c_float, 0x48)]
 
 
-@partial_struct
-class cGcRocketLockerComponentData(Structure):
+class cGcRocketLockerComponentData(PartialStruct):
     _total_size_ = 0x4
     NumSlots: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcRoomCountRule(Structure):
+class cGcRoomCountRule(PartialStruct):
     _total_size_ = 0x18
     RoomID: Annotated[basic.TkID0x10, 0x0]
     Max: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Min: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcRoomSequenceRule(Structure):
+class cGcRoomSequenceRule(PartialStruct):
     _total_size_ = 0x38
     MustBeAfterRoom: Annotated[basic.TkID0x10, 0x0]
     MustBeBeforeRoom: Annotated[basic.TkID0x10, 0x10]
@@ -11288,16 +10117,14 @@ class cGcRoomSequenceRule(Structure):
     MinRoomIndex: Annotated[int, Field(ctypes.c_int32, 0x30)]
 
 
-@partial_struct
-class cGcSandwormTimerAndFrequencyOverride(Structure):
+class cGcSandwormTimerAndFrequencyOverride(PartialStruct):
     _total_size_ = 0x10
     PackedUA: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     SpawnChance: Annotated[float, Field(ctypes.c_float, 0x8)]
     Timer: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcSaveContextDataMask(Structure):
+class cGcSaveContextDataMask(PartialStruct):
     _total_size_ = 0x31
     Ammo: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     AtlasStations: Annotated[bool, Field(ctypes.c_bool, 0x1)]
@@ -11350,35 +10177,30 @@ class cGcSaveContextDataMask(Structure):
     Wonders: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcSaveContextDataMaskTableEntry(Structure):
+class cGcSaveContextDataMaskTableEntry(PartialStruct):
     _total_size_ = 0x48
     Id: Annotated[basic.TkID0x10, 0x0]
     Mask: Annotated[cGcSaveContextDataMask, 0x10]
 
 
-@partial_struct
-class cGcSavedEntitlement(Structure):
+class cGcSavedEntitlement(PartialStruct):
     _total_size_ = 0x100
     EntitlementId: Annotated[basic.cTkFixedString0x100, 0x0]
 
 
-@partial_struct
-class cGcSavedInteractionDialogData(Structure):
+class cGcSavedInteractionDialogData(PartialStruct):
     _total_size_ = 0x28
     Dialog: Annotated[basic.cTkFixedString0x20, 0x0]
     Hash: Annotated[int, Field(ctypes.c_uint64, 0x20)]
 
 
-@partial_struct
-class cGcSavedInteractionRaceData(Structure):
+class cGcSavedInteractionRaceData(PartialStruct):
     _total_size_ = 0x30
     SavedRaceIndicies: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 9, 0x0)]
     HasLoopedIndicies: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 9, 0x24)]
 
 
-@partial_struct
-class cGcScanEffectData(Structure):
+class cGcScanEffectData(PartialStruct):
     _total_size_ = 0x50
     Colour: Annotated[basic.Colour, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
@@ -11406,8 +10228,7 @@ class cGcScanEffectData(Structure):
     WaveActive: Annotated[bool, Field(ctypes.c_bool, 0x45)]
 
 
-@partial_struct
-class cGcScanEventSave(Structure):
+class cGcScanEventSave(PartialStruct):
     _total_size_ = 0x70
     BuildingLocation: Annotated[basic.Vector3f, 0x0]
     Event: Annotated[basic.TkID0x20, 0x10]
@@ -11421,23 +10242,20 @@ class cGcScanEventSave(Structure):
     BuildingClass: Annotated[c_enum8[enums.cGcBuildingClassification], 0x6C]
 
 
-@partial_struct
-class cGcScanEventTriggers(Structure):
+class cGcScanEventTriggers(PartialStruct):
     _total_size_ = 0x18
     Triggers: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Range: Annotated[float, Field(ctypes.c_float, 0x10)]
     AllowRetrigger: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcScareCreaturesAction(Structure):
+class cGcScareCreaturesAction(PartialStruct):
     _total_size_ = 0x8
     FleeRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     HearRadius: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcSceneOptions(Structure):
+class cGcSceneOptions(PartialStruct):
     _total_size_ = 0x78
     AtmosphereFile: Annotated[basic.VariableSizeString, 0x0]
     BiomeFile: Annotated[basic.VariableSizeString, 0x10]
@@ -11455,8 +10273,7 @@ class cGcSceneOptions(Structure):
     OverrideWaterBiome: Annotated[bool, Field(ctypes.c_bool, 0x70)]
 
 
-@partial_struct
-class cGcSceneSettings(Structure):
+class cGcSceneSettings(PartialStruct):
     _total_size_ = 0x1C0
     PlayerState: Annotated[cGcPlayerSpawnStateData, 0x0]
     PlanetFiles: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 5, 0xE0)]
@@ -11472,8 +10289,7 @@ class cGcSceneSettings(Structure):
     SpawnShip: Annotated[bool, Field(ctypes.c_bool, 0x1B1)]
 
 
-@partial_struct
-class cGcScratchpadGlobals(Structure):
+class cGcScratchpadGlobals(PartialStruct):
     _total_size_ = 0x40
     IBLMaps: Annotated[basic.cTkDynamicArray[cGcPresetTextureData], 0x0]
     OverlayTextures: Annotated[basic.cTkDynamicArray[cGcPresetTextureData], 0x10]
@@ -11481,8 +10297,7 @@ class cGcScratchpadGlobals(Structure):
     TerrainTextures: Annotated[basic.cTkDynamicArray[cGcPresetTextureData], 0x30]
 
 
-@partial_struct
-class cGcScreenFilterData(Structure):
+class cGcScreenFilterData(PartialStruct):
     _total_size_ = 0x50
     LocText: Annotated[basic.cTkFixedString0x20, 0x0]
     FilenameHdr: Annotated[basic.VariableSizeString, 0x20]
@@ -11492,14 +10307,12 @@ class cGcScreenFilterData(Structure):
     SelectableInPhotoMode: Annotated[bool, Field(ctypes.c_bool, 0x48)]
 
 
-@partial_struct
-class cGcScreenFilterTable(Structure):
+class cGcScreenFilterTable(PartialStruct):
     _total_size_ = 0x1A90
     Filters: Annotated[tuple[cGcScreenFilterData, ...], Field(cGcScreenFilterData * 85, 0x0)]
 
 
-@partial_struct
-class cGcSeasonPetConstraints(Structure):
+class cGcSeasonPetConstraints(PartialStruct):
     _total_size_ = 0x38
     CreatureId: Annotated[basic.TkID0x10, 0x0]
     TimeSinceBirth: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -11511,23 +10324,20 @@ class cGcSeasonPetConstraints(Structure):
     SpecificBiome: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcSeasonTransferInventoryConfig(Structure):
+class cGcSeasonTransferInventoryConfig(PartialStruct):
     _total_size_ = 0x30
     Layout: Annotated[cGcInventoryLayout, 0x0]
     SlotItemFilterIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x18]
     Width: Annotated[int, Field(ctypes.c_int32, 0x28)]
 
 
-@partial_struct
-class cGcSeasonalIntroAnswer(Structure):
+class cGcSeasonalIntroAnswer(PartialStruct):
     _total_size_ = 0x30
     Text: Annotated[basic.cTkFixedString0x20, 0x0]
     OverrideNextQuestionID: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcSeasonalIntroQuestion(Structure):
+class cGcSeasonalIntroQuestion(PartialStruct):
     _total_size_ = 0x50
     Question: Annotated[basic.cTkFixedString0x20, 0x0]
     Answers: Annotated[basic.cTkDynamicArray[cGcSeasonalIntroAnswer], 0x20]
@@ -11535,8 +10345,7 @@ class cGcSeasonalIntroQuestion(Structure):
     NextQuestionID: Annotated[basic.TkID0x10, 0x40]
 
 
-@partial_struct
-class cGcSeasonalLogOverrides(Structure):
+class cGcSeasonalLogOverrides(PartialStruct):
     _total_size_ = 0x70
     MissionDescription: Annotated[basic.cTkFixedString0x20, 0x0]
     MissionSubtitle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -11544,44 +10353,38 @@ class cGcSeasonalLogOverrides(Structure):
     ApplicableSeasonNumbers: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x60]
 
 
-@partial_struct
-class cGcSeasonalObjectiveOverrides(Structure):
+class cGcSeasonalObjectiveOverrides(PartialStruct):
     _total_size_ = 0x50
     OverrideObjective: Annotated[basic.cTkFixedString0x20, 0x0]
     OverrideObjectiveTip: Annotated[basic.cTkFixedString0x20, 0x20]
     ApplicableSeasonNumbers: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x40]
 
 
-@partial_struct
-class cGcSeasonalRingData(Structure):
+class cGcSeasonalRingData(PartialStruct):
     _total_size_ = 0xC
     CoreOpacity: Annotated[float, Field(ctypes.c_float, 0x0)]
     RingOpacity: Annotated[float, Field(ctypes.c_float, 0x4)]
     RingSize: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcSelectableObjectData(Structure):
+class cGcSelectableObjectData(PartialStruct):
     _total_size_ = 0x10
     Filename: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cGcSelectableObjectList(Structure):
+class cGcSelectableObjectList(PartialStruct):
     _total_size_ = 0x28
     Name: Annotated[basic.TkID0x10, 0x0]
     Options: Annotated[basic.cTkDynamicArray[cGcSelectableObjectData], 0x10]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x20]
 
 
-@partial_struct
-class cGcSelectableObjectTable(Structure):
+class cGcSelectableObjectTable(PartialStruct):
     _total_size_ = 0x10
     Lists: Annotated[basic.cTkDynamicArray[cGcSelectableObjectList], 0x0]
 
 
-@partial_struct
-class cGcSentinelCoverComponentData(Structure):
+class cGcSentinelCoverComponentData(PartialStruct):
     _total_size_ = 0x88
     CoverStateAnims: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 4, 0x0)]
     DestroyEffectId: Annotated[basic.TkID0x10, 0x40]
@@ -11591,8 +10394,7 @@ class cGcSentinelCoverComponentData(Structure):
     EffectLocator: Annotated[basic.cTkFixedString0x20, 0x68]
 
 
-@partial_struct
-class cGcSentinelDamagedData(Structure):
+class cGcSentinelDamagedData(PartialStruct):
     _total_size_ = 0x40
     DamageEffect: Annotated[basic.TkID0x10, 0x0]
     DamageType: Annotated[basic.TkID0x10, 0x10]
@@ -11604,8 +10406,7 @@ class cGcSentinelDamagedData(Structure):
     UseDamageEffect: Annotated[bool, Field(ctypes.c_bool, 0x3D)]
 
 
-@partial_struct
-class cGcSentinelEncounterOverride(Structure):
+class cGcSentinelEncounterOverride(PartialStruct):
     _total_size_ = 0xB8
     OSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     OSDOnDefeat: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -11626,8 +10427,7 @@ class cGcSentinelEncounterOverride(Structure):
     UseEncounterTypeOverride: Annotated[bool, Field(ctypes.c_bool, 0xB5)]
 
 
-@partial_struct
-class cGcSentinelPounceBalance(Structure):
+class cGcSentinelPounceBalance(PartialStruct):
     _total_size_ = 0x20
     MaxAngle: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxFireRateScore: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -11639,8 +10439,7 @@ class cGcSentinelPounceBalance(Structure):
     PounceTimeFireRateScoreExtra: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcSentinelQuadWeaponData(Structure):
+class cGcSentinelQuadWeaponData(PartialStruct):
     _total_size_ = 0xC8
     ChargingIdleAnimId: Annotated[basic.TkID0x10, 0x0]
     FiringIdleAnimId: Annotated[basic.TkID0x10, 0x10]
@@ -11668,8 +10467,7 @@ class cGcSentinelQuadWeaponData(Structure):
     ShootLocatorName: Annotated[basic.cTkFixedString0x20, 0xA4]
 
 
-@partial_struct
-class cGcSentinelResource(Structure):
+class cGcSentinelResource(PartialStruct):
     _total_size_ = 0x28
     Resource: Annotated[basic.VariableSizeString, 0x0]
     BaseHealth: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -11679,29 +10477,25 @@ class cGcSentinelResource(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcSentinelSpawnSequenceGroupList(Structure):
+class cGcSentinelSpawnSequenceGroupList(PartialStruct):
     _total_size_ = 0x30
     CorruptSequences: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ExtremeSequences: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
     Sequences: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
 
 
-@partial_struct
-class cGcSentinelSpawnSequenceStep(Structure):
+class cGcSentinelSpawnSequenceStep(PartialStruct):
     _total_size_ = 0x10
     WavePool: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcSentinelWaveGroup(Structure):
+class cGcSentinelWaveGroup(PartialStruct):
     _total_size_ = 0x20
     ExtremeWaves: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Waves: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
 
 
-@partial_struct
-class cGcSettlementBuildingCostData(Structure):
+class cGcSettlementBuildingCostData(PartialStruct):
     _total_size_ = 0x30
     Products: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Substances: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
@@ -11710,23 +10504,20 @@ class cGcSettlementBuildingCostData(Structure):
     Currency: Annotated[c_enum32[enums.cGcCurrency], 0x28]
 
 
-@partial_struct
-class cGcSettlementColourUpgradeBuildingOverride(Structure):
+class cGcSettlementColourUpgradeBuildingOverride(PartialStruct):
     _total_size_ = 0x48
     BuildingPalette: Annotated[basic.cTkFixedString0x20, 0x0]
     DecorationPalette: Annotated[basic.cTkFixedString0x20, 0x20]
     Building: Annotated[c_enum8[enums.cGcBuildingClassification], 0x40]
 
 
-@partial_struct
-class cGcSettlementGiftDetails(Structure):
+class cGcSettlementGiftDetails(PartialStruct):
     _total_size_ = 0x30
     LocID: Annotated[basic.cTkFixedString0x20, 0x0]
     Reward: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcSettlementHistory(Structure):
+class cGcSettlementHistory(PartialStruct):
     _total_size_ = 0x48
     SeedValue: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     BugAttackCount: Annotated[int, Field(ctypes.c_int32, 0x8)]
@@ -11747,8 +10538,7 @@ class cGcSettlementHistory(Structure):
     SettlerDeathCount: Annotated[int, Field(ctypes.c_int32, 0x44)]
 
 
-@partial_struct
-class cGcSettlementJobGiftDetails(Structure):
+class cGcSettlementJobGiftDetails(PartialStruct):
     _total_size_ = 0x40
     GiftItemLoc: Annotated[basic.cTkFixedString0x20, 0x0]
     PotentialGiftItems: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -11759,22 +10549,19 @@ class cGcSettlementJobGiftDetails(Structure):
     GiveWords: Annotated[bool, Field(ctypes.c_bool, 0x3A)]
 
 
-@partial_struct
-class cGcSettlementJudgementPerkOption(Structure):
+class cGcSettlementJudgementPerkOption(PartialStruct):
     _total_size_ = 0x18
     Perk: Annotated[basic.TkID0x10, 0x0]
     PerkChance: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcSettlementProductionElementRequirement(Structure):
+class cGcSettlementProductionElementRequirement(PartialStruct):
     _total_size_ = 0x8
     RequiredSettlementBuildingLevel: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RequiredSettlementBuildingType: Annotated[c_enum8[enums.cGcBuildingClassification], 0x4]
 
 
-@partial_struct
-class cGcSettlementProductionSlotData(Structure):
+class cGcSettlementProductionSlotData(PartialStruct):
     _total_size_ = 0x30
     ElementId: Annotated[basic.TkID0x10, 0x0]
     LastChangeTimestamp: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -11786,43 +10573,37 @@ class cGcSettlementProductionSlotData(Structure):
     RequiredSettlementBuildingType: Annotated[c_enum8[enums.cGcBuildingClassification], 0x2C]
 
 
-@partial_struct
-class cGcSettlementStatStrengthRanges(Structure):
+class cGcSettlementStatStrengthRanges(PartialStruct):
     _total_size_ = 0x8
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcSettlementStatValueRange(Structure):
+class cGcSettlementStatValueRange(PartialStruct):
     _total_size_ = 0xC
     MaxValue: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MinValue: Annotated[int, Field(ctypes.c_int32, 0x4)]
     Type: Annotated[c_enum32[enums.cGcSettlementStatType], 0x8]
 
 
-@partial_struct
-class cGcSettlementTowerPowerTimestamps(Structure):
+class cGcSettlementTowerPowerTimestamps(PartialStruct):
     _total_size_ = 0x28
     TimeStamps: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 4, 0x0)]
     ClusterIndex: Annotated[int, Field(ctypes.c_int8, 0x20)]
 
 
-@partial_struct
-class cGcSettlementWeaponRespawnData(Structure):
+class cGcSettlementWeaponRespawnData(PartialStruct):
     _total_size_ = 0x10
     InteractionSeed: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     LastWeaponRefreshTimestamp: Annotated[int, Field(ctypes.c_uint64, 0x8)]
 
 
-@partial_struct
-class cGcShieldComponentData(Structure):
+class cGcShieldComponentData(PartialStruct):
     _total_size_ = 0x4
     Type: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcShipAIAttackData(Structure):
+class cGcShipAIAttackData(PartialStruct):
     _total_size_ = 0xD0
     Id: Annotated[basic.TkID0x10, 0x0]
     AttackAngle: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -11874,8 +10655,7 @@ class cGcShipAIAttackData(Structure):
     PlanetFleeHeightExtra: Annotated[float, Field(ctypes.c_float, 0xC8)]
 
 
-@partial_struct
-class cGcShipAIDeathData(Structure):
+class cGcShipAIDeathData(PartialStruct):
     _total_size_ = 0x1C
     BrakeForce: Annotated[float, Field(ctypes.c_float, 0x0)]
     DroneDeathBoomTotalTime: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -11886,14 +10666,12 @@ class cGcShipAIDeathData(Structure):
     DroneNumDeathBooms: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcShipAIPerformanceArray(Structure):
+class cGcShipAIPerformanceArray(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
 
 
-@partial_struct
-class cGcShipAIPlanetPatrolData(Structure):
+class cGcShipAIPlanetPatrolData(PartialStruct):
     _total_size_ = 0x38
     Squad: Annotated[basic.TkID0x10, 0x0]
     AlignForce: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -11907,29 +10685,25 @@ class cGcShipAIPlanetPatrolData(Structure):
     WaypointDistance: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcShipAccesswayComponentData(Structure):
+class cGcShipAccesswayComponentData(PartialStruct):
     _total_size_ = 0x1
     HasCustomInFlightAnimations: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcShipDataNames(Structure):
+class cGcShipDataNames(PartialStruct):
     _total_size_ = 0x120
     ResourceName: Annotated[basic.cTkFixedString0x100, 0x0]
     DataName: Annotated[basic.cTkFixedString0x20, 0x100]
 
 
-@partial_struct
-class cGcShipDialogue(Structure):
+class cGcShipDialogue(PartialStruct):
     _total_size_ = 0x268
     DialogueTree: Annotated[
         tuple[cGcPlayerCommunicatorMessageWeighted, ...], Field(cGcPlayerCommunicatorMessageWeighted * 7, 0x0)
     ]
 
 
-@partial_struct
-class cGcShipHUDTargetIconData(Structure):
+class cGcShipHUDTargetIconData(PartialStruct):
     _total_size_ = 0x60
     Corner: Annotated[basic.VariableSizeString, 0x0]
     GlowCorner: Annotated[basic.VariableSizeString, 0x10]
@@ -11939,16 +10713,14 @@ class cGcShipHUDTargetIconData(Structure):
     LineVertical: Annotated[basic.VariableSizeString, 0x50]
 
 
-@partial_struct
-class cGcShipInventoryMaxUpgradeCapacity(Structure):
+class cGcShipInventoryMaxUpgradeCapacity(PartialStruct):
     _total_size_ = 0x30
     MaxCargoInventoryCapacity: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x0)]
     MaxInventoryCapacity: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x10)]
     MaxTechInventoryCapacity: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x20)]
 
 
-@partial_struct
-class cGcSimpleIkRecoilComponentData(Structure):
+class cGcSimpleIkRecoilComponentData(PartialStruct):
     _total_size_ = 0x120
     ActiveRange: Annotated[float, Field(ctypes.c_float, 0x0)]
     AngleLimit: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -11961,23 +10733,20 @@ class cGcSimpleIkRecoilComponentData(Structure):
     EndJoint: Annotated[basic.cTkFixedString0x100, 0x20]
 
 
-@partial_struct
-class cGcSkiffComponentData(Structure):
+class cGcSkiffComponentData(PartialStruct):
     _total_size_ = 0x8
     ArrivalTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaximumTravelForce: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcSkiffSaveData(Structure):
+class cGcSkiffSaveData(PartialStruct):
     _total_size_ = 0x30
     Direction: Annotated[basic.Vector4f, 0x0]
     Position: Annotated[basic.Vector4f, 0x10]
     Location: Annotated[int, Field(ctypes.c_uint64, 0x20)]
 
 
-@partial_struct
-class cGcSkyProperties(Structure):
+class cGcSkyProperties(PartialStruct):
     _total_size_ = 0x30
     AtmosphereThickness: Annotated[float, Field(ctypes.c_float, 0x0)]
     DayHorizonTightness: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -11993,8 +10762,7 @@ class cGcSkyProperties(Structure):
     UpperSkyFadeSpeed: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcSmokeBotStats(Structure):
+class cGcSmokeBotStats(PartialStruct):
     _total_size_ = 0x90
     MinCpuFPSFacing: Annotated[basic.Vector3f, 0x0]
     MinCpuFPSPos: Annotated[basic.Vector3f, 0x10]
@@ -12014,8 +10782,7 @@ class cGcSmokeBotStats(Structure):
     TotalGpuFps: Annotated[float, Field(ctypes.c_float, 0x84)]
 
 
-@partial_struct
-class cGcSmokeTestOptions(Structure):
+class cGcSmokeTestOptions(PartialStruct):
     _total_size_ = 0x40
     CameraFastHeight: Annotated[float, Field(ctypes.c_float, 0x0)]
     CameraFastMoveSpeed: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -12035,8 +10802,7 @@ class cGcSmokeTestOptions(Structure):
     GifMode: Annotated[bool, Field(ctypes.c_bool, 0x3C)]
 
 
-@partial_struct
-class cGcSnapPointCondition(Structure):
+class cGcSnapPointCondition(PartialStruct):
     _total_size_ = 0x98
     ObjectId: Annotated[basic.TkID0x10, 0x0]
     SnapPointIndex: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -12044,22 +10810,19 @@ class cGcSnapPointCondition(Structure):
     SnapPoint: Annotated[basic.cTkFixedString0x80, 0x18]
 
 
-@partial_struct
-class cGcSolarGenerationData(Structure):
+class cGcSolarGenerationData(PartialStruct):
     _total_size_ = 0x8
     SolarSeed: Annotated[int, Field(ctypes.c_uint64, 0x0)]
 
 
-@partial_struct
-class cGcSolarSystemEventWarpOut(Structure):
+class cGcSolarSystemEventWarpOut(PartialStruct):
     _total_size_ = 0x2C
     WarpIntervalRange: Annotated[basic.Vector2f, 0x0]
     Time: Annotated[float, Field(ctypes.c_float, 0x8)]
     SquadName: Annotated[basic.cTkFixedString0x20, 0xC]
 
 
-@partial_struct
-class cGcSolarSystemSkyColourData(Structure):
+class cGcSolarSystemSkyColourData(PartialStruct):
     _total_size_ = 0xE0
     BottomColour: Annotated[basic.Colour, 0x0]
     BottomColourPlanet: Annotated[basic.Colour, 0x10]
@@ -12077,8 +10840,7 @@ class cGcSolarSystemSkyColourData(Structure):
     SolarMapBackgroundColour: Annotated[c_enum32[enums.cGcGalaxyStarTypes], 0xD0]
 
 
-@partial_struct
-class cGcSolarSystemTraderSpawnData(Structure):
+class cGcSolarSystemTraderSpawnData(PartialStruct):
     _total_size_ = 0x14
     SequenceTakeoffDelay: Annotated[basic.Vector2f, 0x0]
     ChanceToDelayLaunch: Annotated[int, Field(ctypes.c_int32, 0x8)]
@@ -12086,14 +10848,12 @@ class cGcSolarSystemTraderSpawnData(Structure):
     MaxToSpawn: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcSpaceHulkSyncComponentData(Structure):
+class cGcSpaceHulkSyncComponentData(PartialStruct):
     _total_size_ = 0x1
     Dummy: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcSpaceMapObjectData(Structure):
+class cGcSpaceMapObjectData(PartialStruct):
     _total_size_ = 0x30
     Colour: Annotated[basic.Colour, 0x0]
     DistanceMin: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12106,8 +10866,7 @@ class cGcSpaceMapObjectData(Structure):
     TintModel: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcSpaceObjectComponentData(Structure):
+class cGcSpaceObjectComponentData(PartialStruct):
     _total_size_ = 0x20
     MaxSpeedLimitRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinSpeedLimitRadius: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -12119,33 +10878,28 @@ class cGcSpaceObjectComponentData(Structure):
     ApplySpeedLimit: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcSpacePoiDiscoverySaveData(Structure):
+class cGcSpacePoiDiscoverySaveData(PartialStruct):
     _total_size_ = 0x18
     PackedData0: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     PackedData1: Annotated[int, Field(ctypes.c_uint64, 0x8)]
     UA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcSpacePoiEncounterWeightModifiers(Structure):
+class cGcSpacePoiEncounterWeightModifiers(PartialStruct):
     _total_size_ = 0x18
     Modifiers: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 6, 0x0)]
 
 
-@partial_struct
-class cGcSpacePoiEncounterWeights(Structure):
+class cGcSpacePoiEncounterWeights(PartialStruct):
     _total_size_ = 0x18
     Weights: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 6, 0x0)]
 
 
-@partial_struct
-class cGcSpacePoiSiteComponentData(Structure):
+class cGcSpacePoiSiteComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcSpacePoiSpawnData(Structure):
+class cGcSpacePoiSpawnData(PartialStruct):
     _total_size_ = 0x40
     Position: Annotated[basic.Vector3f, 0x0]
     ItemID: Annotated[basic.TkID0x10, 0x10]
@@ -12156,30 +10910,25 @@ class cGcSpacePoiSpawnData(Structure):
     SunIndex: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcSpacePoiSpawnFarAway(Structure):
+class cGcSpacePoiSpawnFarAway(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcSpacePoiSpawnNotFarAway(Structure):
+class cGcSpacePoiSpawnNotFarAway(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcSpacePoiSpawnSunOrbit(Structure):
+class cGcSpacePoiSpawnSunOrbit(PartialStruct):
     _total_size_ = 0x4
     DistanceScale: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcSpacePoiStarData(Structure):
+class cGcSpacePoiStarData(PartialStruct):
     _total_size_ = 0x140
     ColourVariants: Annotated[tuple[basic.cTkFixedString0x40, ...], Field(basic.cTkFixedString0x40 * 5, 0x0)]
 
 
-@partial_struct
-class cGcSpacePoiTypeSpawnData(Structure):
+class cGcSpacePoiTypeSpawnData(PartialStruct):
     _total_size_ = 0x30
     SpawnCountWeights: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     MaxDistanceFromPlanetAtmosphere: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12193,14 +10942,12 @@ class cGcSpacePoiTypeSpawnData(Structure):
     AllowedInEmptySystem: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcSpaceSkyColourSettingList(Structure):
+class cGcSpaceSkyColourSettingList(PartialStruct):
     _total_size_ = 0x10
     Settings: Annotated[basic.cTkDynamicArray[cGcSolarSystemSkyColourData], 0x0]
 
 
-@partial_struct
-class cGcSpaceSkyColours(Structure):
+class cGcSpaceSkyColours(PartialStruct):
     _total_size_ = 0xE0
     CloudColour: Annotated[basic.Colour, 0x0]
     ColourBottom: Annotated[basic.Colour, 0x10]
@@ -12218,8 +10965,7 @@ class cGcSpaceSkyColours(Structure):
     SunColour: Annotated[basic.Colour, 0xD0]
 
 
-@partial_struct
-class cGcSpaceSkyProperties(Structure):
+class cGcSpaceSkyProperties(PartialStruct):
     _total_size_ = 0xA0
     PlanetHorizonColour: Annotated[basic.Colour, 0x0]
     PlanetSkyColour: Annotated[basic.Colour, 0x10]
@@ -12255,8 +11001,7 @@ class cGcSpaceSkyProperties(Structure):
     SunStrength: Annotated[float, Field(ctypes.c_float, 0x98)]
 
 
-@partial_struct
-class cGcSpaceStationSpawnData(Structure):
+class cGcSpaceStationSpawnData(PartialStruct):
     _total_size_ = 0x140
     SpawnFacing: Annotated[basic.Vector3f, 0x0]
     SpawnPosition: Annotated[basic.Vector3f, 0x10]
@@ -12271,21 +11016,18 @@ class cGcSpaceStationSpawnData(Structure):
     AltId: Annotated[basic.cTkFixedString0x100, 0x34]
 
 
-@partial_struct
-class cGcSpaceStormData(Structure):
+class cGcSpaceStormData(PartialStruct):
     _total_size_ = 0x20
     File: Annotated[basic.VariableSizeString, 0x0]
     StormId: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcSpaceWalkDisallowedComponentData(Structure):
+class cGcSpaceWalkDisallowedComponentData(PartialStruct):
     _total_size_ = 0x1
     AllowAdhocLanding: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcSpaceshipAvoidanceData(Structure):
+class cGcSpaceshipAvoidanceData(PartialStruct):
     _total_size_ = 0x24
     EndRadiusMultiplier: Annotated[float, Field(ctypes.c_float, 0x0)]
     Force: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -12298,16 +11040,14 @@ class cGcSpaceshipAvoidanceData(Structure):
     StartRadiusMultiplier: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcSpaceshipShieldComponentData(Structure):
+class cGcSpaceshipShieldComponentData(PartialStruct):
     _total_size_ = 0x18
     ShieldID: Annotated[basic.TkID0x10, 0x0]
     IgnoreHitsWhenPlayerAimingElsewhere: Annotated[bool, Field(ctypes.c_bool, 0x10)]
     RotateOnHit: Annotated[bool, Field(ctypes.c_bool, 0x11)]
 
 
-@partial_struct
-class cGcSpaceshipShieldData(Structure):
+class cGcSpaceshipShieldData(PartialStruct):
     _total_size_ = 0x38
     DamageMulOverride: Annotated[basic.TkID0x10, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
@@ -12319,8 +11059,7 @@ class cGcSpaceshipShieldData(Structure):
     StartDepletedWhenEnabled: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcSpaceshipTravelData(Structure):
+class cGcSpaceshipTravelData(PartialStruct):
     _total_size_ = 0x48
     Id: Annotated[basic.TkID0x10, 0x0]
     AvoidTime: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12339,14 +11078,12 @@ class cGcSpaceshipTravelData(Structure):
     Hovering: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cGcSpawnAction(Structure):
+class cGcSpawnAction(PartialStruct):
     _total_size_ = 0x10
     Event: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cGcSpawnDensity(Structure):
+class cGcSpawnDensity(PartialStruct):
     _total_size_ = 0x20
     Name: Annotated[basic.TkID0x10, 0x0]
 
@@ -12361,20 +11098,17 @@ class cGcSpawnDensity(Structure):
     Active: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcSpawnDensityList(Structure):
+class cGcSpawnDensityList(PartialStruct):
     _total_size_ = 0x10
     DensityList: Annotated[basic.cTkDynamicArray[cGcSpawnDensity], 0x0]
 
 
-@partial_struct
-class cGcSpawnedObjectComponentData(Structure):
+class cGcSpawnedObjectComponentData(PartialStruct):
     _total_size_ = 0x1
     CanBeTeleported: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcSpookFiendSpawnData(Structure):
+class cGcSpookFiendSpawnData(PartialStruct):
     _total_size_ = 0x20
     SpawnID: Annotated[basic.TkID0x10, 0x0]
     MaxNumSpawns: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -12383,16 +11117,14 @@ class cGcSpookFiendSpawnData(Structure):
     TimerAccelerator: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcSpringWeightModifyingAnim(Structure):
+class cGcSpringWeightModifyingAnim(PartialStruct):
     _total_size_ = 0x18
     Anim: Annotated[basic.TkID0x10, 0x0]
     DesiredWeight: Annotated[float, Field(ctypes.c_float, 0x10)]
     IncludeBlendOut: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcSquadronHologramComponentData(Structure):
+class cGcSquadronHologramComponentData(PartialStruct):
     _total_size_ = 0x20
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     HologramRotationSpeedDegPerSec: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12400,78 +11132,67 @@ class cGcSquadronHologramComponentData(Structure):
     SpawnRotation: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcStatGroupData(Structure):
+class cGcStatGroupData(PartialStruct):
     _total_size_ = 0x20
     GroupName: Annotated[basic.TkID0x10, 0x0]
     TrackedStats: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
 
 
-@partial_struct
-class cGcStatGroupTable(Structure):
+class cGcStatGroupTable(PartialStruct):
     _total_size_ = 0x10
     StatGroupTable: Annotated[basic.cTkDynamicArray[cGcStatGroupData], 0x0]
 
 
-@partial_struct
-class cGcStatIconTable(Structure):
+class cGcStatIconTable(PartialStruct):
     _total_size_ = 0xD10
     StatIcons: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 209, 0x0)]
 
 
-@partial_struct
-class cGcStatRewardGroupStatData(Structure):
+class cGcStatRewardGroupStatData(PartialStruct):
     _total_size_ = 0x18
     StatID: Annotated[basic.TkID0x10, 0x0]
     ManualAdjust: Annotated[float, Field(ctypes.c_float, 0x10)]
     StatMultiplier: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcStatValueData(Structure):
+class cGcStatValueData(PartialStruct):
     _total_size_ = 0xC
     Denominator: Annotated[float, Field(ctypes.c_float, 0x0)]
     FloatValue: Annotated[float, Field(ctypes.c_float, 0x4)]
     IntValue: Annotated[int, Field(ctypes.c_int32, 0x8)]
 
 
-@partial_struct
-class cGcStateTimeEvent(Structure):
+class cGcStateTimeEvent(PartialStruct):
     _total_size_ = 0xC
     RandomSeconds: Annotated[float, Field(ctypes.c_float, 0x0)]
     Seconds: Annotated[float, Field(ctypes.c_float, 0x4)]
     UseMissionClock: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcStormEvent(Structure):
+class cGcStormEvent(PartialStruct):
     _total_size_ = 0x1
     InStorm: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcStoryEntryBranch(Structure):
+class cGcStoryEntryBranch(PartialStruct):
     _total_size_ = 0x38
     Entry: Annotated[basic.cTkFixedString0x20, 0x0]
     RequiresMission: Annotated[basic.TkID0x10, 0x20]
     ConditionMissionComplete: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcStoryPageSeenData(Structure):
+class cGcStoryPageSeenData(PartialStruct):
     _total_size_ = 0x8
     LastSeenEntryIdx: Annotated[int, Field(ctypes.c_int32, 0x0)]
     PageIdx: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcStoryPageSeenDataArray(Structure):
+class cGcStoryPageSeenDataArray(PartialStruct):
     _total_size_ = 0x10
     PagesData: Annotated[basic.cTkDynamicArray[cGcStoryPageSeenData], 0x0]
 
 
-@partial_struct
-class cGcStoryUtilityOverride(Structure):
+class cGcStoryUtilityOverride(PartialStruct):
     _total_size_ = 0x98
     DefaultPuzzle: Annotated[basic.TkID0x20, 0x0]
     Name: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -12483,26 +11204,22 @@ class cGcStoryUtilityOverride(Structure):
     NoInteractionUnlessOverriden: Annotated[bool, Field(ctypes.c_bool, 0x94)]
 
 
-@partial_struct
-class cGcStyleProp_Colour(Structure):
+class cGcStyleProp_Colour(PartialStruct):
     _total_size_ = 0x10
     Colour: Annotated[basic.Colour, 0x0]
 
 
-@partial_struct
-class cGcStyleProp_Font(Structure):
+class cGcStyleProp_Font(PartialStruct):
     _total_size_ = 0x4
     FontIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cGcStyleProp_Size(Structure):
+class cGcStyleProp_Size(PartialStruct):
     _total_size_ = 0x4
     FontSize: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcSubstanceAmount(Structure):
+class cGcSubstanceAmount(PartialStruct):
     _total_size_ = 0x30
     Specific: Annotated[basic.TkID0x10, 0x0]
     SpecificSecondary: Annotated[basic.TkID0x10, 0x10]
@@ -12512,8 +11229,7 @@ class cGcSubstanceAmount(Structure):
     Rarity: Annotated[c_enum32[enums.cGcRarity], 0x2C]
 
 
-@partial_struct
-class cGcSubstanceSecondary(Structure):
+class cGcSubstanceSecondary(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     AmountMax: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12521,36 +11237,31 @@ class cGcSubstanceSecondary(Structure):
     Chance: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcSubstanceSecondaryBiome(Structure):
+class cGcSubstanceSecondaryBiome(PartialStruct):
     _total_size_ = 0x220
     SecondarySubstanceByBiome: Annotated[
         tuple[cGcSubstanceSecondary, ...], Field(cGcSubstanceSecondary * 17, 0x0)
     ]
 
 
-@partial_struct
-class cGcSubstanceSecondaryLookup(Structure):
+class cGcSubstanceSecondaryLookup(PartialStruct):
     _total_size_ = 0x20
     PrimaryID: Annotated[basic.TkID0x10, 0x0]
     SecondaryChances: Annotated[basic.cTkDynamicArray[cGcSubstanceSecondary], 0x10]
 
 
-@partial_struct
-class cGcSurvivalBarBoolArray(Structure):
+class cGcSurvivalBarBoolArray(PartialStruct):
     _total_size_ = 0x3
     Values: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 3, 0x0)]
 
 
-@partial_struct
-class cGcSwarmComponentData(Structure):
+class cGcSwarmComponentData(PartialStruct):
     _total_size_ = 0x20
     Resource: Annotated[basic.TkID0x10, 0x0]
     SwarmData: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcSwarmData(Structure):
+class cGcSwarmData(PartialStruct):
     _total_size_ = 0x80
     Id: Annotated[basic.TkID0x10, 0x0]
     Alignment: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -12595,8 +11306,7 @@ class cGcSwarmData(Structure):
     StartLanded: Annotated[bool, Field(ctypes.c_bool, 0x79)]
 
 
-@partial_struct
-class cGcSwarmDroneClusterComponentData(Structure):
+class cGcSwarmDroneClusterComponentData(PartialStruct):
     _total_size_ = 0x160
     FlockingParamsAlive: Annotated[basic.TkID0x20, 0x0]
     FlockingParamsDying: Annotated[basic.TkID0x20, 0x20]
@@ -12605,8 +11315,7 @@ class cGcSwarmDroneClusterComponentData(Structure):
     DroneNodePrefix: Annotated[basic.cTkFixedString0x100, 0x60]
 
 
-@partial_struct
-class cGcSwarmDroneFlockingParams(Structure):
+class cGcSwarmDroneFlockingParams(PartialStruct):
     _total_size_ = 0x60
     Id: Annotated[basic.TkID0x20, 0x0]
     AlignmentWeight: Annotated[float, Field(ctypes.c_float, 0x20)]
@@ -12627,18 +11336,15 @@ class cGcSwarmDroneFlockingParams(Structure):
     TransportWithCluster: Annotated[bool, Field(ctypes.c_bool, 0x5C)]
 
 
-@partial_struct
-class cGcSwarmMonumentComponentData(Structure):
+class cGcSwarmMonumentComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcSwarmWinnersStatueComponentData(Structure):
+class cGcSwarmWinnersStatueComponentData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcSyncBufferSaveData(Structure):
+class cGcSyncBufferSaveData(PartialStruct):
     _total_size_ = 0x70
     SpaceAddress: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     BufferVersion: Annotated[int, Field(ctypes.c_uint32, 0x8)]
@@ -12647,26 +11353,22 @@ class cGcSyncBufferSaveData(Structure):
     OwnerPlatformId: Annotated[basic.cTkFixedString0x20, 0x50]
 
 
-@partial_struct
-class cGcSyncBufferSaveDataArray(Structure):
+class cGcSyncBufferSaveDataArray(PartialStruct):
     _total_size_ = 0x10
     Data: Annotated[basic.cTkDynamicArray[cGcSyncBufferSaveData], 0x0]
 
 
-@partial_struct
-class cGcSynchronisedBufferData(Structure):
+class cGcSynchronisedBufferData(PartialStruct):
     _total_size_ = 0x10
     Data: Annotated[basic.cTkDynamicArray[ctypes.c_uint64], 0x0]
 
 
-@partial_struct
-class cGcTagComponentData(Structure):
+class cGcTagComponentData(PartialStruct):
     _total_size_ = 0x4
     StaticTags: Annotated[c_enum32[enums.cGcStaticTag], 0x0]
 
 
-@partial_struct
-class cGcTargetMissionSurveyOptions(Structure):
+class cGcTargetMissionSurveyOptions(PartialStruct):
     _total_size_ = 0xA8
     SurveyHint: Annotated[basic.cTkFixedString0x20, 0x0]
     SurveyInactiveHint: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -12678,14 +11380,12 @@ class cGcTargetMissionSurveyOptions(Structure):
     TargetMissionSurveyDefinitelyExists: Annotated[bool, Field(ctypes.c_bool, 0xA1)]
 
 
-@partial_struct
-class cGcTechList(Structure):
+class cGcTechList(PartialStruct):
     _total_size_ = 0x10
     AvailableTech: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cGcTechnologyAttachmentComponentData(Structure):
+class cGcTechnologyAttachmentComponentData(PartialStruct):
     _total_size_ = 0x18
     Techs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
@@ -12696,24 +11396,21 @@ class cGcTechnologyAttachmentComponentData(Structure):
     Inverted: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcTechnologyRequirement(Structure):
+class cGcTechnologyRequirement(PartialStruct):
     _total_size_ = 0x18
     ID: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Type: Annotated[c_enum32[enums.cGcInventoryType], 0x14]
 
 
-@partial_struct
-class cGcTelemetryStat(Structure):
+class cGcTelemetryStat(PartialStruct):
     _total_size_ = 0x28
     Id: Annotated[basic.TkID0x10, 0x0]
     Type: Annotated[basic.TkID0x10, 0x10]
     Value: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcTerrainControls(Structure):
+class cGcTerrainControls(PartialStruct):
     _total_size_ = 0x78
     GridLayers: Annotated[tuple[float, ...], Field(ctypes.c_float * 9, 0x0)]
     NoiseLayers: Annotated[tuple[float, ...], Field(ctypes.c_float * 8, 0x24)]
@@ -12726,15 +11423,13 @@ class cGcTerrainControls(Structure):
     ForceContinentalNoise: Annotated[bool, Field(ctypes.c_bool, 0x74)]
 
 
-@partial_struct
-class cGcTerrainEdit(Structure):
+class cGcTerrainEdit(PartialStruct):
     _total_size_ = 0x8
     Position: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Data: Annotated[bytes, Field(ctypes.c_byte, 0x4)]
 
 
-@partial_struct
-class cGcTerrainEditing(Structure):
+class cGcTerrainEditing(PartialStruct):
     _total_size_ = 0x98
     EditSizes: Annotated[tuple[float, ...], Field(ctypes.c_float * 8, 0x0)]
     SubtractSizes: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x20)]
@@ -12768,8 +11463,7 @@ class cGcTerrainEditing(Structure):
     SubtractGunParticlesEnabled: Annotated[bool, Field(ctypes.c_bool, 0x97)]
 
 
-@partial_struct
-class cGcTerrainEditsBuffer(Structure):
+class cGcTerrainEditsBuffer(PartialStruct):
     _total_size_ = 0x3C780
     BufferAnchors: Annotated[tuple[basic.Vector3f, ...], Field(basic.Vector3f * 256, 0x0)]
     GalacticAddresses: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 256, 0x1000)]
@@ -12779,8 +11473,7 @@ class cGcTerrainEditsBuffer(Structure):
     BufferProtected: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 256, 0x3C680)]
 
 
-@partial_struct
-class cGcTerrainOverlayColours(Structure):
+class cGcTerrainOverlayColours(PartialStruct):
     _total_size_ = 0x18
     Cutoff: Annotated[float, Field(ctypes.c_float, 0x0)]
     FlightStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -12790,16 +11483,14 @@ class cGcTerrainOverlayColours(Structure):
     Strength: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcTerrainTextureSettings(Structure):
+class cGcTerrainTextureSettings(PartialStruct):
     _total_size_ = 0xC
     Brightness: Annotated[float, Field(ctypes.c_float, 0x0)]
     Contrast: Annotated[float, Field(ctypes.c_float, 0x4)]
     Specular: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcTextPreset(Structure):
+class cGcTextPreset(PartialStruct):
     _total_size_ = 0x30
     Colour: Annotated[basic.Colour, 0x0]
     Style: Annotated[basic.NMSTemplate, 0x10]
@@ -12807,39 +11498,33 @@ class cGcTextPreset(Structure):
     Height: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcTextPresetTable(Structure):
+class cGcTextPresetTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcTextPreset], 0x0]
 
 
-@partial_struct
-class cGcTextStyleOutline(Structure):
+class cGcTextStyleOutline(PartialStruct):
     _total_size_ = 0x20
     OutlineColour: Annotated[basic.Colour, 0x0]
     OutlineOffset: Annotated[basic.Vector2f, 0x10]
 
 
-@partial_struct
-class cGcTextStylePlain(Structure):
+class cGcTextStylePlain(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcTextStyleShadow(Structure):
+class cGcTextStyleShadow(PartialStruct):
     _total_size_ = 0x20
     ShadowColour: Annotated[basic.Colour, 0x0]
     ShadowOffset: Annotated[basic.Vector2f, 0x10]
 
 
-@partial_struct
-class cGcTexturePrefetchData(Structure):
+class cGcTexturePrefetchData(PartialStruct):
     _total_size_ = 0x10
     Textures: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cGcThirdPersonAnimParams(Structure):
+class cGcThirdPersonAnimParams(PartialStruct):
     _total_size_ = 0x60
     AimDirection: Annotated[basic.Vector2f, 0x0]
     MoveForce: Annotated[basic.Vector2f, 0x8]
@@ -12863,8 +11548,7 @@ class cGcThirdPersonAnimParams(Structure):
     VelocityZ: Annotated[float, Field(ctypes.c_float, 0x5C)]
 
 
-@partial_struct
-class cGcTorpedoComponentData(Structure):
+class cGcTorpedoComponentData(PartialStruct):
     _total_size_ = 0x60
     DamageProjectileId: Annotated[basic.TkID0x10, 0x0]
     DamageShieldProjectileId: Annotated[basic.TkID0x10, 0x10]
@@ -12883,8 +11567,7 @@ class cGcTorpedoComponentData(Structure):
     RotateSpeed: Annotated[float, Field(ctypes.c_float, 0x5C)]
 
 
-@partial_struct
-class cGcTracerData(Structure):
+class cGcTracerData(PartialStruct):
     _total_size_ = 0x18
     DamageMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     DamageMaxDistance: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -12894,8 +11577,7 @@ class cGcTracerData(Structure):
     Speed: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcTradingSupplyData(Structure):
+class cGcTradingSupplyData(PartialStruct):
     _total_size_ = 0x30
     Product: Annotated[basic.TkID0x10, 0x0]
     GalacticAddress: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -12906,8 +11588,7 @@ class cGcTradingSupplyData(Structure):
     IsProduct: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcTriggerActionComponentData(Structure):
+class cGcTriggerActionComponentData(PartialStruct):
     _total_size_ = 0x48
     States: Annotated[basic.HashMap[cGcActionTriggerState], 0x0]
     PersistentState: Annotated[basic.TkID0x10, 0x30]
@@ -12918,8 +11599,7 @@ class cGcTriggerActionComponentData(Structure):
     StartInactive: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cGcTurretComponentData(Structure):
+class cGcTurretComponentData(PartialStruct):
     _total_size_ = 0xD8
     LaserEffectId: Annotated[basic.TkID0x10, 0x0]
     LaserMuzzleChargeId: Annotated[basic.TkID0x10, 0x10]
@@ -12974,15 +11654,13 @@ class cGcTurretComponentData(Structure):
     RemotePlayersCanDamage: Annotated[bool, Field(ctypes.c_bool, 0xD4)]
 
 
-@partial_struct
-class cGcUAProtectedLocations(Structure):
+class cGcUAProtectedLocations(PartialStruct):
     _total_size_ = 0x18
     ProtectedLocations: Annotated[basic.cTkDynamicArray[cGcProtectedLocation], 0x0]
     UA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcUniqueIdData(Structure):
+class cGcUniqueIdData(PartialStruct):
     _total_size_ = 0x70
     DeterministicSeed: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     Iteration: Annotated[int, Field(ctypes.c_uint32, 0x8)]
@@ -12997,35 +11675,30 @@ class cGcUniqueIdData(Structure):
     PlatformID: Annotated[basic.cTkFixedString0x20, 0x50]
 
 
-@partial_struct
-class cGcUniverseAddressData(Structure):
+class cGcUniverseAddressData(PartialStruct):
     _total_size_ = 0x18
     GalacticAddress: Annotated[cGcGalacticAddressData, 0x0]
     RealityIndex: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cGcUnlockableItemTreeNode(Structure):
+class cGcUnlockableItemTreeNode(PartialStruct):
     _total_size_ = 0x20
     Children: Annotated["basic.cTkDynamicArray[cGcUnlockableItemTreeNode]", 0x0]
     Unlockable: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcUnlockablePlatformReward(Structure):
+class cGcUnlockablePlatformReward(PartialStruct):
     _total_size_ = 0x20
     ProductId: Annotated[basic.TkID0x10, 0x0]
     RewardId: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcUnlockablePlatformRewards(Structure):
+class cGcUnlockablePlatformRewards(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcUnlockablePlatformReward], 0x0]
 
 
-@partial_struct
-class cGcUnlockableSeasonReward(Structure):
+class cGcUnlockableSeasonReward(PartialStruct):
     _total_size_ = 0x78
     SpecificMilestoneLoc: Annotated[basic.cTkFixedString0x20, 0x0]
     TeamName: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -13037,14 +11710,12 @@ class cGcUnlockableSeasonReward(Structure):
     UniqueInventoryItem: Annotated[bool, Field(ctypes.c_bool, 0x72)]
 
 
-@partial_struct
-class cGcUnlockableSeasonRewards(Structure):
+class cGcUnlockableSeasonRewards(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcUnlockableSeasonReward], 0x0]
 
 
-@partial_struct
-class cGcUnlockableTreeCostType(Structure):
+class cGcUnlockableTreeCostType(PartialStruct):
     _total_size_ = 0x48
     CantAffordString: Annotated[basic.cTkFixedString0x20, 0x0]
     CostTypeID: Annotated[basic.TkID0x10, 0x20]
@@ -13059,22 +11730,19 @@ class cGcUnlockableTreeCostType(Structure):
     TypeOfCost: Annotated[c_enum32[eTypeOfCostEnum], 0x44]
 
 
-@partial_struct
-class cGcUnlockableTwitchReward(Structure):
+class cGcUnlockableTwitchReward(PartialStruct):
     _total_size_ = 0x30
     LinkedGroupId: Annotated[basic.TkID0x10, 0x0]
     ProductId: Annotated[basic.TkID0x10, 0x10]
     TwitchId: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcUnlockableTwitchRewards(Structure):
+class cGcUnlockableTwitchRewards(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcUnlockableTwitchReward], 0x0]
 
 
-@partial_struct
-class cGcVROverride_Layout(Structure):
+class cGcVROverride_Layout(PartialStruct):
     _total_size_ = 0x8
     FloatValue: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -13088,8 +11756,7 @@ class cGcVROverride_Layout(Structure):
     VROverride_Layout: Annotated[c_enum32[eVROverride_LayoutEnum], 0x4]
 
 
-@partial_struct
-class cGcVROverride_Text(Structure):
+class cGcVROverride_Text(PartialStruct):
     _total_size_ = 0xC
     FloatValue: Annotated[float, Field(ctypes.c_float, 0x0)]
     IntValue: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -13101,13 +11768,11 @@ class cGcVROverride_Text(Structure):
     VROverride_Text: Annotated[c_enum32[eVROverride_TextEnum], 0x8]
 
 
-@partial_struct
-class cGcValueData(Structure):
+class cGcValueData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcVehicleCheckpointComponentData(Structure):
+class cGcVehicleCheckpointComponentData(PartialStruct):
     _total_size_ = 0xC
 
     class eCheckpointTypeEnum(IntEnum):
@@ -13124,8 +11789,7 @@ class cGcVehicleCheckpointComponentData(Structure):
     Radius: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcVehicleData(Structure):
+class cGcVehicleData(PartialStruct):
     _total_size_ = 0x1250
     WheelGrassPushers: Annotated[tuple[basic.Vector3f, ...], Field(basic.Vector3f * 10, 0x0)]
     WheelLocs: Annotated[tuple[basic.Vector3f, ...], Field(basic.Vector3f * 10, 0xA0)]
@@ -13287,34 +11951,29 @@ class cGcVehicleData(Structure):
     VehicleAudioSwapSkidAndSpeed: Annotated[bool, Field(ctypes.c_bool, 0x124D)]
 
 
-@partial_struct
-class cGcVehicleMuzzleData(Structure):
+class cGcVehicleMuzzleData(PartialStruct):
     _total_size_ = 0x50
     MuzzleFlashDataID: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 5, 0x0)]
 
 
-@partial_struct
-class cGcVehicleRaceInviteComponentData(Structure):
+class cGcVehicleRaceInviteComponentData(PartialStruct):
     _total_size_ = 0x4
     Radius: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcVehicleScanTechReq(Structure):
+class cGcVehicleScanTechReq(PartialStruct):
     _total_size_ = 0x20
     ApplicableSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     RequiredTech: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcVehicleTracksComponentData(Structure):
+class cGcVehicleTracksComponentData(PartialStruct):
     _total_size_ = 0x18
     AnimID: Annotated[basic.TkID0x10, 0x0]
     AnimSpeed: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcVehicleVisibilityComponentData(Structure):
+class cGcVehicleVisibilityComponentData(PartialStruct):
     _total_size_ = 0xC
     EffectFalloffRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     Radius: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13326,15 +11985,13 @@ class cGcVehicleVisibilityComponentData(Structure):
     VehicleVisibilityRule: Annotated[c_enum8[eVehicleVisibilityRuleEnum], 0x9]
 
 
-@partial_struct
-class cGcVehicleWeaponMuzzleData(Structure):
+class cGcVehicleWeaponMuzzleData(PartialStruct):
     _total_size_ = 0x20
     ID: Annotated[basic.TkID0x10, 0x0]
     MuzzleFlashEffect: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcWFCDecorationFace(Structure):
+class cGcWFCDecorationFace(PartialStruct):
     _total_size_ = 0x84
 
     class eCanWalkEnum(IntEnum):
@@ -13346,8 +12003,7 @@ class cGcWFCDecorationFace(Structure):
     RequiredFace: Annotated[basic.cTkFixedString0x80, 0x4]
 
 
-@partial_struct
-class cGcWFCFace(Structure):
+class cGcWFCFace(PartialStruct):
     _total_size_ = 0x78
     ExcludedNeighboursR0: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     ExcludedNeighboursR1: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
@@ -13370,8 +12026,7 @@ class cGcWFCFace(Structure):
     Walkable: Annotated[bool, Field(ctypes.c_bool, 0x77)]
 
 
-@partial_struct
-class cGcWFCTerrainConstraint(Structure):
+class cGcWFCTerrainConstraint(PartialStruct):
     _total_size_ = 0xC
 
     class eDirectionEnum(IntEnum):
@@ -13401,29 +12056,25 @@ class cGcWFCTerrainConstraint(Structure):
     Terrain: Annotated[c_enum32[eTerrainEnum], 0x8]
 
 
-@partial_struct
-class cGcWaterEmissionData(Structure):
+class cGcWaterEmissionData(PartialStruct):
     _total_size_ = 0x24
     FoamEmissionSelectionWeights: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x0)]
     WaterEmissionSelectionWeights: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x10)]
     OverrideDefault: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcWeaponInventoryMaxUpgradeCapacity(Structure):
+class cGcWeaponInventoryMaxUpgradeCapacity(PartialStruct):
     _total_size_ = 0x10
     MaxInventoryCapacity: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x0)]
 
 
-@partial_struct
-class cGcWeaponTerminalInteractionData(Structure):
+class cGcWeaponTerminalInteractionData(PartialStruct):
     _total_size_ = 0x8
     RespawnPeriodInSeconds: Annotated[int, Field(ctypes.c_int32, 0x0)]
     UseSentinelWeapon: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcWeaponWheelData(Structure):
+class cGcWeaponWheelData(PartialStruct):
     _total_size_ = 0x130
     CurrentColour: Annotated[basic.Colour, 0x0]
     DividerColour: Annotated[basic.Colour, 0x10]
@@ -13463,8 +12114,7 @@ class cGcWeaponWheelData(Structure):
     VRWristScreenFill: Annotated[float, Field(ctypes.c_float, 0x120)]
 
 
-@partial_struct
-class cGcWeatherColourModifiers(Structure):
+class cGcWeatherColourModifiers(PartialStruct):
     _total_size_ = 0x2A0
     HeavyAirColour: Annotated[tuple[cGcColourModifier, ...], Field(cGcColourModifier * 5, 0x0)]
     CloudColour1: Annotated[cGcColourModifier, 0xF0]
@@ -13478,14 +12128,12 @@ class cGcWeatherColourModifiers(Structure):
     SunColour: Annotated[cGcColourModifier, 0x270]
 
 
-@partial_struct
-class cGcWeatherColourSettingList(Structure):
+class cGcWeatherColourSettingList(PartialStruct):
     _total_size_ = 0x10
     Settings: Annotated[basic.cTkDynamicArray[cGcPlanetWeatherColourData], 0x0]
 
 
-@partial_struct
-class cGcWeatherColourSettings(Structure):
+class cGcWeatherColourSettings(PartialStruct):
     _total_size_ = 0x130
     PerBiomeSettings: Annotated[
         tuple[cGcWeatherColourSettingList, ...], Field(cGcWeatherColourSettingList * 17, 0x0)
@@ -13494,13 +12142,11 @@ class cGcWeatherColourSettings(Structure):
     GenericSettings: Annotated[cGcWeatherColourSettingList, 0x120]
 
 
-@partial_struct
-class cGcWeatherEffectLightningData(Structure):
+class cGcWeatherEffectLightningData(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cGcWeatherHazardTornadoData(Structure):
+class cGcWeatherHazardTornadoData(PartialStruct):
     _total_size_ = 0x18
     SuckInRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     SuckInStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13510,8 +12156,7 @@ class cGcWeatherHazardTornadoData(Structure):
     SuckUpStrength: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcWeatherTable(Structure):
+class cGcWeatherTable(PartialStruct):
     _total_size_ = 0x1D0
     Table: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 17, 0x0)]
     DefaultRadiation: Annotated[tuple[cGcHazardValues, ...], Field(cGcHazardValues * 6, 0x110)]
@@ -13520,14 +12165,12 @@ class cGcWeatherTable(Structure):
     DefaultToxicity: Annotated[tuple[cGcHazardValues, ...], Field(cGcHazardValues * 6, 0x1A0)]
 
 
-@partial_struct
-class cGcWeatherWeightings(Structure):
+class cGcWeatherWeightings(PartialStruct):
     _total_size_ = 0x44
     WeatherWeightings: Annotated[tuple[float, ...], Field(ctypes.c_float * 17, 0x0)]
 
 
-@partial_struct
-class cGcWeeklyRecurrence(Structure):
+class cGcWeeklyRecurrence(PartialStruct):
     _total_size_ = 0x8C
     RecurrenceDay: Annotated[c_enum32[enums.cGcDay], 0x0]
     RecurrenceHour: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -13535,8 +12178,7 @@ class cGcWeeklyRecurrence(Structure):
     DebugText: Annotated[basic.cTkFixedString0x80, 0xC]
 
 
-@partial_struct
-class cGcWeightedBuildingSize(Structure):
+class cGcWeightedBuildingSize(PartialStruct):
     _total_size_ = 0x14
     RelativeProbability: Annotated[float, Field(ctypes.c_float, 0x0)]
     SizeX: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -13545,43 +12187,37 @@ class cGcWeightedBuildingSize(Structure):
     CreateSymmetricBuilding: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcWeightedColourId(Structure):
+class cGcWeightedColourId(PartialStruct):
     _total_size_ = 0x28
     DecorationPaletteId: Annotated[basic.TkID0x10, 0x0]
     PaletteId: Annotated[basic.TkID0x10, 0x10]
     RelativeProbability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcWeightedFilename(Structure):
+class cGcWeightedFilename(PartialStruct):
     _total_size_ = 0x18
     Filename: Annotated[basic.VariableSizeString, 0x0]
     Weight: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcWeightedMaterialId(Structure):
+class cGcWeightedMaterialId(PartialStruct):
     _total_size_ = 0x48
     DecorationId: Annotated[basic.TkID0x20, 0x0]
     Id: Annotated[basic.TkID0x20, 0x20]
     RelativeProbability: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcWeirdCreatureRewardList(Structure):
+class cGcWeirdCreatureRewardList(PartialStruct):
     _total_size_ = 0x200
     Rewards: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 32, 0x0)]
 
 
-@partial_struct
-class cGcWiringSocketComponentData(Structure):
+class cGcWiringSocketComponentData(PartialStruct):
     _total_size_ = 0x1
     Value: Annotated[bool, Field(ctypes.c_bool, 0x0)]
 
 
-@partial_struct
-class cGcWonderCategoryConfig(Structure):
+class cGcWonderCategoryConfig(PartialStruct):
     _total_size_ = 0x38
     LocID: Annotated[basic.cTkFixedString0x20, 0x0]
     StatID: Annotated[basic.TkID0x10, 0x20]
@@ -13594,30 +12230,26 @@ class cGcWonderCategoryConfig(Structure):
     WonderCategoryComparisonType: Annotated[c_enum32[eWonderCategoryComparisonTypeEnum], 0x34]
 
 
-@partial_struct
-class cGcWonderRecord(Structure):
+class cGcWonderRecord(PartialStruct):
     _total_size_ = 0x18
     GenerationID: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 2, 0x0)]
     WonderStatValue: Annotated[float, Field(ctypes.c_float, 0x10)]
     SeenInFrontend: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcWordGroupKnowledge(Structure):
+class cGcWordGroupKnowledge(PartialStruct):
     _total_size_ = 0x30
     Group: Annotated[basic.cTkFixedString0x20, 0x0]
     Races: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 9, 0x20)]
 
 
-@partial_struct
-class cGcWordKnowledge(Structure):
+class cGcWordKnowledge(PartialStruct):
     _total_size_ = 0x20
     Word: Annotated[basic.TkID0x10, 0x0]
     Races: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 9, 0x10)]
 
 
-@partial_struct
-class cGcWorldUISettings(Structure):
+class cGcWorldUISettings(PartialStruct):
     _total_size_ = 0x60
     GameModeSelectorQuadOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
     GameModeSelectorQuadOffsetV2: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13645,8 +12277,7 @@ class cGcWorldUISettings(Structure):
     UIWorldQuadVehicleScale: Annotated[float, Field(ctypes.c_float, 0x5C)]
 
 
-@partial_struct
-class cGcYearlyRecurrence(Structure):
+class cGcYearlyRecurrence(PartialStruct):
     _total_size_ = 0x90
     RecurrenceDay: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RecurrenceHour: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -13655,8 +12286,7 @@ class cGcYearlyRecurrence(Structure):
     DebugText: Annotated[basic.cTkFixedString0x80, 0x10]
 
 
-@partial_struct
-class cGcZoomData(Structure):
+class cGcZoomData(PartialStruct):
     _total_size_ = 0x1C
     EffectStrength: Annotated[float, Field(ctypes.c_float, 0x0)]
     FoV: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13674,14 +12304,12 @@ class cGcZoomData(Structure):
     ZoomType: Annotated[c_enum32[eZoomTypeEnum], 0x18]
 
 
-@partial_struct
-class cMappedMesh(Structure):
+class cMappedMesh(PartialStruct):
     _total_size_ = 0x40
     NodeName: Annotated[basic.cTkFixedString0x40, 0x0]
 
 
-@partial_struct
-class cMappingInfluence(Structure):
+class cMappingInfluence(PartialStruct):
     _total_size_ = 0x50
     mTransformInClothT_Axis0: Annotated[basic.Vector3f, 0x0]
     mTransformInClothT_Axis1: Annotated[basic.Vector3f, 0x10]
@@ -13691,15 +12319,13 @@ class cMappingInfluence(Structure):
     SimP: Annotated[int, Field(ctypes.c_int32, 0x44)]
 
 
-@partial_struct
-class cShapePoint(Structure):
+class cShapePoint(PartialStruct):
     _total_size_ = 0x20
     Position: Annotated[basic.Vector3f, 0x0]
     Uv: Annotated[basic.Vector2f, 0x10]
 
 
-@partial_struct
-class cSimShape(Structure):
+class cSimShape(PartialStruct):
     _total_size_ = 0xA0
     ShapePoints: Annotated[basic.cTkDynamicArray[cShapePoint], 0x0]
     NumSimI: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -13711,36 +12337,31 @@ class cSimShape(Structure):
     WrapJ: Annotated[bool, Field(ctypes.c_bool, 0x9A)]
 
 
-@partial_struct
-class cTkAllowedWaterConditions(Structure):
+class cTkAllowedWaterConditions(PartialStruct):
     _total_size_ = 0x3C
     ConditionWeights: Annotated[tuple[float, ...], Field(ctypes.c_float * 15, 0x0)]
 
 
-@partial_struct
-class cTkAnim2dBlendNodeData(Structure):
+class cTkAnim2dBlendNodeData(PartialStruct):
     _total_size_ = 0x18
     Position: Annotated[basic.Vector2f, 0x0]
     BlendChild: Annotated[basic.NMSTemplate, 0x8]
 
 
-@partial_struct
-class cTkAnimDetailSettingsData(Structure):
+class cTkAnimDetailSettingsData(PartialStruct):
     _total_size_ = 0xC
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
     NumCulledFrames: Annotated[int, Field(ctypes.c_int32, 0x4)]
     DisableAnim: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cTkAnimJointLODData(Structure):
+class cTkAnimJointLODData(PartialStruct):
     _total_size_ = 0x18
     JointNames: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x40], 0x0]
     LOD: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cTkAnimMaskBone(Structure):
+class cTkAnimMaskBone(PartialStruct):
     _total_size_ = 0x50
     NameHash: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RotationWeight: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13750,8 +12371,7 @@ class cTkAnimMaskBone(Structure):
     LinkWeights: Annotated[bool, Field(ctypes.c_bool, 0x4D)]
 
 
-@partial_struct
-class cTkAnimNodeData(Structure):
+class cTkAnimNodeData(PartialStruct):
     _total_size_ = 0x20
     Node: Annotated[basic.VariableSizeString, 0x0]
     RotIndex: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -13759,40 +12379,35 @@ class cTkAnimNodeData(Structure):
     TransIndex: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cTkAnimNodeFrameData(Structure):
+class cTkAnimNodeFrameData(PartialStruct):
     _total_size_ = 0x30
     Rotations: Annotated[basic.cTkDynamicArray[ctypes.c_uint16], 0x0]
     Scales: Annotated[basic.cTkDynamicArray[basic.Vector3f], 0x10]
     Translations: Annotated[basic.cTkDynamicArray[basic.Vector3f], 0x20]
 
 
-@partial_struct
-class cTkAnimNodeFrameHalfData(Structure):
+class cTkAnimNodeFrameHalfData(PartialStruct):
     _total_size_ = 0x30
     Rotations: Annotated[basic.cTkDynamicArray[ctypes.c_uint16], 0x0]
     Scales: Annotated[basic.cTkDynamicArray[basic.halfVector4], 0x10]
     Translations: Annotated[basic.cTkDynamicArray[basic.halfVector4], 0x20]
 
 
-@partial_struct
-class cTkAnimPoseBabyModifier(Structure):
+class cTkAnimPoseBabyModifier(PartialStruct):
     _total_size_ = 0x18
     Item: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[float, Field(ctypes.c_float, 0x10)]
     Weight: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkAnimPoseCorrelationData(Structure):
+class cTkAnimPoseCorrelationData(PartialStruct):
     _total_size_ = 0x28
     ItemA: Annotated[basic.TkID0x10, 0x0]
     ItemB: Annotated[basic.TkID0x10, 0x10]
     Correlation: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cTkAnimPoseData(Structure):
+class cTkAnimPoseData(PartialStruct):
     _total_size_ = 0x28
     Anim: Annotated[basic.TkID0x10, 0x0]
     Filename: Annotated[basic.VariableSizeString, 0x10]
@@ -13800,15 +12415,13 @@ class cTkAnimPoseData(Structure):
     FrameStart: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cTkAnimPoseExampleElement(Structure):
+class cTkAnimPoseExampleElement(PartialStruct):
     _total_size_ = 0x18
     Anim: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cTkAnimRandomOneShots(Structure):
+class cTkAnimRandomOneShots(PartialStruct):
     _total_size_ = 0x28
     List: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Parent: Annotated[basic.TkID0x10, 0x10]
@@ -13816,43 +12429,37 @@ class cTkAnimRandomOneShots(Structure):
     DelayMin: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cTkAnimStateMachineParameterBool(Structure):
+class cTkAnimStateMachineParameterBool(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     Default: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkAnimStateMachineParameterFloat(Structure):
+class cTkAnimStateMachineParameterFloat(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     Default: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cTkAnimStateMachineParameterInt(Structure):
+class cTkAnimStateMachineParameterInt(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     Default: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cTkAnimStateMachineParameterTrigger(Structure):
+class cTkAnimStateMachineParameterTrigger(PartialStruct):
     _total_size_ = 0x18
     Name: Annotated[basic.TkID0x10, 0x0]
     Default: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkAnimStateMachineTransitionConditionBoolData(Structure):
+class cTkAnimStateMachineTransitionConditionBoolData(PartialStruct):
     _total_size_ = 0x18
     Parameter: Annotated[basic.TkID0x10, 0x0]
     CompareValue: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkAnimStateMachineTransitionConditionFloatData(Structure):
+class cTkAnimStateMachineTransitionConditionFloatData(PartialStruct):
     _total_size_ = 0x18
     Parameter: Annotated[basic.TkID0x10, 0x0]
     CompareValue: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -13866,8 +12473,7 @@ class cTkAnimStateMachineTransitionConditionFloatData(Structure):
     FloatComparisonMode: Annotated[c_enum32[eFloatComparisonModeEnum], 0x14]
 
 
-@partial_struct
-class cTkAnimStateMachineTransitionConditionIntData(Structure):
+class cTkAnimStateMachineTransitionConditionIntData(PartialStruct):
     _total_size_ = 0x18
     Parameter: Annotated[basic.TkID0x10, 0x0]
     CompareValue: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -13882,15 +12488,13 @@ class cTkAnimStateMachineTransitionConditionIntData(Structure):
     IntComparisonMode: Annotated[c_enum32[eIntComparisonModeEnum], 0x14]
 
 
-@partial_struct
-class cTkAnimStateMachineTransitionConditionStateTimeData(Structure):
+class cTkAnimStateMachineTransitionConditionStateTimeData(PartialStruct):
     _total_size_ = 0x8
     MaxTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinTime: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cTkAnimStateMachineTransitionData(Structure):
+class cTkAnimStateMachineTransitionData(PartialStruct):
     _total_size_ = 0x40
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     DestinationStateDebugName: Annotated[basic.TkID0x10, 0x10]
@@ -13902,22 +12506,19 @@ class cTkAnimStateMachineTransitionData(Structure):
     HasTimedExit: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cTkAnimationAction(Structure):
+class cTkAnimationAction(PartialStruct):
     _total_size_ = 0x18
     ID: Annotated[basic.TkID0x10, 0x0]
     EndFrame: Annotated[float, Field(ctypes.c_float, 0x10)]
     StartFrame: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkAnimationAttachmentData(Structure):
+class cTkAnimationAttachmentData(PartialStruct):
     _total_size_ = 0x10
     AnimGroup: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cTkAnimationGameData(Structure):
+class cTkAnimationGameData(PartialStruct):
     _total_size_ = 0xC
 
     class eRootMotionEnum(IntEnum):
@@ -13936,23 +12537,20 @@ class cTkAnimationGameData(Structure):
     BlockPlayerWeapon: Annotated[c_enum32[eBlockPlayerWeaponEnum], 0x8]
 
 
-@partial_struct
-class cTkAnimationLimbJointMapping(Structure):
+class cTkAnimationLimbJointMapping(PartialStruct):
     _total_size_ = 0x50
     Limb: Annotated[basic.TkID0x10, 0x0]
     JointName: Annotated[basic.cTkFixedString0x40, 0x10]
 
 
-@partial_struct
-class cTkAnimationLimbPlant(Structure):
+class cTkAnimationLimbPlant(PartialStruct):
     _total_size_ = 0x18
     Limb: Annotated[basic.TkID0x10, 0x0]
     EndFrame: Annotated[float, Field(ctypes.c_float, 0x10)]
     StartFrame: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkAnimationMask(Structure):
+class cTkAnimationMask(PartialStruct):
     _total_size_ = 0x28
     Mask: Annotated[basic.TkID0x20, 0x0]
 
@@ -13962,16 +12560,14 @@ class cTkAnimationMask(Structure):
     AnimMaskType: Annotated[c_enum32[eAnimMaskTypeEnum], 0x20]
 
 
-@partial_struct
-class cTkAnimationNotify(Structure):
+class cTkAnimationNotify(PartialStruct):
     _total_size_ = 0x18
     Data: Annotated[basic.NMSTemplate, 0x0]
     EndFrame: Annotated[float, Field(ctypes.c_float, 0x10)]
     StartFrame: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkAnimationNotifyAddEffect(Structure):
+class cTkAnimationNotifyAddEffect(PartialStruct):
     _total_size_ = 0x80
     CharacterLocator: Annotated[basic.TkID0x10, 0x0]
     Effect: Annotated[basic.TkID0x10, 0x10]
@@ -13984,8 +12580,7 @@ class cTkAnimationNotifyAddEffect(Structure):
     UseModelFacingDir: Annotated[bool, Field(ctypes.c_bool, 0x7A)]
 
 
-@partial_struct
-class cTkAnimationNotifyAddEffectGroundInteraction(Structure):
+class cTkAnimationNotifyAddEffectGroundInteraction(PartialStruct):
     _total_size_ = 0x10
     FadeOutHeightBegin: Annotated[float, Field(ctypes.c_float, 0x0)]
     FadeOutHeightEnd: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -13995,22 +12590,19 @@ class cTkAnimationNotifyAddEffectGroundInteraction(Structure):
     UseWaterSurface: Annotated[bool, Field(ctypes.c_bool, 0xE)]
 
 
-@partial_struct
-class cTkAnimationNotifyGeneric(Structure):
+class cTkAnimationNotifyGeneric(PartialStruct):
     _total_size_ = 0x10
     Id: Annotated[basic.TkID0x10, 0x0]
 
 
-@partial_struct
-class cTkAttachmentData(Structure):
+class cTkAttachmentData(PartialStruct):
     _total_size_ = 0x38
     AdditionalData: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     Components: Annotated[basic.cTkDynamicArray[basic.LinkableNMSTemplate], 0x10]
     LodDistances: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x20)]
 
 
-@partial_struct
-class cTkAudioAnimTrigger(Structure):
+class cTkAudioAnimTrigger(PartialStruct):
     _total_size_ = 0xA8
     Anim: Annotated[basic.TkID0x10, 0x0]
     OnlyValidWithParts: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x10]
@@ -14026,8 +12618,7 @@ class cTkAudioAnimTrigger(Structure):
     Sound: Annotated[basic.cTkFixedString0x80, 0x28]
 
 
-@partial_struct
-class cTkAudioComponentData(Structure):
+class cTkAudioComponentData(PartialStruct):
     _total_size_ = 0x140
     AmbientState: Annotated[basic.TkID0x10, 0x0]
     AnimTriggers: Annotated[basic.cTkDynamicArray[cTkAudioAnimTrigger], 0x10]
@@ -14040,22 +12631,19 @@ class cTkAudioComponentData(Structure):
     LocalOnly: Annotated[bool, Field(ctypes.c_bool, 0x13C)]
 
 
-@partial_struct
-class cTkAudioEmitterLine(Structure):
+class cTkAudioEmitterLine(PartialStruct):
     _total_size_ = 0x30
     End: Annotated[basic.Vector3f, 0x0]
     Start: Annotated[basic.Vector3f, 0x10]
     Spacing: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cTkAudioIDArray(Structure):
+class cTkAudioIDArray(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x0]
 
 
-@partial_struct
-class cTkBehaviourTreeConcurrentSelectorData(Structure):
+class cTkBehaviourTreeConcurrentSelectorData(PartialStruct):
     _total_size_ = 0x28
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
@@ -14073,14 +12661,12 @@ class cTkBehaviourTreeConcurrentSelectorData(Structure):
     SucceedWhen: Annotated[c_enum32[eSucceedWhenEnum], 0x24]
 
 
-@partial_struct
-class cTkBehaviourTreePriorityDecoratorData(Structure):
+class cTkBehaviourTreePriorityDecoratorData(PartialStruct):
     _total_size_ = 0x10
     Child: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cTkBehaviourTreeSequentialSelectorData(Structure):
+class cTkBehaviourTreeSequentialSelectorData(PartialStruct):
     _total_size_ = 0x28
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
@@ -14088,125 +12674,108 @@ class cTkBehaviourTreeSequentialSelectorData(Structure):
     Looping: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cTkBehaviourTreeSucceedDecoratorData(Structure):
+class cTkBehaviourTreeSucceedDecoratorData(PartialStruct):
     _total_size_ = 0x10
     Child: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cTkBigPosData(Structure):
+class cTkBigPosData(PartialStruct):
     _total_size_ = 0x20
     Local: Annotated[basic.Vector3f, 0x0]
     Offset: Annotated[basic.Vector3f, 0x10]
 
 
-@partial_struct
-class cTkBiomeSpecificWaterConditions(Structure):
+class cTkBiomeSpecificWaterConditions(PartialStruct):
     _total_size_ = 0x78
     WaterConditionUsage: Annotated[
         tuple[cTkAllowedWaterConditions, ...], Field(cTkAllowedWaterConditions * 2, 0x0)
     ]
 
 
-@partial_struct
-class cTkBlackboardDefaultValueBool(Structure):
+class cTkBlackboardDefaultValueBool(PartialStruct):
     _total_size_ = 0x18
     BlackboardKey: Annotated[basic.TkID0x10, 0x0]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x10]
     DefaultValue: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cTkBlackboardDefaultValueFloat(Structure):
+class cTkBlackboardDefaultValueFloat(PartialStruct):
     _total_size_ = 0x18
     BlackboardKey: Annotated[basic.TkID0x10, 0x0]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x10]
     DefaultValue: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkBlackboardDefaultValueId(Structure):
+class cTkBlackboardDefaultValueId(PartialStruct):
     _total_size_ = 0x28
     BlackboardKey: Annotated[basic.TkID0x10, 0x0]
     DefaultValue: Annotated[basic.TkID0x10, 0x10]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x20]
 
 
-@partial_struct
-class cTkBlackboardDefaultValueInteger(Structure):
+class cTkBlackboardDefaultValueInteger(PartialStruct):
     _total_size_ = 0x18
     BlackboardKey: Annotated[basic.TkID0x10, 0x0]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x10]
     DefaultValue: Annotated[int, Field(ctypes.c_int32, 0x14)]
 
 
-@partial_struct
-class cTkBlackboardDefaultValueVector(Structure):
+class cTkBlackboardDefaultValueVector(PartialStruct):
     _total_size_ = 0x30
     DefaultValue: Annotated[basic.Vector3f, 0x0]
     BlackboardKey: Annotated[basic.TkID0x10, 0x10]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x20]
 
 
-@partial_struct
-class cTkBlackboardKey(Structure):
+class cTkBlackboardKey(PartialStruct):
     _total_size_ = 0x18
     BlackboardKey: Annotated[basic.TkID0x10, 0x0]
     BlackboardCategory: Annotated[c_enum32[enums.cTkBlackboardCategory], 0x10]
 
 
-@partial_struct
-class cTkBlackboardValueBool(Structure):
+class cTkBlackboardValueBool(PartialStruct):
     _total_size_ = 0x18
     Key: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkBlackboardValueFloat(Structure):
+class cTkBlackboardValueFloat(PartialStruct):
     _total_size_ = 0x18
     Key: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cTkBlackboardValueId(Structure):
+class cTkBlackboardValueId(PartialStruct):
     _total_size_ = 0x20
     Key: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkBlackboardValueInteger(Structure):
+class cTkBlackboardValueInteger(PartialStruct):
     _total_size_ = 0x18
     Key: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cTkBlackboardValueVector(Structure):
+class cTkBlackboardValueVector(PartialStruct):
     _total_size_ = 0x20
     Value: Annotated[basic.Vector3f, 0x0]
     Key: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkBoundingBoxData(Structure):
+class cTkBoundingBoxData(PartialStruct):
     _total_size_ = 0x20
     Max: Annotated[basic.Vector3f, 0x0]
     Min: Annotated[basic.Vector3f, 0x10]
 
 
-@partial_struct
-class cTkCameraAttachmentData(Structure):
+class cTkCameraAttachmentData(PartialStruct):
     _total_size_ = 0x8
     BaseOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
     OffsetScaler: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cTkCameraData(Structure):
+class cTkCameraData(PartialStruct):
     _total_size_ = 0x30
     Offset: Annotated[basic.Vector3f, 0x0]
     AdjustPitch: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -14218,8 +12787,7 @@ class cTkCameraData(Structure):
     HeightAngle: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cTkCameraWanderData(Structure):
+class cTkCameraWanderData(PartialStruct):
     _total_size_ = 0x14
     CamWanderAmplitude: Annotated[float, Field(ctypes.c_float, 0x0)]
     CamWanderAngle: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14228,8 +12796,7 @@ class cTkCameraWanderData(Structure):
     CamWander: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkCommonNavMeshBuildParams(Structure):
+class cTkCommonNavMeshBuildParams(PartialStruct):
     _total_size_ = 0x24
     AgentMaxSlopeDegrees: Annotated[float, Field(ctypes.c_float, 0x0)]
     AgentSteepSlopeDegrees: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14248,21 +12815,18 @@ class cTkCommonNavMeshBuildParams(Structure):
     MedianFilterWalkableAreas: Annotated[bool, Field(ctypes.c_bool, 0x23)]
 
 
-@partial_struct
-class cTkControllerButtonLookup(Structure):
+class cTkControllerButtonLookup(PartialStruct):
     _total_size_ = 0x20
     ButtonImageLookupFilename: Annotated[basic.VariableSizeString, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkControllerList(Structure):
+class cTkControllerList(PartialStruct):
     _total_size_ = 0x10
     Controllers: Annotated[basic.cTkDynamicArray[cTkControllerButtonLookup], 0x0]
 
 
-@partial_struct
-class cTkCreatureTailJoints(Structure):
+class cTkCreatureTailJoints(PartialStruct):
     _total_size_ = 0x60
     InterpSpeedHead: Annotated[float, Field(ctypes.c_float, 0x0)]
     InterpSpeedTail: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14276,8 +12840,7 @@ class cTkCreatureTailJoints(Structure):
     StartJoint: Annotated[basic.cTkFixedString0x20, 0x40]
 
 
-@partial_struct
-class cTkCreatureTailParams(Structure):
+class cTkCreatureTailParams(PartialStruct):
     _total_size_ = 0x78
     PartName: Annotated[basic.TkID0x20, 0x0]
     Joints: Annotated[basic.cTkDynamicArray[cTkCreatureTailJoints], 0x20]
@@ -14297,8 +12860,7 @@ class cTkCreatureTailParams(Structure):
     HorizontalStrokes: Annotated[bool, Field(ctypes.c_bool, 0x70)]
 
 
-@partial_struct
-class cTkDomainWarpSettings(Structure):
+class cTkDomainWarpSettings(PartialStruct):
     _total_size_ = 0x18
     FeatureSize: Annotated[float, Field(ctypes.c_float, 0x0)]
     FractalGain: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14308,8 +12870,7 @@ class cTkDomainWarpSettings(Structure):
     WarpAmplitude: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkDynamicChainComponentData(Structure):
+class cTkDynamicChainComponentData(PartialStruct):
     _total_size_ = 0x48
     IgnoreJoints: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
     AirThickness: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -14328,8 +12889,7 @@ class cTkDynamicChainComponentData(Structure):
     WeightByJointLength: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cTkDynamicResScalingSettings(Structure):
+class cTkDynamicResScalingSettings(PartialStruct):
     _total_size_ = 0xC
 
     class eDynamicResScalingAggressivenessEnum(IntEnum):
@@ -14342,8 +12902,7 @@ class cTkDynamicResScalingSettings(Structure):
     LowestDynamicResScalingFactor: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cTkDynamicTreeWindFrequency(Structure):
+class cTkDynamicTreeWindFrequency(PartialStruct):
     _total_size_ = 0x20
     BranchHForcePeriod: Annotated[float, Field(ctypes.c_float, 0x0)]
     BranchHForcePeriodFast: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14355,8 +12914,7 @@ class cTkDynamicTreeWindFrequency(Structure):
     LeafNoiseSpeedFast: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cTkEasedFalloff(Structure):
+class cTkEasedFalloff(PartialStruct):
     _total_size_ = 0x14
     Max: Annotated[float, Field(ctypes.c_float, 0x0)]
     Min: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14366,8 +12924,7 @@ class cTkEasedFalloff(Structure):
     RightCurve: Annotated[c_enum8[enums.cTkCurveType], 0x11]
 
 
-@partial_struct
-class cTkEmitFromParticleInfo(Structure):
+class cTkEmitFromParticleInfo(PartialStruct):
     _total_size_ = 0x8
 
     class eEmissionRateTypeEnum(IntEnum):
@@ -14378,8 +12935,7 @@ class cTkEmitFromParticleInfo(Structure):
     OtherEmitterIndex: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cTkEmitterBillboardAlignment(Structure):
+class cTkEmitterBillboardAlignment(PartialStruct):
     _total_size_ = 0x8
 
     class eBillboardAlignmentEnum(IntEnum):
@@ -14404,14 +12960,12 @@ class cTkEmitterBillboardAlignment(Structure):
     Facing: Annotated[c_enum32[eFacingEnum], 0x4]
 
 
-@partial_struct
-class cTkEmitterData(Structure):
+class cTkEmitterData(PartialStruct):
     _total_size_ = 0x10
     Particle: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cTkEmitterFloatProperty(Structure):
+class cTkEmitterFloatProperty(PartialStruct):
     _total_size_ = 0x38
     NextStage: Annotated[basic.NMSTemplate, 0x0]
 
@@ -14433,8 +12987,7 @@ class cTkEmitterFloatProperty(Structure):
     Curve2Shape: Annotated[c_enum8[enums.cTkCurveType], 0x35]
 
 
-@partial_struct
-class cTkEmitterRotation(Structure):
+class cTkEmitterRotation(PartialStruct):
     _total_size_ = 0x60
     RotationAxis: Annotated[basic.Vector3f, 0x0]
     Rotation: Annotated[cTkEmitterFloatProperty, 0x10]
@@ -14449,8 +13002,7 @@ class cTkEmitterRotation(Structure):
     StartRotationVariation: Annotated[float, Field(ctypes.c_float, 0x50)]
 
 
-@partial_struct
-class cTkEmitterWindDrift(Structure):
+class cTkEmitterWindDrift(PartialStruct):
     _total_size_ = 0x1C
     CurveBlendMidpoint: Annotated[float, Field(ctypes.c_float, 0x0)]
     CurveEndValue: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14464,8 +13016,7 @@ class cTkEmitterWindDrift(Structure):
     LimitEmitterSpeed: Annotated[bool, Field(ctypes.c_bool, 0x1B)]
 
 
-@partial_struct
-class cTkEngineSettingsMapping(Structure):
+class cTkEngineSettingsMapping(PartialStruct):
     _total_size_ = 0x8C
     CloudsMaxIterations: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x0)]
     CloudsResolutionScale: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x10)]
@@ -14475,22 +13026,19 @@ class cTkEngineSettingsMapping(Structure):
     NeedsGameRestart: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 59, 0x50)]
 
 
-@partial_struct
-class cTkEntitlementListData(Structure):
+class cTkEntitlementListData(PartialStruct):
     _total_size_ = 0x50
     EntitlementId: Annotated[basic.TkID0x10, 0x0]
     ServiceID: Annotated[basic.cTkFixedString0x40, 0x10]
 
 
-@partial_struct
-class cTkFloatRange(Structure):
+class cTkFloatRange(PartialStruct):
     _total_size_ = 0x8
     Maximum: Annotated[float, Field(ctypes.c_float, 0x0)]
     Minimum: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cTkFoamProperties(Structure):
+class cTkFoamProperties(PartialStruct):
     _total_size_ = 0x20
     FoamBlurFactor: Annotated[float, Field(ctypes.c_float, 0x0)]
     FoamFadeRate: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14502,8 +13050,7 @@ class cTkFoamProperties(Structure):
     WaveFoamSensitivity: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cTkFoliageData(Structure):
+class cTkFoliageData(PartialStruct):
     _total_size_ = 0x40
     Colour: Annotated[basic.Colour, 0x0]
     Material: Annotated[basic.VariableSizeString, 0x10]
@@ -14514,8 +13061,7 @@ class cTkFoliageData(Structure):
     AngleExponentially: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cTkGlobals(Structure):
+class cTkGlobals(PartialStruct):
     _total_size_ = 0x620
 
     class eAssertsLevelEnum(IntEnum):
@@ -14685,8 +13231,7 @@ class cTkGlobals(Structure):
     VulkanValidationPrintUniqueOnly: Annotated[bool, Field(ctypes.c_bool, 0x61E)]
 
 
-@partial_struct
-class cTkGraphicsDetailTypes(Structure):
+class cTkGraphicsDetailTypes(PartialStruct):
     _total_size_ = 0x8
 
     class eGraphicDetailEnum(IntEnum):
@@ -14706,8 +13251,7 @@ class cTkGraphicsDetailTypes(Structure):
     MaxGraphicDetail: Annotated[c_enum32[eMaxGraphicDetailEnum], 0x4]
 
 
-@partial_struct
-class cTkGravityComponentData(Structure):
+class cTkGravityComponentData(PartialStruct):
     _total_size_ = 0x20
     OverrideBounds: Annotated[basic.Vector3f, 0x0]
     FalloffRadius: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -14715,8 +13259,7 @@ class cTkGravityComponentData(Structure):
     MoveWithParent: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cTkHeavyAirData(Structure):
+class cTkHeavyAirData(PartialStruct):
     _total_size_ = 0xF0
     AmplitudeMax: Annotated[basic.Vector3f, 0x0]
     AmplitudeMin: Annotated[basic.Vector3f, 0x10]
@@ -14751,8 +13294,7 @@ class cTkHeavyAirData(Structure):
     VelocityAlignment: Annotated[bool, Field(ctypes.c_bool, 0xE4)]
 
 
-@partial_struct
-class cTkHeavyAirSystem(Structure):
+class cTkHeavyAirSystem(PartialStruct):
     _total_size_ = 0xB0
     AmplitudeMax: Annotated[basic.Vector3f, 0x0]
     AmplitudeMin: Annotated[basic.Vector3f, 0x10]
@@ -14768,14 +13310,12 @@ class cTkHeavyAirSystem(Structure):
     Colour2Alpha: Annotated[float, Field(ctypes.c_float, 0xA4)]
 
 
-@partial_struct
-class cTkID256Array(Structure):
+class cTkID256Array(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
 
 
-@partial_struct
-class cTkIOSDeviceModel(Structure):
+class cTkIOSDeviceModel(PartialStruct):
     _total_size_ = 0x210
     NativeScale: Annotated[float, Field(ctypes.c_float, 0x0)]
     ScreenHeightPoints: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -14792,21 +13332,18 @@ class cTkIOSDeviceModel(Structure):
     SimulationId: Annotated[basic.cTkFixedString0x100, 0x110]
 
 
-@partial_struct
-class cTkIdArray(Structure):
+class cTkIdArray(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cTkIdSceneFilename(Structure):
+class cTkIdSceneFilename(PartialStruct):
     _total_size_ = 0x20
     Filename: Annotated[basic.VariableSizeString, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkImGuiSettings(Structure):
+class cTkImGuiSettings(PartialStruct):
     _total_size_ = 0x190
     ActiveTextColour: Annotated[basic.Colour, 0x0]
     ActiveWindowBackgroundColour: Annotated[basic.Colour, 0x10]
@@ -14836,8 +13373,7 @@ class cTkImGuiSettings(Structure):
     ScrollSpeed: Annotated[float, Field(ctypes.c_float, 0x184)]
 
 
-@partial_struct
-class cTkImGuiWindowData(Structure):
+class cTkImGuiWindowData(PartialStruct):
     _total_size_ = 0xA4
     WindowH: Annotated[int, Field(ctypes.c_int32, 0x0)]
     WindowMinH: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -14854,22 +13390,19 @@ class cTkImGuiWindowData(Structure):
     WindowUsed: Annotated[bool, Field(ctypes.c_bool, 0xA3)]
 
 
-@partial_struct
-class cTkInOutCurve(Structure):
+class cTkInOutCurve(PartialStruct):
     _total_size_ = 0x8
     Midpoint: Annotated[float, Field(ctypes.c_float, 0x0)]
     InCurve: Annotated[c_enum8[enums.cTkCurveType], 0x4]
     OutCurve: Annotated[c_enum8[enums.cTkCurveType], 0x5]
 
 
-@partial_struct
-class cTkIndexStream(Structure):
+class cTkIndexStream(PartialStruct):
     _total_size_ = 0x10
     IndexStream: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
 
 
-@partial_struct
-class cTkInputFrame(Structure):
+class cTkInputFrame(PartialStruct):
     _total_size_ = 0x1C
     LeftStick: Annotated[basic.Vector2f, 0x0]
     RightStick: Annotated[basic.Vector2f, 0x8]
@@ -14878,20 +13411,17 @@ class cTkInputFrame(Structure):
     Buttons: Annotated[int, Field(ctypes.c_int16, 0x18)]
 
 
-@partial_struct
-class cTkInputFrameArray(Structure):
+class cTkInputFrameArray(PartialStruct):
     _total_size_ = 0x88B80
     Array: Annotated[tuple[cTkInputFrame, ...], Field(cTkInputFrame * 20000, 0x0)]
 
 
-@partial_struct
-class cTkInstanceTransformData(Structure):
+class cTkInstanceTransformData(PartialStruct):
     _total_size_ = 0x40
     Matrix: Annotated[tuple[float, ...], Field(ctypes.c_float * 16, 0x0)]
 
 
-@partial_struct
-class cTkInstanceWindComponentData(Structure):
+class cTkInstanceWindComponentData(PartialStruct):
     _total_size_ = 0x20
     BaseMass: Annotated[float, Field(ctypes.c_float, 0x0)]
     BaseSpring: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14903,8 +13433,7 @@ class cTkInstanceWindComponentData(Structure):
     EnableLdsWind: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cTkJointBindingData(Structure):
+class cTkJointBindingData(PartialStruct):
     _total_size_ = 0x68
     InvBindMatrix: Annotated[tuple[float, ...], Field(ctypes.c_float * 16, 0x0)]
     BindRotate: Annotated[tuple[float, ...], Field(ctypes.c_float * 4, 0x40)]
@@ -14912,8 +13441,7 @@ class cTkJointBindingData(Structure):
     BindTranslate: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x5C)]
 
 
-@partial_struct
-class cTkJointExtentData(Structure):
+class cTkJointExtentData(PartialStruct):
     _total_size_ = 0x30
     JointExtentCenter: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x0)]
     JointExtentMax: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0xC)]
@@ -14921,8 +13449,7 @@ class cTkJointExtentData(Structure):
     JointExtentStdDev: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x24)]
 
 
-@partial_struct
-class cTkJointMirrorAxis(Structure):
+class cTkJointMirrorAxis(PartialStruct):
     _total_size_ = 0x2C
     MirrorAxisMode: Annotated[int, Field(ctypes.c_int32, 0x0)]
     RotAdjustW: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -14937,14 +13464,12 @@ class cTkJointMirrorAxis(Structure):
     TransMirrorAxisZ: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cTkLODDistances(Structure):
+class cTkLODDistances(PartialStruct):
     _total_size_ = 0x14
     Distances: Annotated[tuple[float, ...], Field(ctypes.c_float * 5, 0x0)]
 
 
-@partial_struct
-class cTkLODSettingsData(Structure):
+class cTkLODSettingsData(PartialStruct):
     _total_size_ = 0x8C
     ImposterOverrideRange: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 6, 0x0)]
     MaxObjectDistanceOverride: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 6, 0x18)]
@@ -14959,16 +13484,14 @@ class cTkLODSettingsData(Structure):
     ViewImpostersFromSpace: Annotated[bool, Field(ctypes.c_bool, 0x88)]
 
 
-@partial_struct
-class cTkLSystemGlobalVariation(Structure):
+class cTkLSystemGlobalVariation(PartialStruct):
     _total_size_ = 0x38
     Model: Annotated[basic.VariableSizeString, 0x0]
     Variations: Annotated[int, Field(ctypes.c_int32, 0x10)]
     Name: Annotated[basic.cTkFixedString0x20, 0x14]
 
 
-@partial_struct
-class cTkLSystemRestrictionData(Structure):
+class cTkLSystemRestrictionData(PartialStruct):
     _total_size_ = 0x8
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
@@ -14980,22 +13503,19 @@ class cTkLSystemRestrictionData(Structure):
     Restriction: Annotated[c_enum32[eRestrictionEnum], 0x4]
 
 
-@partial_struct
-class cTkLSystemRuleTemplate(Structure):
+class cTkLSystemRuleTemplate(PartialStruct):
     _total_size_ = 0x30
     LSystem: Annotated[basic.VariableSizeString, 0x0]
     Name: Annotated[basic.cTkFixedString0x20, 0x10]
 
 
-@partial_struct
-class cTkLanguagesAllowedData(Structure):
+class cTkLanguagesAllowedData(PartialStruct):
     _total_size_ = 0x18
     Allowed: Annotated[basic.cTkDynamicArray[c_enum32[enums.cTkLanguages]], 0x0]
     Fallback: Annotated[c_enum32[enums.cTkLanguages], 0x10]
 
 
-@partial_struct
-class cTkLocalisationEntry(Structure):
+class cTkLocalisationEntry(PartialStruct):
     _total_size_ = 0x130
     Id: Annotated[basic.cTkFixedString0x20, 0x0]
     BrazilianPortuguese: Annotated[basic.VariableSizeString, 0x20]
@@ -15017,22 +13537,19 @@ class cTkLocalisationEntry(Structure):
     USEnglish: Annotated[basic.VariableSizeString, 0x120]
 
 
-@partial_struct
-class cTkLocalisationTable(Structure):
+class cTkLocalisationTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cTkLocalisationEntry], 0x0]
 
 
-@partial_struct
-class cTkMagicModelData(Structure):
+class cTkMagicModelData(PartialStruct):
     _total_size_ = 0x30
     Centre: Annotated[basic.Vector3f, 0x0]
     Vertices: Annotated[basic.cTkDynamicArray[basic.Vector3f], 0x10]
     Radius: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cTkMaterialAlternative(Structure):
+class cTkMaterialAlternative(PartialStruct):
     _total_size_ = 0x38
     MaterialAlternativeId: Annotated[basic.TkID0x20, 0x0]
     File: Annotated[basic.VariableSizeString, 0x20]
@@ -15046,15 +13563,13 @@ class cTkMaterialAlternative(Structure):
     TextureType: Annotated[c_enum32[eTextureTypeEnum], 0x30]
 
 
-@partial_struct
-class cTkMaterialResource(Structure):
+class cTkMaterialResource(PartialStruct):
     _total_size_ = 0x18
     Filename: Annotated[basic.VariableSizeString, 0x0]
     ResHandle: Annotated[basic.GcResource, 0x10]
 
 
-@partial_struct
-class cTkMaterialSampler(Structure):
+class cTkMaterialSampler(PartialStruct):
     _total_size_ = 0x50
     MaterialAlternativeId: Annotated[basic.TkID0x20, 0x0]
     Map: Annotated[basic.VariableSizeString, 0x20]
@@ -15082,8 +13597,7 @@ class cTkMaterialSampler(Structure):
     UseMipMaps: Annotated[bool, Field(ctypes.c_bool, 0x4F)]
 
 
-@partial_struct
-class cTkMaterialShaderMillComment(Structure):
+class cTkMaterialShaderMillComment(PartialStruct):
     _total_size_ = 0x110
     PosMaxX: Annotated[int, Field(ctypes.c_int32, 0x0)]
     PosMaxY: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -15092,22 +13606,19 @@ class cTkMaterialShaderMillComment(Structure):
     Text: Annotated[basic.cTkFixedString0x100, 0x10]
 
 
-@partial_struct
-class cTkMaterialShaderMillConnect(Structure):
+class cTkMaterialShaderMillConnect(PartialStruct):
     _total_size_ = 0x28
     Count: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Name: Annotated[basic.cTkFixedString0x20, 0x4]
     Expanded: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cTkMaterialShaderMillFlag(Structure):
+class cTkMaterialShaderMillFlag(PartialStruct):
     _total_size_ = 0x20
     Flag: Annotated[basic.cTkFixedString0x20, 0x0]
 
 
-@partial_struct
-class cTkMaterialShaderMillLink(Structure):
+class cTkMaterialShaderMillLink(PartialStruct):
     _total_size_ = 0x70
     InputShuffle: Annotated[basic.TkID0x10, 0x0]
     OutputShuffle: Annotated[basic.TkID0x10, 0x10]
@@ -15118,8 +13629,7 @@ class cTkMaterialShaderMillLink(Structure):
     OutputConnect: Annotated[basic.cTkFixedString0x20, 0x4C]
 
 
-@partial_struct
-class cTkMaterialShaderMillNode(Structure):
+class cTkMaterialShaderMillNode(PartialStruct):
     _total_size_ = 0x130
     ColourValue: Annotated[basic.Colour, 0x0]
     Inputs: Annotated[basic.cTkDynamicArray[cTkMaterialShaderMillConnect], 0x10]
@@ -15137,24 +13647,21 @@ class cTkMaterialShaderMillNode(Structure):
     ExposeAsParameter: Annotated[bool, Field(ctypes.c_bool, 0x12C)]
 
 
-@partial_struct
-class cTkMaterialUniform_Float(Structure):
+class cTkMaterialUniform_Float(PartialStruct):
     _total_size_ = 0x30
     Values: Annotated[basic.Vector4f, 0x0]
     ExtendedValues: Annotated[basic.cTkDynamicArray[basic.Vector4f], 0x10]
     Name: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cTkMaterialUniform_UInt(Structure):
+class cTkMaterialUniform_UInt(PartialStruct):
     _total_size_ = 0x30
     Values: Annotated[basic.Vector4i, 0x0]
     ExtendedValues: Annotated[basic.cTkDynamicArray[basic.Vector4i], 0x10]
     Name: Annotated[basic.VariableSizeString, 0x20]
 
 
-@partial_struct
-class cTkMeshData(Structure):
+class cTkMeshData(PartialStruct):
     _total_size_ = 0x48
     IdString: Annotated[basic.VariableSizeString, 0x0]
     MeshDataStream: Annotated[basic.cTkDynamicArray[ctypes.c_byte], 0x10]
@@ -15165,8 +13672,7 @@ class cTkMeshData(Structure):
     VertexPositionDataSize: Annotated[int, Field(ctypes.c_int32, 0x40)]
 
 
-@partial_struct
-class cTkMeshMetaData(Structure):
+class cTkMeshMetaData(PartialStruct):
     _total_size_ = 0x38
     IdString: Annotated[basic.VariableSizeString, 0x0]
     Hash: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -15179,8 +13685,7 @@ class cTkMeshMetaData(Structure):
     DoubleBufferGeometry: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cTkMeshWaterReflectionQualitySettingData(Structure):
+class cTkMeshWaterReflectionQualitySettingData(PartialStruct):
     _total_size_ = 0x8
 
     class ePlanarReflectionsEnum(IntEnum):
@@ -15197,14 +13702,12 @@ class cTkMeshWaterReflectionQualitySettingData(Structure):
     ScreenSpaceReflections: Annotated[c_enum32[eScreenSpaceReflectionsEnum], 0x4]
 
 
-@partial_struct
-class cTkMetadataFilenameList(Structure):
+class cTkMetadataFilenameList(PartialStruct):
     _total_size_ = 0x10
     Filenames: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cTkModelRendererCameraData(Structure):
+class cTkModelRendererCameraData(PartialStruct):
     _total_size_ = 0x40
     Offset: Annotated[basic.Vector3f, 0x0]
     Wander: Annotated[cTkCameraWanderData, 0x10]
@@ -15216,8 +13719,7 @@ class cTkModelRendererCameraData(Structure):
     Rotate: Annotated[float, Field(ctypes.c_float, 0x38)]
 
 
-@partial_struct
-class cTkModelRendererData(Structure):
+class cTkModelRendererData(PartialStruct):
     _total_size_ = 0xC0
     Camera: Annotated[cTkModelRendererCameraData, 0x0]
     FocusOffset: Annotated[basic.Vector3f, 0x40]
@@ -15253,16 +13755,14 @@ class cTkModelRendererData(Structure):
     UseSensibleCameraFocusNodeIsNowOffsetNode: Annotated[bool, Field(ctypes.c_bool, 0xB8)]
 
 
-@partial_struct
-class cTkModelResource(Structure):
+class cTkModelResource(PartialStruct):
     _total_size_ = 0x20
     Filename: Annotated[basic.VariableSizeString, 0x0]
     Seed: Annotated[int, Field(ctypes.c_uint64, 0x10)]
     ResHandle: Annotated[basic.GcResource, 0x18]
 
 
-@partial_struct
-class cTkModelResourceCameraData(Structure):
+class cTkModelResourceCameraData(PartialStruct):
     _total_size_ = 0x70
     CameraData: Annotated[cTkCameraData, 0x0]
     FocusLocator: Annotated[basic.TkID0x20, 0x30]
@@ -15279,8 +13779,7 @@ class cTkModelResourceCameraData(Structure):
     UseWorldUp: Annotated[bool, Field(ctypes.c_bool, 0x6C)]
 
 
-@partial_struct
-class cTkModelResourceData(Structure):
+class cTkModelResourceData(PartialStruct):
     _total_size_ = 0xD0
     Camera: Annotated[cTkModelResourceCameraData, 0x0]
     Anim: Annotated[basic.TkID0x20, 0x70]
@@ -15302,8 +13801,7 @@ class cTkModelResourceData(Structure):
     CanRotateWithInput: Annotated[bool, Field(ctypes.c_bool, 0xCC)]
 
 
-@partial_struct
-class cTkNGuiAlignment(Structure):
+class cTkNGuiAlignment(PartialStruct):
     _total_size_ = 0x2
 
     class eHorizontalEnum(IntEnum):
@@ -15321,31 +13819,27 @@ class cTkNGuiAlignment(Structure):
     Vertical: Annotated[c_enum8[eVerticalEnum], 0x1]
 
 
-@partial_struct
-class cTkNGuiEditorSavedFavourite(Structure):
+class cTkNGuiEditorSavedFavourite(PartialStruct):
     _total_size_ = 0x118
     Children: Annotated["basic.cTkDynamicArray[cTkNGuiEditorSavedFavourite]", 0x0]
     Name: Annotated[basic.cTkFixedString0x100, 0x10]
     AddedManually: Annotated[bool, Field(ctypes.c_bool, 0x110)]
 
 
-@partial_struct
-class cTkNGuiEditorSavedTreeNodeModification(Structure):
+class cTkNGuiEditorSavedTreeNodeModification(PartialStruct):
     _total_size_ = 0x118
     Children: Annotated["basic.cTkDynamicArray[cTkNGuiEditorSavedTreeNodeModification]", 0x0]
     Name: Annotated[basic.cTkFixedString0x100, 0x10]
     Modified: Annotated[bool, Field(ctypes.c_bool, 0x110)]
 
 
-@partial_struct
-class cTkNGuiEditorStyleColour(Structure):
+class cTkNGuiEditorStyleColour(PartialStruct):
     _total_size_ = 0x90
     Colour: Annotated[basic.Colour, 0x0]
     Name: Annotated[basic.cTkFixedString0x80, 0x10]
 
 
-@partial_struct
-class cTkNGuiGraphicAnimatedImageData(Structure):
+class cTkNGuiGraphicAnimatedImageData(PartialStruct):
     _total_size_ = 0x20
     FramesHorizontal: Annotated[int, Field(ctypes.c_int32, 0x0)]
     FramesPerSecond: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15363,8 +13857,7 @@ class cTkNGuiGraphicAnimatedImageData(Structure):
     BlendFrames: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cTkNGuiGraphicStyleData(Structure):
+class cTkNGuiGraphicStyleData(PartialStruct):
     _total_size_ = 0x70
     Animated: Annotated[cTkNGuiGraphicAnimatedImageData, 0x0]
     CornerRadius: Annotated[float, Field(ctypes.c_float, 0x20)]
@@ -15415,8 +13908,7 @@ class cTkNGuiGraphicStyleData(Structure):
     StrokeGradient: Annotated[bool, Field(ctypes.c_bool, 0x6F)]
 
 
-@partial_struct
-class cTkNGuiLayoutListData(Structure):
+class cTkNGuiLayoutListData(PartialStruct):
     _total_size_ = 0xA8
     Default: Annotated[basic.VariableSizeString, 0x0]
     Filename: Annotated[basic.VariableSizeString, 0x10]
@@ -15425,16 +13917,14 @@ class cTkNGuiLayoutListData(Structure):
     CanBeDeleted: Annotated[bool, Field(ctypes.c_bool, 0xA1)]
 
 
-@partial_struct
-class cTkNGuiLayoutShortcut(Structure):
+class cTkNGuiLayoutShortcut(PartialStruct):
     _total_size_ = 0x28
     EditorIcon: Annotated[c_enum32[enums.cTkNGuiEditorIcons], 0x0]
     Name: Annotated[basic.cTkFixedString0x20, 0x4]
     Available: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cTkNGuiRectanglePulseEffect(Structure):
+class cTkNGuiRectanglePulseEffect(PartialStruct):
     _total_size_ = 0x10
     PulseOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
     PulseRate: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15443,8 +13933,7 @@ class cTkNGuiRectanglePulseEffect(Structure):
     PulseSizeCurve: Annotated[c_enum8[enums.cTkCurveType], 0xD]
 
 
-@partial_struct
-class cTkNGuiTextStyleData(Structure):
+class cTkNGuiTextStyleData(PartialStruct):
     _total_size_ = 0x3C
     DropShadowAngle: Annotated[float, Field(ctypes.c_float, 0x0)]
     DropShadowOffset: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15474,8 +13963,7 @@ class cTkNGuiTextStyleData(Structure):
     ScrollOnHover: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cTkNGuiTreeViewTemplate(Structure):
+class cTkNGuiTreeViewTemplate(PartialStruct):
     _total_size_ = 0x80
     FilteredTextColour: Annotated[basic.Colour, 0x0]
     HighlightColour: Annotated[basic.Colour, 0x10]
@@ -15494,8 +13982,7 @@ class cTkNGuiTreeViewTemplate(Structure):
     FilteringHidesElements: Annotated[bool, Field(ctypes.c_bool, 0x71)]
 
 
-@partial_struct
-class cTkNGuiVisualLoggerSettings(Structure):
+class cTkNGuiVisualLoggerSettings(PartialStruct):
     _total_size_ = 0x58
     FilterJoints: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x0]
     HiddenCategories: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x10]
@@ -15515,8 +14002,7 @@ class cTkNGuiVisualLoggerSettings(Structure):
     TrimGraphsToOnionSkin: Annotated[bool, Field(ctypes.c_bool, 0x57)]
 
 
-@partial_struct
-class cTkNGuiWindowLayoutData(Structure):
+class cTkNGuiWindowLayoutData(PartialStruct):
     _total_size_ = 0x10B4
     ActiveTabIdx: Annotated[int, Field(ctypes.c_int32, 0x0)]
     PositionX: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15541,21 +14027,18 @@ class cTkNGuiWindowLayoutData(Structure):
     WindowState: Annotated[c_enum8[eWindowStateEnum], 0x10B0]
 
 
-@partial_struct
-class cTkNamedAudioIdArray(Structure):
+class cTkNamedAudioIdArray(PartialStruct):
     _total_size_ = 0x90
     Values: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x0]
     Name: Annotated[basic.cTkFixedString0x80, 0x10]
 
 
-@partial_struct
-class cTkNamedAudioIdArrayTable(Structure):
+class cTkNamedAudioIdArrayTable(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[cTkNamedAudioIdArray], 0x0]
 
 
-@partial_struct
-class cTkNavMeshAgentFamilyConfig(Structure):
+class cTkNavMeshAgentFamilyConfig(PartialStruct):
     _total_size_ = 0x1C
     LowHeightThreshold: Annotated[float, Field(ctypes.c_float, 0x0)]
     MaxAgentHeight: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15566,23 +14049,20 @@ class cTkNavMeshAgentFamilyConfig(Structure):
     MinShallowWaterDepth: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cTkNavMeshAreaNavigability(Structure):
+class cTkNavMeshAreaNavigability(PartialStruct):
     _total_size_ = 0xC
     EntryCost: Annotated[float, Field(ctypes.c_float, 0x0)]
     TravelCost: Annotated[float, Field(ctypes.c_float, 0x4)]
     IsNavigable: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cTkNavMeshAreaTypeNavigability(Structure):
+class cTkNavMeshAreaTypeNavigability(PartialStruct):
     _total_size_ = 0x10
     Navigability: Annotated[cTkNavMeshAreaNavigability, 0x0]
     AreaType: Annotated[c_enum8[enums.cTkNavMeshAreaType], 0xC]
 
 
-@partial_struct
-class cTkNavMeshFlockingParams(Structure):
+class cTkNavMeshFlockingParams(PartialStruct):
     _total_size_ = 0x18
     InfluenceRange: Annotated[float, Field(ctypes.c_float, 0x0)]
     LookAheadTime: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15592,8 +14072,7 @@ class cTkNavMeshFlockingParams(Structure):
     WeightSeparation: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cTkNavMeshVelocitySamplingParams(Structure):
+class cTkNavMeshVelocitySamplingParams(PartialStruct):
     _total_size_ = 0x3C
     AdaptiveDepths: Annotated[int, Field(ctypes.c_uint32, 0x0)]
     AdaptiveDivs: Annotated[int, Field(ctypes.c_uint32, 0x4)]
@@ -15617,14 +14096,12 @@ class cTkNavMeshVelocitySamplingParams(Structure):
     SamplingType: Annotated[c_enum8[eSamplingTypeEnum], 0x38]
 
 
-@partial_struct
-class cTkNetEntityRefComponentData(Structure):
+class cTkNetEntityRefComponentData(PartialStruct):
     _total_size_ = 0x10
     Reference: Annotated[basic.VariableSizeString, 0x0]
 
 
-@partial_struct
-class cTkNetReplicatedEntityComponentData(Structure):
+class cTkNetReplicatedEntityComponentData(PartialStruct):
     _total_size_ = 0x20
     ReplicaComponentMask: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x80], 0x0]
 
@@ -15650,16 +14127,14 @@ class cTkNetReplicatedEntityComponentData(Structure):
     ReplicateToShipmates: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cTkNodeDistributionEntry(Structure):
+class cTkNodeDistributionEntry(PartialStruct):
     _total_size_ = 0x20
     Name: Annotated[basic.HashedString, 0x0]
     MaxCount: Annotated[int, Field(ctypes.c_int32, 0x18)]
     MinCount: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cTkNoiseFlattenOptions(Structure):
+class cTkNoiseFlattenOptions(PartialStruct):
     _total_size_ = 0x8
 
     class eFlatteningEnum(IntEnum):
@@ -15678,8 +14153,7 @@ class cTkNoiseFlattenOptions(Structure):
     WaterPlacement: Annotated[c_enum32[eWaterPlacementEnum], 0x4]
 
 
-@partial_struct
-class cTkNoiseFlattenPoint(Structure):
+class cTkNoiseFlattenPoint(PartialStruct):
     _total_size_ = 0x28
     FlattenType: Annotated[cTkNoiseFlattenOptions, 0x0]
     Classification: Annotated[int, Field(ctypes.c_int32, 0x8)]
@@ -15694,8 +14168,7 @@ class cTkNoiseFlattenPoint(Structure):
     AddWaypoint: Annotated[bool, Field(ctypes.c_bool, 0x26)]
 
 
-@partial_struct
-class cTkNoiseLayerData(Structure):
+class cTkNoiseLayerData(PartialStruct):
     _total_size_ = 0x30
     FrequencyScaleY: Annotated[float, Field(ctypes.c_float, 0x0)]
     Height: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15728,8 +14201,7 @@ class cTkNoiseLayerData(Structure):
     Subtract: Annotated[bool, Field(ctypes.c_bool, 0x2F)]
 
 
-@partial_struct
-class cTkNoiseSuperFormulaData(Structure):
+class cTkNoiseSuperFormulaData(PartialStruct):
     _total_size_ = 0x10
     Form_m: Annotated[float, Field(ctypes.c_float, 0x0)]
     Form_n1: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15737,8 +14209,7 @@ class cTkNoiseSuperFormulaData(Structure):
     Form_n3: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cTkNoiseSuperPrimitiveData(Structure):
+class cTkNoiseSuperPrimitiveData(PartialStruct):
     _total_size_ = 0x1C
     BottomRadiusOffset: Annotated[float, Field(ctypes.c_float, 0x0)]
     CornerRadiusXY: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15749,8 +14220,7 @@ class cTkNoiseSuperPrimitiveData(Structure):
     Width: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cTkNoiseUberData(Structure):
+class cTkNoiseUberData(PartialStruct):
     _total_size_ = 0x40
     AltitudeErosion: Annotated[float, Field(ctypes.c_float, 0x0)]
     AmplifyFeatures: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15777,16 +14247,14 @@ class cTkNoiseUberData(Structure):
     SlopeGain: Annotated[float, Field(ctypes.c_float, 0x3C)]
 
 
-@partial_struct
-class cTkOpenVRControllerLookup(Structure):
+class cTkOpenVRControllerLookup(PartialStruct):
     _total_size_ = 0x40
     DeviceSpec: Annotated[basic.VariableSizeString, 0x0]
     ResetVRViewLayerName: Annotated[basic.TkID0x10, 0x10]
     DeviceKeywords: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cTkPaletteTexture(Structure):
+class cTkPaletteTexture(PartialStruct):
     _total_size_ = 0xC
 
     class eColourAltEnum(IntEnum):
@@ -15873,16 +14341,14 @@ class cTkPaletteTexture(Structure):
     Palette: Annotated[c_enum32[ePaletteEnum], 0x8]
 
 
-@partial_struct
-class cTkParticleBurstData(Structure):
+class cTkParticleBurstData(PartialStruct):
     _total_size_ = 0x78
     BurstAmount: Annotated[cTkEmitterFloatProperty, 0x0]
     BurstInterval: Annotated[cTkEmitterFloatProperty, 0x38]
     LoopCount: Annotated[int, Field(ctypes.c_int32, 0x70)]
 
 
-@partial_struct
-class cTkParticleSize(Structure):
+class cTkParticleSize(PartialStruct):
     _total_size_ = 0x110
     GeneralSize: Annotated[cTkEmitterFloatProperty, 0x0]
     PointAmplitudes: Annotated[tuple[float, ...], Field(ctypes.c_float * 16, 0x38)]
@@ -15896,8 +14362,7 @@ class cTkParticleSize(Structure):
     ManualSketchCurve: Annotated[bool, Field(ctypes.c_bool, 0x10C)]
 
 
-@partial_struct
-class cTkPhysicsData(Structure):
+class cTkPhysicsData(PartialStruct):
     _total_size_ = 0x20
     AngularDamping: Annotated[float, Field(ctypes.c_float, 0x0)]
     Friction: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15909,23 +14374,20 @@ class cTkPhysicsData(Structure):
     CanBeTooSteepForTeleporter: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cTkPhysicsWorldComponentData(Structure):
+class cTkPhysicsWorldComponentData(PartialStruct):
     _total_size_ = 0x2
     OwnerPhysicsAllowKinematic: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     OwnerPhysicsUseLocalModelOnly: Annotated[bool, Field(ctypes.c_bool, 0x1)]
 
 
-@partial_struct
-class cTkPlatformButtonPair(Structure):
+class cTkPlatformButtonPair(PartialStruct):
     _total_size_ = 0x28
     ButtonId: Annotated[basic.TkID0x10, 0x0]
     PlatformId: Annotated[basic.TkID0x10, 0x10]
     Size: Annotated[basic.Vector2f, 0x20]
 
 
-@partial_struct
-class cTkPostProcessData(Structure):
+class cTkPostProcessData(PartialStruct):
     _total_size_ = 0x28
     BrightnessDepth: Annotated[float, Field(ctypes.c_float, 0x0)]
     BrightnessFinal: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -15939,28 +14401,24 @@ class cTkPostProcessData(Structure):
     SaturationFinal: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cTkProceduralInstanceData(Structure):
+class cTkProceduralInstanceData(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     Index: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cTkProceduralModelComponentData(Structure):
+class cTkProceduralModelComponentData(PartialStruct):
     _total_size_ = 0x10
     List: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x0]
 
 
-@partial_struct
-class cTkProceduralModelList(Structure):
+class cTkProceduralModelList(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     List: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x10]
 
 
-@partial_struct
-class cTkProceduralTexture(Structure):
+class cTkProceduralTexture(PartialStruct):
     _total_size_ = 0x60
     AverageColour: Annotated[basic.Colour, 0x0]
     Name: Annotated[basic.TkID0x20, 0x10]
@@ -15978,8 +14436,7 @@ class cTkProceduralTexture(Structure):
     OverrideAverageColour: Annotated[bool, Field(ctypes.c_bool, 0x55)]
 
 
-@partial_struct
-class cTkProceduralTextureChosenOption(Structure):
+class cTkProceduralTextureChosenOption(PartialStruct):
     _total_size_ = 0x60
     Colour: Annotated[basic.Colour, 0x0]
     OptionName: Annotated[basic.TkID0x20, 0x10]
@@ -15989,14 +14446,12 @@ class cTkProceduralTextureChosenOption(Structure):
     OverrideColour: Annotated[bool, Field(ctypes.c_bool, 0x5C)]
 
 
-@partial_struct
-class cTkProceduralTextureChosenOptionSampler(Structure):
+class cTkProceduralTextureChosenOptionSampler(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[cTkProceduralTextureChosenOption], 0x0]
 
 
-@partial_struct
-class cTkProceduralTextureLayer(Structure):
+class cTkProceduralTextureLayer(PartialStruct):
     _total_size_ = 0x48
     Group: Annotated[basic.TkID0x10, 0x0]
     LinkedLayer: Annotated[basic.TkID0x10, 0x10]
@@ -16006,48 +14461,41 @@ class cTkProceduralTextureLayer(Structure):
     SelectToMatchBase: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cTkProceduralTextureList(Structure):
+class cTkProceduralTextureList(PartialStruct):
     _total_size_ = 0x248
     Layers: Annotated[tuple[cTkProceduralTextureLayer, ...], Field(cTkProceduralTextureLayer * 8, 0x0)]
     AlwaysEnableUnnamedTextureLayers: Annotated[bool, Field(ctypes.c_bool, 0x240)]
 
 
-@partial_struct
-class cTkProductIdArray(Structure):
+class cTkProductIdArray(PartialStruct):
     _total_size_ = 0x10
     Array: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
 
 
-@partial_struct
-class cTkRagdollData(Structure):
+class cTkRagdollData(PartialStruct):
     _total_size_ = 0x20
     ChainEnds: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x0]
     ExcludeJoints: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x10]
 
 
-@partial_struct
-class cTkRandomComponentData(Structure):
+class cTkRandomComponentData(PartialStruct):
     _total_size_ = 0x4
     Seed: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
 
-@partial_struct
-class cTkRawID(Structure):
+class cTkRawID(PartialStruct):
     _total_size_ = 0x10
     Value0: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     Value1: Annotated[int, Field(ctypes.c_uint64, 0x8)]
 
 
-@partial_struct
-class cTkReferenceComponentData(Structure):
+class cTkReferenceComponentData(PartialStruct):
     _total_size_ = 0x20
     LSystem: Annotated[basic.VariableSizeString, 0x0]
     Reference: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cTkRepositionComponentData(Structure):
+class cTkRepositionComponentData(PartialStruct):
     _total_size_ = 0x6C
     RandomUpAxisRotationMinMax: Annotated[basic.Vector2f, 0x0]
 
@@ -16088,8 +14536,7 @@ class cTkRepositionComponentData(Structure):
     SpecificLocatorName: Annotated[basic.cTkFixedString0x20, 0x4C]
 
 
-@partial_struct
-class cTkResourceDescriptorData(Structure):
+class cTkResourceDescriptorData(PartialStruct):
     _total_size_ = 0xC8
     Id: Annotated[basic.TkID0x20, 0x0]
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x20]
@@ -16098,28 +14545,24 @@ class cTkResourceDescriptorData(Structure):
     Name: Annotated[basic.cTkFixedString0x80, 0x44]
 
 
-@partial_struct
-class cTkResourceDescriptorList(Structure):
+class cTkResourceDescriptorList(PartialStruct):
     _total_size_ = 0x20
     Descriptors: Annotated[basic.cTkDynamicArray[cTkResourceDescriptorData], 0x0]
     TypeId: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkResourceFilterData(Structure):
+class cTkResourceFilterData(PartialStruct):
     _total_size_ = 0x20
     FilteredResources: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x0]
     FilterName: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkResourceFilterList(Structure):
+class cTkResourceFilterList(PartialStruct):
     _total_size_ = 0x10
     Filters: Annotated[basic.cTkDynamicArray[cTkResourceFilterData], 0x0]
 
 
-@partial_struct
-class cTkRigidBodyComponentData(Structure):
+class cTkRigidBodyComponentData(PartialStruct):
     _total_size_ = 0x28
     Properties: Annotated[basic.NMSTemplate, 0x0]
     VolumeData: Annotated[basic.NMSTemplate, 0x10]
@@ -16134,8 +14577,7 @@ class cTkRigidBodyComponentData(Structure):
     AddToWorldOnPrepare: Annotated[bool, Field(ctypes.c_bool, 0x25)]
 
 
-@partial_struct
-class cTkRotationComponentData(Structure):
+class cTkRotationComponentData(PartialStruct):
     _total_size_ = 0x20
     Axis: Annotated[basic.Vector3f, 0x0]
     Speed: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -16144,34 +14586,29 @@ class cTkRotationComponentData(Structure):
     UseModelNode: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cTkSaveID(Structure):
+class cTkSaveID(PartialStruct):
     _total_size_ = 0x8
     Value: Annotated[int, Field(ctypes.c_uint64, 0x0)]
 
 
-@partial_struct
-class cTkSceneBoneRemapping(Structure):
+class cTkSceneBoneRemapping(PartialStruct):
     _total_size_ = 0x100
     FromBone: Annotated[basic.cTkFixedString0x80, 0x0]
     ToBone: Annotated[basic.cTkFixedString0x80, 0x80]
 
 
-@partial_struct
-class cTkSceneBoneRemappingTable(Structure):
+class cTkSceneBoneRemappingTable(PartialStruct):
     _total_size_ = 0x10
     BoneMappings: Annotated[basic.cTkDynamicArray[cTkSceneBoneRemapping], 0x0]
 
 
-@partial_struct
-class cTkSceneNodeAttributeData(Structure):
+class cTkSceneNodeAttributeData(PartialStruct):
     _total_size_ = 0x20
     Name: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cTkShearWindOctaveData(Structure):
+class cTkShearWindOctaveData(PartialStruct):
     _total_size_ = 0x14
     MaxStrength: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -16180,14 +14617,12 @@ class cTkShearWindOctaveData(Structure):
     WaveSize: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cTkSketchNodeConnections(Structure):
+class cTkSketchNodeConnections(PartialStruct):
     _total_size_ = 0x10
     Connections: Annotated[basic.cTkDynamicArray[ctypes.c_uint32], 0x0]
 
 
-@partial_struct
-class cTkSketchNodeData(Structure):
+class cTkSketchNodeData(PartialStruct):
     _total_size_ = 0x50
     Connections: Annotated[basic.cTkDynamicArray[cTkSketchNodeConnections], 0x0]
     CustomData: Annotated[basic.cTkDynamicArray[ctypes.c_byte], 0x10]
@@ -16207,8 +14642,7 @@ class cTkSketchNodeData(Structure):
     TypeName: Annotated[basic.cTkFixedString0x20, 0x30]
 
 
-@partial_struct
-class cTkSpeedLineData(Structure):
+class cTkSpeedLineData(PartialStruct):
     _total_size_ = 0x60
     ColourEnd: Annotated[basic.Colour, 0x0]
     ColourOrigin: Annotated[basic.Colour, 0x10]
@@ -16232,15 +14666,13 @@ class cTkSpeedLineData(Structure):
     Width: Annotated[float, Field(ctypes.c_float, 0x5C)]
 
 
-@partial_struct
-class cTkTextureResource(Structure):
+class cTkTextureResource(PartialStruct):
     _total_size_ = 0x18
     Filename: Annotated[basic.VariableSizeString, 0x0]
     ResHandle: Annotated[basic.GcResource, 0x10]
 
 
-@partial_struct
-class cTkTrailData(Structure):
+class cTkTrailData(PartialStruct):
     _total_size_ = 0x20
     DistanceThreshold: Annotated[float, Field(ctypes.c_float, 0x0)]
     FrontPoints: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -16252,8 +14684,7 @@ class cTkTrailData(Structure):
     Width: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cTkTransformData(Structure):
+class cTkTransformData(PartialStruct):
     _total_size_ = 0x24
     RotX: Annotated[float, Field(ctypes.c_float, 0x0)]
     RotY: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -16266,33 +14697,28 @@ class cTkTransformData(Structure):
     TransZ: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cTkTriggerEffectFeedback(Structure):
+class cTkTriggerEffectFeedback(PartialStruct):
     _total_size_ = 0x8
     Position: Annotated[float, Field(ctypes.c_float, 0x0)]
     Strength: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cTkTriggerEffectMultiplePositionFeedback(Structure):
+class cTkTriggerEffectMultiplePositionFeedback(PartialStruct):
     _total_size_ = 0x28
     Strength: Annotated[tuple[float, ...], Field(ctypes.c_float * 10, 0x0)]
 
 
-@partial_struct
-class cTkTriggerEffectMultiplePositionVibration(Structure):
+class cTkTriggerEffectMultiplePositionVibration(PartialStruct):
     _total_size_ = 0x2C
     Strength: Annotated[tuple[float, ...], Field(ctypes.c_float * 10, 0x0)]
     Frequency: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cTkTriggerEffectOff(Structure):
+class cTkTriggerEffectOff(PartialStruct):
     _total_size_ = 0x1
 
 
-@partial_struct
-class cTkTriggerEffectSlopeFeedback(Structure):
+class cTkTriggerEffectSlopeFeedback(PartialStruct):
     _total_size_ = 0x10
     EndPosition: Annotated[float, Field(ctypes.c_float, 0x0)]
     EndStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -16300,30 +14726,26 @@ class cTkTriggerEffectSlopeFeedback(Structure):
     StartStrength: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cTkTriggerEffectVibration(Structure):
+class cTkTriggerEffectVibration(PartialStruct):
     _total_size_ = 0xC
     Frequency: Annotated[float, Field(ctypes.c_float, 0x0)]
     Position: Annotated[float, Field(ctypes.c_float, 0x4)]
     Strength: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cTkTriggerEffectWeapon(Structure):
+class cTkTriggerEffectWeapon(PartialStruct):
     _total_size_ = 0xC
     EndPosition: Annotated[float, Field(ctypes.c_float, 0x0)]
     StartPosition: Annotated[float, Field(ctypes.c_float, 0x4)]
     Strength: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cTkTriggerFeedbackData(Structure):
+class cTkTriggerFeedbackData(PartialStruct):
     _total_size_ = 0x10
     Effect: Annotated[basic.NMSTemplate, 0x0]
 
 
-@partial_struct
-class cTkTrophyEntry(Structure):
+class cTkTrophyEntry(PartialStruct):
     _total_size_ = 0x78
     TrophyId: Annotated[basic.TkID0x10, 0x0]
     Ps4Id: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -16331,30 +14753,26 @@ class cTkTrophyEntry(Structure):
     XboxOneId: Annotated[basic.cTkFixedString0x20, 0x54]
 
 
-@partial_struct
-class cTkUniqueID(Structure):
+class cTkUniqueID(PartialStruct):
     _total_size_ = 0x18
     Address: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     Index: Annotated[int, Field(ctypes.c_uint64, 0x8)]
     OwnerID: Annotated[cTkSaveID, 0x10]
 
 
-@partial_struct
-class cTkUniqueSyncKey(Structure):
+class cTkUniqueSyncKey(PartialStruct):
     _total_size_ = 0x10
     Index: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     OwnerID: Annotated[cTkSaveID, 0x8]
 
 
-@partial_struct
-class cTkUserAccount(Structure):
+class cTkUserAccount(PartialStruct):
     _total_size_ = 0x44
     PlatformGroup: Annotated[c_enum32[enums.cTkPlatformGroup], 0x0]
     OnlineID: Annotated[basic.cTkFixedString0x40, 0x4]
 
 
-@partial_struct
-class cTkVertexElement(Structure):
+class cTkVertexElement(PartialStruct):
     _total_size_ = 0xC
 
     class eInstancingEnum(IntEnum):
@@ -16369,8 +14787,7 @@ class cTkVertexElement(Structure):
     Size: Annotated[bytes, Field(ctypes.c_byte, 0xB)]
 
 
-@partial_struct
-class cTkVertexLayout(Structure):
+class cTkVertexLayout(PartialStruct):
     _total_size_ = 0x20
     VertexElements: Annotated[basic.cTkDynamicArray[cTkVertexElement], 0x0]
     PlatformData: Annotated[int, Field(ctypes.c_int64, 0x10)]
@@ -16378,21 +14795,18 @@ class cTkVertexLayout(Structure):
     Stride: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cTkVertexStream(Structure):
+class cTkVertexStream(PartialStruct):
     _total_size_ = 0x10
     VertexStream: Annotated[basic.cTkDynamicArray[ctypes.c_byte], 0x0]
 
 
-@partial_struct
-class cTkVirtualBindingAltLayer(Structure):
+class cTkVirtualBindingAltLayer(PartialStruct):
     _total_size_ = 0x20
     HudLayerID: Annotated[basic.TkID0x10, 0x0]
     ID: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkVolumeNavMeshFamilyBuildParams(Structure):
+class cTkVolumeNavMeshFamilyBuildParams(PartialStruct):
     _total_size_ = 0x10
     CellsPerAgentRadius: Annotated[float, Field(ctypes.c_float, 0x0)]
     CellsPerUnitHeight: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -16400,8 +14814,7 @@ class cTkVolumeNavMeshFamilyBuildParams(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cTkVoxelGeneratorRegionData(Structure):
+class cTkVoxelGeneratorRegionData(PartialStruct):
     _total_size_ = 0x50
     FlattenTerrainPoints: Annotated[basic.cTkDynamicArray[cTkNoiseFlattenPoint], 0x0]
     FlattenTypeChances: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x10]
@@ -16416,8 +14829,7 @@ class cTkVoxelGeneratorRegionData(Structure):
     WaypointIndex: Annotated[int, Field(ctypes.c_int32, 0x48)]
 
 
-@partial_struct
-class cTkWaterMeshConfig(Structure):
+class cTkWaterMeshConfig(PartialStruct):
     _total_size_ = 0x24
     BaseScale: Annotated[float, Field(ctypes.c_float, 0x0)]
     DynamicWaveScale: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -16430,43 +14842,37 @@ class cTkWaterMeshConfig(Structure):
     DisableSkirtGeneration: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cTkWaveInputData(Structure):
+class cTkWaveInputData(PartialStruct):
     _total_size_ = 0xC
     Count: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Strength: Annotated[float, Field(ctypes.c_float, 0x4)]
     Variance: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cTkWaveSpectrumData(Structure):
+class cTkWaveSpectrumData(PartialStruct):
     _total_size_ = 0x8
     Chop: Annotated[float, Field(ctypes.c_float, 0x0)]
     Wavelength: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cTkWeightedAnim(Structure):
+class cTkWeightedAnim(PartialStruct):
     _total_size_ = 0x18
     Anim: Annotated[basic.TkID0x10, 0x0]
     Weight: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cTkWeightedAnimLibrary(Structure):
+class cTkWeightedAnimLibrary(PartialStruct):
     _total_size_ = 0x20
     Anims: Annotated[basic.cTkDynamicArray[cTkWeightedAnim], 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkWindPhysicsComponentData(Structure):
+class cTkWindPhysicsComponentData(PartialStruct):
     _total_size_ = 0x4
     Strength: Annotated[float, Field(ctypes.c_float, 0x0)]
 
 
-@partial_struct
-class cGcAIShipSpawnMarkerData(Structure):
+class cGcAIShipSpawnMarkerData(PartialStruct):
     _total_size_ = 0x50
     MarkerLabel: Annotated[basic.cTkFixedString0x20, 0x0]
     MarkerIcon: Annotated[cTkTextureResource, 0x20]
@@ -16483,8 +14889,7 @@ class cGcAIShipSpawnMarkerData(Structure):
     HideDuringCombat: Annotated[bool, Field(ctypes.c_bool, 0x48)]
 
 
-@partial_struct
-class cGcAISpaceshipComponentData(Structure):
+class cGcAISpaceshipComponentData(PartialStruct):
     _total_size_ = 0x40
     Hangar: Annotated[cTkModelResource, 0x0]
     CombatDefinitionID: Annotated[basic.TkID0x10, 0x20]
@@ -16495,8 +14900,7 @@ class cGcAISpaceshipComponentData(Structure):
     IsUnarmed: Annotated[bool, Field(ctypes.c_bool, 0x3D)]
 
 
-@partial_struct
-class cGcAISpaceshipModelData(Structure):
+class cGcAISpaceshipModelData(PartialStruct):
     _total_size_ = 0x40
     Id: Annotated[basic.TkID0x20, 0x0]
     Filename: Annotated[basic.VariableSizeString, 0x20]
@@ -16505,8 +14909,7 @@ class cGcAISpaceshipModelData(Structure):
     FrigateClass: Annotated[c_enum32[enums.cGcFrigateClass], 0x38]
 
 
-@partial_struct
-class cGcAISpaceshipPreloadCacheData(Structure):
+class cGcAISpaceshipPreloadCacheData(PartialStruct):
     _total_size_ = 0x40
     TextureDescriptorHint: Annotated[basic.TkID0x20, 0x0]
     Seed: Annotated[basic.GcSeed, 0x20]
@@ -16516,15 +14919,13 @@ class cGcAISpaceshipPreloadCacheData(Structure):
     ShipRole: Annotated[c_enum32[enums.cGcAISpaceshipRoles], 0x3C]
 
 
-@partial_struct
-class cGcAISpaceshipPreloadList(Structure):
+class cGcAISpaceshipPreloadList(PartialStruct):
     _total_size_ = 0x18
     Cache: Annotated[basic.cTkDynamicArray[cGcAISpaceshipPreloadCacheData], 0x0]
     Faction: Annotated[c_enum32[enums.cGcRealityCommonFactions], 0x10]
 
 
-@partial_struct
-class cGcAbandonedFreighterComponentData(Structure):
+class cGcAbandonedFreighterComponentData(PartialStruct):
     _total_size_ = 0x68
     DungeonRootScene: Annotated[cTkModelResource, 0x0]
     MarkerLabel: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -16532,28 +14933,24 @@ class cGcAbandonedFreighterComponentData(Structure):
     DungeonOptions: Annotated[basic.cTkDynamicArray[cGcFreighterDungeonChoice], 0x58]
 
 
-@partial_struct
-class cGcActionSetAction(Structure):
+class cGcActionSetAction(PartialStruct):
     _total_size_ = 0x8
     Action: Annotated[c_enum32[enums.cGcInputActions], 0x0]
     Status: Annotated[c_enum32[enums.cGcActionUseType], 0x4]
 
 
-@partial_struct
-class cGcActionSetHudLayer(Structure):
+class cGcActionSetHudLayer(PartialStruct):
     _total_size_ = 0x18
     HudLayerIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Type: Annotated[c_enum32[enums.cGcActionSetType], 0x10]
 
 
-@partial_struct
-class cGcActionSetsHudLayers(Structure):
+class cGcActionSetsHudLayers(PartialStruct):
     _total_size_ = 0x10
     ActionSetHudLayers: Annotated[basic.cTkDynamicArray[cGcActionSetHudLayer], 0x0]
 
 
-@partial_struct
-class cGcAlienPuzzleOption(Structure):
+class cGcAlienPuzzleOption(PartialStruct):
     _total_size_ = 0xF8
     DisablingConditionId: Annotated[basic.cTkFixedString0x20, 0x0]
     Name: Annotated[basic.TkID0x20, 0x20]
@@ -16581,8 +14978,7 @@ class cGcAlienPuzzleOption(Structure):
     TruncateCost: Annotated[bool, Field(ctypes.c_bool, 0xF4)]
 
 
-@partial_struct
-class cGcAlienSpeechEntry(Structure):
+class cGcAlienSpeechEntry(PartialStruct):
     _total_size_ = 0x68
     Group: Annotated[basic.cTkFixedString0x20, 0x0]
     Text: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -16599,22 +14995,19 @@ class cGcAlienSpeechEntry(Structure):
     WordInteractEffect: Annotated[c_enum32[eWordInteractEffectEnum], 0x60]
 
 
-@partial_struct
-class cGcAlienSpeechTable(Structure):
+class cGcAlienSpeechTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcAlienSpeechEntry], 0x0]
 
 
-@partial_struct
-class cGcAmbientModeCameras(Structure):
+class cGcAmbientModeCameras(PartialStruct):
     _total_size_ = 0x30
     BuildingCameraAnimations: Annotated[basic.cTkDynamicArray[cGcCameraAmbientBuildingData], 0x0]
     SpaceCameraAnimations: Annotated[basic.cTkDynamicArray[cGcCameraAmbientSpaceData], 0x10]
     SpecialCameraAnimations: Annotated[basic.cTkDynamicArray[cGcCameraAmbientSpecialData], 0x20]
 
 
-@partial_struct
-class cGcAntagonistComponentData(Structure):
+class cGcAntagonistComponentData(PartialStruct):
     _total_size_ = 0x148
     Enemies: Annotated[tuple[cGcAntagonistEnemy, ...], Field(cGcAntagonistEnemy * 6, 0x0)]
     Friends: Annotated[tuple[cGcAntagonistFriend, ...], Field(cGcAntagonistFriend * 6, 0x90)]
@@ -16626,8 +15019,7 @@ class cGcAntagonistComponentData(Structure):
     ShockedFactor: Annotated[float, Field(ctypes.c_float, 0x140)]
 
 
-@partial_struct
-class cGcAtlasAlliance(Structure):
+class cGcAtlasAlliance(PartialStruct):
     _total_size_ = 0x148
     Banner: Annotated[cGcAtlasBanner, 0x0]
     CreatedAt: Annotated[int, Field(ctypes.c_uint64, 0x30)]
@@ -16644,8 +15036,7 @@ class cGcAtlasAlliance(Structure):
     Tag: Annotated[basic.cTkFixedString0x20, 0x124]
 
 
-@partial_struct
-class cGcAtlasDiscoveryData(Structure):
+class cGcAtlasDiscoveryData(PartialStruct):
     _total_size_ = 0x48
     Payload: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 5, 0x0)]
     UniverseAddress: Annotated[cGcUniverseAddressData, 0x28]
@@ -16653,8 +15044,7 @@ class cGcAtlasDiscoveryData(Structure):
     Type: Annotated[c_enum32[enums.cGcDiscoveryType], 0x44]
 
 
-@partial_struct
-class cGcAtlasMessage(Structure):
+class cGcAtlasMessage(PartialStruct):
     _total_size_ = 0xB0
     Position: Annotated[basic.Vector3f, 0x0]
     UniverseAddress: Annotated[cGcUniverseAddressData, 0x10]
@@ -16662,23 +15052,20 @@ class cGcAtlasMessage(Structure):
     CustomName: Annotated[basic.cTkFixedString0x80, 0x2C]
 
 
-@partial_struct
-class cGcAtlasMissionProgress(Structure):
+class cGcAtlasMissionProgress(PartialStruct):
     _total_size_ = 0x18
     Teams: Annotated[basic.cTkDynamicArray[cGcAtlasMissionProgressTeam], 0x0]
     OverallTotal: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcAtlasMyAlliances(Structure):
+class cGcAtlasMyAlliances(PartialStruct):
     _total_size_ = 0x90
     Alliances: Annotated[basic.cTkDynamicArray[cGcAtlasAlliance], 0x0]
     FoundedAllianceId: Annotated[basic.cTkFixedString0x40, 0x10]
     PrimaryAllianceId: Annotated[basic.cTkFixedString0x40, 0x50]
 
 
-@partial_struct
-class cGcAudioAreaTriggerComponentData(Structure):
+class cGcAudioAreaTriggerComponentData(PartialStruct):
     _total_size_ = 0x10
     EnterDistance: Annotated[float, Field(ctypes.c_float, 0x0)]
     EventEnter: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x4]
@@ -16686,8 +15073,7 @@ class cGcAudioAreaTriggerComponentData(Structure):
     ExitDistance: Annotated[float, Field(ctypes.c_float, 0xC)]
 
 
-@partial_struct
-class cGcAudioGlobals(Structure):
+class cGcAudioGlobals(PartialStruct):
     _total_size_ = 0x1A0
     ByteBeatScaleDegreeProbability: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x0]
     NPCEngines: Annotated[cGcAudioNPCDoppler, 0x10]
@@ -16761,8 +15147,7 @@ class cGcAudioGlobals(Structure):
     UseShorelineAudioInOpenWater: Annotated[bool, Field(ctypes.c_bool, 0x198)]
 
 
-@partial_struct
-class cGcBackgroundSpaceEncounterSpawnConditions(Structure):
+class cGcBackgroundSpaceEncounterSpawnConditions(PartialStruct):
     _total_size_ = 0x20
     NeedsMissionActive: Annotated[basic.TkID0x10, 0x0]
     NeedsStarType: Annotated[c_enum32[enums.cGcGalaxyStarTypes], 0x10]
@@ -16774,14 +15159,12 @@ class cGcBackgroundSpaceEncounterSpawnConditions(Structure):
     UseStarType: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cGcBaseBuildingCostsTable(Structure):
+class cGcBaseBuildingCostsTable(PartialStruct):
     _total_size_ = 0x10
     ObjectCosts: Annotated[basic.cTkDynamicArray[cGcBaseBuildingEntryCosts], 0x0]
 
 
-@partial_struct
-class cGcBaseBuildingGroup(Structure):
+class cGcBaseBuildingGroup(PartialStruct):
     _total_size_ = 0x60
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     Icon: Annotated[cTkTextureResource, 0x20]
@@ -16790,8 +15173,7 @@ class cGcBaseBuildingGroup(Structure):
     DefaultColourIdx: Annotated[int, Field(ctypes.c_int32, 0x58)]
 
 
-@partial_struct
-class cGcBaseBuildingMaterial(Structure):
+class cGcBaseBuildingMaterial(PartialStruct):
     _total_size_ = 0x78
     Id: Annotated[basic.TkID0x20, 0x0]
     LocName: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -16800,8 +15182,7 @@ class cGcBaseBuildingMaterial(Structure):
     MaterialIndex: Annotated[int, Field(ctypes.c_int32, 0x70)]
 
 
-@partial_struct
-class cGcBaseBuildingPalette(Structure):
+class cGcBaseBuildingPalette(PartialStruct):
     _total_size_ = 0x90
     PrimaryColour: Annotated[basic.Colour, 0x0]
     QuaternaryColour: Annotated[basic.Colour, 0x10]
@@ -16814,21 +15195,18 @@ class cGcBaseBuildingPalette(Structure):
     SwatchTertiaryColour: Annotated[c_enum32[enums.cGcSwatchColour], 0x88]
 
 
-@partial_struct
-class cGcBaseBuildingPartAudioLocationEntry(Structure):
+class cGcBaseBuildingPartAudioLocationEntry(PartialStruct):
     _total_size_ = 0x18
     PartId: Annotated[basic.TkID0x10, 0x0]
     AudioLocation: Annotated[c_enum32[enums.cGcBasePartAudioLocation], 0x10]
 
 
-@partial_struct
-class cGcBaseBuildingPartAudioLocationTable(Structure):
+class cGcBaseBuildingPartAudioLocationTable(PartialStruct):
     _total_size_ = 0x10
     AudioLocations: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartAudioLocationEntry], 0x0]
 
 
-@partial_struct
-class cGcBaseBuildingPartData(Structure):
+class cGcBaseBuildingPartData(PartialStruct):
     _total_size_ = 0x80
     MagicData: Annotated[cTkMagicModelData, 0x0]
     PartID: Annotated[basic.TkID0x20, 0x30]
@@ -16844,8 +15222,7 @@ class cGcBaseBuildingPartData(Structure):
     TimeCost: Annotated[int, Field(ctypes.c_uint32, 0x7C)]
 
 
-@partial_struct
-class cGcBaseBuildingPartNavNodeData(Structure):
+class cGcBaseBuildingPartNavNodeData(PartialStruct):
     _total_size_ = 0x50
     AtDir: Annotated[basic.Vector3f, 0x0]
     LocalPos: Annotated[basic.Vector3f, 0x10]
@@ -16855,22 +15232,19 @@ class cGcBaseBuildingPartNavNodeData(Structure):
     Type: Annotated[c_enum32[enums.cGcNPCNavSubgraphNodeType], 0x44]
 
 
-@partial_struct
-class cGcBaseBuildingPartStyleModel(Structure):
+class cGcBaseBuildingPartStyleModel(PartialStruct):
     _total_size_ = 0x48
     Inactive: Annotated[cTkModelResource, 0x0]
     Model: Annotated[cTkModelResource, 0x20]
     Style: Annotated[c_enum32[enums.cGcBaseBuildingPartStyle], 0x40]
 
 
-@partial_struct
-class cGcBaseBuildingPartsDataTable(Structure):
+class cGcBaseBuildingPartsDataTable(PartialStruct):
     _total_size_ = 0x10
     PartsData: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartData], 0x0]
 
 
-@partial_struct
-class cGcBaseBuildingSettingsAction(Structure):
+class cGcBaseBuildingSettingsAction(PartialStruct):
     _total_size_ = 0xC
     MaxAffectedDetail: Annotated[cTkGraphicsDetailTypes, 0x0]
 
@@ -16882,8 +15256,7 @@ class cGcBaseBuildingSettingsAction(Structure):
     UseCorePartsOnly: Annotated[c_enum32[eUseCorePartsOnlyEnum], 0x8]
 
 
-@partial_struct
-class cGcBaseDefenceComponentData(Structure):
+class cGcBaseDefenceComponentData(PartialStruct):
     _total_size_ = 0x20
     Triggers: Annotated[basic.cTkDynamicArray[cGcBaseDefenceTrigger], 0x0]
     LaserRangeAnimateTime: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -16892,14 +15265,12 @@ class cGcBaseDefenceComponentData(Structure):
     PrioritiseThreats: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcBaseDefenceStatusAction(Structure):
+class cGcBaseDefenceStatusAction(PartialStruct):
     _total_size_ = 0x4
     TryState: Annotated[c_enum32[enums.cGcBaseDefenceStatusType], 0x0]
 
 
-@partial_struct
-class cGcBaseGridSearchFilter(Structure):
+class cGcBaseGridSearchFilter(PartialStruct):
     _total_size_ = 0x2C
     GridHasMaxNonPassiveParts: Annotated[int, Field(ctypes.c_int32, 0x0)]
     GridHasMaxParts: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -16917,8 +15288,7 @@ class cGcBaseGridSearchFilter(Structure):
     GridIsOnline: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcBaseLinkGridConnectionData(Structure):
+class cGcBaseLinkGridConnectionData(PartialStruct):
     _total_size_ = 0x38
     LinkSocketPositions: Annotated[basic.cTkDynamicArray[basic.Vector3f], 0x0]
     LinkSocketSubGroups: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -16929,8 +15299,7 @@ class cGcBaseLinkGridConnectionData(Structure):
     UseMinDistance: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcBaseLinkGridConnectionDependency(Structure):
+class cGcBaseLinkGridConnectionDependency(PartialStruct):
     _total_size_ = 0x48
     Connection: Annotated[cGcBaseLinkGridConnectionData, 0x0]
 
@@ -16947,8 +15316,7 @@ class cGcBaseLinkGridConnectionDependency(Structure):
     TransfersConnections: Annotated[bool, Field(ctypes.c_bool, 0x41)]
 
 
-@partial_struct
-class cGcBaseLinkGridData(Structure):
+class cGcBaseLinkGridData(PartialStruct):
     _total_size_ = 0x58
     Connection: Annotated[cGcBaseLinkGridConnectionData, 0x0]
     DependentConnections: Annotated[basic.cTkDynamicArray[cGcBaseLinkGridConnectionDependency], 0x38]
@@ -16971,8 +15339,7 @@ class cGcBaseLinkGridData(Structure):
     Storage: Annotated[int, Field(ctypes.c_int32, 0x54)]
 
 
-@partial_struct
-class cGcBasePartSearchFilter(Structure):
+class cGcBasePartSearchFilter(PartialStruct):
     _total_size_ = 0x60
     ReferenceWorldPosition: Annotated[basic.Vector3f, 0x0]
     IsSpecificID: Annotated[basic.TkID0x10, 0x10]
@@ -16985,14 +15352,12 @@ class cGcBasePartSearchFilter(Structure):
     PartIsVision: Annotated[bool, Field(ctypes.c_bool, 0x54)]
 
 
-@partial_struct
-class cGcBasePlacementComponentData(Structure):
+class cGcBasePlacementComponentData(PartialStruct):
     _total_size_ = 0x10
     Rules: Annotated[basic.cTkDynamicArray[cGcBasePlacementRule], 0x0]
 
 
-@partial_struct
-class cGcBaseSearchFilter(Structure):
+class cGcBaseSearchFilter(PartialStruct):
     _total_size_ = 0xC0
     BasePartFilter: Annotated[cGcBasePartSearchFilter, 0x0]
     ReferenceWorldPosition: Annotated[basic.Vector3f, 0x60]
@@ -17009,30 +15374,26 @@ class cGcBaseSearchFilter(Structure):
     OnCurrentPlanet: Annotated[bool, Field(ctypes.c_bool, 0xBF)]
 
 
-@partial_struct
-class cGcBaseSpawnerComponentData(Structure):
+class cGcBaseSpawnerComponentData(PartialStruct):
     _total_size_ = 0xC
     BaseSearchRange: Annotated[float, Field(ctypes.c_float, 0x0)]
     BaseType: Annotated[c_enum32[enums.cGcPersistentBaseTypes], 0x4]
     BuildableAreaRange: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cGcBehaviourApplyDamageData(Structure):
+class cGcBehaviourApplyDamageData(PartialStruct):
     _total_size_ = 0x70
     Offset: Annotated[cTkBlackboardDefaultValueVector, 0x0]
     PlayerDamageType: Annotated[cTkBlackboardDefaultValueId, 0x30]
     Radius: Annotated[cTkBlackboardDefaultValueFloat, 0x58]
 
 
-@partial_struct
-class cGcBehaviourDetailAnimsData(Structure):
+class cGcBehaviourDetailAnimsData(PartialStruct):
     _total_size_ = 0x18
     CanDetail: Annotated[cTkBlackboardDefaultValueBool, 0x0]
 
 
-@partial_struct
-class cGcBehaviourLaunchProjectileData(Structure):
+class cGcBehaviourLaunchProjectileData(PartialStruct):
     _total_size_ = 0x78
     Projectile: Annotated[cTkBlackboardDefaultValueId, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x28)]
@@ -17041,8 +15402,7 @@ class cGcBehaviourLaunchProjectileData(Structure):
     LaunchJoint: Annotated[basic.cTkFixedString0x40, 0x34]
 
 
-@partial_struct
-class cGcBehaviourLookData(Structure):
+class cGcBehaviourLookData(PartialStruct):
     _total_size_ = 0x60
     CanLook: Annotated[cTkBlackboardDefaultValueBool, 0x0]
     FocusOnTarget: Annotated[cTkBlackboardDefaultValueBool, 0x18]
@@ -17051,8 +15411,7 @@ class cGcBehaviourLookData(Structure):
     LookWhenBeyondMaxAngle: Annotated[bool, Field(ctypes.c_bool, 0x58)]
 
 
-@partial_struct
-class cGcBehaviourMaintainRangeFromTargetData(Structure):
+class cGcBehaviourMaintainRangeFromTargetData(PartialStruct):
     _total_size_ = 0x50
     MaxDist: Annotated[cTkBlackboardDefaultValueFloat, 0x0]
     MinDist: Annotated[cTkBlackboardDefaultValueFloat, 0x18]
@@ -17063,8 +15422,7 @@ class cGcBehaviourMaintainRangeFromTargetData(Structure):
     SucceedWhenInRange: Annotated[bool, Field(ctypes.c_bool, 0x49)]
 
 
-@partial_struct
-class cGcBehaviourMoveToTargetData(Structure):
+class cGcBehaviourMoveToTargetData(PartialStruct):
     _total_size_ = 0x38
     ArriveDist: Annotated[cTkBlackboardDefaultValueFloat, 0x0]
     TargetKey: Annotated[basic.TkID0x10, 0x18]
@@ -17080,8 +15438,7 @@ class cGcBehaviourMoveToTargetData(Structure):
     SpeedModifier: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cGcBehaviourPlayAnimData(Structure):
+class cGcBehaviourPlayAnimData(PartialStruct):
     _total_size_ = 0x28
     Anim: Annotated[basic.TkID0x10, 0x0]
     Triggers: Annotated[basic.cTkDynamicArray[cGcBehaviourPlayAnimTrigger], 0x10]
@@ -17089,14 +15446,12 @@ class cGcBehaviourPlayAnimData(Structure):
     BlendOutAt: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcBiomeCondition(Structure):
+class cGcBiomeCondition(PartialStruct):
     _total_size_ = 0x4
     BiomeType: Annotated[c_enum32[enums.cGcBiomeType], 0x0]
 
 
-@partial_struct
-class cGcBiomeFileListOption(Structure):
+class cGcBiomeFileListOption(PartialStruct):
     _total_size_ = 0x20
     Filename: Annotated[basic.VariableSizeString, 0x0]
     PurpleSystemWeight: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -17104,14 +15459,12 @@ class cGcBiomeFileListOption(Structure):
     Weight: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcBiomeFileListOptions(Structure):
+class cGcBiomeFileListOptions(PartialStruct):
     _total_size_ = 0x10
     FileOptions: Annotated[basic.cTkDynamicArray[cGcBiomeFileListOption], 0x0]
 
 
-@partial_struct
-class cGcBlackboardFloatCompareDecoratorData(Structure):
+class cGcBlackboardFloatCompareDecoratorData(PartialStruct):
     _total_size_ = 0x50
     CompareTo: Annotated[cTkBlackboardDefaultValueFloat, 0x0]
     Key: Annotated[basic.TkID0x10, 0x18]
@@ -17120,8 +15473,7 @@ class cGcBlackboardFloatCompareDecoratorData(Structure):
     CompareBlackboardValueType: Annotated[c_enum32[enums.cTkBlackboardComparisonTypeEnum], 0x48]
 
 
-@partial_struct
-class cGcBlackboardIntCompareDecoratorData(Structure):
+class cGcBlackboardIntCompareDecoratorData(PartialStruct):
     _total_size_ = 0x50
     CompareTo: Annotated[cTkBlackboardDefaultValueInteger, 0x0]
     Key: Annotated[basic.TkID0x10, 0x18]
@@ -17130,8 +15482,7 @@ class cGcBlackboardIntCompareDecoratorData(Structure):
     Comparison: Annotated[c_enum32[enums.cTkBlackboardComparisonTypeEnum], 0x48]
 
 
-@partial_struct
-class cGcBlockListPersistence(Structure):
+class cGcBlockListPersistence(PartialStruct):
     _total_size_ = 0x6B20
     ListSize: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MessageListSize: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -17144,29 +15495,25 @@ class cGcBlockListPersistence(Structure):
     BlockedMessageArray: Annotated[tuple[cGcBlockedMessage, ...], Field(cGcBlockedMessage * 50, 0x5220)]
 
 
-@partial_struct
-class cGcBoneFollowerComponentData(Structure):
+class cGcBoneFollowerComponentData(PartialStruct):
     _total_size_ = 0x20
     LocalLimitFollowers: Annotated[basic.cTkDynamicArray[cGcLocalLimitFollowerEntry], 0x0]
     ModelSpaceFollowers: Annotated[basic.cTkDynamicArray[cGcModelSpaceFollowerEntry], 0x10]
 
 
-@partial_struct
-class cGcBreakTechByStatData(Structure):
+class cGcBreakTechByStatData(PartialStruct):
     _total_size_ = 0x8
     DamageTechWithStat: Annotated[c_enum32[enums.cGcStatsTypes], 0x0]
     IncludeStatChildren: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcBuildMenuIconSet(Structure):
+class cGcBuildMenuIconSet(PartialStruct):
     _total_size_ = 0x30
     Glow: Annotated[cTkTextureResource, 0x0]
     Normal: Annotated[cTkTextureResource, 0x18]
 
 
-@partial_struct
-class cGcBuildingClusterLayout(Structure):
+class cGcBuildingClusterLayout(PartialStruct):
     _total_size_ = 0x30
     ClusterBuildings: Annotated[basic.cTkDynamicArray[cGcBuildingClusterLayoutEntry], 0x0]
     ID: Annotated[basic.TkID0x10, 0x10]
@@ -17175,15 +15522,13 @@ class cGcBuildingClusterLayout(Structure):
     RelativeProbability: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcBuildingColourPalette(Structure):
+class cGcBuildingColourPalette(PartialStruct):
     _total_size_ = 0x18
     Palettes: Annotated[basic.cTkDynamicArray[cGcWeightedColourId], 0x0]
     Building: Annotated[c_enum8[enums.cGcBuildingClassification], 0x10]
 
 
-@partial_struct
-class cGcBuildingDefinitionData(Structure):
+class cGcBuildingDefinitionData(PartialStruct):
     _total_size_ = 0xA0
     AABBOverrideMax: Annotated[basic.Vector3f, 0x0]
     AABBOverrideMin: Annotated[basic.Vector3f, 0x10]
@@ -17204,8 +15549,7 @@ class cGcBuildingDefinitionData(Structure):
     IgnoreParticlesInAABB: Annotated[bool, Field(ctypes.c_bool, 0x9A)]
 
 
-@partial_struct
-class cGcBuildingDefinitionTable(Structure):
+class cGcBuildingDefinitionTable(PartialStruct):
     _total_size_ = 0xFC10
     BuildingPlacement: Annotated[
         tuple[cGcBuildingDefinitionData, ...], Field(cGcBuildingDefinitionData * 63, 0x0)
@@ -17214,8 +15558,7 @@ class cGcBuildingDefinitionTable(Structure):
     ClusterLayouts: Annotated[basic.cTkDynamicArray[cGcBuildingClusterLayout], 0xFC00]
 
 
-@partial_struct
-class cGcBuildingGlobals(Structure):
+class cGcBuildingGlobals(PartialStruct):
     _total_size_ = 0xD50
     BuildingPartPreviewOffset: Annotated[basic.Vector3f, 0x0]
     MarkerLineColour: Annotated[basic.Colour, 0x10]
@@ -17423,15 +15766,13 @@ class cGcBuildingGlobals(Structure):
     LineCurve: Annotated[c_enum8[enums.cTkCurveType], 0xD41]
 
 
-@partial_struct
-class cGcBuildingMaterialOverride(Structure):
+class cGcBuildingMaterialOverride(PartialStruct):
     _total_size_ = 0x18
     Materials: Annotated[basic.cTkDynamicArray[cGcWeightedMaterialId], 0x0]
     Building: Annotated[c_enum8[enums.cGcBuildingClassification], 0x10]
 
 
-@partial_struct
-class cGcBuildingPartSearchType(Structure):
+class cGcBuildingPartSearchType(PartialStruct):
     _total_size_ = 0x18
     BaseSearchFilters: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcPersistentBaseTypes]], 0x0]
 
@@ -17446,8 +15787,7 @@ class cGcBuildingPartSearchType(Structure):
     IncludeOnlyOverlappingBases: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcButtonSpawnOffset(Structure):
+class cGcButtonSpawnOffset(PartialStruct):
     _total_size_ = 0x20
     AngleMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     AngleMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -17459,8 +15799,7 @@ class cGcButtonSpawnOffset(Structure):
     Spacing: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcByteBeatDrum(Structure):
+class cGcByteBeatDrum(PartialStruct):
     _total_size_ = 0x74
     AttackEnvelope: Annotated[c_enum32[enums.cGcByteBeatEnvelope], 0x0]
 
@@ -17484,8 +15823,7 @@ class cGcByteBeatDrum(Structure):
     Tree: Annotated[basic.cTkFixedString0x40, 0x34]
 
 
-@partial_struct
-class cGcByteBeatIcons(Structure):
+class cGcByteBeatIcons(PartialStruct):
     _total_size_ = 0x210
     Icons: Annotated[tuple[cTkTextureResource, ...], Field(cTkTextureResource * 18, 0x0)]
     SawTooth: Annotated[cTkTextureResource, 0x1B0]
@@ -17494,8 +15832,7 @@ class cGcByteBeatIcons(Structure):
     Triangle: Annotated[cTkTextureResource, 0x1F8]
 
 
-@partial_struct
-class cGcByteBeatLibraryData(Structure):
+class cGcByteBeatLibraryData(PartialStruct):
     _total_size_ = 0x1A08
     MySongs: Annotated[tuple[cGcByteBeatSong, ...], Field(cGcByteBeatSong * 8, 0x0)]
     Playlist: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 16, 0x1900)]
@@ -17505,8 +15842,7 @@ class cGcByteBeatLibraryData(Structure):
     Shuffle: Annotated[bool, Field(ctypes.c_bool, 0x1A03)]
 
 
-@partial_struct
-class cGcByteBeatTemplate(Structure):
+class cGcByteBeatTemplate(PartialStruct):
     _total_size_ = 0x20
     Children: Annotated["basic.cTkDynamicArray[cGcByteBeatTemplate]", 0x0]
     MaxValue: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -17515,8 +15851,7 @@ class cGcByteBeatTemplate(Structure):
     Weight: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcByteBeatTemplates(Structure):
+class cGcByteBeatTemplates(PartialStruct):
     _total_size_ = 0xB8
     HiHats: Annotated[basic.cTkDynamicArray[cGcByteBeatDrum], 0x0]
     InitialTrees: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x40], 0x10]
@@ -17530,8 +15865,7 @@ class cGcByteBeatTemplates(Structure):
     TemplateCombineChanceAtRoot: Annotated[float, Field(ctypes.c_float, 0xB0)]
 
 
-@partial_struct
-class cGcCameraAerialViewData(Structure):
+class cGcCameraAerialViewData(PartialStruct):
     _total_size_ = 0x2C
 
     class eAerialViewModeEnum(IntEnum):
@@ -17557,21 +15891,18 @@ class cGcCameraAerialViewData(Structure):
     SlerpCurve: Annotated[c_enum8[enums.cTkCurveType], 0x2B]
 
 
-@partial_struct
-class cGcCameraAerialViewDataTableEntry(Structure):
+class cGcCameraAerialViewDataTableEntry(PartialStruct):
     _total_size_ = 0x40
     ID: Annotated[basic.TkID0x10, 0x0]
     CameraAerialViewData: Annotated[cGcCameraAerialViewData, 0x10]
 
 
-@partial_struct
-class cGcCameraAnimationData(Structure):
+class cGcCameraAnimationData(PartialStruct):
     _total_size_ = 0x20
     CameraAnimation: Annotated[cTkModelResource, 0x0]
 
 
-@partial_struct
-class cGcCameraFocusBuildingControlSettings(Structure):
+class cGcCameraFocusBuildingControlSettings(PartialStruct):
     _total_size_ = 0x20
     ClampRange: Annotated[basic.Vector2f, 0x0]
     MaxStepRate: Annotated[float, Field(ctypes.c_float, 0x8)]
@@ -17583,8 +15914,7 @@ class cGcCameraFocusBuildingControlSettings(Structure):
     StepRateCurve: Annotated[c_enum8[enums.cTkCurveType], 0x1D]
 
 
-@partial_struct
-class cGcCameraShakeData(Structure):
+class cGcCameraShakeData(PartialStruct):
     _total_size_ = 0xC0
     MechanicalData: Annotated[cGcCameraShakeMechanicalData, 0x0]
     Name: Annotated[basic.TkID0x10, 0x70]
@@ -17600,8 +15930,7 @@ class cGcCameraShakeData(Structure):
     ShakeIfOffScreen: Annotated[bool, Field(ctypes.c_bool, 0xB4)]
 
 
-@partial_struct
-class cGcCameraWarpSettings(Structure):
+class cGcCameraWarpSettings(PartialStruct):
     _total_size_ = 0x78
     EntryLagCatchUpDelay: Annotated[float, Field(ctypes.c_float, 0x0)]
     EntryLagCatchUpTime: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -17638,8 +15967,7 @@ class cGcCameraWarpSettings(Structure):
     OffsetXCurve: Annotated[c_enum8[enums.cTkCurveType], 0x74]
 
 
-@partial_struct
-class cGcCamouflageData(Structure):
+class cGcCamouflageData(PartialStruct):
     _total_size_ = 0x30
     CamouflageMaterial: Annotated[cTkMaterialResource, 0x0]
     DissolveTime: Annotated[float, Field(ctypes.c_float, 0x18)]
@@ -17650,15 +15978,13 @@ class cGcCamouflageData(Structure):
     LowQualityFresnelModifier: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcCharacterCustomisationColourData(Structure):
+class cGcCharacterCustomisationColourData(PartialStruct):
     _total_size_ = 0x20
     Colour: Annotated[basic.Colour, 0x0]
     Palette: Annotated[cTkPaletteTexture, 0x10]
 
 
-@partial_struct
-class cGcCharacterCustomisationData(Structure):
+class cGcCharacterCustomisationData(PartialStruct):
     _total_size_ = 0x58
     BoneScales: Annotated[basic.cTkDynamicArray[cGcCharacterCustomisationBoneScaleData], 0x0]
     Colours: Annotated[basic.cTkDynamicArray[cGcCharacterCustomisationColourData], 0x10]
@@ -17668,15 +15994,13 @@ class cGcCharacterCustomisationData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x50)]
 
 
-@partial_struct
-class cGcCharacterCustomisationSaveData(Structure):
+class cGcCharacterCustomisationSaveData(PartialStruct):
     _total_size_ = 0x68
     CustomData: Annotated[cGcCharacterCustomisationData, 0x0]
     SelectedPreset: Annotated[basic.TkID0x10, 0x58]
 
 
-@partial_struct
-class cGcCharacterGlobals(Structure):
+class cGcCharacterGlobals(PartialStruct):
     _total_size_ = 0x378
     CharacterFile: Annotated[basic.VariableSizeString, 0x0]
     CharacterSeedOverride: Annotated[basic.GcSeed, 0x10]
@@ -17866,8 +16190,7 @@ class cGcCharacterGlobals(Structure):
     NPCUseBehaviourTree: Annotated[bool, Field(ctypes.c_bool, 0x377)]
 
 
-@partial_struct
-class cGcCharacterRotate(Structure):
+class cGcCharacterRotate(PartialStruct):
     _total_size_ = 0x20
     Input: Annotated[basic.TkID0x10, 0x0]
     Damping: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -17875,15 +16198,13 @@ class cGcCharacterRotate(Structure):
     RotateTime: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcCombatEffectDamageMultiplier(Structure):
+class cGcCombatEffectDamageMultiplier(PartialStruct):
     _total_size_ = 0x8
     CombatEffectType: Annotated[c_enum32[enums.cGcCombatEffectType], 0x0]
     DamageMultiplier: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcCombatEffectData(Structure):
+class cGcCombatEffectData(PartialStruct):
     _total_size_ = 0x40
     DamageId: Annotated[basic.TkID0x10, 0x0]
     ParticlesId: Annotated[basic.TkID0x10, 0x10]
@@ -17896,22 +16217,19 @@ class cGcCombatEffectData(Structure):
     OverrideDamageNumberData: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cGcCombatEffectsComponentData(Structure):
+class cGcCombatEffectsComponentData(PartialStruct):
     _total_size_ = 0x48
     EffectsProperties: Annotated[
         tuple[cGcCombatEffectsProperties, ...], Field(cGcCombatEffectsProperties * 6, 0x0)
     ]
 
 
-@partial_struct
-class cGcCombatEffectsTable(Structure):
+class cGcCombatEffectsTable(PartialStruct):
     _total_size_ = 0x180
     EffectsData: Annotated[tuple[cGcCombatEffectData, ...], Field(cGcCombatEffectData * 6, 0x0)]
 
 
-@partial_struct
-class cGcCommunityTeamData(Structure):
+class cGcCommunityTeamData(PartialStruct):
     _total_size_ = 0x100
     DescLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     LocID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -17922,16 +16240,14 @@ class cGcCommunityTeamData(Structure):
     EnumID: Annotated[c_enum8[enums.cGcCommunityTeam], 0xF8]
 
 
-@partial_struct
-class cGcCompositeCurveElementData(Structure):
+class cGcCompositeCurveElementData(PartialStruct):
     _total_size_ = 0xC
     Duration: Annotated[float, Field(ctypes.c_float, 0x0)]
     EndValue: Annotated[float, Field(ctypes.c_float, 0x4)]
     CurveType: Annotated[c_enum8[enums.cTkCurveType], 0x8]
 
 
-@partial_struct
-class cGcConsumableItem(Structure):
+class cGcConsumableItem(PartialStruct):
     _total_size_ = 0x150
     CustomOSD: Annotated[basic.cTkFixedString0x20, 0x0]
     ID: Annotated[basic.TkID0x10, 0x20]
@@ -17951,61 +16267,53 @@ class cGcConsumableItem(Structure):
     SuppressResourceMessage: Annotated[bool, Field(ctypes.c_bool, 0x148)]
 
 
-@partial_struct
-class cGcConsumableItemTable(Structure):
+class cGcConsumableItemTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcConsumableItem], 0x0]
 
 
-@partial_struct
-class cGcCooldownDecoratorData(Structure):
+class cGcCooldownDecoratorData(PartialStruct):
     _total_size_ = 0x38
     CooldownTime: Annotated[cTkBlackboardDefaultValueFloat, 0x0]
     Child: Annotated[basic.NMSTemplate, 0x18]
     Key: Annotated[basic.TkID0x10, 0x28]
 
 
-@partial_struct
-class cGcCostCommunityResearchTier(Structure):
+class cGcCostCommunityResearchTier(PartialStruct):
     _total_size_ = 0xC
     CompletedTiers: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MissionIndex: Annotated[int, Field(ctypes.c_int32, 0x4)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x8]
 
 
-@partial_struct
-class cGcCostDifficultyGroundCombat(Structure):
+class cGcCostDifficultyGroundCombat(PartialStruct):
     _total_size_ = 0x28
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x0]
     GroundCombatTimers: Annotated[c_enum32[enums.cGcCombatTimerDifficultyOption], 0x20]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x24]
 
 
-@partial_struct
-class cGcCostDifficultySpaceCombat(Structure):
+class cGcCostDifficultySpaceCombat(PartialStruct):
     _total_size_ = 0x28
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x0]
     SpaceCombatTimers: Annotated[c_enum32[enums.cGcCombatTimerDifficultyOption], 0x20]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x24]
 
 
-@partial_struct
-class cGcCostDiscovery(Structure):
+class cGcCostDiscovery(PartialStruct):
     _total_size_ = 0x28
     CostString: Annotated[basic.cTkFixedString0x20, 0x0]
     DiscoveryType: Annotated[c_enum32[enums.cGcDiscoveryType], 0x20]
     Index: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcCostFleetStoredIncome(Structure):
+class cGcCostFleetStoredIncome(PartialStruct):
     _total_size_ = 0x8
     Class: Annotated[c_enum32[enums.cGcFrigateClass], 0x0]
     RequiredAmount: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcCostGameMode(Structure):
+class cGcCostGameMode(PartialStruct):
     _total_size_ = 0x30
     CostStringCantAfford: Annotated[basic.cTkFixedString0x20, 0x0]
     Mode: Annotated[c_enum32[enums.cGcGameMode], 0x20]
@@ -18013,8 +16321,7 @@ class cGcCostGameMode(Structure):
     InvertMode: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcCostGroup(Structure):
+class cGcCostGroup(PartialStruct):
     _total_size_ = 0x40
     Text: Annotated[basic.cTkFixedString0x20, 0x0]
     Costs: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x20]
@@ -18023,8 +16330,7 @@ class cGcCostGroup(Structure):
     Test: Annotated[c_enum32[enums.cGcMissionConditionTest], 0x38]
 
 
-@partial_struct
-class cGcCostInteractionIndex(Structure):
+class cGcCostInteractionIndex(PartialStruct):
     _total_size_ = 0x30
     CantAffordLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     Index: Annotated[int, Field(ctypes.c_int32, 0x20)]
@@ -18033,8 +16339,7 @@ class cGcCostInteractionIndex(Structure):
     AffordIfGreaterThanIndex: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcCostInteractionMissionState(Structure):
+class cGcCostInteractionMissionState(PartialStruct):
     _total_size_ = 0x50
     CanAffordLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     CantAffordLocID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -18044,15 +16349,13 @@ class cGcCostInteractionMissionState(Structure):
     TestThisInteraction: Annotated[bool, Field(ctypes.c_bool, 0x49)]
 
 
-@partial_struct
-class cGcCostMoney(Structure):
+class cGcCostMoney(PartialStruct):
     _total_size_ = 0x8
     Cost: Annotated[int, Field(ctypes.c_int32, 0x0)]
     CostCurrency: Annotated[c_enum32[enums.cGcCurrency], 0x4]
 
 
-@partial_struct
-class cGcCostMoneyList(Structure):
+class cGcCostMoneyList(PartialStruct):
     _total_size_ = 0x20
     Costs: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x0]
     CostCurrency: Annotated[c_enum32[enums.cGcCurrency], 0x10]
@@ -18079,30 +16382,26 @@ class cGcCostMoneyList(Structure):
     AssertIfOutOfBounds: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcCostMultiItem(Structure):
+class cGcCostMultiItem(PartialStruct):
     _total_size_ = 0x38
     DisplayLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     ItemList: Annotated[basic.cTkDynamicArray[cGcItemAmountCostPair], 0x20]
     OnlyTakeIfCanAfford: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcCostMultiTool(Structure):
+class cGcCostMultiTool(PartialStruct):
     _total_size_ = 0x28
     CostString: Annotated[basic.cTkFixedString0x20, 0x0]
     WeaponClass: Annotated[c_enum32[enums.cGcWeaponClasses], 0x20]
 
 
-@partial_struct
-class cGcCostNPCHabitation(Structure):
+class cGcCostNPCHabitation(PartialStruct):
     _total_size_ = 0x8
     NPCHabitationType: Annotated[c_enum32[enums.cGcNPCHabitationType], 0x0]
     MustBeInhabited: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcCostProcProduct(Structure):
+class cGcCostProcProduct(PartialStruct):
     _total_size_ = 0x10
     FreighterPasswordIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Rarity: Annotated[c_enum32[enums.cGcRarity], 0x4]
@@ -18110,8 +16409,7 @@ class cGcCostProcProduct(Structure):
     CareAboutRarity: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcCostProduct(Structure):
+class cGcCostProduct(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -18120,8 +16418,7 @@ class cGcCostProduct(Structure):
     UseDefaultAmount: Annotated[bool, Field(ctypes.c_bool, 0x19)]
 
 
-@partial_struct
-class cGcCostProductOnlyTakeIfCanAfford(Structure):
+class cGcCostProductOnlyTakeIfCanAfford(PartialStruct):
     _total_size_ = 0x38
     AltCostLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -18129,20 +16426,17 @@ class cGcCostProductOnlyTakeIfCanAfford(Structure):
     Default: Annotated[c_enum32[enums.cGcDefaultMissionProductEnum], 0x34]
 
 
-@partial_struct
-class cGcCostSettlementTowerReward(Structure):
+class cGcCostSettlementTowerReward(PartialStruct):
     _total_size_ = 0x4
     Power: Annotated[c_enum32[enums.cGcSettlementTowerPower], 0x0]
 
 
-@partial_struct
-class cGcCostShipType(Structure):
+class cGcCostShipType(PartialStruct):
     _total_size_ = 0x4
     ShipType: Annotated[c_enum32[enums.cGcSpaceshipClasses], 0x0]
 
 
-@partial_struct
-class cGcCostSubstance(Structure):
+class cGcCostSubstance(PartialStruct):
     _total_size_ = 0x48
     UseScanEventToDetermineLocalSubstance: Annotated[basic.cTkFixedString0x20, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -18155,8 +16449,7 @@ class cGcCostSubstance(Structure):
     UseRandomPlanetIndex: Annotated[bool, Field(ctypes.c_bool, 0x42)]
 
 
-@partial_struct
-class cGcCostTable(Structure):
+class cGcCostTable(PartialStruct):
     _total_size_ = 0x50
     AtlasPathCosts: Annotated[basic.cTkDynamicArray[cGcCostTableEntry], 0x0]
     InteractionTable: Annotated[basic.cTkDynamicArray[cGcCostTableEntry], 0x10]
@@ -18165,8 +16458,7 @@ class cGcCostTable(Structure):
     UnusedCostsTable: Annotated[basic.cTkDynamicArray[cGcCostTableEntry], 0x40]
 
 
-@partial_struct
-class cGcCreatureAlertData(Structure):
+class cGcCreatureAlertData(PartialStruct):
     _total_size_ = 0x18
     AlertInitiator: Annotated[c_enum32[enums.cGcCreatureTypes], 0x0]
     AlertTarget: Annotated[c_enum32[enums.cGcCreatureTypes], 0x4]
@@ -18176,14 +16468,12 @@ class cGcCreatureAlertData(Structure):
     SightRange: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcCreatureAudioTable(Structure):
+class cGcCreatureAudioTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcCreatureVocalSoundData], 0x0]
 
 
-@partial_struct
-class cGcCreatureComponentData(Structure):
+class cGcCreatureComponentData(PartialStruct):
     _total_size_ = 0xD0
     DiscoveryUIOffset: Annotated[basic.Vector3f, 0x0]
     PetLargeUIOverrideOffset: Annotated[basic.Vector3f, 0x10]
@@ -18214,8 +16504,7 @@ class cGcCreatureComponentData(Structure):
     UseStandardWaterPusher: Annotated[bool, Field(ctypes.c_bool, 0xC5)]
 
 
-@partial_struct
-class cGcCreatureCrystalMovementDataParams(Structure):
+class cGcCreatureCrystalMovementDataParams(PartialStruct):
     _total_size_ = 0x128
     DustEffect: Annotated[basic.TkID0x10, 0x0]
     ValidBiomes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcBiomeSubType]], 0x10]
@@ -18283,8 +16572,7 @@ class cGcCreatureCrystalMovementDataParams(Structure):
     UseTerrainAngle: Annotated[bool, Field(ctypes.c_bool, 0x127)]
 
 
-@partial_struct
-class cGcCreatureData(Structure):
+class cGcCreatureData(PartialStruct):
     _total_size_ = 0xD0
     Data: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     EggType: Annotated[basic.TkID0x10, 0x10]
@@ -18324,14 +16612,12 @@ class cGcCreatureData(Structure):
     PetBattlerShouldSwellOnAttack: Annotated[bool, Field(ctypes.c_bool, 0xCD)]
 
 
-@partial_struct
-class cGcCreatureDataTable(Structure):
+class cGcCreatureDataTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcCreatureData], 0x0]
 
 
-@partial_struct
-class cGcCreatureDebugSpawnData(Structure):
+class cGcCreatureDebugSpawnData(PartialStruct):
     _total_size_ = 0x38
     Waypoints: Annotated[basic.cTkDynamicArray[cGcCreatureDebugWaypoint], 0x0]
     CreatureIndex: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -18352,20 +16638,17 @@ class cGcCreatureDebugSpawnData(Structure):
     EcosystemCreature: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcCreatureEffectComponentData(Structure):
+class cGcCreatureEffectComponentData(PartialStruct):
     _total_size_ = 0x10
     AnimTriggers: Annotated[basic.cTkDynamicArray[cGcCreatureEffectTrigger], 0x0]
 
 
-@partial_struct
-class cGcCreatureFootParticleData(Structure):
+class cGcCreatureFootParticleData(PartialStruct):
     _total_size_ = 0x10
     ParticleData: Annotated[basic.cTkDynamicArray[cGcCreatureFootParticleSingleData], 0x0]
 
 
-@partial_struct
-class cGcCreatureGenerationDomainAdditionalEntries(Structure):
+class cGcCreatureGenerationDomainAdditionalEntries(PartialStruct):
     _total_size_ = 0x20
     Tables: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationDomainEntry], 0x0]
     ChanceOfHemisphereLimit: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -18373,8 +16656,7 @@ class cGcCreatureGenerationDomainAdditionalEntries(Structure):
     MaxToHemisphereLimit: Annotated[int, Field(ctypes.c_int32, 0x18)]
 
 
-@partial_struct
-class cGcCreatureGenerationDomainTable(Structure):
+class cGcCreatureGenerationDomainTable(PartialStruct):
     _total_size_ = 0x38
     AdditionalTables: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationDomainAdditionalEntries], 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
@@ -18383,8 +16665,7 @@ class cGcCreatureGenerationDomainTable(Structure):
     MaxToHemisphereLimit: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcCreatureGenerationWeightedList(Structure):
+class cGcCreatureGenerationWeightedList(PartialStruct):
     _total_size_ = 0x40
     Air: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationWeightedListDomainEntry], 0x0]
     Cave: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationWeightedListDomainEntry], 0x10]
@@ -18392,8 +16673,7 @@ class cGcCreatureGenerationWeightedList(Structure):
     Water: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationWeightedListDomainEntry], 0x30]
 
 
-@partial_struct
-class cGcCreatureHoverMovementDataParams(Structure):
+class cGcCreatureHoverMovementDataParams(PartialStruct):
     _total_size_ = 0x160
     TintableEffects: Annotated[basic.cTkDynamicArray[cGcCreatureHoverTintableEffect], 0x0]
     ValidDescriptors: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x10]
@@ -18419,15 +16699,13 @@ class cGcCreatureHoverMovementDataParams(Structure):
     GroundAvoid: Annotated[bool, Field(ctypes.c_bool, 0x15F)]
 
 
-@partial_struct
-class cGcCreatureIkData(Structure):
+class cGcCreatureIkData(PartialStruct):
     _total_size_ = 0x104
     Type: Annotated[c_enum32[enums.cGcCreatureIkType], 0x0]
     JointName: Annotated[basic.cTkFixedString0x100, 0x4]
 
 
-@partial_struct
-class cGcCreatureInfo(Structure):
+class cGcCreatureInfo(PartialStruct):
     _total_size_ = 0x518
     BiomeDesc: Annotated[basic.cTkFixedString0x20, 0x0]
     DietDesc: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -18455,43 +16733,37 @@ class cGcCreatureInfo(Structure):
     Weight2_cTkFixedString0x80: Annotated[basic.cTkFixedString0x80, 0x498]
 
 
-@partial_struct
-class cGcCreatureNearbyEvent(Structure):
+class cGcCreatureNearbyEvent(PartialStruct):
     _total_size_ = 0x18
     AlertTable: Annotated[basic.cTkDynamicArray[cGcCreatureAlertData], 0x0]
     Inverse: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcCreatureParticleEffectData(Structure):
+class cGcCreatureParticleEffectData(PartialStruct):
     _total_size_ = 0x18
     Effects: Annotated[basic.cTkDynamicArray[cGcCreatureParticleEffectDataEntry], 0x0]
     RetireTriggers: Annotated[c_enum32[enums.cGcCreatureParticleEffectTrigger], 0x10]
     SpawnTriggers: Annotated[c_enum32[enums.cGcCreatureParticleEffectTrigger], 0x14]
 
 
-@partial_struct
-class cGcCreatureParticleEffects(Structure):
+class cGcCreatureParticleEffects(PartialStruct):
     _total_size_ = 0x10
     ParticleEffects: Annotated[basic.cTkDynamicArray[cGcCreatureParticleEffectData], 0x0]
 
 
-@partial_struct
-class cGcCreaturePetAccessory(Structure):
+class cGcCreaturePetAccessory(PartialStruct):
     _total_size_ = 0x40
     RequiredDescriptor: Annotated[basic.TkID0x20, 0x0]
     HideParts: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x20]
     Slots: Annotated[basic.cTkDynamicArray[cGcCreaturePetAccessorySlot], 0x30]
 
 
-@partial_struct
-class cGcCreaturePetData(Structure):
+class cGcCreaturePetData(PartialStruct):
     _total_size_ = 0x10
     AccessorySlots: Annotated[basic.cTkDynamicArray[cGcCreaturePetAccessory], 0x0]
 
 
-@partial_struct
-class cGcCreatureRidingData(Structure):
+class cGcCreatureRidingData(PartialStruct):
     _total_size_ = 0x290
     Offset: Annotated[basic.Vector3f, 0x0]
     RotationOffset: Annotated[basic.Vector3f, 0x10]
@@ -18511,8 +16783,7 @@ class cGcCreatureRidingData(Structure):
     RequiresMatchingPartModifier: Annotated[bool, Field(ctypes.c_bool, 0x285)]
 
 
-@partial_struct
-class cGcCreatureRoleDescription(Structure):
+class cGcCreatureRoleDescription(PartialStruct):
     _total_size_ = 0x68
     Filter: Annotated[basic.TkID0x20, 0x0]
     ForceID: Annotated[basic.TkID0x10, 0x20]
@@ -18529,8 +16800,7 @@ class cGcCreatureRoleDescription(Structure):
     Role: Annotated[c_enum32[enums.cGcCreatureRoles], 0x64]
 
 
-@partial_struct
-class cGcCreatureRoleDescriptionTable(Structure):
+class cGcCreatureRoleDescriptionTable(PartialStruct):
     _total_size_ = 0x20
     RoleDescription: Annotated[basic.cTkDynamicArray[cGcCreatureRoleDescription], 0x0]
     LifeLevel: Annotated[c_enum32[enums.cGcPlanetLife], 0x10]
@@ -18539,8 +16809,7 @@ class cGcCreatureRoleDescriptionTable(Structure):
     TileType: Annotated[c_enum32[enums.cGcTerrainTileType], 0x1C]
 
 
-@partial_struct
-class cGcCreatureSwarmData(Structure):
+class cGcCreatureSwarmData(PartialStruct):
     _total_size_ = 0x28
     Params: Annotated[basic.cTkDynamicArray[cGcCreatureSwarmDataParams], 0x0]
     MaxCount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -18560,8 +16829,7 @@ class cGcCreatureSwarmData(Structure):
     AttractedToBait: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cGcCreatureVocalData(Structure):
+class cGcCreatureVocalData(PartialStruct):
     _total_size_ = 0xA8
     AttackVocal: Annotated[cGcCreatureVocalSoundData, 0x0]
     DeathVocal: Annotated[cGcCreatureVocalSoundData, 0x28]
@@ -18570,16 +16838,14 @@ class cGcCreatureVocalData(Structure):
     ScaleBias: Annotated[float, Field(ctypes.c_float, 0xA0)]
 
 
-@partial_struct
-class cGcCustomInventoryComponentData(Structure):
+class cGcCustomInventoryComponentData(PartialStruct):
     _total_size_ = 0x28
     DesiredTechs: Annotated[basic.cTkDynamicArray[cGcInventoryTechProbability], 0x0]
     Size: Annotated[basic.TkID0x10, 0x10]
     Cool: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcCustomisationBannerImageData(Structure):
+class cGcCustomisationBannerImageData(PartialStruct):
     _total_size_ = 0x60
     TipText: Annotated[basic.cTkFixedString0x20, 0x0]
     BannerImage: Annotated[cTkTextureResource, 0x20]
@@ -18589,15 +16855,13 @@ class cGcCustomisationBannerImageData(Structure):
     WideImage: Annotated[bool, Field(ctypes.c_bool, 0x59)]
 
 
-@partial_struct
-class cGcCustomisationBobbleHead(Structure):
+class cGcCustomisationBobbleHead(PartialStruct):
     _total_size_ = 0x30
     BobbleHead: Annotated[cTkModelResource, 0x0]
     LinkedTechId: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcCustomisationColourGroup(Structure):
+class cGcCustomisationColourGroup(PartialStruct):
     _total_size_ = 0x40
     Title: Annotated[basic.cTkFixedString0x20, 0x0]
     GroupID: Annotated[basic.TkID0x10, 0x20]
@@ -18605,23 +16869,20 @@ class cGcCustomisationColourGroup(Structure):
     HiddenForFirstOption: Annotated[bool, Field(ctypes.c_bool, 0x3C)]
 
 
-@partial_struct
-class cGcCustomisationColourPalette(Structure):
+class cGcCustomisationColourPalette(PartialStruct):
     _total_size_ = 0x440
     PaletteData: Annotated[cGcPaletteData, 0x0]
     ExtraData: Annotated[cGcCustomisationColourPaletteExtraData, 0x410]
     ID: Annotated[basic.TkID0x10, 0x430]
 
 
-@partial_struct
-class cGcCustomisationColourPalettes(Structure):
+class cGcCustomisationColourPalettes(PartialStruct):
     _total_size_ = 0x1B0
     CustomisationTypePalettes: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 26, 0x0)]
     Palettes: Annotated[basic.cTkDynamicArray[cGcCustomisationColourPalette], 0x1A0]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroupOption(Structure):
+class cGcCustomisationDescriptorGroupOption(PartialStruct):
     _total_size_ = 0xB8
     BoneScales: Annotated[basic.cTkDynamicArray[cGcCustomisationBoneScales], 0x0]
     ColourGroups: Annotated[basic.cTkDynamicArray[cGcCustomisationColourGroup], 0x10]
@@ -18639,8 +16900,7 @@ class cGcCustomisationDescriptorGroupOption(Structure):
     ReplaceBaseColours: Annotated[bool, Field(ctypes.c_bool, 0xB6)]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroupOptions(Structure):
+class cGcCustomisationDescriptorGroupOptions(PartialStruct):
     _total_size_ = 0x48
     GroupTitle: Annotated[basic.cTkFixedString0x20, 0x0]
     DescriptorGroupOptions: Annotated[basic.cTkDynamicArray[cGcCustomisationDescriptorGroupOption], 0x20]
@@ -18648,16 +16908,14 @@ class cGcCustomisationDescriptorGroupOptions(Structure):
     FirstOptionIsEmpty: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcCustomisationDescriptorGroups(Structure):
+class cGcCustomisationDescriptorGroups(PartialStruct):
     _total_size_ = 0x50
     DescriptorVisualEffects: Annotated[basic.HashMap[cGcCustomisationDescriptorVisualEffects], 0x0]
     DescriptorGroupSets: Annotated[basic.cTkDynamicArray[cGcCustomisationDescriptorGroupSet], 0x30]
     HeadRaces: Annotated[basic.cTkDynamicArray[cGcCustomisationHeadToRace], 0x40]
 
 
-@partial_struct
-class cGcCustomisationFreighterEngineEffect(Structure):
+class cGcCustomisationFreighterEngineEffect(PartialStruct):
     _total_size_ = 0x80
     GlowColour: Annotated[basic.Colour, 0x0]
     EffectResource: Annotated[cTkModelResource, 0x10]
@@ -18667,8 +16925,7 @@ class cGcCustomisationFreighterEngineEffect(Structure):
     Name: Annotated[basic.TkID0x10, 0x70]
 
 
-@partial_struct
-class cGcCustomisationGroup(Structure):
+class cGcCustomisationGroup(PartialStruct):
     _total_size_ = 0xA8
     GroupTitle: Annotated[basic.cTkFixedString0x20, 0x0]
     BoneScales: Annotated[basic.cTkDynamicArray[cGcCustomisationBoneScales], 0x20]
@@ -18681,29 +16938,25 @@ class cGcCustomisationGroup(Structure):
     IsBannerGroup: Annotated[bool, Field(ctypes.c_bool, 0xA5)]
 
 
-@partial_struct
-class cGcCustomisationGroups(Structure):
+class cGcCustomisationGroups(PartialStruct):
     _total_size_ = 0x10
     CustomisationGroups: Annotated[basic.cTkDynamicArray[cGcCustomisationGroup], 0x0]
 
 
-@partial_struct
-class cGcCustomisationMultiTextureOptionList(Structure):
+class cGcCustomisationMultiTextureOptionList(PartialStruct):
     _total_size_ = 0x30
     TextureOptionsID: Annotated[basic.TkID0x20, 0x0]
     SubOptions: Annotated[basic.cTkDynamicArray[cGcCustomisationMultiTextureSubOption], 0x20]
 
 
-@partial_struct
-class cGcCustomisationPreset(Structure):
+class cGcCustomisationPreset(PartialStruct):
     _total_size_ = 0x70
     Data: Annotated[cGcCharacterCustomisationData, 0x0]
     Name: Annotated[basic.TkID0x10, 0x58]
     CanBeSeasonalStarter: Annotated[bool, Field(ctypes.c_bool, 0x68)]
 
 
-@partial_struct
-class cGcCustomisationPresets(Structure):
+class cGcCustomisationPresets(PartialStruct):
     _total_size_ = 0x20
     DescriptorGroupFallbackMap: Annotated[
         basic.cTkDynamicArray[cGcCustomisationDescriptorGroupFallbackData], 0x0
@@ -18711,8 +16964,7 @@ class cGcCustomisationPresets(Structure):
     Presets: Annotated[basic.cTkDynamicArray[cGcCustomisationPreset], 0x10]
 
 
-@partial_struct
-class cGcCustomisationRace(Structure):
+class cGcCustomisationRace(PartialStruct):
     _total_size_ = 0x38
     CustomisationGroups: Annotated[basic.cTkDynamicArray[cGcCustomisationGroup], 0x0]
     DescriptorGroupOption: Annotated[basic.TkID0x10, 0x10]
@@ -18721,21 +16973,18 @@ class cGcCustomisationRace(Structure):
     IsGek: Annotated[bool, Field(ctypes.c_bool, 0x34)]
 
 
-@partial_struct
-class cGcCustomisationShipBobbleHeads(Structure):
+class cGcCustomisationShipBobbleHeads(PartialStruct):
     _total_size_ = 0x10
     BobbleHeads: Annotated[basic.cTkDynamicArray[cGcCustomisationBobbleHead], 0x0]
 
 
-@partial_struct
-class cGcCustomisationShipTrails(Structure):
+class cGcCustomisationShipTrails(PartialStruct):
     _total_size_ = 0x30
     Trails: Annotated[cTkModelResource, 0x0]
     LinkedTechID: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcCustomisationThrusterJet(Structure):
+class cGcCustomisationThrusterJet(PartialStruct):
     _total_size_ = 0x60
     JetMesh: Annotated[cTkModelResource, 0x0]
     Trail: Annotated[cTkModelResource, 0x20]
@@ -18743,37 +16992,32 @@ class cGcCustomisationThrusterJet(Structure):
     LocatorPrefix: Annotated[basic.TkID0x10, 0x50]
 
 
-@partial_struct
-class cGcCustomisationUI(Structure):
+class cGcCustomisationUI(PartialStruct):
     _total_size_ = 0x58
     Common: Annotated[cGcCustomisationGroups, 0x0]
     Races: Annotated[basic.cTkDynamicArray[cGcCustomisationRace], 0x10]
     RacesCameraData: Annotated[cGcCustomisationCameraData, 0x20]
 
 
-@partial_struct
-class cGcCustomisationUIData(Structure):
+class cGcCustomisationUIData(PartialStruct):
     _total_size_ = 0x8F0
     CustomisationUIData: Annotated[tuple[cGcCustomisationUI, ...], Field(cGcCustomisationUI * 26, 0x0)]
 
 
-@partial_struct
-class cGcDamageMultiplier(Structure):
+class cGcDamageMultiplier(PartialStruct):
     _total_size_ = 0x8
     Multiplier: Annotated[float, Field(ctypes.c_float, 0x0)]
     Type: Annotated[c_enum32[enums.cGcDamageType], 0x4]
 
 
-@partial_struct
-class cGcDamageMultiplierLookup(Structure):
+class cGcDamageMultiplierLookup(PartialStruct):
     _total_size_ = 0x28
     Id: Annotated[basic.TkID0x10, 0x0]
     Multipliers: Annotated[basic.cTkDynamicArray[cGcDamageMultiplier], 0x10]
     Default: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcDate(Structure):
+class cGcDate(PartialStruct):
     _total_size_ = 0x14
     Day: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Hour: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -18782,8 +17026,7 @@ class cGcDate(Structure):
     Year: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcDeathStateData(Structure):
+class cGcDeathStateData(PartialStruct):
     _total_size_ = 0xA0
     AuthorFont: Annotated[cGcTextPreset, 0x0]
     QuoteFont: Annotated[cGcTextPreset, 0x30]
@@ -18791,8 +17034,7 @@ class cGcDeathStateData(Structure):
     Quotes: Annotated[basic.cTkDynamicArray[cGcDeathQuote], 0x90]
 
 
-@partial_struct
-class cGcDebrisData(Structure):
+class cGcDebrisData(PartialStruct):
     _total_size_ = 0x48
     Filename: Annotated[cTkModelResource, 0x0]
     OverrideSeed: Annotated[basic.GcSeed, 0x20]
@@ -18803,8 +17045,7 @@ class cGcDebrisData(Structure):
     Speed: Annotated[float, Field(ctypes.c_float, 0x40)]
 
 
-@partial_struct
-class cGcDebugCamera(Structure):
+class cGcDebugCamera(PartialStruct):
     _total_size_ = 0x20
     Waypoints: Annotated[basic.cTkDynamicArray[cGcDebugCameraEntry], 0x0]
     BaseSpeed: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -18813,8 +17054,7 @@ class cGcDebugCamera(Structure):
     Smoothing: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cGcDebugOptions(Structure):
+class cGcDebugOptions(PartialStruct):
     _total_size_ = 0x23A0
     SeasonTransferInventoryConfigOverride: Annotated[cGcSeasonTransferInventoryConfig, 0x0]
     CrashDumpPath: Annotated[basic.VariableSizeString, 0x30]
@@ -19410,8 +17650,7 @@ class cGcDebugOptions(Structure):
     VisualiseNetReplicatedEntityOwnership: Annotated[bool, Field(ctypes.c_bool, 0x2398)]
 
 
-@partial_struct
-class cGcDefaultMissionItemsTable(Structure):
+class cGcDefaultMissionItemsTable(PartialStruct):
     _total_size_ = 0x50
     PrimaryProducts: Annotated[basic.cTkDynamicArray[cGcDefaultMissionProduct], 0x0]
     PrimarySubstances: Annotated[basic.cTkDynamicArray[cGcDefaultMissionSubstance], 0x10]
@@ -19422,28 +17661,24 @@ class cGcDefaultMissionItemsTable(Structure):
     AmountShouldBeRoundNumber: Annotated[bool, Field(ctypes.c_bool, 0x48)]
 
 
-@partial_struct
-class cGcDeliverableComponentData(Structure):
+class cGcDeliverableComponentData(PartialStruct):
     _total_size_ = 0x4
     DeliveryType: Annotated[c_enum32[enums.cGcDeliverableType], 0x0]
 
 
-@partial_struct
-class cGcDeliverableSpawnEntry(Structure):
+class cGcDeliverableSpawnEntry(PartialStruct):
     _total_size_ = 0x20
     MissionID: Annotated[basic.TkID0x10, 0x0]
     Objects: Annotated[basic.cTkDynamicArray[cTkModelResource], 0x10]
 
 
-@partial_struct
-class cGcDeliverableSpawnerComponentData(Structure):
+class cGcDeliverableSpawnerComponentData(PartialStruct):
     _total_size_ = 0x18
     SpawnEntries: Annotated[basic.cTkDynamicArray[cGcDeliverableSpawnEntry], 0x0]
     SpawnInterval: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcDeliveryDropOffComponentData(Structure):
+class cGcDeliveryDropOffComponentData(PartialStruct):
     _total_size_ = 0x78
     DeliveryReward: Annotated[tuple[cGcDeliverableReward, ...], Field(cGcDeliverableReward * 5, 0x0)]
     ValidMissionIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x50]
@@ -19455,22 +17690,19 @@ class cGcDeliveryDropOffComponentData(Structure):
     RejectEjectCurve: Annotated[c_enum8[enums.cTkCurveType], 0x74]
 
 
-@partial_struct
-class cGcDifficultyFuelUseOptionData(Structure):
+class cGcDifficultyFuelUseOptionData(PartialStruct):
     _total_size_ = 0x18
     TechOverrides: Annotated[basic.cTkDynamicArray[cGcDifficultyFuelUseTechOverride], 0x0]
     Multiplier: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcDifficultyOptionUIGroup(Structure):
+class cGcDifficultyOptionUIGroup(PartialStruct):
     _total_size_ = 0x30
     HeadingLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     DifficultyOptions: Annotated[basic.cTkDynamicArray[cGcDifficultySettingUIOption], 0x20]
 
 
-@partial_struct
-class cGcDifficultySettingCommonData(Structure):
+class cGcDifficultySettingCommonData(PartialStruct):
     _total_size_ = 0x90
     DescriptionLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     TitleLocID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -19481,8 +17713,7 @@ class cGcDifficultySettingCommonData(Structure):
     IsAscendingDifficulty: Annotated[bool, Field(ctypes.c_bool, 0x88)]
 
 
-@partial_struct
-class cGcDifficultySettingsData(Structure):
+class cGcDifficultySettingsData(PartialStruct):
     _total_size_ = 0x60
     ActiveSurvivalBars: Annotated[c_enum32[enums.cGcActiveSurvivalBarsDifficultyOption], 0x0]
     BreakTechOnDamage: Annotated[c_enum32[enums.cGcBreakTechOnDamageDifficultyOption], 0x4]
@@ -19516,8 +17747,7 @@ class cGcDifficultySettingsData(Structure):
     WarpDriveRequirements: Annotated[bool, Field(ctypes.c_bool, 0x5F)]
 
 
-@partial_struct
-class cGcDifficultyStateData(Structure):
+class cGcDifficultyStateData(PartialStruct):
     _total_size_ = 0x6C
     Settings: Annotated[cGcDifficultySettingsData, 0x0]
     EasiestUsedPreset: Annotated[c_enum32[enums.cGcDifficultyPresetType], 0x60]
@@ -19525,24 +17755,21 @@ class cGcDifficultyStateData(Structure):
     Preset: Annotated[c_enum32[enums.cGcDifficultyPresetType], 0x68]
 
 
-@partial_struct
-class cGcDiscoveryDisplayComponentData(Structure):
+class cGcDiscoveryDisplayComponentData(PartialStruct):
     _total_size_ = 0x60
     DiscoveryScanEffect: Annotated[cGcScanEffectData, 0x0]
     DiscoveryScale: Annotated[float, Field(ctypes.c_float, 0x50)]
     DiscoveryScalePlanets: Annotated[float, Field(ctypes.c_float, 0x54)]
 
 
-@partial_struct
-class cGcDiscoveryTrimScoringRules(Structure):
+class cGcDiscoveryTrimScoringRules(PartialStruct):
     _total_size_ = 0xC
     MaxScoreValue: Annotated[float, Field(ctypes.c_float, 0x0)]
     MinScoreValue: Annotated[float, Field(ctypes.c_float, 0x4)]
     Curve: Annotated[c_enum8[enums.cTkCurveType], 0x8]
 
 
-@partial_struct
-class cGcDiscoveryTrimSettings(Structure):
+class cGcDiscoveryTrimSettings(PartialStruct):
     _total_size_ = 0x150
     BaseSearchFilter: Annotated[cGcBaseSearchFilter, 0x0]
     DiscoveryTrimScoringRules: Annotated[
@@ -19552,8 +17779,7 @@ class cGcDiscoveryTrimSettings(Structure):
     DiscoveryTrimGroupMaxCounts: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x140)]
 
 
-@partial_struct
-class cGcDoShipEscort(Structure):
+class cGcDoShipEscort(PartialStruct):
     _total_size_ = 0x14
     EscortTargetShipFaction: Annotated[c_enum32[enums.cGcRealityCommonFactions], 0x0]
     EscortTargetShipRole: Annotated[c_enum32[enums.cGcAISpaceshipRoles], 0x4]
@@ -19564,14 +17790,12 @@ class cGcDoShipEscort(Structure):
     MatchType: Annotated[bool, Field(ctypes.c_bool, 0x12)]
 
 
-@partial_struct
-class cGcDoShipReceiveMessage(Structure):
+class cGcDoShipReceiveMessage(PartialStruct):
     _total_size_ = 0x4
     ShipMessage: Annotated[c_enum32[enums.cGcShipMessage], 0x0]
 
 
-@partial_struct
-class cGcDroneComponentData(Structure):
+class cGcDroneComponentData(PartialStruct):
     _total_size_ = 0x1B8
     Health: Annotated[cGcCreatureHealthData, 0x0]
     Guns: Annotated[basic.cTkDynamicArray[cGcDroneGun], 0x68]
@@ -19587,8 +17811,7 @@ class cGcDroneComponentData(Structure):
     HeadJointName: Annotated[basic.cTkFixedString0x100, 0xB4]
 
 
-@partial_struct
-class cGcDroneData(Structure):
+class cGcDroneData(PartialStruct):
     _total_size_ = 0x440
     EyeColourAlert: Annotated[basic.Colour, 0x0]
     EyeColourPatrol: Annotated[basic.Colour, 0x10]
@@ -19680,15 +17903,13 @@ class cGcDroneData(Structure):
     SpinAttackRevolutionCurve: Annotated[c_enum8[enums.cTkCurveType], 0x435]
 
 
-@partial_struct
-class cGcDroneDataWithId(Structure):
+class cGcDroneDataWithId(PartialStruct):
     _total_size_ = 0x450
     Data: Annotated[cGcDroneData, 0x0]
     Id: Annotated[basic.TkID0x10, 0x440]
 
 
-@partial_struct
-class cGcDungeonGenerationParams(Structure):
+class cGcDungeonGenerationParams(PartialStruct):
     _total_size_ = 0x80
     BranchRoomTypes: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     GenerationRules: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x10]
@@ -19708,8 +17929,7 @@ class cGcDungeonGenerationParams(Structure):
     ZProbability: Annotated[float, Field(ctypes.c_float, 0x78)]
 
 
-@partial_struct
-class cGcEcosystemCreatureData(Structure):
+class cGcEcosystemCreatureData(PartialStruct):
     _total_size_ = 0x20
     Creature: Annotated[basic.TkID0x10, 0x0]
     MaxHeight: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -19718,16 +17938,14 @@ class cGcEcosystemCreatureData(Structure):
     TileType: Annotated[c_enum32[enums.cGcTerrainTileType], 0x1C]
 
 
-@partial_struct
-class cGcEcosystemSpawnData(Structure):
+class cGcEcosystemSpawnData(PartialStruct):
     _total_size_ = 0x18
     Creatures: Annotated[basic.cTkDynamicArray[cGcEcosystemCreatureData], 0x0]
     CreatureMaxNoise: Annotated[float, Field(ctypes.c_float, 0x10)]
     CreatureMinNoise: Annotated[float, Field(ctypes.c_float, 0x14)]
 
 
-@partial_struct
-class cGcEffectsGlobals(Structure):
+class cGcEffectsGlobals(PartialStruct):
     _total_size_ = 0xE0
     ResourceRendererData: Annotated[cTkModelRendererData, 0x0]
     HologramComponentDefaultMaterial: Annotated[cTkMaterialResource, 0xC0]
@@ -19735,21 +17953,18 @@ class cGcEffectsGlobals(Structure):
     ClickToPlayScale: Annotated[float, Field(ctypes.c_float, 0xDC)]
 
 
-@partial_struct
-class cGcEncounterComponentData(Structure):
+class cGcEncounterComponentData(PartialStruct):
     _total_size_ = 0x18
     InteractMissionTable: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     EncounterType: Annotated[c_enum32[enums.cGcEncounterType], 0x10]
 
 
-@partial_struct
-class cGcExhibitAssemblyComponentData(Structure):
+class cGcExhibitAssemblyComponentData(PartialStruct):
     _total_size_ = 0x4
     ExhibitType: Annotated[c_enum32[enums.cGcModularCustomisationResourceType], 0x0]
 
 
-@partial_struct
-class cGcExoMechWeaponData(Structure):
+class cGcExoMechWeaponData(PartialStruct):
     _total_size_ = 0x80
     MuzzleFlashDataID: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 5, 0x0)]
     LocationPriority: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcMechWeaponLocation]], 0x50]
@@ -19763,8 +17978,7 @@ class cGcExoMechWeaponData(Structure):
     SelectionWeight: Annotated[float, Field(ctypes.c_float, 0x7C)]
 
 
-@partial_struct
-class cGcExpeditionEventData(Structure):
+class cGcExpeditionEventData(PartialStruct):
     _total_size_ = 0x170
     ID: Annotated[basic.TkID0x20, 0x0]
     DamageDescriptionList: Annotated[cGcNumberedTextList, 0x20]
@@ -19787,8 +18001,7 @@ class cGcExpeditionEventData(Structure):
     DifficultyVarianceModifier: Annotated[int, Field(ctypes.c_int32, 0x16C)]
 
 
-@partial_struct
-class cGcExpeditionInterventionEventData(Structure):
+class cGcExpeditionInterventionEventData(PartialStruct):
     _total_size_ = 0x108
     ID: Annotated[basic.TkID0x20, 0x0]
     InteractionID: Annotated[cGcNumberedTextList, 0x20]
@@ -19806,8 +18019,7 @@ class cGcExpeditionInterventionEventData(Structure):
     SuccessLogEntry: Annotated[basic.cTkFixedString0x20, 0xE8]
 
 
-@partial_struct
-class cGcExpeditionPowerup(Structure):
+class cGcExpeditionPowerup(PartialStruct):
     _total_size_ = 0x58
     ModuleDescription: Annotated[basic.cTkFixedString0x20, 0x0]
     SelectionDescription: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -19816,15 +18028,13 @@ class cGcExpeditionPowerup(Structure):
     ValueChange: Annotated[int, Field(ctypes.c_int32, 0x54)]
 
 
-@partial_struct
-class cGcExperienceDebugTriggerAction(Structure):
+class cGcExperienceDebugTriggerAction(PartialStruct):
     _total_size_ = 0x8
     Action: Annotated[c_enum32[enums.cGcExperienceDebugTriggerActionTypes], 0x0]
     IntParameter: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcExperienceDebugTriggerInput(Structure):
+class cGcExperienceDebugTriggerInput(PartialStruct):
     _total_size_ = 0x18
     Actions: Annotated[basic.cTkDynamicArray[cGcExperienceDebugTriggerAction], 0x0]
 
@@ -19846,8 +18056,7 @@ class cGcExperienceDebugTriggerInput(Structure):
     KeyPress: Annotated[c_enum32[eKeyPressEnum], 0x10]
 
 
-@partial_struct
-class cGcExplosionData(Structure):
+class cGcExplosionData(PartialStruct):
     _total_size_ = 0xB0
     AddedLightColour: Annotated[basic.Colour, 0x0]
     Model: Annotated[cTkModelResource, 0x10]
@@ -19879,15 +18088,13 @@ class cGcExplosionData(Structure):
     UseGroundNormal: Annotated[bool, Field(ctypes.c_bool, 0xA0)]
 
 
-@partial_struct
-class cGcExplosionDataTable(Structure):
+class cGcExplosionDataTable(PartialStruct):
     _total_size_ = 0x90
     Table: Annotated[basic.cTkDynamicArray[cGcExplosionData], 0x0]
     Name: Annotated[basic.cTkFixedString0x80, 0x10]
 
 
-@partial_struct
-class cGcExternalObjectListOptions(Structure):
+class cGcExternalObjectListOptions(PartialStruct):
     _total_size_ = 0x58
     Name: Annotated[basic.TkID0x10, 0x0]
     Options: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x10]
@@ -19903,8 +18110,7 @@ class cGcExternalObjectListOptions(Structure):
     SuppressSpawn: Annotated[bool, Field(ctypes.c_bool, 0x53)]
 
 
-@partial_struct
-class cGcFactionSelectOptions(Structure):
+class cGcFactionSelectOptions(PartialStruct):
     _total_size_ = 0x8
     Faction: Annotated[c_enum32[enums.cGcMissionFaction], 0x0]
 
@@ -19916,8 +18122,7 @@ class cGcFactionSelectOptions(Structure):
     FactionOption: Annotated[c_enum32[eFactionOptionEnum], 0x4]
 
 
-@partial_struct
-class cGcFishData(Structure):
+class cGcFishData(PartialStruct):
     _total_size_ = 0x68
     CatchIncrementsStat: Annotated[basic.TkID0x10, 0x0]
     MissionSeed: Annotated[basic.GcSeed, 0x10]
@@ -19932,14 +18137,12 @@ class cGcFishData(Structure):
     NeedsStorm: Annotated[bool, Field(ctypes.c_bool, 0x62)]
 
 
-@partial_struct
-class cGcFishTable(Structure):
+class cGcFishTable(PartialStruct):
     _total_size_ = 0x10
     Fish: Annotated[basic.cTkDynamicArray[cGcFishData], 0x0]
 
 
-@partial_struct
-class cGcFlagshipBattleConfig(Structure):
+class cGcFlagshipBattleConfig(PartialStruct):
     _total_size_ = 0x740
     AlliedDeadBossBarTitle: Annotated[basic.cTkFixedString0x20, 0x0]
     AlliedDeadHostileEnginedDestroyedBossBarSubtitle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -20025,8 +18228,7 @@ class cGcFlagshipBattleConfig(Structure):
     Icon: Annotated[c_enum8[enums.cGcScannerIconTypes], 0x73C]
 
 
-@partial_struct
-class cGcFleetFrigateSaveData(Structure):
+class cGcFleetFrigateSaveData(PartialStruct):
     _total_size_ = 0x180
     ForcedTraitsSeed: Annotated[basic.GcSeed, 0x0]
     HomeSystemSeed: Annotated[basic.GcSeed, 0x10]
@@ -20046,15 +18248,13 @@ class cGcFleetFrigateSaveData(Structure):
     CustomName: Annotated[basic.cTkFixedString0x100, 0x7C]
 
 
-@partial_struct
-class cGcFontTable(Structure):
+class cGcFontTable(PartialStruct):
     _total_size_ = 0x18
     Fonts: Annotated[basic.cTkDynamicArray[cGcFontTableEntry], 0x0]
     Language: Annotated[c_enum32[enums.cTkLanguages], 0x10]
 
 
-@partial_struct
-class cGcFreighterBaseComponentData(Structure):
+class cGcFreighterBaseComponentData(PartialStruct):
     _total_size_ = 0x68
     FreighterBaseOptions: Annotated[
         tuple[cGcFreighterBaseOptions, ...], Field(cGcFreighterBaseOptions * 4, 0x0)
@@ -20069,8 +18269,7 @@ class cGcFreighterBaseComponentData(Structure):
     FreighterBaseGenerationMode: Annotated[c_enum32[eFreighterBaseGenerationModeEnum], 0x60]
 
 
-@partial_struct
-class cGcFreighterBaseGlobals(Structure):
+class cGcFreighterBaseGlobals(PartialStruct):
     _total_size_ = 0x98
     NPCTypeSpawnPriorities: Annotated[
         tuple[cGcFreighterNPCSpawnPriority, ...], Field(cGcFreighterNPCSpawnPriority * 5, 0x0)
@@ -20084,27 +18283,23 @@ class cGcFreighterBaseGlobals(Structure):
     NPCStartSpawnDelayTime: Annotated[float, Field(ctypes.c_float, 0x90)]
 
 
-@partial_struct
-class cGcFreighterDungeonParams(Structure):
+class cGcFreighterDungeonParams(PartialStruct):
     _total_size_ = 0x90
     DungeonParams: Annotated[cGcDungeonGenerationParams, 0x0]
     Name: Annotated[basic.TkID0x10, 0x80]
 
 
-@partial_struct
-class cGcFreighterDungeonsTable(Structure):
+class cGcFreighterDungeonsTable(PartialStruct):
     _total_size_ = 0x10
     Dungeons: Annotated[basic.cTkDynamicArray[cGcFreighterDungeonParams], 0x0]
 
 
-@partial_struct
-class cGcFreighterRoomNPCSpawnCapacities(Structure):
+class cGcFreighterRoomNPCSpawnCapacities(PartialStruct):
     _total_size_ = 0x10
     RoomSpawnCapacities: Annotated[basic.cTkDynamicArray[cGcFreighterRoomNPCSpawnCapacityEntry], 0x0]
 
 
-@partial_struct
-class cGcFrigateFlyByData(Structure):
+class cGcFrigateFlyByData(PartialStruct):
     _total_size_ = 0x78
     CommunicatorMessage: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     CommunicatorOSDLocId: Annotated[basic.cTkFixedString0x20, 0x50]
@@ -20112,8 +18307,7 @@ class cGcFrigateFlyByData(Structure):
     RangeOverride: Annotated[float, Field(ctypes.c_float, 0x74)]
 
 
-@partial_struct
-class cGcFrigateFlybyLayout(Structure):
+class cGcFrigateFlybyLayout(PartialStruct):
     _total_size_ = 0x28
     Frigates: Annotated[basic.cTkDynamicArray[cGcFrigateFlybyOption], 0x0]
     FlybyType: Annotated[c_enum32[enums.cGcFrigateFlybyType], 0x10]
@@ -20123,14 +18317,12 @@ class cGcFrigateFlybyLayout(Structure):
     TargetSpeed: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcFrigateFlybyTable(Structure):
+class cGcFrigateFlybyTable(PartialStruct):
     _total_size_ = 0x10
     Entries: Annotated[basic.cTkDynamicArray[cGcFrigateFlybyLayout], 0x0]
 
 
-@partial_struct
-class cGcFrigateTraitData(Structure):
+class cGcFrigateTraitData(PartialStruct):
     _total_size_ = 0x68
     DisplayName: Annotated[basic.cTkFixedString0x20, 0x0]
     ID: Annotated[basic.TkID0x10, 0x20]
@@ -20139,22 +18331,19 @@ class cGcFrigateTraitData(Structure):
     Strength: Annotated[c_enum32[enums.cGcFrigateTraitStrength], 0x60]
 
 
-@partial_struct
-class cGcFrigateTraitStrengthByType(Structure):
+class cGcFrigateTraitStrengthByType(PartialStruct):
     _total_size_ = 0x370
     FrigateStatType: Annotated[
         tuple[cGcFrigateTraitStrengthValues, ...], Field(cGcFrigateTraitStrengthValues * 11, 0x0)
     ]
 
 
-@partial_struct
-class cGcFrigateTraitTable(Structure):
+class cGcFrigateTraitTable(PartialStruct):
     _total_size_ = 0x10
     Traits: Annotated[basic.cTkDynamicArray[cGcFrigateTraitData], 0x0]
 
 
-@partial_struct
-class cGcGalaxyGlobals(Structure):
+class cGcGalaxyGlobals(PartialStruct):
     _total_size_ = 0x22E0
     MarkerSettings: Annotated[tuple[cGcGalaxyMarkerSettings, ...], Field(cGcGalaxyMarkerSettings * 17, 0x0)]
     DefaultRenderSetup: Annotated[cGcGalaxyRenderSetupData, 0xBB0]
@@ -20347,8 +18536,7 @@ class cGcGalaxyGlobals(Structure):
     TransitionOutCurve: Annotated[c_enum8[enums.cTkCurveType], 0x22DC]
 
 
-@partial_struct
-class cGcGalaxyInfoIcons(Structure):
+class cGcGalaxyInfoIcons(PartialStruct):
     _total_size_ = 0x2B8
     RaceIcons: Annotated[tuple[cTkTextureResource, ...], Field(cTkTextureResource * 9, 0x0)]
     EconomyIcons: Annotated[tuple[cTkTextureResource, ...], Field(cTkTextureResource * 7, 0xD8)]
@@ -20361,8 +18549,7 @@ class cGcGalaxyInfoIcons(Structure):
     WarpTechNotInstalledIcon: Annotated[cTkTextureResource, 0x2A0]
 
 
-@partial_struct
-class cGcGalaxyWaypoint(Structure):
+class cGcGalaxyWaypoint(PartialStruct):
     _total_size_ = 0x40
     EventId: Annotated[basic.cTkFixedString0x20, 0x0]
     Address: Annotated[cGcGalacticAddressData, 0x20]
@@ -20370,8 +18557,7 @@ class cGcGalaxyWaypoint(Structure):
     Type: Annotated[c_enum32[enums.cGcGalaxyWaypointTypes], 0x38]
 
 
-@partial_struct
-class cGcGameTableAICustomPet(Structure):
+class cGcGameTableAICustomPet(PartialStruct):
     _total_size_ = 0x50
     CreatureID: Annotated[basic.TkID0x10, 0x0]
     ForceSeed: Annotated[basic.GcSeed, 0x10]
@@ -20388,8 +18574,7 @@ class cGcGameTableAICustomPet(Structure):
     CustomAffinity: Annotated[c_enum8[enums.cGcPetBattlerAffinity], 0x48]
 
 
-@partial_struct
-class cGcGameTableAIPlayerPetConfig(Structure):
+class cGcGameTableAIPlayerPetConfig(PartialStruct):
     _total_size_ = 0x28
     CustomPetPool: Annotated[basic.cTkDynamicArray[cGcGameTableAICustomPet], 0x0]
     MaxLevel: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -20405,15 +18590,13 @@ class cGcGameTableAIPlayerPetConfig(Structure):
     AllowedAffinities: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 9, 0x1C)]
 
 
-@partial_struct
-class cGcGameTableDiceConfigData(Structure):
+class cGcGameTableDiceConfigData(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x20, 0x0]
     Faces: Annotated[basic.cTkDynamicArray[cGcGameTableDiceConfigFaceData], 0x20]
 
 
-@partial_struct
-class cGcGameTableGameConfig(Structure):
+class cGcGameTableGameConfig(PartialStruct):
     _total_size_ = 0x88
     DefaultPuzzle: Annotated[basic.cTkFixedString0x20, 0x0]
     Id: Annotated[basic.TkID0x20, 0x20]
@@ -20425,8 +18608,7 @@ class cGcGameTableGameConfig(Structure):
     ForcedGameMode: Annotated[c_enum32[enums.cGcGameTableMode], 0x84]
 
 
-@partial_struct
-class cGcGameTablePetData(Structure):
+class cGcGameTablePetData(PartialStruct):
     _total_size_ = 0x1A0
     MoveInitDataList: Annotated[
         tuple[cGcPetBattlerMoveInitData, ...], Field(cGcPetBattlerMoveInitData * 5, 0x0)
@@ -20454,26 +18636,22 @@ class cGcGameTablePetData(Structure):
     UseCoreStatClassOverrides: Annotated[bool, Field(ctypes.c_bool, 0x19D)]
 
 
-@partial_struct
-class cGcGameTablePetPrerequisiteAllowedTags(Structure):
+class cGcGameTablePetPrerequisiteAllowedTags(PartialStruct):
     _total_size_ = 0x4
     Tags: Annotated[c_enum32[enums.cGcGameTablePetTag], 0x0]
 
 
-@partial_struct
-class cGcGameTablePetPrerequisiteDisallowedTags(Structure):
+class cGcGameTablePetPrerequisiteDisallowedTags(PartialStruct):
     _total_size_ = 0x4
     Tags: Annotated[c_enum32[enums.cGcGameTablePetTag], 0x0]
 
 
-@partial_struct
-class cGcGameTablePetPrerequisiteRequiredTags(Structure):
+class cGcGameTablePetPrerequisiteRequiredTags(PartialStruct):
     _total_size_ = 0x4
     Tags: Annotated[c_enum32[enums.cGcGameTablePetTag], 0x0]
 
 
-@partial_struct
-class cGcGameTablesDataTable(Structure):
+class cGcGameTablesDataTable(PartialStruct):
     _total_size_ = 0xC0
     AIPlayerConfigs: Annotated[basic.HashMap[cGcGameTableAIPlayerConfig], 0x0]
     GameTableConfigs: Annotated[basic.HashMap[cGcGameTableConfig], 0x30]
@@ -20481,8 +18659,7 @@ class cGcGameTablesDataTable(Structure):
     GameTableSpawnData: Annotated[basic.HashMap[cGcGameTableSpawnData], 0x90]
 
 
-@partial_struct
-class cGcGeneratedBaseDecorationTemplate(Structure):
+class cGcGeneratedBaseDecorationTemplate(PartialStruct):
     _total_size_ = 0x50
     TemplateScene: Annotated[cTkModelResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -20503,15 +18680,13 @@ class cGcGeneratedBaseDecorationTemplate(Structure):
     Probability: Annotated[float, Field(ctypes.c_float, 0x48)]
 
 
-@partial_struct
-class cGcGeneratedBaseStructuralTemplate(Structure):
+class cGcGeneratedBaseStructuralTemplate(PartialStruct):
     _total_size_ = 0x30
     TemplateScene: Annotated[cTkModelResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcGeneratedBaseTemplatesTable(Structure):
+class cGcGeneratedBaseTemplatesTable(PartialStruct):
     _total_size_ = 0x40
     DecorationTemplates: Annotated[basic.cTkDynamicArray[cGcGeneratedBaseDecorationTemplate], 0x0]
     PruningRules: Annotated[basic.cTkDynamicArray[cGcGeneratedBasePruningRule], 0x10]
@@ -20519,22 +18694,19 @@ class cGcGeneratedBaseTemplatesTable(Structure):
     ThemeTemplates: Annotated[basic.cTkDynamicArray[cGcGeneratedBaseThemeTemplate], 0x30]
 
 
-@partial_struct
-class cGcGenericMissionStage(Structure):
+class cGcGenericMissionStage(PartialStruct):
     _total_size_ = 0x20
     Stage: Annotated[basic.NMSTemplate, 0x0]
     Versions: Annotated[basic.cTkDynamicArray[cGcGenericMissionVersionProgress], 0x10]
 
 
-@partial_struct
-class cGcGenericRewardTableEntry(Structure):
+class cGcGenericRewardTableEntry(PartialStruct):
     _total_size_ = 0x38
     List: Annotated[cGcRewardTableItemList, 0x0]
     Id: Annotated[basic.TkID0x10, 0x28]
 
 
-@partial_struct
-class cGcGrabbableData(Structure):
+class cGcGrabbableData(PartialStruct):
     _total_size_ = 0xA8
     HandPose: Annotated[basic.TkID0x10, 0x0]
     RotationLimits: Annotated[basic.Vector2f, 0x10]
@@ -20562,8 +18734,7 @@ class cGcGrabbableData(Structure):
     AutoGrab: Annotated[bool, Field(ctypes.c_bool, 0xA1)]
 
 
-@partial_struct
-class cGcGravityGunGlobals(Structure):
+class cGcGravityGunGlobals(PartialStruct):
     _total_size_ = 0x140
     GrabHighlightEffect: Annotated[cGcScanEffectData, 0x0]
     AttachedMoveableShake: Annotated[basic.TkID0x10, 0x50]
@@ -20620,15 +18791,13 @@ class cGcGravityGunGlobals(Structure):
     InitialGrabCurve: Annotated[c_enum8[enums.cTkCurveType], 0x137]
 
 
-@partial_struct
-class cGcGravityGunTable(Structure):
+class cGcGravityGunTable(PartialStruct):
     _total_size_ = 0x20
     GravityGuns: Annotated[basic.cTkDynamicArray[cGcGravityGunTableItem], 0x0]
     Resource: Annotated[basic.VariableSizeString, 0x10]
 
 
-@partial_struct
-class cGcGravityVolumeAuthored(Structure):
+class cGcGravityVolumeAuthored(PartialStruct):
     _total_size_ = 0x28
     NodeNameStartsWith: Annotated[basic.TkID0x10, 0x0]
     GravityVolumeData: Annotated[cGcGravityVolumeData, 0x10]
@@ -20636,14 +18805,12 @@ class cGcGravityVolumeAuthored(Structure):
     IsCapsuleInY: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcGravityVolumeBounds(Structure):
+class cGcGravityVolumeBounds(PartialStruct):
     _total_size_ = 0x10
     GravityVolumeData: Annotated[cGcGravityVolumeData, 0x0]
 
 
-@partial_struct
-class cGcHUDEffectRewardData(Structure):
+class cGcHUDEffectRewardData(PartialStruct):
     _total_size_ = 0x50
     BoxColourEnd: Annotated[basic.Colour, 0x0]
     BoxColourStart: Annotated[basic.Colour, 0x10]
@@ -20658,8 +18825,7 @@ class cGcHUDEffectRewardData(Structure):
     BoxAnimTimeCurve: Annotated[c_enum8[enums.cTkCurveType], 0x48]
 
 
-@partial_struct
-class cGcHUDManagerData(Structure):
+class cGcHUDManagerData(PartialStruct):
     _total_size_ = 0x110
     SubtitleFont: Annotated[cGcTextPreset, 0x0]
     SubtitleFontSmall: Annotated[cGcTextPreset, 0x30]
@@ -20696,16 +18862,14 @@ class cGcHUDManagerData(Structure):
     ModelRenderDisplayMoveCurve: Annotated[c_enum8[enums.cTkCurveType], 0x101]
 
 
-@partial_struct
-class cGcHUDTextData(Structure):
+class cGcHUDTextData(PartialStruct):
     _total_size_ = 0xE0
     Preset: Annotated[cGcTextPreset, 0x0]
     Data: Annotated[cGcHUDComponent, 0x30]
     Text: Annotated[basic.cTkFixedString0x80, 0x58]
 
 
-@partial_struct
-class cGcHazardAction(Structure):
+class cGcHazardAction(PartialStruct):
     _total_size_ = 0x10
     Hazard: Annotated[c_enum32[enums.cGcPlayerHazardType], 0x0]
     Radius: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -20713,8 +18877,7 @@ class cGcHazardAction(Structure):
     RadiusBasedStrength: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcHazardZoneComponentData(Structure):
+class cGcHazardZoneComponentData(PartialStruct):
     _total_size_ = 0x50
     OSDOnEntry: Annotated[basic.cTkFixedString0x20, 0x0]
     CombatEffectsOnEntry: Annotated[basic.cTkDynamicArray[cGcImpactCombatEffectData], 0x20]
@@ -20724,8 +18887,7 @@ class cGcHazardZoneComponentData(Structure):
     Radius: Annotated[float, Field(ctypes.c_float, 0x48)]
 
 
-@partial_struct
-class cGcHeavyAirSettingValues(Structure):
+class cGcHeavyAirSettingValues(PartialStruct):
     _total_size_ = 0x50
     ForceColour1: Annotated[basic.Colour, 0x0]
     ForceColour2: Annotated[basic.Colour, 0x10]
@@ -20739,8 +18901,7 @@ class cGcHeavyAirSettingValues(Structure):
     ReduceThicknessWithCloudCoverage: Annotated[bool, Field(ctypes.c_bool, 0x49)]
 
 
-@partial_struct
-class cGcHistoricalSeasonData(Structure):
+class cGcHistoricalSeasonData(PartialStruct):
     _total_size_ = 0xB8
     SeasonName: Annotated[basic.cTkFixedString0x20, 0x0]
     SeasonNameUpper: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -20753,14 +18914,12 @@ class cGcHistoricalSeasonData(Structure):
     Description: Annotated[basic.cTkFixedString0x20, 0x94]
 
 
-@partial_struct
-class cGcHistoricalSeasonDataTable(Structure):
+class cGcHistoricalSeasonDataTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcHistoricalSeasonData], 0x0]
 
 
-@partial_struct
-class cGcHologramComponentData(Structure):
+class cGcHologramComponentData(PartialStruct):
     _total_size_ = 0x40
     HologramColour: Annotated[basic.Colour, 0x0]
     AttractDistance: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -20778,8 +18937,7 @@ class cGcHologramComponentData(Structure):
     UseStationLightColour: Annotated[bool, Field(ctypes.c_bool, 0x37)]
 
 
-@partial_struct
-class cGcInputActionInfo(Structure):
+class cGcInputActionInfo(PartialStruct):
     _total_size_ = 0x190
     ConsoleLocTag: Annotated[basic.cTkFixedString0x20, 0x0]
     LabelFallbackLocTag: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -20809,36 +18967,31 @@ class cGcInputActionInfo(Structure):
     Analogue: Annotated[bool, Field(ctypes.c_bool, 0x18C)]
 
 
-@partial_struct
-class cGcInputActionInfoMap(Structure):
+class cGcInputActionInfoMap(PartialStruct):
     _total_size_ = 0x1DB00
     ActionMap: Annotated[tuple[cGcInputActionInfo, ...], Field(cGcInputActionInfo * 304, 0x0)]
 
 
-@partial_struct
-class cGcInteractionBuffer(Structure):
+class cGcInteractionBuffer(PartialStruct):
     _total_size_ = 0x18
     Interactions: Annotated[basic.cTkDynamicArray[cGcInteractionData], 0x0]
     CurrentPos: Annotated[int, Field(ctypes.c_int32, 0x10)]
 
 
-@partial_struct
-class cGcInventoryBaseStatBonus(Structure):
+class cGcInventoryBaseStatBonus(PartialStruct):
     _total_size_ = 0x8
     StatType: Annotated[c_enum32[enums.cGcStatsTypes], 0x0]
     LessIsBetter: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcInventoryCostData(Structure):
+class cGcInventoryCostData(PartialStruct):
     _total_size_ = 0x1E0
     InventoryCostData: Annotated[
         tuple[cGcInventoryCostDataEntry, ...], Field(cGcInventoryCostDataEntry * 12, 0x0)
     ]
 
 
-@partial_struct
-class cGcInventoryElement(Structure):
+class cGcInventoryElement(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x10, 0x0]
     Index: Annotated[cGcInventoryIndex, 0x10]
@@ -20850,14 +19003,12 @@ class cGcInventoryElement(Structure):
     FullyInstalled: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcInventoryGenerationBaseStatClassData(Structure):
+class cGcInventoryGenerationBaseStatClassData(PartialStruct):
     _total_size_ = 0x10
     BaseStats: Annotated[basic.cTkDynamicArray[cGcInventoryGenerationBaseStatDataEntry], 0x0]
 
 
-@partial_struct
-class cGcInventoryGenerationBaseStatData(Structure):
+class cGcInventoryGenerationBaseStatData(PartialStruct):
     _total_size_ = 0x40
     BaseStatsPerClass: Annotated[
         tuple[cGcInventoryGenerationBaseStatClassData, ...],
@@ -20865,8 +19016,7 @@ class cGcInventoryGenerationBaseStatData(Structure):
     ]
 
 
-@partial_struct
-class cGcInventoryLayoutGenerationData(Structure):
+class cGcInventoryLayoutGenerationData(PartialStruct):
     _total_size_ = 0xEC4
     GenerationDataPerSizeType: Annotated[
         tuple[cGcInventoryLayoutGenerationDataEntry, ...],
@@ -20874,8 +19024,7 @@ class cGcInventoryLayoutGenerationData(Structure):
     ]
 
 
-@partial_struct
-class cGcInventorySlotActionData(Structure):
+class cGcInventorySlotActionData(PartialStruct):
     _total_size_ = 0x1C
     ActionAudio: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x0]
     ScaleAtMax: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -20889,28 +19038,24 @@ class cGcInventorySlotActionData(Structure):
     Scales: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcInventorySpecialSlot(Structure):
+class cGcInventorySpecialSlot(PartialStruct):
     _total_size_ = 0xC
     Index: Annotated[cGcInventoryIndex, 0x0]
     Type: Annotated[c_enum32[enums.cGcInventorySpecialSlotType], 0x8]
 
 
-@partial_struct
-class cGcItemFilterDataTable(Structure):
+class cGcItemFilterDataTable(PartialStruct):
     _total_size_ = 0x10
     Filters: Annotated[basic.cTkDynamicArray[cGcItemFilterDataTableEntry], 0x0]
 
 
-@partial_struct
-class cGcItemFilterStageDataProductCategory(Structure):
+class cGcItemFilterStageDataProductCategory(PartialStruct):
     _total_size_ = 0x28
     DisabledMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     Category: Annotated[c_enum32[enums.cGcProductCategory], 0x20]
 
 
-@partial_struct
-class cGcJourneyMedal(Structure):
+class cGcJourneyMedal(PartialStruct):
     _total_size_ = 0xE8
     MedalProgressText: Annotated[basic.cTkFixedString0x20, 0x0]
     MedalTitle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -20926,8 +19071,7 @@ class cGcJourneyMedal(Structure):
     OverallJourneyDummy: Annotated[bool, Field(ctypes.c_bool, 0xE5)]
 
 
-@partial_struct
-class cGcKnownThingsPreset(Structure):
+class cGcKnownThingsPreset(PartialStruct):
     _total_size_ = 0x60
     KnownProducts: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     KnownRefinerRecipes: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x10]
@@ -20937,8 +19081,7 @@ class cGcKnownThingsPreset(Structure):
     KnownWords: Annotated[basic.cTkDynamicArray[cGcWordKnowledge], 0x50]
 
 
-@partial_struct
-class cGcLandingGearComponentData(Structure):
+class cGcLandingGearComponentData(PartialStruct):
     _total_size_ = 0x40
     ExtendAnim: Annotated[basic.TkID0x10, 0x0]
     FlyingAnim: Annotated[basic.TkID0x10, 0x10]
@@ -20953,21 +19096,18 @@ class cGcLandingGearComponentData(Structure):
     RetractCurve: Annotated[c_enum8[enums.cTkCurveType], 0x3A]
 
 
-@partial_struct
-class cGcLanguageFontTable(Structure):
+class cGcLanguageFontTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcFontTable], 0x0]
 
 
-@partial_struct
-class cGcLootProbability(Structure):
+class cGcLootProbability(PartialStruct):
     _total_size_ = 0x28
     LootModel: Annotated[cTkModelResource, 0x0]
     Probability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcMaintenanceElement(Structure):
+class cGcMaintenanceElement(PartialStruct):
     _total_size_ = 0x60
     LocatorOverride: Annotated[basic.TkID0x20, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -21010,20 +19150,17 @@ class cGcMaintenanceElement(Structure):
     HideWhenComplete: Annotated[bool, Field(ctypes.c_bool, 0x5D)]
 
 
-@partial_struct
-class cGcMaintenanceGroup(Structure):
+class cGcMaintenanceGroup(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcMaintenanceGroupEntry], 0x0]
 
 
-@partial_struct
-class cGcMaintenanceGroupsTable(Structure):
+class cGcMaintenanceGroupsTable(PartialStruct):
     _total_size_ = 0xA0
     Groups: Annotated[tuple[cGcMaintenanceGroup, ...], Field(cGcMaintenanceGroup * 10, 0x0)]
 
 
-@partial_struct
-class cGcMarkerComponentData(Structure):
+class cGcMarkerComponentData(PartialStruct):
     _total_size_ = 0x38
     CustomName: Annotated[basic.cTkFixedString0x20, 0x0]
     CustomIcon: Annotated[c_enum32[enums.cGcRealityGameIcons], 0x20]
@@ -21040,15 +19177,13 @@ class cGcMarkerComponentData(Structure):
     UseCustomIcon: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcMechAudioEvent(Structure):
+class cGcMechAudioEvent(PartialStruct):
     _total_size_ = 0x18
     MeshPartOverrides: Annotated[basic.cTkDynamicArray[cGcMechPartAudioEventOverride], 0x0]
     DefaultEvent: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0x10]
 
 
-@partial_struct
-class cGcMechAudioEventTable(Structure):
+class cGcMechAudioEventTable(PartialStruct):
     _total_size_ = 0x120
     JetpackLP: Annotated[cGcMechAudioEvent, 0x0]
     JetpackLPEnd: Annotated[cGcMechAudioEvent, 0x18]
@@ -21064,8 +19199,7 @@ class cGcMechAudioEventTable(Structure):
     TitanFallPoseIntro: Annotated[cGcMechAudioEvent, 0x108]
 
 
-@partial_struct
-class cGcMechDebugSpawnData(Structure):
+class cGcMechDebugSpawnData(PartialStruct):
     _total_size_ = 0xC0
     Destination: Annotated[basic.Vector3f, 0x0]
     Facing: Annotated[basic.Vector3f, 0x10]
@@ -21078,15 +19212,13 @@ class cGcMechDebugSpawnData(Structure):
     UseCustomisation: Annotated[bool, Field(ctypes.c_bool, 0xB1)]
 
 
-@partial_struct
-class cGcMechEffect(Structure):
+class cGcMechEffect(PartialStruct):
     _total_size_ = 0x20
     DefaultEffect: Annotated[basic.TkID0x10, 0x0]
     MeshPartOverrides: Annotated[basic.cTkDynamicArray[cGcMechPartEffectOverride], 0x10]
 
 
-@partial_struct
-class cGcMechEffectTable(Structure):
+class cGcMechEffectTable(PartialStruct):
     _total_size_ = 0xA0
     FootDust: Annotated[cGcMechEffect, 0x0]
     Jetpack: Annotated[cGcMechEffect, 0x20]
@@ -21095,20 +19227,17 @@ class cGcMechEffectTable(Structure):
     LandingImpact: Annotated[cGcMechEffect, 0x80]
 
 
-@partial_struct
-class cGcMechMeshPartData(Structure):
+class cGcMechMeshPartData(PartialStruct):
     _total_size_ = 0x80
     MeshTypes: Annotated[tuple[cGcMechMeshPartTypeData, ...], Field(cGcMechMeshPartTypeData * 4, 0x0)]
 
 
-@partial_struct
-class cGcMechMeshPartTable(Structure):
+class cGcMechMeshPartTable(PartialStruct):
     _total_size_ = 0x280
     Parts: Annotated[tuple[cGcMechMeshPartData, ...], Field(cGcMechMeshPartData * 5, 0x0)]
 
 
-@partial_struct
-class cGcMessageNPCBehaviourEvent(Structure):
+class cGcMessageNPCBehaviourEvent(PartialStruct):
     _total_size_ = 0x40
     Position: Annotated[basic.Vector3f, 0x0]
     BehaviourEvent: Annotated[basic.TkID0x10, 0x10]
@@ -21118,8 +19247,7 @@ class cGcMessageNPCBehaviourEvent(Structure):
     SourceNode: Annotated[basic.GcNodeID, 0x38]
 
 
-@partial_struct
-class cGcMessagePetBehaviourEvent(Structure):
+class cGcMessagePetBehaviourEvent(PartialStruct):
     _total_size_ = 0x60
     Direction: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -21130,8 +19258,7 @@ class cGcMessagePetBehaviourEvent(Structure):
     SourceNode: Annotated[basic.GcNodeID, 0x58]
 
 
-@partial_struct
-class cGcMessageProjectileImpact(Structure):
+class cGcMessageProjectileImpact(PartialStruct):
     _total_size_ = 0x70
     PosLocal: Annotated[basic.Vector3f, 0x0]
     PosOffset: Annotated[basic.Vector3f, 0x10]
@@ -21153,16 +19280,14 @@ class cGcMessageProjectileImpact(Structure):
     LaserHeatBoost: Annotated[bool, Field(ctypes.c_bool, 0x62)]
 
 
-@partial_struct
-class cGcMiningSubstanceData(Structure):
+class cGcMiningSubstanceData(PartialStruct):
     _total_size_ = 0xC
     Rarity: Annotated[c_enum32[enums.cGcRarity], 0x0]
     SubstanceCategory: Annotated[c_enum32[enums.cGcRealitySubstanceCategory], 0x4]
     UseRarity: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionBoardOptions(Structure):
+class cGcMissionBoardOptions(PartialStruct):
     _total_size_ = 0xB0
     LocalMissionLocationScanEvent: Annotated[basic.TkID0x20, 0x0]
     MultiplayerMissionInitialWarpScanEvent: Annotated[basic.TkID0x20, 0x20]
@@ -21193,23 +19318,20 @@ class cGcMissionBoardOptions(Structure):
     RequireUncompletedPOI: Annotated[bool, Field(ctypes.c_bool, 0xAD)]
 
 
-@partial_struct
-class cGcMissionCommunityData(Structure):
+class cGcMissionCommunityData(PartialStruct):
     _total_size_ = 0x20
     CommunityMissionsData: Annotated[basic.cTkDynamicArray[cGcMissionCommunityMissionData], 0x0]
     CommunityMissionsIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x10]
 
 
-@partial_struct
-class cGcMissionConditionAIShipCount(Structure):
+class cGcMissionConditionAIShipCount(PartialStruct):
     _total_size_ = 0xC
     Count: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
     Type: Annotated[c_enum32[enums.cGcRealityCommonFactions], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionBaseClaimed(Structure):
+class cGcMissionConditionBaseClaimed(PartialStruct):
     _total_size_ = 0x10
     Base: Annotated[c_enum32[enums.cGcPersistentBaseTypes], 0x0]
 
@@ -21224,8 +19346,7 @@ class cGcMissionConditionBaseClaimed(Structure):
     MustBeInBase: Annotated[bool, Field(ctypes.c_bool, 0xD)]
 
 
-@partial_struct
-class cGcMissionConditionBasePartBuilt(Structure):
+class cGcMissionConditionBasePartBuilt(PartialStruct):
     _total_size_ = 0x38
     Type: Annotated[cGcBuildingPartSearchType, 0x0]
     PartID: Annotated[basic.TkID0x10, 0x18]
@@ -21239,8 +19360,7 @@ class cGcMissionConditionBasePartBuilt(Structure):
     TakeIDFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x30)]
 
 
-@partial_struct
-class cGcMissionConditionBasePartsQuery(Structure):
+class cGcMissionConditionBasePartsQuery(PartialStruct):
     _total_size_ = 0x130
     ExcludeBasesFilter: Annotated[cGcBaseSearchFilter, 0x0]
     PartsSearchFilter: Annotated[cGcBasePartSearchFilter, 0xC0]
@@ -21250,8 +19370,7 @@ class cGcMissionConditionBasePartsQuery(Structure):
     ExcludeGlobalBuffer: Annotated[bool, Field(ctypes.c_bool, 0x12C)]
 
 
-@partial_struct
-class cGcMissionConditionBaseQuery(Structure):
+class cGcMissionConditionBaseQuery(PartialStruct):
     _total_size_ = 0xD0
     BaseSearchFilter: Annotated[cGcBaseSearchFilter, 0x0]
     MaxBasesFound: Annotated[int, Field(ctypes.c_int32, 0xC0)]
@@ -21260,15 +19379,13 @@ class cGcMissionConditionBaseQuery(Structure):
     TakeSpecificPartIdFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xCC)]
 
 
-@partial_struct
-class cGcMissionConditionCanSummonExocraft(Structure):
+class cGcMissionConditionCanSummonExocraft(PartialStruct):
     _total_size_ = 0x8
     SummonableExocraft: Annotated[c_enum32[enums.cGcVehicleType], 0x0]
     SpecificExocraft: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionCombinedStatLevel(Structure):
+class cGcMissionConditionCombinedStatLevel(PartialStruct):
     _total_size_ = 0x20
     Stats: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -21276,8 +19393,7 @@ class cGcMissionConditionCombinedStatLevel(Structure):
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x18]
 
 
-@partial_struct
-class cGcMissionConditionCommunityResearchTier(Structure):
+class cGcMissionConditionCommunityResearchTier(PartialStruct):
     _total_size_ = 0x10
     CompletedTiers: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MissionIndex: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -21285,8 +19401,7 @@ class cGcMissionConditionCommunityResearchTier(Structure):
     TakeTierFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcMissionConditionCorvetteHasTaggedParts(Structure):
+class cGcMissionConditionCorvetteHasTaggedParts(PartialStruct):
     _total_size_ = 0x28
     SpecificItem: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -21303,8 +19418,7 @@ class cGcMissionConditionCorvetteHasTaggedParts(Structure):
     UseSpecificItemOnlyForText: Annotated[bool, Field(ctypes.c_bool, 0x22)]
 
 
-@partial_struct
-class cGcMissionConditionCreatureOwned(Structure):
+class cGcMissionConditionCreatureOwned(PartialStruct):
     _total_size_ = 0x20
     SpecificCreatureID: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -21312,31 +19426,27 @@ class cGcMissionConditionCreatureOwned(Structure):
     AnyPredator: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcMissionConditionCreatureSlots(Structure):
+class cGcMissionConditionCreatureSlots(PartialStruct):
     _total_size_ = 0xC
     CreatureSlots: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
     OnlyCountFreeSlots: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionCreatureTrust(Structure):
+class cGcMissionConditionCreatureTrust(PartialStruct):
     _total_size_ = 0x8
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x0]
     Trust: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionCurrentSlope(Structure):
+class cGcMissionConditionCurrentSlope(PartialStruct):
     _total_size_ = 0xC
     SlopeAngle: Annotated[float, Field(ctypes.c_float, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
     Abs: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionExpeditionCount(Structure):
+class cGcMissionConditionExpeditionCount(PartialStruct):
     _total_size_ = 0x10
     ExpeditionCount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
@@ -21347,8 +19457,7 @@ class cGcMissionConditionExpeditionCount(Structure):
     OnlyCountIfFueled: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcMissionConditionFactionRank(Structure):
+class cGcMissionConditionFactionRank(PartialStruct):
     _total_size_ = 0xC
     Faction: Annotated[c_enum32[enums.cGcMissionFaction], 0x0]
     Rank: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -21356,8 +19465,7 @@ class cGcMissionConditionFactionRank(Structure):
     UseSystemRace: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcMissionConditionFlagshipBattleState(Structure):
+class cGcMissionConditionFlagshipBattleState(PartialStruct):
     _total_size_ = 0xC
     AlliesBelowHealthPercentage: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
@@ -21369,8 +19477,7 @@ class cGcMissionConditionFlagshipBattleState(Structure):
     RequireSpecificSpaceBattleType: Annotated[c_enum32[enums.cGcSpaceBattleType], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionFreighterBattle(Structure):
+class cGcMissionConditionFreighterBattle(PartialStruct):
     _total_size_ = 0x14
     FreighterBattleDistance: Annotated[int, Field(ctypes.c_int32, 0x0)]
 
@@ -21385,21 +19492,18 @@ class cGcMissionConditionFreighterBattle(Structure):
     AllowedSpaceBattleTypes: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 7, 0xC)]
 
 
-@partial_struct
-class cGcMissionConditionFrigateCount(Structure):
+class cGcMissionConditionFrigateCount(PartialStruct):
     _total_size_ = 0x8
     FrigateCount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionGrabbingRecyclableOfType(Structure):
+class cGcMissionConditionGrabbingRecyclableOfType(PartialStruct):
     _total_size_ = 0x4
     RequiredType: Annotated[c_enum32[enums.cGcRecyclableType], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionGroup(Structure):
+class cGcMissionConditionGroup(PartialStruct):
     _total_size_ = 0x18
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x0]
     ConditionTest: Annotated[c_enum32[enums.cGcMissionConditionTest], 0x10]
@@ -21407,8 +19511,7 @@ class cGcMissionConditionGroup(Structure):
     ValueToReturnForTextFormatting: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcMissionConditionHasCorvetteProduct(Structure):
+class cGcMissionConditionHasCorvetteProduct(PartialStruct):
     _total_size_ = 0x10
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     PartType: Annotated[c_enum32[enums.cGcCorvettePartCategory], 0x4]
@@ -21416,15 +19519,13 @@ class cGcMissionConditionHasCorvetteProduct(Structure):
     SpecificPartType: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcMissionConditionHasExocraft(Structure):
+class cGcMissionConditionHasExocraft(PartialStruct):
     _total_size_ = 0x8
     ExocraftType: Annotated[c_enum32[enums.cGcVehicleType], 0x0]
     SpecificExocraft: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionHasFish(Structure):
+class cGcMissionConditionHasFish(PartialStruct):
     _total_size_ = 0x78
     TargetFishInfo: Annotated[cGcFishData, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x68)]
@@ -21433,8 +19534,7 @@ class cGcMissionConditionHasFish(Structure):
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x74)]
 
 
-@partial_struct
-class cGcMissionConditionHasFuel(Structure):
+class cGcMissionConditionHasFuel(PartialStruct):
     _total_size_ = 0x20
     SpecificTechID: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -21442,22 +19542,19 @@ class cGcMissionConditionHasFuel(Structure):
     FormatTextAsPercentage: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcMissionConditionHasGalacticFeature(Structure):
+class cGcMissionConditionHasGalacticFeature(PartialStruct):
     _total_size_ = 0x8
     Type: Annotated[c_enum32[enums.cGcMissionGalacticFeature], 0x0]
     RequireUnusedAtlas: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionHasLevelledBattlePet(Structure):
+class cGcMissionConditionHasLevelledBattlePet(PartialStruct):
     _total_size_ = 0x8
     StatToHighlight: Annotated[c_enum32[enums.cGcPetBattlerCoreStat], 0x0]
     TargetLevel: Annotated[int, Field(ctypes.c_int32, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionHasMultiTool(Structure):
+class cGcMissionConditionHasMultiTool(PartialStruct):
     _total_size_ = 0xC
     InventoryClass: Annotated[c_enum32[enums.cGcInventoryClass], 0x0]
     WeaponClass: Annotated[c_enum32[enums.cGcWeaponClasses], 0x4]
@@ -21467,20 +19564,17 @@ class cGcMissionConditionHasMultiTool(Structure):
     TakeValueFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xB)]
 
 
-@partial_struct
-class cGcMissionConditionHasProcMissionForFaction(Structure):
+class cGcMissionConditionHasProcMissionForFaction(PartialStruct):
     _total_size_ = 0x4
     Faction: Annotated[c_enum32[enums.cGcMissionFaction], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasProcMissionOfType(Structure):
+class cGcMissionConditionHasProcMissionOfType(PartialStruct):
     _total_size_ = 0x4
     Type: Annotated[c_enum32[enums.cGcMissionType], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHasProcProduct(Structure):
+class cGcMissionConditionHasProcProduct(PartialStruct):
     _total_size_ = 0xC
     ProcProduct: Annotated[c_enum32[enums.cGcProceduralProductCategory], 0x0]
     SpecificFossilType: Annotated[c_enum32[enums.cGcModularCustomisationResourceType], 0x4]
@@ -21488,8 +19582,7 @@ class cGcMissionConditionHasProcProduct(Structure):
     SearchEveryShip: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcMissionConditionHasProduct(Structure):
+class cGcMissionConditionHasProduct(PartialStruct):
     _total_size_ = 0x48
     Product: Annotated[basic.TkID0x10, 0x0]
     UseAmountToAffordRecipe: Annotated[basic.TkID0x10, 0x10]
@@ -21517,8 +19610,7 @@ class cGcMissionConditionHasProduct(Structure):
     UseProductIconAsMissionIcon: Annotated[bool, Field(ctypes.c_bool, 0x41)]
 
 
-@partial_struct
-class cGcMissionConditionHasShip(Structure):
+class cGcMissionConditionHasShip(PartialStruct):
     _total_size_ = 0xC
     ShipInventoryClass: Annotated[c_enum32[enums.cGcInventoryClass], 0x0]
     ShipType: Annotated[c_enum32[enums.cGcSpaceshipClasses], 0x4]
@@ -21528,52 +19620,45 @@ class cGcMissionConditionHasShip(Structure):
     TakeValueFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0xB)]
 
 
-@partial_struct
-class cGcMissionConditionHasValidSaveContext(Structure):
+class cGcMissionConditionHasValidSaveContext(PartialStruct):
     _total_size_ = 0x8
     CurrentContext: Annotated[c_enum32[enums.cGcSaveContextQuery], 0x0]
     DesiredContext: Annotated[c_enum32[enums.cGcSaveContextQuery], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionHazard(Structure):
+class cGcMissionConditionHazard(PartialStruct):
     _total_size_ = 0x4
     Hazard: Annotated[c_enum32[enums.cGcPlayerHazardType], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionHazardLevel(Structure):
+class cGcMissionConditionHazardLevel(PartialStruct):
     _total_size_ = 0xC
     Level: Annotated[int, Field(ctypes.c_int32, 0x0)]
     SpecificHazard: Annotated[c_enum32[enums.cGcPlayerHazardType], 0x4]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionHostileShipEncounterActive(Structure):
+class cGcMissionConditionHostileShipEncounterActive(PartialStruct):
     _total_size_ = 0x8
     RequireSpecificSpaceBattleType: Annotated[c_enum32[enums.cGcSpaceBattleType], 0x0]
     Type: Annotated[c_enum8[enums.cGcHostileShipEncounterType], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionHostileShipEncounterPhase(Structure):
+class cGcMissionConditionHostileShipEncounterPhase(PartialStruct):
     _total_size_ = 0xC
     RequireSpecificSpaceBattleType: Annotated[c_enum32[enums.cGcSpaceBattleType], 0x0]
     Phase: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 7, 0x4)]
     Type: Annotated[c_enum8[enums.cGcHostileShipEncounterType], 0xB]
 
 
-@partial_struct
-class cGcMissionConditionHostileShipEncounterResolution(Structure):
+class cGcMissionConditionHostileShipEncounterResolution(PartialStruct):
     _total_size_ = 0xC
     RequireSpecificSpaceBattleType: Annotated[c_enum32[enums.cGcSpaceBattleType], 0x0]
     Resolution: Annotated[tuple[bool, ...], Field(ctypes.c_bool * 6, 0x4)]
     Type: Annotated[c_enum8[enums.cGcHostileShipEncounterType], 0xA]
 
 
-@partial_struct
-class cGcMissionConditionInventorySlots(Structure):
+class cGcMissionConditionInventorySlots(PartialStruct):
     _total_size_ = 0x10
 
     class eInventoryTestEnum(IntEnum):
@@ -21592,8 +19677,7 @@ class cGcMissionConditionInventorySlots(Structure):
     TestOnlyMainInventory: Annotated[bool, Field(ctypes.c_bool, 0xE)]
 
 
-@partial_struct
-class cGcMissionConditionIsInsideSpacePoi(Structure):
+class cGcMissionConditionIsInsideSpacePoi(PartialStruct):
     _total_size_ = 0x20
     SpacePoiID: Annotated[basic.TkID0x10, 0x0]
     DiscoveryLevel: Annotated[c_enum32[enums.cGcSpacePoiDiscoveryLevel], 0x10]
@@ -21603,15 +19687,13 @@ class cGcMissionConditionIsInsideSpacePoi(Structure):
     RequiresDiscoveryLevel: Annotated[bool, Field(ctypes.c_bool, 0x1A)]
 
 
-@partial_struct
-class cGcMissionConditionIsPlayerWanted(Structure):
+class cGcMissionConditionIsPlayerWanted(PartialStruct):
     _total_size_ = 0x8
     Level: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionIsSpacePoiInCurrentSystem(Structure):
+class cGcMissionConditionIsSpacePoiInCurrentSystem(PartialStruct):
     _total_size_ = 0x20
     SpacePoiID: Annotated[basic.TkID0x10, 0x0]
     MaxDiscoveryLevel: Annotated[c_enum32[enums.cGcSpacePoiDiscoveryLevel], 0x10]
@@ -21620,8 +19702,7 @@ class cGcMissionConditionIsSpacePoiInCurrentSystem(Structure):
     SearchByType: Annotated[bool, Field(ctypes.c_bool, 0x1C)]
 
 
-@partial_struct
-class cGcMissionConditionIsTechnologyRepaired(Structure):
+class cGcMissionConditionIsTechnologyRepaired(PartialStruct):
     _total_size_ = 0x30
     SpecificComponent: Annotated[basic.TkID0x10, 0x0]
     Technology: Annotated[basic.TkID0x10, 0x10]
@@ -21630,15 +19711,13 @@ class cGcMissionConditionIsTechnologyRepaired(Structure):
     CountAsRepairIfTechMissing: Annotated[bool, Field(ctypes.c_bool, 0x28)]
 
 
-@partial_struct
-class cGcMissionConditionMissionStatValue(Structure):
+class cGcMissionConditionMissionStatValue(PartialStruct):
     _total_size_ = 0x10
     MissionStatValue: Annotated[int, Field(ctypes.c_uint64, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionNPCHabitationHasWorker(Structure):
+class cGcMissionConditionNPCHabitationHasWorker(PartialStruct):
     _total_size_ = 0x8
 
     class eWorkerInCurrentBaseEnum(IntEnum):
@@ -21650,8 +19729,7 @@ class cGcMissionConditionNPCHabitationHasWorker(Structure):
     WorkerType: Annotated[c_enum32[enums.cGcNPCHabitationType], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionNearObject(Structure):
+class cGcMissionConditionNearObject(PartialStruct):
     _total_size_ = 0x10
     Distance: Annotated[float, Field(ctypes.c_float, 0x0)]
 
@@ -21670,15 +19748,13 @@ class cGcMissionConditionNearObject(Structure):
     ScannableTypeToUse: Annotated[c_enum8[enums.cGcScannerIconTypes], 0xC]
 
 
-@partial_struct
-class cGcMissionConditionNumAtlasStationsVisited(Structure):
+class cGcMissionConditionNumAtlasStationsVisited(PartialStruct):
     _total_size_ = 0x8
     Count: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionNumBrokenSlots(Structure):
+class cGcMissionConditionNumBrokenSlots(PartialStruct):
     _total_size_ = 0xC
 
     class eInventoryToTestEnum(IntEnum):
@@ -21691,8 +19767,7 @@ class cGcMissionConditionNumBrokenSlots(Structure):
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionNumPhysicsObjectsInPhysicsWorld(Structure):
+class cGcMissionConditionNumPhysicsObjectsInPhysicsWorld(PartialStruct):
     _total_size_ = 0x58
     NumIsDiffBetweenMissionStatAndThisStat: Annotated[basic.TkID0x10, 0x0]
     SubtractThisStatFromNumReq: Annotated[basic.TkID0x10, 0x10]
@@ -21708,8 +19783,7 @@ class cGcMissionConditionNumPhysicsObjectsInPhysicsWorld(Structure):
     UseDeliverableType: Annotated[bool, Field(ctypes.c_bool, 0x53)]
 
 
-@partial_struct
-class cGcMissionConditionNumPhysicsObjectsInVolume(Structure):
+class cGcMissionConditionNumPhysicsObjectsInVolume(PartialStruct):
     _total_size_ = 0x58
     NumIsDiffBetweenMissionStatAndThisStat: Annotated[basic.TkID0x10, 0x0]
     SubtractThisStatFromNumReq: Annotated[basic.TkID0x10, 0x10]
@@ -21723,30 +19797,26 @@ class cGcMissionConditionNumPhysicsObjectsInVolume(Structure):
     TakeNumFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x51)]
 
 
-@partial_struct
-class cGcMissionConditionNumStagesInSeason(Structure):
+class cGcMissionConditionNumStagesInSeason(PartialStruct):
     _total_size_ = 0x8
     NumberOfStages: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionNumberOfShipsOwned(Structure):
+class cGcMissionConditionNumberOfShipsOwned(PartialStruct):
     _total_size_ = 0x8
     NumShips: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionPlanetCreatureRoles(Structure):
+class cGcMissionConditionPlanetCreatureRoles(PartialStruct):
     _total_size_ = 0xC
     NumRoles: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
     TakeNumFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionPlanetStatLevel(Structure):
+class cGcMissionConditionPlanetStatLevel(PartialStruct):
     _total_size_ = 0x28
     Stat: Annotated[basic.TkID0x10, 0x0]
     SpecificUA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -21758,38 +19828,33 @@ class cGcMissionConditionPlanetStatLevel(Structure):
     UseCurrentUA: Annotated[bool, Field(ctypes.c_bool, 0x23)]
 
 
-@partial_struct
-class cGcMissionConditionPrimaryExocraft(Structure):
+class cGcMissionConditionPrimaryExocraft(PartialStruct):
     _total_size_ = 0x8
     ExocraftType: Annotated[c_enum32[enums.cGcVehicleType], 0x0]
     MustBeSummonedNearby: Annotated[bool, Field(ctypes.c_bool, 0x4)]
 
 
-@partial_struct
-class cGcMissionConditionSeasonRewardRedemptionState(Structure):
+class cGcMissionConditionSeasonRewardRedemptionState(PartialStruct):
     _total_size_ = 0x8
     CurrentContext: Annotated[c_enum32[enums.cGcSaveContextQuery], 0x0]
     RewardRedempionState: Annotated[c_enum32[enums.cGcSeasonEndRewardsRedemptionState], 0x4]
 
 
-@partial_struct
-class cGcMissionConditionSettlementStatLevel(Structure):
+class cGcMissionConditionSettlementStatLevel(PartialStruct):
     _total_size_ = 0xC
     NormalisedLevel: Annotated[float, Field(ctypes.c_float, 0x0)]
     Stat: Annotated[c_enum32[enums.cGcSettlementStatType], 0x4]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x8]
 
 
-@partial_struct
-class cGcMissionConditionSolarSystemMapMarked(Structure):
+class cGcMissionConditionSolarSystemMapMarked(PartialStruct):
     _total_size_ = 0x18
     SpacePoiID: Annotated[basic.TkID0x10, 0x0]
     SpacePoiType: Annotated[c_enum32[enums.cGcSpacePoiType], 0x10]
     AnyMarker: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcMissionConditionSpacePOISpawned(Structure):
+class cGcMissionConditionSpacePOISpawned(PartialStruct):
     _total_size_ = 0x18
     SpacePoiID: Annotated[basic.TkID0x10, 0x0]
     SpacePoiType: Annotated[c_enum32[enums.cGcSpacePoiType], 0x10]
@@ -21798,16 +19863,14 @@ class cGcMissionConditionSpacePOISpawned(Structure):
     RequireNotCompleted: Annotated[bool, Field(ctypes.c_bool, 0x16)]
 
 
-@partial_struct
-class cGcMissionConditionSquadronPilotsOwned(Structure):
+class cGcMissionConditionSquadronPilotsOwned(PartialStruct):
     _total_size_ = 0xC
     Amount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
     TakeNumberFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionSquadronSlots(Structure):
+class cGcMissionConditionSquadronSlots(PartialStruct):
     _total_size_ = 0xC
     PilotSlots: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
@@ -21815,8 +19878,7 @@ class cGcMissionConditionSquadronSlots(Structure):
     TakeNumberFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcMissionConditionStatDiff(Structure):
+class cGcMissionConditionStatDiff(PartialStruct):
     _total_size_ = 0x28
     CurrentStat: Annotated[basic.TkID0x10, 0x0]
     TargetStat: Annotated[basic.TkID0x10, 0x10]
@@ -21824,8 +19886,7 @@ class cGcMissionConditionStatDiff(Structure):
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x24]
 
 
-@partial_struct
-class cGcMissionConditionStatLevel(Structure):
+class cGcMissionConditionStatLevel(PartialStruct):
     _total_size_ = 0x68
     CompareStat: Annotated[basic.TkID0x10, 0x0]
     FormatItemNameIntoText: Annotated[basic.TkID0x10, 0x10]
@@ -21843,8 +19904,7 @@ class cGcMissionConditionStatLevel(Structure):
     TakeStatFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x64)]
 
 
-@partial_struct
-class cGcMissionConditionSystemPlanetTest(Structure):
+class cGcMissionConditionSystemPlanetTest(PartialStruct):
     _total_size_ = 0xC
     PlanetBiomeRequirement: Annotated[c_enum32[enums.cGcBiomeType], 0x0]
     PlanetWeatherRequirement: Annotated[c_enum32[enums.cGcPlayerHazardType], 0x4]
@@ -21852,22 +19912,19 @@ class cGcMissionConditionSystemPlanetTest(Structure):
     UseStrictSkyExtremeTest: Annotated[bool, Field(ctypes.c_bool, 0x9)]
 
 
-@partial_struct
-class cGcMissionConditionVehicleHasTag(Structure):
+class cGcMissionConditionVehicleHasTag(PartialStruct):
     _total_size_ = 0x18
     CustomiserGroupToHighlight: Annotated[basic.TkID0x10, 0x0]
     Tag: Annotated[c_enum32[enums.cGcStaticTag], 0x10]
     Type: Annotated[c_enum32[enums.cGcVehicleType], 0x14]
 
 
-@partial_struct
-class cGcMissionConditionVehicleWeaponMode(Structure):
+class cGcMissionConditionVehicleWeaponMode(PartialStruct):
     _total_size_ = 0x4
     VehicleWeaponMode: Annotated[c_enum32[enums.cGcVehicleWeaponMode], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionWaitForPirates(Structure):
+class cGcMissionConditionWaitForPirates(PartialStruct):
     _total_size_ = 0xC
     LivingPirates: Annotated[int, Field(ctypes.c_int32, 0x0)]
     Test: Annotated[c_enum32[enums.cTkEqualityEnum], 0x4]
@@ -21877,14 +19934,12 @@ class cGcMissionConditionWaitForPirates(Structure):
     CountHostileTraders: Annotated[bool, Field(ctypes.c_bool, 0xB)]
 
 
-@partial_struct
-class cGcMissionConditionWeaponMode(Structure):
+class cGcMissionConditionWeaponMode(PartialStruct):
     _total_size_ = 0x4
     WeaponMode: Annotated[c_enum32[enums.cGcPlayerWeapons], 0x0]
 
 
-@partial_struct
-class cGcMissionConditionWeather(Structure):
+class cGcMissionConditionWeather(PartialStruct):
     _total_size_ = 0xC
     WeatherRequirement: Annotated[c_enum32[enums.cGcPlayerHazardType], 0x0]
     AllowNonHazardExtremeIfNoStorms: Annotated[bool, Field(ctypes.c_bool, 0x4)]
@@ -21894,15 +19949,13 @@ class cGcMissionConditionWeather(Structure):
     UseStrictSkyExtremeTest: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcMissionConditionWordCategoryKnown(Structure):
+class cGcMissionConditionWordCategoryKnown(PartialStruct):
     _total_size_ = 0x8
     Category: Annotated[c_enum32[enums.cGcWordCategoryTableEnum], 0x0]
     Race: Annotated[c_enum32[enums.cGcAlienRace], 0x4]
 
 
-@partial_struct
-class cGcMissionSchedulingData(Structure):
+class cGcMissionSchedulingData(PartialStruct):
     _total_size_ = 0x58
     MissionIDs: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     RecurrenceType: Annotated[basic.NMSTemplate, 0x10]
@@ -21913,8 +19966,7 @@ class cGcMissionSchedulingData(Structure):
     IndependentStart: Annotated[bool, Field(ctypes.c_bool, 0x51)]
 
 
-@partial_struct
-class cGcMissionSequenceBuild(Structure):
+class cGcMissionSequenceBuild(PartialStruct):
     _total_size_ = 0x50
     Type: Annotated[cGcBuildingPartSearchType, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x18]
@@ -21924,8 +19976,7 @@ class cGcMissionSequenceBuild(Structure):
     TeachIfNotKnown: Annotated[bool, Field(ctypes.c_bool, 0x49)]
 
 
-@partial_struct
-class cGcMissionSequenceCollectMultiProducts(Structure):
+class cGcMissionSequenceCollectMultiProducts(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -21934,8 +19985,7 @@ class cGcMissionSequenceCollectMultiProducts(Structure):
     WaitForSelected: Annotated[bool, Field(ctypes.c_bool, 0x31)]
 
 
-@partial_struct
-class cGcMissionSequenceCommunicator(Structure):
+class cGcMissionSequenceCommunicator(PartialStruct):
     _total_size_ = 0xD8
     Comms: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     OptionalWaitMessage: Annotated[basic.cTkFixedString0x20, 0x50]
@@ -21949,16 +19999,14 @@ class cGcMissionSequenceCommunicator(Structure):
     UsePulseEncounterObjectAsAttachment: Annotated[bool, Field(ctypes.c_bool, 0xD5)]
 
 
-@partial_struct
-class cGcMissionSequenceCommunicatorOnTakeOff(Structure):
+class cGcMissionSequenceCommunicatorOnTakeOff(PartialStruct):
     _total_size_ = 0x70
     Comms: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x50]
     Message: Annotated[basic.VariableSizeString, 0x60]
 
 
-@partial_struct
-class cGcMissionSequenceConstruct(Structure):
+class cGcMissionSequenceConstruct(PartialStruct):
     _total_size_ = 0xE8
     NexusNeedPartsScanEvent: Annotated[basic.cTkFixedString0x20, 0x0]
     NoBaseInSystemScanEvent: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -21979,8 +20027,7 @@ class cGcMissionSequenceConstruct(Structure):
     ShuffleParts: Annotated[bool, Field(ctypes.c_bool, 0xE0)]
 
 
-@partial_struct
-class cGcMissionSequenceDetailMessage(Structure):
+class cGcMissionSequenceDetailMessage(PartialStruct):
     _total_size_ = 0x98
     Description: Annotated[basic.cTkFixedString0x20, 0x0]
     Image: Annotated[basic.TkID0x20, 0x20]
@@ -21992,8 +20039,7 @@ class cGcMissionSequenceDetailMessage(Structure):
     TakeDataFromSeason: Annotated[bool, Field(ctypes.c_bool, 0x94)]
 
 
-@partial_struct
-class cGcMissionSequenceDoMissionsForFaction(Structure):
+class cGcMissionSequenceDoMissionsForFaction(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22002,8 +20048,7 @@ class cGcMissionSequenceDoMissionsForFaction(Structure):
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x2C)]
 
 
-@partial_struct
-class cGcMissionSequenceGatherForRefuel(Structure):
+class cGcMissionSequenceGatherForRefuel(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22011,8 +20056,7 @@ class cGcMissionSequenceGatherForRefuel(Structure):
     TargetStat: Annotated[c_enum32[enums.cGcStatsTypes], 0x24]
 
 
-@partial_struct
-class cGcMissionSequenceGatherForRepair(Structure):
+class cGcMissionSequenceGatherForRepair(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     GatherResource: Annotated[basic.TkID0x10, 0x10]
@@ -22020,8 +20064,7 @@ class cGcMissionSequenceGatherForRepair(Structure):
     TargetStat: Annotated[c_enum32[enums.cGcStatsTypes], 0x30]
 
 
-@partial_struct
-class cGcMissionSequenceGetToScanEvent(Structure):
+class cGcMissionSequenceGetToScanEvent(PartialStruct):
     _total_size_ = 0x138
     Event: Annotated[basic.TkID0x20, 0x0]
     NexusMessage: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -22046,8 +20089,7 @@ class cGcMissionSequenceGetToScanEvent(Structure):
     WaterworldEndEventWhenPlanetReached: Annotated[bool, Field(ctypes.c_bool, 0x131)]
 
 
-@partial_struct
-class cGcMissionSequenceGroup(Structure):
+class cGcMissionSequenceGroup(PartialStruct):
     _total_size_ = 0x2A0
     ColourOverride: Annotated[basic.Colour, 0x0]
     SurveyTarget: Annotated[cGcTargetMissionSurveyOptions, 0x10]
@@ -22105,23 +20147,20 @@ class cGcMissionSequenceGroup(Structure):
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x299)]
 
 
-@partial_struct
-class cGcMissionSequenceModifyStat(Structure):
+class cGcMissionSequenceModifyStat(PartialStruct):
     _total_size_ = 0x18
     Stat: Annotated[basic.TkID0x10, 0x0]
     Amount: Annotated[int, Field(ctypes.c_int32, 0x10)]
     ModifyType: Annotated[c_enum32[enums.cGcStatModifyType], 0x14]
 
 
-@partial_struct
-class cGcMissionSequenceStartFreighterBattleEncounter(Structure):
+class cGcMissionSequenceStartFreighterBattleEncounter(PartialStruct):
     _total_size_ = 0x18
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     SpaceBattleType: Annotated[c_enum32[enums.cGcSpaceBattleType], 0x10]
 
 
-@partial_struct
-class cGcMissionSequenceStartScanEvent(Structure):
+class cGcMissionSequenceStartScanEvent(PartialStruct):
     _total_size_ = 0x48
     Event: Annotated[basic.TkID0x20, 0x0]
     DebugText: Annotated[basic.VariableSizeString, 0x20]
@@ -22134,8 +20173,7 @@ class cGcMissionSequenceStartScanEvent(Structure):
     IgnoreIfAlreadyActive: Annotated[bool, Field(ctypes.c_bool, 0x42)]
 
 
-@partial_struct
-class cGcMissionSequenceTeleport(Structure):
+class cGcMissionSequenceTeleport(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22148,8 +20186,7 @@ class cGcMissionSequenceTeleport(Structure):
     DoWhiteout: Annotated[bool, Field(ctypes.c_bool, 0x35)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForConditions(Structure):
+class cGcMissionSequenceWaitForConditions(PartialStruct):
     _total_size_ = 0x60
     ForceAllowMissionRestartEvent: Annotated[basic.TkID0x20, 0x0]
     Conditions: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x20]
@@ -22161,8 +20198,7 @@ class cGcMissionSequenceWaitForConditions(Structure):
     ForceAllowMissionRestart: Annotated[bool, Field(ctypes.c_bool, 0x59)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForFactionStanding(Structure):
+class cGcMissionSequenceWaitForFactionStanding(PartialStruct):
     _total_size_ = 0x30
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22171,8 +20207,7 @@ class cGcMissionSequenceWaitForFactionStanding(Structure):
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x2C)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForRefuel(Structure):
+class cGcMissionSequenceWaitForRefuel(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22180,16 +20215,14 @@ class cGcMissionSequenceWaitForRefuel(Structure):
     TargetStat: Annotated[c_enum32[enums.cGcStatsTypes], 0x24]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForRepair(Structure):
+class cGcMissionSequenceWaitForRepair(PartialStruct):
     _total_size_ = 0x28
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
     TargetStat: Annotated[c_enum32[enums.cGcStatsTypes], 0x20]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForScanEvent(Structure):
+class cGcMissionSequenceWaitForScanEvent(PartialStruct):
     _total_size_ = 0x120
     Event: Annotated[basic.TkID0x20, 0x0]
     NexusMessage: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -22207,8 +20240,7 @@ class cGcMissionSequenceWaitForScanEvent(Structure):
     DistanceTimeout: Annotated[bool, Field(ctypes.c_bool, 0x118)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForShips(Structure):
+class cGcMissionSequenceWaitForShips(PartialStruct):
     _total_size_ = 0x38
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22217,8 +20249,7 @@ class cGcMissionSequenceWaitForShips(Structure):
     Type: Annotated[c_enum32[enums.cGcRealityCommonFactions], 0x34]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForWonderValue(Structure):
+class cGcMissionSequenceWaitForWonderValue(PartialStruct):
     _total_size_ = 0x48
     DebugText: Annotated[basic.VariableSizeString, 0x0]
     Message: Annotated[basic.VariableSizeString, 0x10]
@@ -22233,37 +20264,32 @@ class cGcMissionSequenceWaitForWonderValue(Structure):
     TakeAmountFromSeasonalData: Annotated[bool, Field(ctypes.c_bool, 0x40)]
 
 
-@partial_struct
-class cGcModSettings(Structure):
+class cGcModSettings(PartialStruct):
     _total_size_ = 0x18
     Data: Annotated[basic.cTkDynamicArray[cGcModSettingsInfo], 0x0]
     DisableAllMods: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcModelViewCollection(Structure):
+class cGcModelViewCollection(PartialStruct):
     _total_size_ = 0x27C0
     ModelViewData: Annotated[tuple[cTkModelRendererData, ...], Field(cTkModelRendererData * 53, 0x0)]
 
 
-@partial_struct
-class cGcModularCustomisationColourGroup(Structure):
+class cGcModularCustomisationColourGroup(PartialStruct):
     _total_size_ = 0x38
     Title: Annotated[basic.cTkFixedString0x20, 0x0]
     Palettes: Annotated[basic.cTkDynamicArray[cTkPaletteTexture], 0x20]
     DefaultColourIndex: Annotated[int, Field(ctypes.c_int32, 0x30)]
 
 
-@partial_struct
-class cGcModularCustomisationColourGroupPalette(Structure):
+class cGcModularCustomisationColourGroupPalette(PartialStruct):
     _total_size_ = 0x40
     RequiredTextureOption: Annotated[basic.TkID0x20, 0x0]
     RequiredTextureGroup: Annotated[basic.TkID0x10, 0x20]
     Palette: Annotated[cTkPaletteTexture, 0x30]
 
 
-@partial_struct
-class cGcModularCustomisationSlotConfig(Structure):
+class cGcModularCustomisationSlotConfig(PartialStruct):
     _total_size_ = 0x128
     SlotEmptyFinalCustomisation: Annotated[cGcModularCustomisationSlotItemData, 0x0]
     SlotEmptyPreviewCustomisation: Annotated[cGcModularCustomisationSlotItemData, 0x40]
@@ -22280,8 +20306,7 @@ class cGcModularCustomisationSlotConfig(Structure):
     IncludeInSeed: Annotated[bool, Field(ctypes.c_bool, 0x120)]
 
 
-@partial_struct
-class cGcMultiSpecificItemEntry(Structure):
+class cGcMultiSpecificItemEntry(PartialStruct):
     _total_size_ = 0x88
     CustomRewardLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     ProcTechGroup: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -22310,8 +20335,7 @@ class cGcMultiSpecificItemEntry(Structure):
     SentinelProcTech: Annotated[bool, Field(ctypes.c_bool, 0x87)]
 
 
-@partial_struct
-class cGcMultiplayerGlobals(Structure):
+class cGcMultiplayerGlobals(PartialStruct):
     _total_size_ = 0x1D0
     EpicMissionIcon: Annotated[cTkTextureResource, 0x0]
     EpicMissionIconNotSelected: Annotated[cTkTextureResource, 0x18]
@@ -22396,8 +20420,7 @@ class cGcMultiplayerGlobals(Structure):
     VoiceChatEnabled: Annotated[bool, Field(ctypes.c_bool, 0x1CA)]
 
 
-@partial_struct
-class cGcMultitoolPoolData(Structure):
+class cGcMultitoolPoolData(PartialStruct):
     _total_size_ = 0x20
     File: Annotated[basic.VariableSizeString, 0x0]
     MaxDraw: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -22406,8 +20429,7 @@ class cGcMultitoolPoolData(Structure):
     PoolType: Annotated[c_enum32[enums.cGcMultitoolPoolType], 0x1C]
 
 
-@partial_struct
-class cGcNGuiLayoutData(Structure):
+class cGcNGuiLayoutData(PartialStruct):
     _total_size_ = 0x48
     AccessibleOverrides: Annotated[basic.cTkDynamicArray[cGcAccessibleOverride_Layout], 0x0]
     VROverrides: Annotated[basic.cTkDynamicArray[cGcVROverride_Layout], 0x10]
@@ -22428,8 +20450,7 @@ class cGcNGuiLayoutData(Structure):
     WidthPercentage: Annotated[bool, Field(ctypes.c_bool, 0x41)]
 
 
-@partial_struct
-class cGcNGuiStyleAnimationData(Structure):
+class cGcNGuiStyleAnimationData(PartialStruct):
     _total_size_ = 0x18
     KeyFrames: Annotated[basic.cTkDynamicArray[cGcNGuiStyleAnimationKeyframeData], 0x0]
     Length: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -22437,14 +20458,12 @@ class cGcNGuiStyleAnimationData(Structure):
     Loop: Annotated[bool, Field(ctypes.c_bool, 0x15)]
 
 
-@partial_struct
-class cGcNPCAnimationList(Structure):
+class cGcNPCAnimationList(PartialStruct):
     _total_size_ = 0x10
     Animations: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityAnimationData], 0x0]
 
 
-@partial_struct
-class cGcNPCAnimationSetData(Structure):
+class cGcNPCAnimationSetData(PartialStruct):
     _total_size_ = 0x190
     MoodAnims: Annotated[tuple[cGcNPCAnimationList, ...], Field(cGcNPCAnimationList * 10, 0x0)]
     MoodLoops: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 10, 0xA0)]
@@ -22455,8 +20474,7 @@ class cGcNPCAnimationSetData(Structure):
     ListenAnimations: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityAnimationData], 0x180]
 
 
-@partial_struct
-class cGcNPCAnimationsData(Structure):
+class cGcNPCAnimationsData(PartialStruct):
     _total_size_ = 0x7E0
     SittingAnimatons: Annotated[cGcNPCAnimationSetData, 0x0]
     SittingIPadAnimatons: Annotated[cGcNPCAnimationSetData, 0x190]
@@ -22466,28 +20484,24 @@ class cGcNPCAnimationsData(Structure):
     NPCGenericAnimIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x7D0]
 
 
-@partial_struct
-class cGcNPCHabitationComponentData(Structure):
+class cGcNPCHabitationComponentData(PartialStruct):
     _total_size_ = 0x18
     NPCSpawnLocator: Annotated[basic.TkID0x10, 0x0]
     NPCHabitationType: Annotated[c_enum32[enums.cGcNPCHabitationType], 0x10]
 
 
-@partial_struct
-class cGcNPCInteractionData(Structure):
+class cGcNPCInteractionData(PartialStruct):
     _total_size_ = 0x48
     Data: Annotated[cTkAttachmentData, 0x0]
     ID: Annotated[basic.TkID0x10, 0x38]
 
 
-@partial_struct
-class cGcNPCInteractionsDataTable(Structure):
+class cGcNPCInteractionsDataTable(PartialStruct):
     _total_size_ = 0x10
     NPCInteractions: Annotated[basic.cTkDynamicArray[cGcNPCInteractionData], 0x0]
 
 
-@partial_struct
-class cGcNPCInteractiveObjectState(Structure):
+class cGcNPCInteractiveObjectState(PartialStruct):
     _total_size_ = 0xA0
     Animations: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityAnimationData], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
@@ -22512,16 +20526,14 @@ class cGcNPCInteractiveObjectState(Structure):
     PlayIdles: Annotated[bool, Field(ctypes.c_bool, 0x9B)]
 
 
-@partial_struct
-class cGcNPCProbabilityReactionData(Structure):
+class cGcNPCProbabilityReactionData(PartialStruct):
     _total_size_ = 0x28
     Name: Annotated[basic.TkID0x10, 0x0]
     RaceModifiers: Annotated[basic.cTkDynamicArray[cGcNPCRaceProbabilityModifierData], 0x10]
     Probability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcNPCPropInfo(Structure):
+class cGcNPCPropInfo(PartialStruct):
     _total_size_ = 0xF0
     ScanEffect: Annotated[cGcScanEffectData, 0x0]
     AttachRotation: Annotated[basic.Vector3f, 0x50]
@@ -22543,22 +20555,19 @@ class cGcNPCPropInfo(Structure):
     Hologram: Annotated[bool, Field(ctypes.c_bool, 0xE8)]
 
 
-@partial_struct
-class cGcNPCPropTable(Structure):
+class cGcNPCPropTable(PartialStruct):
     _total_size_ = 0xE10
     Props: Annotated[tuple[cGcNPCPropInfo, ...], Field(cGcNPCPropInfo * 15, 0x0)]
 
 
-@partial_struct
-class cGcNPCReactionEntry(Structure):
+class cGcNPCReactionEntry(PartialStruct):
     _total_size_ = 0x28
     Animations: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityReactionData], 0x0]
     Emote: Annotated[basic.TkID0x10, 0x10]
     ReactionChance: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourEntry(Structure):
+class cGcNPCSettlementBehaviourEntry(PartialStruct):
     _total_size_ = 0x48
     AreaPropertyWeights: Annotated[
         basic.cTkDynamicArray[cGcNPCSettlementBehaviourAreaPropertyWeightEntry], 0x0
@@ -22574,35 +20583,30 @@ class cGcNPCSettlementBehaviourEntry(Structure):
     OnlyUseIndoorPOIs: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cGcNPCWordReactionCategory(Structure):
+class cGcNPCWordReactionCategory(PartialStruct):
     _total_size_ = 0x80
     Categories: Annotated[tuple[cGcNPCWordReactionList, ...], Field(cGcNPCWordReactionList * 7, 0x0)]
     Fallback: Annotated[cGcNPCWordReactionList, 0x70]
 
 
-@partial_struct
-class cGcNPCWordReactionTable(Structure):
+class cGcNPCWordReactionTable(PartialStruct):
     _total_size_ = 0x480
     Races: Annotated[tuple[cGcNPCWordReactionCategory, ...], Field(cGcNPCWordReactionCategory * 9, 0x0)]
 
 
-@partial_struct
-class cGcObjectCounterVolumeComponentData(Structure):
+class cGcObjectCounterVolumeComponentData(PartialStruct):
     _total_size_ = 0x4
     CounterVolumeType: Annotated[c_enum32[enums.cGcObjectCounterVolumeType], 0x0]
 
 
-@partial_struct
-class cGcObjectSpawnerComponentData(Structure):
+class cGcObjectSpawnerComponentData(PartialStruct):
     _total_size_ = 0x28
     Object: Annotated[cTkModelResource, 0x0]
     SpawnCooldown: Annotated[float, Field(ctypes.c_float, 0x20)]
     SpawnPowerCost: Annotated[int, Field(ctypes.c_int32, 0x24)]
 
 
-@partial_struct
-class cGcOutpostComponentData(Structure):
+class cGcOutpostComponentData(PartialStruct):
     _total_size_ = 0x88
     Door: Annotated[basic.TkID0x10, 0x0]
     LSystems: Annotated[basic.cTkDynamicArray[cGcOutpostLSystemPair], 0x10]
@@ -22643,15 +20647,13 @@ class cGcOutpostComponentData(Structure):
     SpaceWalkDisallowedComponentData: Annotated[cGcSpaceWalkDisallowedComponentData, 0x84]
 
 
-@partial_struct
-class cGcPerformanceGuard(Structure):
+class cGcPerformanceGuard(PartialStruct):
     _total_size_ = 0x20
     Encounter: Annotated[cGcEncounterComponentData, 0x0]
     Radius: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcPersistentBase(Structure):
+class cGcPersistentBase(PartialStruct):
     _total_size_ = 0x2B0
     Forward: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -22677,8 +20679,7 @@ class cGcPersistentBase(Structure):
     IsReported: Annotated[bool, Field(ctypes.c_bool, 0x2A9)]
 
 
-@partial_struct
-class cGcPersistentTerrainEdits(Structure):
+class cGcPersistentTerrainEdits(PartialStruct):
     _total_size_ = 0x38
     BufferAnchors: Annotated[basic.cTkDynamicArray[basic.Vector3f], 0x0]
     BufferSizes: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -22686,22 +20687,19 @@ class cGcPersistentTerrainEdits(Structure):
     GalacticAddress: Annotated[int, Field(ctypes.c_uint64, 0x30)]
 
 
-@partial_struct
-class cGcPetAccessoryGroup(Structure):
+class cGcPetAccessoryGroup(PartialStruct):
     _total_size_ = 0x20
     DisallowedAccessories: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcPetAccessoryType]], 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cGcPetAccessoryTable(Structure):
+class cGcPetAccessoryTable(PartialStruct):
     _total_size_ = 0x3D0
     Accessories: Annotated[tuple[cGcPetAccessoryInfo, ...], Field(cGcPetAccessoryInfo * 30, 0x0)]
     AccessoryGroups: Annotated[basic.cTkDynamicArray[cGcPetAccessoryGroup], 0x3C0]
 
 
-@partial_struct
-class cGcPetBattleCamera(Structure):
+class cGcPetBattleCamera(PartialStruct):
     _total_size_ = 0x68
     Id: Annotated[basic.TkID0x20, 0x0]
     End: Annotated[cGcPetBattleCameraPose, 0x20]
@@ -22719,21 +20717,18 @@ class cGcPetBattleCamera(Structure):
     EaseType: Annotated[c_enum8[enums.cTkCurveType], 0x64]
 
 
-@partial_struct
-class cGcPetBattleTeamData(Structure):
+class cGcPetBattleTeamData(PartialStruct):
     _total_size_ = 0xC
     TeamMembers: Annotated[tuple[cGcPetBattleTeamMemberData, ...], Field(cGcPetBattleTeamMemberData * 3, 0x0)]
 
 
-@partial_struct
-class cGcPetBattlerEffectPathOverride(Structure):
+class cGcPetBattlerEffectPathOverride(PartialStruct):
     _total_size_ = 0x18
     ParticleId: Annotated[basic.TkID0x10, 0x0]
     Path: Annotated[c_enum32[enums.cGcPetBattlerProjectilePath], 0x10]
 
 
-@partial_struct
-class cGcPetBattlerMovePayloadItem(Structure):
+class cGcPetBattlerMovePayloadItem(PartialStruct):
     _total_size_ = 0x28
     Payload: Annotated[basic.NMSTemplate, 0x0]
     BalancingOverride: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -22746,8 +20741,7 @@ class cGcPetBattlerMovePayloadItem(Structure):
     TargetOverride: Annotated[c_enum8[enums.cGcPetBattlerTarget], 0x23]
 
 
-@partial_struct
-class cGcPetBattlerMovePhase(Structure):
+class cGcPetBattlerMovePhase(PartialStruct):
     _total_size_ = 0x38
     Animation: Annotated[basic.TkID0x10, 0x0]
     HitPolicy: Annotated[basic.NMSTemplate, 0x10]
@@ -22756,8 +20750,7 @@ class cGcPetBattlerMovePhase(Structure):
     Strength: Annotated[c_enum32[enums.cGcPetBattlerPayloadStrength], 0x34]
 
 
-@partial_struct
-class cGcPetBattlerMoveSet(Structure):
+class cGcPetBattlerMoveSet(PartialStruct):
     _total_size_ = 0x60
     ID: Annotated[basic.TkID0x10, 0x0]
     Slot1: Annotated[cGcPetBattlerMoveSlotOptions, 0x10]
@@ -22767,14 +20760,12 @@ class cGcPetBattlerMoveSet(Structure):
     Slot5: Annotated[cGcPetBattlerMoveSlotOptions, 0x50]
 
 
-@partial_struct
-class cGcPetBattlerMoveSetTable(Structure):
+class cGcPetBattlerMoveSetTable(PartialStruct):
     _total_size_ = 0x10
     MoveSets: Annotated[basic.cTkDynamicArray[cGcPetBattlerMoveSet], 0x0]
 
 
-@partial_struct
-class cGcPetBattlerMoveTemplate(Structure):
+class cGcPetBattlerMoveTemplate(PartialStruct):
     _total_size_ = 0x138
     AISelectionCriteria: Annotated[basic.NMSTemplate, 0x0]
     ID: Annotated[basic.TkID0x10, 0x10]
@@ -22788,14 +20779,12 @@ class cGcPetBattlerMoveTemplate(Structure):
     PrimaryTarget: Annotated[c_enum8[enums.cGcPetBattlerTarget], 0x137]
 
 
-@partial_struct
-class cGcPetBattlerMovesTable(Structure):
+class cGcPetBattlerMovesTable(PartialStruct):
     _total_size_ = 0x10
     Moves: Annotated[basic.cTkDynamicArray[cGcPetBattlerMoveTemplate], 0x0]
 
 
-@partial_struct
-class cGcPetBattlerPayloadApplyPayloadData(Structure):
+class cGcPetBattlerPayloadApplyPayloadData(PartialStruct):
     _total_size_ = 0x48
     ChatMessageOnTrigger: Annotated[basic.cTkFixedString0x20, 0x0]
     Payload: Annotated[basic.NMSTemplate, 0x20]
@@ -22811,8 +20800,7 @@ class cGcPetBattlerPayloadApplyPayloadData(Structure):
     Target: Annotated[c_enum8[enums.cGcPetBattlerTarget], 0x40]
 
 
-@partial_struct
-class cGcPetBattlerPayloadModifyStatData(Structure):
+class cGcPetBattlerPayloadModifyStatData(PartialStruct):
     _total_size_ = 0x28
     LocIDToDescribeStat: Annotated[basic.cTkFixedString0x20, 0x0]
     StatToChange: Annotated[c_enum32[enums.cGcPetBattlerStat], 0x20]
@@ -22820,8 +20808,7 @@ class cGcPetBattlerPayloadModifyStatData(Structure):
     PositiveChange: Annotated[bool, Field(ctypes.c_bool, 0x25)]
 
 
-@partial_struct
-class cGcPetBattlerPayloadStatDamageData(Structure):
+class cGcPetBattlerPayloadStatDamageData(PartialStruct):
     _total_size_ = 0x30
     LocIDToDescribeStat: Annotated[basic.cTkFixedString0x20, 0x0]
     Affinity: Annotated[cGcPetBattlerPayloadAffinity, 0x20]
@@ -22829,8 +20816,7 @@ class cGcPetBattlerPayloadStatDamageData(Structure):
     UseMyStats: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcPetBehaviourData(Structure):
+class cGcPetBehaviourData(PartialStruct):
     _total_size_ = 0x80
     LabelText: Annotated[basic.cTkFixedString0x20, 0x0]
     FollowUpBehaviours: Annotated[basic.cTkDynamicArray[cGcPetFollowUpBehaviour], 0x20]
@@ -22854,8 +20840,7 @@ class cGcPetBehaviourData(Structure):
     UsefulBehaviour: Annotated[bool, Field(ctypes.c_bool, 0x79)]
 
 
-@partial_struct
-class cGcPetBehaviourTable(Structure):
+class cGcPetBehaviourTable(PartialStruct):
     _total_size_ = 0x1018
     Behaviours: Annotated[tuple[cGcPetBehaviourData, ...], Field(cGcPetBehaviourData * 28, 0x0)]
     MoodStaminaModifiers: Annotated[basic.cTkDynamicArray[cGcPetMoodStaminaModifier], 0xE00]
@@ -22883,32 +20868,28 @@ class cGcPetBehaviourTable(Structure):
     AccessoryGyroActive: Annotated[bool, Field(ctypes.c_bool, 0x1010)]
 
 
-@partial_struct
-class cGcPetCustomisationData(Structure):
+class cGcPetCustomisationData(PartialStruct):
     _total_size_ = 0x138
     Data: Annotated[
         tuple[cGcCharacterCustomisationSaveData, ...], Field(cGcCharacterCustomisationSaveData * 3, 0x0)
     ]
 
 
-@partial_struct
-class cGcPetVocabularyEntry(Structure):
+class cGcPetVocabularyEntry(PartialStruct):
     _total_size_ = 0x38
     GenericFallback: Annotated[basic.cTkFixedString0x20, 0x0]
     Vocabulary: Annotated[basic.cTkDynamicArray[cGcPetVocabularyTraitEntry], 0x20]
     OddsOfProcReplacement: Annotated[float, Field(ctypes.c_float, 0x30)]
 
 
-@partial_struct
-class cGcPhotoFlora(Structure):
+class cGcPhotoFlora(PartialStruct):
     _total_size_ = 0xC
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
     PlantType: Annotated[c_enum32[enums.cGcPhotoPlant], 0x8]
 
 
-@partial_struct
-class cGcPhotoModeAdjustData(Structure):
+class cGcPhotoModeAdjustData(PartialStruct):
     _total_size_ = 0x10
     AdjustMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     AdjustMaxRange: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -22918,21 +20899,18 @@ class cGcPhotoModeAdjustData(Structure):
     Inverted: Annotated[bool, Field(ctypes.c_bool, 0xE)]
 
 
-@partial_struct
-class cGcPhysicsCollisionGroupCollidesWith(Structure):
+class cGcPhysicsCollisionGroupCollidesWith(PartialStruct):
     _total_size_ = 0x18
     CollidesWith: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcPhysicsCollisionGroups]], 0x0]
     Group: Annotated[c_enum32[enums.cGcPhysicsCollisionGroups], 0x10]
 
 
-@partial_struct
-class cGcPhysicsCollisionTable(Structure):
+class cGcPhysicsCollisionTable(PartialStruct):
     _total_size_ = 0x10
     CollisionTable: Annotated[basic.cTkDynamicArray[cGcPhysicsCollisionGroupCollidesWith], 0x0]
 
 
-@partial_struct
-class cGcPlanetGenerationInputData(Structure):
+class cGcPlanetGenerationInputData(PartialStruct):
     _total_size_ = 0x58
     CommonSubstance: Annotated[basic.TkID0x10, 0x0]
     RareSubstance: Annotated[basic.TkID0x10, 0x10]
@@ -22953,8 +20931,7 @@ class cGcPlanetGenerationInputData(Structure):
     Prime: Annotated[bool, Field(ctypes.c_bool, 0x52)]
 
 
-@partial_struct
-class cGcPlanetGroundCombatData(Structure):
+class cGcPlanetGroundCombatData(PartialStruct):
     _total_size_ = 0x18
     FlybyTimer: Annotated[basic.Vector2f, 0x0]
     SentinelTimer: Annotated[basic.Vector2f, 0x8]
@@ -22962,30 +20939,26 @@ class cGcPlanetGroundCombatData(Structure):
     SentinelLevel: Annotated[c_enum32[enums.cGcPlanetSentinelLevel], 0x14]
 
 
-@partial_struct
-class cGcPlanetResourceIconLookup(Structure):
+class cGcPlanetResourceIconLookup(PartialStruct):
     _total_size_ = 0x40
     Icon: Annotated[cTkTextureResource, 0x0]
     IconBinocs: Annotated[cTkTextureResource, 0x18]
     ID: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcPlanetTerrainColour(Structure):
+class cGcPlanetTerrainColour(PartialStruct):
     _total_size_ = 0x10
     Palette: Annotated[cTkPaletteTexture, 0x0]
     Index: Annotated[int, Field(ctypes.c_int32, 0xC)]
 
 
-@partial_struct
-class cGcPlanetTradingData(Structure):
+class cGcPlanetTradingData(PartialStruct):
     _total_size_ = 0x8
     TradingClass: Annotated[c_enum32[enums.cGcTradingClass], 0x0]
     WealthClass: Annotated[c_enum32[enums.cGcWealthClass], 0x4]
 
 
-@partial_struct
-class cGcPlanetWaterData(Structure):
+class cGcPlanetWaterData(PartialStruct):
     _total_size_ = 0x10
     ColourIndex: Annotated[int, Field(ctypes.c_int32, 0x0)]
     FoamEmission: Annotated[c_enum32[enums.cGcWaterEmissionBehaviourType], 0x4]
@@ -22993,8 +20966,7 @@ class cGcPlanetWaterData(Structure):
     WaterEmission: Annotated[c_enum32[enums.cGcWaterEmissionBehaviourType], 0xC]
 
 
-@partial_struct
-class cGcPlanetWeatherData(Structure):
+class cGcPlanetWeatherData(PartialStruct):
     _total_size_ = 0x180
     HeavyAir: Annotated[cGcPlanetHeavyAirData, 0x0]
 
@@ -23026,29 +20998,25 @@ class cGcPlanetWeatherData(Structure):
     WeatherType: Annotated[c_enum32[enums.cGcWeatherOptions], 0x174]
 
 
-@partial_struct
-class cGcPlanetaryMappingTable(Structure):
+class cGcPlanetaryMappingTable(PartialStruct):
     _total_size_ = 0x28
     MappingInfo: Annotated[tuple[cGcPlanetaryMappingValues, ...], Field(cGcPlanetaryMappingValues * 5, 0x0)]
 
 
-@partial_struct
-class cGcPlayerCharacterAnimationOverrideData(Structure):
+class cGcPlayerCharacterAnimationOverrideData(PartialStruct):
     _total_size_ = 0x30
     Data: Annotated[cGcPlayerCharacterIKOverrideData, 0x0]
     AnimName: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcPlayerCharacterIKStateData(Structure):
+class cGcPlayerCharacterIKStateData(PartialStruct):
     _total_size_ = 0x40
     Data: Annotated[cGcPlayerCharacterIKOverrideData, 0x0]
     AnimOverrides: Annotated[basic.cTkDynamicArray[cGcPlayerCharacterAnimationOverrideData], 0x20]
     State: Annotated[c_enum32[enums.cGcPlayerCharacterStateType], 0x30]
 
 
-@partial_struct
-class cGcPlayerControlComponentData(Structure):
+class cGcPlayerControlComponentData(PartialStruct):
     _total_size_ = 0xB0
     BaseInput: Annotated[cGcPlayerControlInput, 0x0]
     AimDir: Annotated[cTkBlackboardKey, 0x38]
@@ -23059,15 +21027,13 @@ class cGcPlayerControlComponentData(Structure):
     States: Annotated[basic.cTkDynamicArray[cGcPlayerControlState], 0xA0]
 
 
-@partial_struct
-class cGcPlayerControlModeEntry(Structure):
+class cGcPlayerControlModeEntry(PartialStruct):
     _total_size_ = 0x30
     ControlModeResource: Annotated[cTkModelResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cGcPlayerDamageData(Structure):
+class cGcPlayerDamageData(PartialStruct):
     _total_size_ = 0x110
     CriticalHitMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     DeathMessage: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -23102,14 +21068,12 @@ class cGcPlayerDamageData(Structure):
     ShowTrackIcon: Annotated[bool, Field(ctypes.c_bool, 0x10F)]
 
 
-@partial_struct
-class cGcPlayerDamageTable(Structure):
+class cGcPlayerDamageTable(PartialStruct):
     _total_size_ = 0x30
     DamageTable: Annotated[basic.HashMap[cGcPlayerDamageData], 0x0]
 
 
-@partial_struct
-class cGcPlayerEmotePropData(Structure):
+class cGcPlayerEmotePropData(PartialStruct):
     _total_size_ = 0xB0
     ScanEffect: Annotated[cGcScanEffectData, 0x0]
     Model: Annotated[basic.VariableSizeString, 0x50]
@@ -23120,8 +21084,7 @@ class cGcPlayerEmotePropData(Structure):
     IsHologram: Annotated[bool, Field(ctypes.c_bool, 0xAC)]
 
 
-@partial_struct
-class cGcPlayerHazardData(Structure):
+class cGcPlayerHazardData(PartialStruct):
     _total_size_ = 0x50
     Damage: Annotated[basic.TkID0x10, 0x0]
     DamageRate: Annotated[basic.Vector2f, 0x10]
@@ -23140,14 +21103,12 @@ class cGcPlayerHazardData(Structure):
     Increases: Annotated[bool, Field(ctypes.c_bool, 0x4D)]
 
 
-@partial_struct
-class cGcPlayerHazardTable(Structure):
+class cGcPlayerHazardTable(PartialStruct):
     _total_size_ = 0x230
     Table: Annotated[tuple[cGcPlayerHazardData, ...], Field(cGcPlayerHazardData * 7, 0x0)]
 
 
-@partial_struct
-class cGcPlayerMissionParticipant(Structure):
+class cGcPlayerMissionParticipant(PartialStruct):
     _total_size_ = 0x30
     BuildingLocation: Annotated[basic.Vector3f, 0x0]
     BuildingSeed: Annotated[basic.GcSeed, 0x10]
@@ -23155,8 +21116,7 @@ class cGcPlayerMissionParticipant(Structure):
     ParticipantType: Annotated[c_enum32[enums.cGcPlayerMissionParticipantType], 0x28]
 
 
-@partial_struct
-class cGcPlayerMissionProgress(Structure):
+class cGcPlayerMissionProgress(PartialStruct):
     _total_size_ = 0x2A0
     Participants: Annotated[
         tuple[cGcPlayerMissionParticipant, ...], Field(cGcPlayerMissionParticipant * 13, 0x0)
@@ -23168,8 +21128,7 @@ class cGcPlayerMissionProgress(Structure):
     Progress: Annotated[int, Field(ctypes.c_int32, 0x298)]
 
 
-@partial_struct
-class cGcPlayerSpaceshipControlData(Structure):
+class cGcPlayerSpaceshipControlData(PartialStruct):
     _total_size_ = 0x218
     AtmosCombatEngine: Annotated[cGcPlayerSpaceshipEngineData, 0x0]
     CombatEngine: Annotated[cGcPlayerSpaceshipEngineData, 0x74]
@@ -23196,8 +21155,7 @@ class cGcPlayerSpaceshipControlData(Structure):
     ExitDownCurve: Annotated[c_enum8[enums.cTkCurveType], 0x215]
 
 
-@partial_struct
-class cGcPlayerSpaceshipWarpData(Structure):
+class cGcPlayerSpaceshipWarpData(PartialStruct):
     _total_size_ = 0x10
     EntryTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     ExitTime: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -23206,8 +21164,7 @@ class cGcPlayerSpaceshipWarpData(Structure):
     ExitTunnelCurve: Annotated[c_enum8[enums.cTkCurveType], 0xD]
 
 
-@partial_struct
-class cGcPlayerSquadronConfig(Structure):
+class cGcPlayerSquadronConfig(PartialStruct):
     _total_size_ = 0x230
     CombatFormationOffset: Annotated[basic.Vector3f, 0x0]
     CombatFormationOffsetThirdPerson: Annotated[basic.Vector3f, 0x10]
@@ -23302,23 +21259,20 @@ class cGcPlayerSquadronConfig(Structure):
     SummonInFormation: Annotated[bool, Field(ctypes.c_bool, 0x224)]
 
 
-@partial_struct
-class cGcPlayerStat(Structure):
+class cGcPlayerStat(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     Value: Annotated[cGcStatValueData, 0x10]
 
 
-@partial_struct
-class cGcPlayerStatsGroup(Structure):
+class cGcPlayerStatsGroup(PartialStruct):
     _total_size_ = 0x28
     GroupId: Annotated[basic.TkID0x10, 0x0]
     Stats: Annotated[basic.cTkDynamicArray[cGcPlayerStat], 0x10]
     Address: Annotated[int, Field(ctypes.c_uint64, 0x20)]
 
 
-@partial_struct
-class cGcProceduralTechnologyStatLevel(Structure):
+class cGcProceduralTechnologyStatLevel(PartialStruct):
     _total_size_ = 0x14
     Stat: Annotated[c_enum32[enums.cGcStatsTypes], 0x0]
     ValueMax: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -23327,8 +21281,7 @@ class cGcProceduralTechnologyStatLevel(Structure):
     AlwaysChoose: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcProductData(Structure):
+class cGcProductData(PartialStruct):
     _total_size_ = 0x300
     Colour: Annotated[basic.Colour, 0x0]
     DebrisFile: Annotated[cTkModelResource, 0x10]
@@ -23397,8 +21350,7 @@ class cGcProductData(Structure):
     SpecificChargeOnly: Annotated[bool, Field(ctypes.c_bool, 0x2FA)]
 
 
-@partial_struct
-class cGcProductProceduralOnlyData(Structure):
+class cGcProductProceduralOnlyData(PartialStruct):
     _total_size_ = 0x70
     Description: Annotated[cGcNameGeneratorWord, 0x0]
     HeroIcon: Annotated[cTkTextureResource, 0x28]
@@ -23410,14 +21362,12 @@ class cGcProductProceduralOnlyData(Structure):
     DropWeight: Annotated[int, Field(ctypes.c_int32, 0x68)]
 
 
-@partial_struct
-class cGcProductTable(Structure):
+class cGcProductTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcProductData], 0x0]
 
 
-@partial_struct
-class cGcProjectileImpactData(Structure):
+class cGcProjectileImpactData(PartialStruct):
     _total_size_ = 0x20
     Effect: Annotated[basic.TkID0x10, 0x0]
     Impact: Annotated[c_enum32[enums.cGcProjectileImpactType], 0x10]
@@ -23436,8 +21386,7 @@ class cGcProjectileImpactData(Structure):
     ImpactAttachment: Annotated[c_enum32[eImpactAttachmentEnum], 0x18]
 
 
-@partial_struct
-class cGcProjectileLineData(Structure):
+class cGcProjectileLineData(PartialStruct):
     _total_size_ = 0x28
     BulletGlowWidthMax: Annotated[float, Field(ctypes.c_float, 0x0)]
     BulletGlowWidthMin: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -23451,8 +21400,7 @@ class cGcProjectileLineData(Structure):
     BulletGlowWidthCurve: Annotated[c_enum8[enums.cTkCurveType], 0x24]
 
 
-@partial_struct
-class cGcPulseEncounterInfo(Structure):
+class cGcPulseEncounterInfo(PartialStruct):
     _total_size_ = 0x1D0
     CustomNotifyColour: Annotated[basic.Colour, 0x0]
     SpawnConditions: Annotated[cGcPulseEncounterSpawnConditions, 0x10]
@@ -23479,14 +21427,12 @@ class cGcPulseEncounterInfo(Structure):
     UseMarkerIconInOSD: Annotated[bool, Field(ctypes.c_bool, 0x1C7)]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnAbandonedFreighter(Structure):
+class cGcPulseEncounterSpawnAbandonedFreighter(PartialStruct):
     _total_size_ = 0x20
     AbandonedFreighter: Annotated[cTkModelResource, 0x0]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnObject(Structure):
+class cGcPulseEncounterSpawnObject(PartialStruct):
     _total_size_ = 0x78
     Object: Annotated[cTkModelResource, 0x0]
     DespawnEffect: Annotated[basic.TkID0x10, 0x20]
@@ -23505,8 +21451,7 @@ class cGcPulseEncounterSpawnObject(Structure):
     WarpIn: Annotated[bool, Field(ctypes.c_bool, 0x72)]
 
 
-@partial_struct
-class cGcQuickMenuActionSaveData(Structure):
+class cGcQuickMenuActionSaveData(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     InventoryIndex: Annotated[cGcInventoryIndex, 0x10]
@@ -23514,8 +21459,7 @@ class cGcQuickMenuActionSaveData(Structure):
     Number: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cGcRealityCraftingRecipeData(Structure):
+class cGcRealityCraftingRecipeData(PartialStruct):
     _total_size_ = 0x58
     Inputs: Annotated[
         tuple[cGcRealitySubstanceCraftingMix, ...], Field(cGcRealitySubstanceCraftingMix * 3, 0x0)
@@ -23523,15 +21467,13 @@ class cGcRealityCraftingRecipeData(Structure):
     OutputID: Annotated[basic.TkID0x10, 0x48]
 
 
-@partial_struct
-class cGcRealityIcon(Structure):
+class cGcRealityIcon(PartialStruct):
     _total_size_ = 0x38
     ID: Annotated[basic.TkID0x20, 0x0]
     Texture: Annotated[cTkTextureResource, 0x20]
 
 
-@partial_struct
-class cGcRealityIconTable(Structure):
+class cGcRealityIconTable(PartialStruct):
     _total_size_ = 0x1CF8
     GameIcons: Annotated[tuple[cTkTextureResource, ...], Field(cTkTextureResource * 128, 0x0)]
     BinocularDiscoveryIcons: Annotated[tuple[cTkTextureResource, ...], Field(cTkTextureResource * 19, 0xC00)]
@@ -23576,8 +21518,7 @@ class cGcRealityIconTable(Structure):
     TerrainIconLookups: Annotated[basic.cTkDynamicArray[cGcPlanetResourceIconLookup], 0x1CE8]
 
 
-@partial_struct
-class cGcRealitySubstanceData(Structure):
+class cGcRealitySubstanceData(PartialStruct):
     _total_size_ = 0x1A0
     Colour: Annotated[basic.Colour, 0x0]
     WorldColour: Annotated[basic.Colour, 0x10]
@@ -23614,14 +21555,12 @@ class cGcRealitySubstanceData(Structure):
     WikiEnabled: Annotated[bool, Field(ctypes.c_bool, 0x19B)]
 
 
-@partial_struct
-class cGcRecyclableComponentData(Structure):
+class cGcRecyclableComponentData(PartialStruct):
     _total_size_ = 0xE0
     RecyclerReward: Annotated[tuple[cGcRecyclableReward, ...], Field(cGcRecyclableReward * 7, 0x0)]
 
 
-@partial_struct
-class cGcRefinerRecipe(Structure):
+class cGcRefinerRecipe(PartialStruct):
     _total_size_ = 0x90
     Id: Annotated[basic.TkID0x20, 0x0]
     RecipeName: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -23632,23 +21571,20 @@ class cGcRefinerRecipe(Structure):
     Cooking: Annotated[bool, Field(ctypes.c_bool, 0x8C)]
 
 
-@partial_struct
-class cGcRepShopData(Structure):
+class cGcRepShopData(PartialStruct):
     _total_size_ = 0x20
     DonatableItems: Annotated[basic.cTkDynamicArray[cGcRepShopDonation], 0x0]
     RepItems: Annotated[basic.cTkDynamicArray[cGcRepShopItem], 0x10]
 
 
-@partial_struct
-class cGcRewardDamageTech(Structure):
+class cGcRewardDamageTech(PartialStruct):
     _total_size_ = 0x18
     TechToDamage_optional: Annotated[basic.TkID0x10, 0x0]
     Category: Annotated[c_enum32[enums.cGcTechnologyCategory], 0x10]
     ShowDamageMessage: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardDeath(Structure):
+class cGcRewardDeath(PartialStruct):
     _total_size_ = 0xA0
     InitialFadeColour: Annotated[basic.Colour, 0x0]
     DeathAuthor: Annotated[basic.cTkFixedString0x20, 0x10]
@@ -23666,8 +21602,7 @@ class cGcRewardDeath(Structure):
     OverrideShipSpin: Annotated[bool, Field(ctypes.c_bool, 0x95)]
 
 
-@partial_struct
-class cGcRewardFrigateFlyby(Structure):
+class cGcRewardFrigateFlyby(PartialStruct):
     _total_size_ = 0xA8
     CommunicatorMessage: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     CommunicatorOSDLocId: Annotated[basic.cTkFixedString0x20, 0x50]
@@ -23679,8 +21614,7 @@ class cGcRewardFrigateFlyby(Structure):
     PulseAudio: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0xA4]
 
 
-@partial_struct
-class cGcRewardModifyStat(Structure):
+class cGcRewardModifyStat(PartialStruct):
     _total_size_ = 0x30
     OtherStat: Annotated[basic.TkID0x10, 0x0]
     Stat: Annotated[basic.TkID0x10, 0x10]
@@ -23690,15 +21624,13 @@ class cGcRewardModifyStat(Structure):
     UseOtherStat: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cGcRewardMultiSpecificItems(Structure):
+class cGcRewardMultiSpecificItems(PartialStruct):
     _total_size_ = 0x18
     Items: Annotated[basic.cTkDynamicArray[cGcMultiSpecificItemEntry], 0x0]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardOSDMessage(Structure):
+class cGcRewardOSDMessage(PartialStruct):
     _total_size_ = 0x50
     MessageColour: Annotated[basic.Colour, 0x0]
     Icon: Annotated[cTkTextureResource, 0x10]
@@ -23711,55 +21643,47 @@ class cGcRewardOSDMessage(Structure):
     UseTimedMessage: Annotated[bool, Field(ctypes.c_bool, 0x43)]
 
 
-@partial_struct
-class cGcRewardOpenUnlockTree(Structure):
+class cGcRewardOpenUnlockTree(PartialStruct):
     _total_size_ = 0x8
     PageIndexOverride: Annotated[int, Field(ctypes.c_int32, 0x0)]
     TreeToOpen: Annotated[c_enum32[enums.cGcUnlockableItemTreeGroups], 0x4]
 
 
-@partial_struct
-class cGcRewardRepairTech(Structure):
+class cGcRewardRepairTech(PartialStruct):
     _total_size_ = 0x18
     SpecificTechToRepair: Annotated[basic.TkID0x10, 0x0]
     Category: Annotated[c_enum32[enums.cGcTechnologyCategory], 0x10]
     ShowRepairMessage: Annotated[bool, Field(ctypes.c_bool, 0x14)]
 
 
-@partial_struct
-class cGcRewardSecondaryInteractionOptions(Structure):
+class cGcRewardSecondaryInteractionOptions(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[cGcAlienPuzzleOption], 0x0]
 
 
-@partial_struct
-class cGcRewardSettlementJudgement(Structure):
+class cGcRewardSettlementJudgement(PartialStruct):
     _total_size_ = 0x18
     JudgementTypes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcSettlementJudgementType]], 0x0]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardShipMessage(Structure):
+class cGcRewardShipMessage(PartialStruct):
     _total_size_ = 0x4
     ShipMessage: Annotated[c_enum32[enums.cGcShipMessage], 0x0]
 
 
-@partial_struct
-class cGcRewardTableCategory(Structure):
+class cGcRewardTableCategory(PartialStruct):
     _total_size_ = 0x78
     Sizes: Annotated[tuple[cGcRewardTableItemList, ...], Field(cGcRewardTableItemList * 3, 0x0)]
 
 
-@partial_struct
-class cGcRewardTableEntry(Structure):
+class cGcRewardTableEntry(PartialStruct):
     _total_size_ = 0x178
     Rarities: Annotated[tuple[cGcRewardTableCategory, ...], Field(cGcRewardTableCategory * 3, 0x0)]
     Id: Annotated[basic.TkID0x10, 0x168]
 
 
-@partial_struct
-class cGcRewardTeachWord(Structure):
+class cGcRewardTeachWord(PartialStruct):
     _total_size_ = 0x14
     AmountMax: Annotated[int, Field(ctypes.c_int32, 0x0)]
     AmountMin: Annotated[int, Field(ctypes.c_int32, 0x4)]
@@ -23768,15 +21692,13 @@ class cGcRewardTeachWord(Structure):
     UseCategory: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cGcRewardTechRecipe(Structure):
+class cGcRewardTechRecipe(PartialStruct):
     _total_size_ = 0x18
     RewardGroup: Annotated[basic.TkID0x10, 0x0]
     Category: Annotated[c_enum32[enums.cGcTechnologyCategory], 0x10]
 
 
-@partial_struct
-class cGcRewardUnhideLocalSpacePOI(Structure):
+class cGcRewardUnhideLocalSpacePOI(PartialStruct):
     _total_size_ = 0x40
     SearchOSD: Annotated[basic.cTkFixedString0x20, 0x0]
     SpacePoiID: Annotated[basic.TkID0x10, 0x20]
@@ -23786,8 +21708,7 @@ class cGcRewardUnhideLocalSpacePOI(Structure):
     SetMapMarker: Annotated[bool, Field(ctypes.c_bool, 0x3C)]
 
 
-@partial_struct
-class cGcSalvageEventData(Structure):
+class cGcSalvageEventData(PartialStruct):
     _total_size_ = 0x50
     Model: Annotated[cTkModelResource, 0x0]
     Effect: Annotated[basic.TkID0x10, 0x20]
@@ -23798,21 +21719,18 @@ class cGcSalvageEventData(Structure):
     SpawnSpread: Annotated[float, Field(ctypes.c_float, 0x4C)]
 
 
-@partial_struct
-class cGcSalvageEventTable(Structure):
+class cGcSalvageEventTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcSalvageEventData], 0x0]
 
 
-@partial_struct
-class cGcSaveContextDataMaskTable(Structure):
+class cGcSaveContextDataMaskTable(PartialStruct):
     _total_size_ = 0x48
     Masks: Annotated[basic.cTkDynamicArray[cGcSaveContextDataMaskTableEntry], 0x0]
     Default: Annotated[cGcSaveContextDataMask, 0x10]
 
 
-@partial_struct
-class cGcScanData(Structure):
+class cGcScanData(PartialStruct):
     _total_size_ = 0x30
     CameraEventId: Annotated[basic.TkID0x10, 0x0]
 
@@ -23838,22 +21756,19 @@ class cGcScanData(Structure):
     PlayAudioOnMarkers: Annotated[bool, Field(ctypes.c_bool, 0x2D)]
 
 
-@partial_struct
-class cGcScanDataTableEntry(Structure):
+class cGcScanDataTableEntry(PartialStruct):
     _total_size_ = 0x40
     ScanData: Annotated[cGcScanData, 0x0]
     ID: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cGcScanEffectComponentData(Structure):
+class cGcScanEffectComponentData(PartialStruct):
     _total_size_ = 0x50
     ScanEffects: Annotated[basic.cTkDynamicArray[cGcScanEffectData], 0x0]
     NodeName: Annotated[basic.cTkFixedString0x40, 0x10]
 
 
-@partial_struct
-class cGcScanEventSolarSystemLookup(Structure):
+class cGcScanEventSolarSystemLookup(PartialStruct):
     _total_size_ = 0xC0
     SamePlanetAsEvent: Annotated[basic.TkID0x20, 0x0]
     ExcludePlanetsWithEvents: Annotated[basic.cTkDynamicArray[basic.TkID0x20], 0x20]
@@ -23910,8 +21825,7 @@ class cGcScanEventSolarSystemLookup(Structure):
     UseWealth: Annotated[bool, Field(ctypes.c_bool, 0xBD)]
 
 
-@partial_struct
-class cGcScanToRevealComponentData(Structure):
+class cGcScanToRevealComponentData(PartialStruct):
     _total_size_ = 0x60
     LockedMarkerScanOverride: Annotated[basic.TkID0x10, 0x0]
     OnRevealEffect: Annotated[basic.TkID0x10, 0x10]
@@ -23938,8 +21852,7 @@ class cGcScanToRevealComponentData(Structure):
     StartEnabled: Annotated[bool, Field(ctypes.c_bool, 0x5B)]
 
 
-@partial_struct
-class cGcScannableComponentData(Structure):
+class cGcScannableComponentData(PartialStruct):
     _total_size_ = 0x80
     FreighterObjectAlreadyUsedLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     ValidMissionSurveyIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -23978,16 +21891,14 @@ class cGcScannableComponentData(Structure):
     UseModelNode: Annotated[bool, Field(ctypes.c_bool, 0x7B)]
 
 
-@partial_struct
-class cGcScannerIcon(Structure):
+class cGcScannerIcon(PartialStruct):
     _total_size_ = 0x38
     Main: Annotated[cTkTextureResource, 0x0]
     Small: Annotated[cTkTextureResource, 0x18]
     Highlight: Annotated[c_enum32[enums.cGcScannerIconHighlightTypes], 0x30]
 
 
-@partial_struct
-class cGcScannerIcons(Structure):
+class cGcScannerIcons(PartialStruct):
     _total_size_ = 0x60E0
     ScannableColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 90, 0x0)]
     NetworkFSPlayerColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 4, 0x5A0)]
@@ -24088,15 +21999,13 @@ class cGcScannerIcons(Structure):
     VehicleGeneric: Annotated[cGcScannerIcon, 0x60A8]
 
 
-@partial_struct
-class cGcScreenFilterOption(Structure):
+class cGcScreenFilterOption(PartialStruct):
     _total_size_ = 0x8
     Filter: Annotated[c_enum32[enums.cGcScreenFilters], 0x0]
     Weight: Annotated[float, Field(ctypes.c_float, 0x4)]
 
 
-@partial_struct
-class cGcSeasonalMilestoneEncryption(Structure):
+class cGcSeasonalMilestoneEncryption(PartialStruct):
     _total_size_ = 0xA8
     Description: Annotated[basic.cTkFixedString0x20, 0x0]
     Subtitle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -24108,8 +22017,7 @@ class cGcSeasonalMilestoneEncryption(Structure):
     IsEncrypted: Annotated[bool, Field(ctypes.c_bool, 0xA4)]
 
 
-@partial_struct
-class cGcSeasonalMilestoneTeamOverrides(Structure):
+class cGcSeasonalMilestoneTeamOverrides(PartialStruct):
     _total_size_ = 0x78
     Icon: Annotated[cTkTextureResource, 0x0]
     MissionIcon: Annotated[cTkTextureResource, 0x18]
@@ -24119,14 +22027,12 @@ class cGcSeasonalMilestoneTeamOverrides(Structure):
     TeamID: Annotated[c_enum8[enums.cGcCommunityTeam], 0x70]
 
 
-@partial_struct
-class cGcSeasonalRingArray(Structure):
+class cGcSeasonalRingArray(PartialStruct):
     _total_size_ = 0x10
     SeasonalRingData: Annotated[basic.cTkDynamicArray[cGcSeasonalRingData], 0x0]
 
 
-@partial_struct
-class cGcSentinelMechWeaponData(Structure):
+class cGcSentinelMechWeaponData(PartialStruct):
     _total_size_ = 0xD0
     LaserLightColour: Annotated[basic.Colour, 0x0]
     LaserLightOffset: Annotated[basic.Vector3f, 0x10]
@@ -24165,51 +22071,44 @@ class cGcSentinelMechWeaponData(Structure):
     StopFireAudioEvent: Annotated[c_enum32[enums.cGcAudioWwiseEvents], 0xCC]
 
 
-@partial_struct
-class cGcSentinelRobotComponentData(Structure):
+class cGcSentinelRobotComponentData(PartialStruct):
     _total_size_ = 0x18
     Id: Annotated[basic.TkID0x10, 0x0]
     Type: Annotated[c_enum32[enums.cGcSentinelTypes], 0x10]
 
 
-@partial_struct
-class cGcSentinelSpawnData(Structure):
+class cGcSentinelSpawnData(PartialStruct):
     _total_size_ = 0xC
     MaxAmount: Annotated[int, Field(ctypes.c_int32, 0x0)]
     MinAmount: Annotated[int, Field(ctypes.c_int32, 0x4)]
     Type: Annotated[c_enum32[enums.cGcSentinelTypes], 0x8]
 
 
-@partial_struct
-class cGcSentinelSpawnNamedSequence(Structure):
+class cGcSentinelSpawnNamedSequence(PartialStruct):
     _total_size_ = 0x20
     Id: Annotated[basic.TkID0x10, 0x0]
     Waves: Annotated[basic.cTkDynamicArray[cGcSentinelSpawnSequenceStep], 0x10]
 
 
-@partial_struct
-class cGcSentinelSpawnSequence(Structure):
+class cGcSentinelSpawnSequence(PartialStruct):
     _total_size_ = 0x10
     Waves: Annotated[basic.cTkDynamicArray[cGcSentinelSpawnSequenceStep], 0x0]
 
 
-@partial_struct
-class cGcSentinelSpawnSequenceGroup(Structure):
+class cGcSentinelSpawnSequenceGroup(PartialStruct):
     _total_size_ = 0x20
     ExtremeSequence: Annotated[cGcSentinelSpawnSequence, 0x0]
     Sequence: Annotated[cGcSentinelSpawnSequence, 0x10]
 
 
-@partial_struct
-class cGcSentinelSpawnWave(Structure):
+class cGcSentinelSpawnWave(PartialStruct):
     _total_size_ = 0x28
     Id: Annotated[basic.TkID0x10, 0x0]
     Spawns: Annotated[basic.cTkDynamicArray[cGcSentinelSpawnData], 0x10]
     ReinforceAt: Annotated[int, Field(ctypes.c_int32, 0x20)]
 
 
-@partial_struct
-class cGcSettlementBuildingContribution(Structure):
+class cGcSettlementBuildingContribution(PartialStruct):
     _total_size_ = 0x40
     Base: Annotated[basic.cTkDynamicArray[cGcSettlementStatValueRange], 0x0]
     Upgrade1: Annotated[basic.cTkDynamicArray[cGcSettlementStatValueRange], 0x10]
@@ -24217,23 +22116,20 @@ class cGcSettlementBuildingContribution(Structure):
     Upgrade3: Annotated[basic.cTkDynamicArray[cGcSettlementStatValueRange], 0x30]
 
 
-@partial_struct
-class cGcSettlementBuildingCost(Structure):
+class cGcSettlementBuildingCost(PartialStruct):
     _total_size_ = 0x1B0
     StageCosts: Annotated[
         tuple[cGcSettlementBuildingCostData, ...], Field(cGcSettlementBuildingCostData * 9, 0x0)
     ]
 
 
-@partial_struct
-class cGcSettlementColourUpgradeData(Structure):
+class cGcSettlementColourUpgradeData(PartialStruct):
     _total_size_ = 0x20
     BuildingPalettes: Annotated[basic.cTkDynamicArray[cGcBuildingColourPalette], 0x0]
     DefaultPalettes: Annotated[basic.cTkDynamicArray[cGcWeightedColourId], 0x10]
 
 
-@partial_struct
-class cGcSettlementColourUpgradeTable(Structure):
+class cGcSettlementColourUpgradeTable(PartialStruct):
     _total_size_ = 0x78
     UpgradeLevels: Annotated[
         tuple[cGcSettlementColourUpgradeData, ...], Field(cGcSettlementColourUpgradeData * 3, 0x0)
@@ -24242,8 +22138,7 @@ class cGcSettlementColourUpgradeTable(Structure):
     Style: Annotated[c_enum32[enums.cGcBaseBuildingPartStyle], 0x70]
 
 
-@partial_struct
-class cGcSettlementJobDetails(Structure):
+class cGcSettlementJobDetails(PartialStruct):
     _total_size_ = 0x88
     Gifts: Annotated[cGcSettlementJobGiftDetails, 0x0]
     InTextTitle: Annotated[basic.cTkFixedString0x20, 0x40]
@@ -24251,8 +22146,7 @@ class cGcSettlementJobDetails(Structure):
     Stat: Annotated[c_enum32[enums.cGcSettlementStatType], 0x80]
 
 
-@partial_struct
-class cGcSettlementLocalSaveData(Structure):
+class cGcSettlementLocalSaveData(PartialStruct):
     _total_size_ = 0x3D0
     BuildingSeeds: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 48, 0x0)]
     ByteBeatJukebox: Annotated[cGcByteBeatJukeboxData, 0x180]
@@ -24265,8 +22159,7 @@ class cGcSettlementLocalSaveData(Structure):
     RequiresStatConversion: Annotated[bool, Field(ctypes.c_bool, 0x3C9)]
 
 
-@partial_struct
-class cGcSettlementMaterialData(Structure):
+class cGcSettlementMaterialData(PartialStruct):
     _total_size_ = 0x40
     BuildingMaterials: Annotated[basic.cTkDynamicArray[cGcBuildingMaterialOverride], 0x0]
     BuildingPalettes: Annotated[basic.cTkDynamicArray[cGcBuildingMaterialOverride], 0x10]
@@ -24274,8 +22167,7 @@ class cGcSettlementMaterialData(Structure):
     DefaultPalettes: Annotated[basic.cTkDynamicArray[cGcWeightedMaterialId], 0x30]
 
 
-@partial_struct
-class cGcSettlementMaterialTable(Structure):
+class cGcSettlementMaterialTable(PartialStruct):
     _total_size_ = 0x118
     UpgradeLevels: Annotated[tuple[cGcSettlementMaterialData, ...], Field(cGcSettlementMaterialData * 4, 0x0)]
     Name: Annotated[basic.TkID0x10, 0x100]
@@ -24283,8 +22175,7 @@ class cGcSettlementMaterialTable(Structure):
     Style: Annotated[c_enum32[enums.cGcBaseBuildingPartStyle], 0x114]
 
 
-@partial_struct
-class cGcSettlementPerkUsefulData(Structure):
+class cGcSettlementPerkUsefulData(PartialStruct):
     _total_size_ = 0x28
     BaseID: Annotated[basic.TkID0x10, 0x0]
     SeedValue: Annotated[int, Field(ctypes.c_uint64, 0x10)]
@@ -24294,8 +22185,7 @@ class cGcSettlementPerkUsefulData(Structure):
     IsProc: Annotated[bool, Field(ctypes.c_bool, 0x21)]
 
 
-@partial_struct
-class cGcSettlementProductionElement(Structure):
+class cGcSettlementProductionElement(PartialStruct):
     _total_size_ = 0x30
     Product: Annotated[basic.TkID0x10, 0x0]
     Requirements: Annotated[basic.cTkDynamicArray[cGcSettlementProductionElementRequirement], 0x10]
@@ -24304,30 +22194,26 @@ class cGcSettlementProductionElement(Structure):
     ProductionTimeMultiplier: Annotated[float, Field(ctypes.c_float, 0x28)]
 
 
-@partial_struct
-class cGcSettlementStatChange(Structure):
+class cGcSettlementStatChange(PartialStruct):
     _total_size_ = 0xC
     Stat: Annotated[c_enum32[enums.cGcSettlementStatType], 0x0]
     Strength: Annotated[c_enum32[enums.cGcSettlementStatStrength], 0x4]
     DirectlyChangePopulation: Annotated[bool, Field(ctypes.c_bool, 0x8)]
 
 
-@partial_struct
-class cGcSettlementStatChangeArray(Structure):
+class cGcSettlementStatChangeArray(PartialStruct):
     _total_size_ = 0x10
     Stats: Annotated[basic.cTkDynamicArray[cGcSettlementStatChange], 0x0]
 
 
-@partial_struct
-class cGcSettlementStatStrengthData(Structure):
+class cGcSettlementStatStrengthData(PartialStruct):
     _total_size_ = 0x38
     PerkStatStrengthValues: Annotated[
         tuple[cGcSettlementStatStrengthRanges, ...], Field(cGcSettlementStatStrengthRanges * 7, 0x0)
     ]
 
 
-@partial_struct
-class cGcSettlementState(Structure):
+class cGcSettlementState(PartialStruct):
     _total_size_ = 0x550
     Position: Annotated[basic.Vector3f, 0x0]
     LastBuildingUpgradesTimestamps: Annotated[tuple[int, ...], Field(ctypes.c_uint64 * 48, 0x10)]
@@ -24365,8 +22251,7 @@ class cGcSettlementState(Structure):
     NextBuildingUpgradeClass: Annotated[c_enum8[enums.cGcBuildingClassification], 0x547]
 
 
-@partial_struct
-class cGcShipAICombatDefinition(Structure):
+class cGcShipAICombatDefinition(PartialStruct):
     _total_size_ = 0xC8
     Icon: Annotated[cTkTextureResource, 0x0]
     Behaviour: Annotated[basic.TkID0x10, 0x18]
@@ -24388,8 +22273,7 @@ class cGcShipAICombatDefinition(Structure):
     UsesShieldGenerators: Annotated[bool, Field(ctypes.c_bool, 0xC1)]
 
 
-@partial_struct
-class cGcShipHUDTargetData(Structure):
+class cGcShipHUDTargetData(PartialStruct):
     _total_size_ = 0x110
     BaseColour: Annotated[basic.Colour, 0x0]
     LockColour: Annotated[basic.Colour, 0x10]
@@ -24418,8 +22302,7 @@ class cGcShipHUDTargetData(Structure):
     PoliceColourFreq: Annotated[float, Field(ctypes.c_float, 0x104)]
 
 
-@partial_struct
-class cGcShipWeaponData(Structure):
+class cGcShipWeaponData(PartialStruct):
     _total_size_ = 0x40
     Projectile: Annotated[basic.TkID0x10, 0x0]
     Reticle: Annotated[basic.TkID0x10, 0x10]
@@ -24433,8 +22316,7 @@ class cGcShipWeaponData(Structure):
     ShowOverheatSwitch: Annotated[bool, Field(ctypes.c_bool, 0x39)]
 
 
-@partial_struct
-class cGcShootableComponentData(Structure):
+class cGcShootableComponentData(PartialStruct):
     _total_size_ = 0xB0
     ImpactOverrideData: Annotated[cGcProjectileImpactData, 0x0]
     DamageMultiplier: Annotated[basic.TkID0x10, 0x20]
@@ -24471,8 +22353,7 @@ class cGcShootableComponentData(Structure):
     UseSpaceLevelForExtraHealth: Annotated[bool, Field(ctypes.c_bool, 0xAC)]
 
 
-@partial_struct
-class cGcSimpleInteractionComponentData(Structure):
+class cGcSimpleInteractionComponentData(PartialStruct):
     _total_size_ = 0x240
     ActivationCost: Annotated[cGcInteractionActivationCost, 0x0]
     RarityLocators: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 3, 0x68)]
@@ -24566,8 +22447,7 @@ class cGcSimpleInteractionComponentData(Structure):
     UsePersonalPersistentBuffer: Annotated[bool, Field(ctypes.c_bool, 0x23A)]
 
 
-@partial_struct
-class cGcSimulationGlobals(Structure):
+class cGcSimulationGlobals(PartialStruct):
     _total_size_ = 0x250
     AbandonedSpaceStationFile: Annotated[basic.VariableSizeString, 0x0]
     AtlasStationAnomalies: Annotated[basic.cTkDynamicArray[basic.VariableSizeString], 0x10]
@@ -24612,15 +22492,13 @@ class cGcSimulationGlobals(Structure):
     WarpTunnelScale: Annotated[float, Field(ctypes.c_float, 0x248)]
 
 
-@partial_struct
-class cGcSmokeBotPlanetReport(Structure):
+class cGcSmokeBotPlanetReport(PartialStruct):
     _total_size_ = 0xA0
     PlanetStats: Annotated[cGcSmokeBotStats, 0x0]
     UA: Annotated[int, Field(ctypes.c_uint64, 0x90)]
 
 
-@partial_struct
-class cGcSmokeBotSystemReport(Structure):
+class cGcSmokeBotSystemReport(PartialStruct):
     _total_size_ = 0x140
     SpaceStats: Annotated[cGcSmokeBotStats, 0x0]
     SystemStats: Annotated[cGcSmokeBotStats, 0x90]
@@ -24628,8 +22506,7 @@ class cGcSmokeBotSystemReport(Structure):
     UA: Annotated[int, Field(ctypes.c_uint64, 0x130)]
 
 
-@partial_struct
-class cGcSolarGenerationGlobals(Structure):
+class cGcSolarGenerationGlobals(PartialStruct):
     _total_size_ = 0x290
     PlanetRingsMax: Annotated[cGcPlanetRingData, 0x0]
     PlanetRingsMin: Annotated[cGcPlanetRingData, 0x60]
@@ -24702,8 +22579,7 @@ class cGcSolarGenerationGlobals(Structure):
     UseCorruptSentinelLUT: Annotated[bool, Field(ctypes.c_bool, 0x28E)]
 
 
-@partial_struct
-class cGcSolarSystemLocator(Structure):
+class cGcSolarSystemLocator(PartialStruct):
     _total_size_ = 0x50
     Direction: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -24712,8 +22588,7 @@ class cGcSolarSystemLocator(Structure):
     Name: Annotated[basic.cTkFixedString0x20, 0x28]
 
 
-@partial_struct
-class cGcSolarSystemLocatorChoice(Structure):
+class cGcSolarSystemLocatorChoice(PartialStruct):
     _total_size_ = 0x2C
 
     class eChoiceEnum(IntEnum):
@@ -24728,8 +22603,7 @@ class cGcSolarSystemLocatorChoice(Structure):
     Name: Annotated[basic.cTkFixedString0x20, 0xC]
 
 
-@partial_struct
-class cGcSolarSystemMapObjectData(Structure):
+class cGcSolarSystemMapObjectData(PartialStruct):
     _total_size_ = 0xA0
     PopupHeaderColour: Annotated[basic.Colour, 0x0]
     Description: Annotated[basic.cTkFixedString0x20, 0x10]
@@ -24740,15 +22614,13 @@ class cGcSolarSystemMapObjectData(Structure):
     Resource: Annotated[basic.VariableSizeString, 0x88]
 
 
-@partial_struct
-class cGcSolarSystemMapPointSettings(Structure):
+class cGcSolarSystemMapPointSettings(PartialStruct):
     _total_size_ = 0x30
     DiscoveredIcon: Annotated[cTkTextureResource, 0x0]
     UndiscoveredIcon: Annotated[cTkTextureResource, 0x18]
 
 
-@partial_struct
-class cGcSolarSystemMapSettings(Structure):
+class cGcSolarSystemMapSettings(PartialStruct):
     _total_size_ = 0x14D0
     SpacePoiObjectData: Annotated[
         tuple[cGcSolarSystemMapObjectData, ...], Field(cGcSolarSystemMapObjectData * 14, 0x0)
@@ -24798,28 +22670,24 @@ class cGcSolarSystemMapSettings(Structure):
     UseRealSpaceStation: Annotated[bool, Field(ctypes.c_bool, 0x14C0)]
 
 
-@partial_struct
-class cGcSpaceBattlefieldSpawnData(Structure):
+class cGcSpaceBattlefieldSpawnData(PartialStruct):
     _total_size_ = 0x20
     Resource: Annotated[cTkModelResource, 0x0]
 
 
-@partial_struct
-class cGcSpacePoiAbandonedFreighterData(Structure):
+class cGcSpacePoiAbandonedFreighterData(PartialStruct):
     _total_size_ = 0x20
     AbandonedFreighter: Annotated[cTkModelResource, 0x0]
 
 
-@partial_struct
-class cGcSpacePoiEncounterAmbientFlybyData(Structure):
+class cGcSpacePoiEncounterAmbientFlybyData(PartialStruct):
     _total_size_ = 0x20
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     Count: Annotated[basic.Vector2f, 0x10]
     SpawnLocation: Annotated[c_enum32[enums.cGcSpacePoiEncounterSpawnLocation], 0x18]
 
 
-@partial_struct
-class cGcSpacePoiEncounterFrigateFlybyData(Structure):
+class cGcSpacePoiEncounterFrigateFlybyData(PartialStruct):
     _total_size_ = 0x20
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     FlybyType: Annotated[c_enum32[enums.cGcFrigateFlybyType], 0x10]
@@ -24827,8 +22695,7 @@ class cGcSpacePoiEncounterFrigateFlybyData(Structure):
     SpawnLocation: Annotated[c_enum32[enums.cGcSpacePoiEncounterSpawnLocation], 0x18]
 
 
-@partial_struct
-class cGcSpacePoiEncounterItem(Structure):
+class cGcSpacePoiEncounterItem(PartialStruct):
     _total_size_ = 0x38
     BlockingMissionIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     EncounterData: Annotated[basic.NMSTemplate, 0x10]
@@ -24837,16 +22704,14 @@ class cGcSpacePoiEncounterItem(Structure):
     Weight: Annotated[int, Field(ctypes.c_int32, 0x34)]
 
 
-@partial_struct
-class cGcSpacePoiEncounterMinersData(Structure):
+class cGcSpacePoiEncounterMinersData(PartialStruct):
     _total_size_ = 0x20
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     Count: Annotated[basic.Vector2f, 0x10]
     SpawnLocation: Annotated[c_enum32[enums.cGcSpacePoiEncounterSpawnLocation], 0x18]
 
 
-@partial_struct
-class cGcSpacePoiEncounterSystemWeights(Structure):
+class cGcSpacePoiEncounterSystemWeights(PartialStruct):
     _total_size_ = 0xD8
     ConflictModifiers: Annotated[
         tuple[cGcSpacePoiEncounterWeightModifiers, ...], Field(cGcSpacePoiEncounterWeightModifiers * 4, 0x0)
@@ -24857,22 +22722,19 @@ class cGcSpacePoiEncounterSystemWeights(Structure):
     BaseWeights: Annotated[cGcSpacePoiEncounterWeights, 0xC0]
 
 
-@partial_struct
-class cGcSpacePoiFrigateFlyByData(Structure):
+class cGcSpacePoiFrigateFlyByData(PartialStruct):
     _total_size_ = 0xF0
     Default: Annotated[cGcFrigateFlyByData, 0x0]
     FirstTime: Annotated[cGcFrigateFlyByData, 0x78]
 
 
-@partial_struct
-class cGcSpacePoiGenerationData(Structure):
+class cGcSpacePoiGenerationData(PartialStruct):
     _total_size_ = 0x2A8
     SpawnData: Annotated[tuple[cGcSpacePoiTypeSpawnData, ...], Field(cGcSpacePoiTypeSpawnData * 14, 0x0)]
     GenerationVersion: Annotated[int, Field(ctypes.c_int32, 0x2A0)]
 
 
-@partial_struct
-class cGcSpacePoiTableItem(Structure):
+class cGcSpacePoiTableItem(PartialStruct):
     _total_size_ = 0x178
     CompleteMapDescriptionOverride: Annotated[basic.cTkFixedString0x20, 0x0]
     NameLocId: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -24924,8 +22786,7 @@ class cGcSpacePoiTableItem(Structure):
     UseSpaceUpAsSpawnUp: Annotated[bool, Field(ctypes.c_bool, 0x173)]
 
 
-@partial_struct
-class cGcSpaceshipComponentData(Structure):
+class cGcSpaceshipComponentData(PartialStruct):
     _total_size_ = 0xF0
     Renderer: Annotated[cTkModelRendererData, 0x0]
     Cockpit: Annotated[basic.VariableSizeString, 0xC0]
@@ -24937,8 +22798,7 @@ class cGcSpaceshipComponentData(Structure):
     MaxHeadTurn: Annotated[float, Field(ctypes.c_float, 0xE4)]
 
 
-@partial_struct
-class cGcSpringLink(Structure):
+class cGcSpringLink(PartialStruct):
     _total_size_ = 0x1E0
     AngularLimitMaxDeg: Annotated[basic.Vector3f, 0x0]
     AngularLimitMinDeg: Annotated[basic.Vector3f, 0x10]
@@ -25032,8 +22892,7 @@ class cGcSpringLink(Structure):
     SpringPivots: Annotated[bool, Field(ctypes.c_bool, 0x1D5)]
 
 
-@partial_struct
-class cGcStatDefinition(Structure):
+class cGcStatDefinition(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x10, 0x0]
     DefaultValue: Annotated[cGcStatValueData, 0x10]
@@ -25046,14 +22905,12 @@ class cGcStatDefinition(Structure):
     TelemetryUpload: Annotated[bool, Field(ctypes.c_bool, 0x2E)]
 
 
-@partial_struct
-class cGcStatDefinitionTable(Structure):
+class cGcStatDefinitionTable(PartialStruct):
     _total_size_ = 0x10
     StatDefinitionTable: Annotated[basic.cTkDynamicArray[cGcStatDefinition], 0x0]
 
 
-@partial_struct
-class cGcStatLevelData(Structure):
+class cGcStatLevelData(PartialStruct):
     _total_size_ = 0x80
     LevelName: Annotated[basic.cTkFixedString0x20, 0x0]
     LevelNameUpper: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -25062,8 +22919,7 @@ class cGcStatLevelData(Structure):
     Value: Annotated[cGcStatValueData, 0x70]
 
 
-@partial_struct
-class cGcStatRewardGroup(Structure):
+class cGcStatRewardGroup(PartialStruct):
     _total_size_ = 0x80
     LocIDMultiple: Annotated[basic.cTkFixedString0x20, 0x0]
     LocIDSingle: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -25074,22 +22930,19 @@ class cGcStatRewardGroup(Structure):
     Currency: Annotated[c_enum32[enums.cGcCurrency], 0x7C]
 
 
-@partial_struct
-class cGcStatRewardsTable(Structure):
+class cGcStatRewardsTable(PartialStruct):
     _total_size_ = 0x10
     StatRewardGroups: Annotated[basic.cTkDynamicArray[cGcStatRewardGroup], 0x0]
 
 
-@partial_struct
-class cGcStatsBonus(Structure):
+class cGcStatsBonus(PartialStruct):
     _total_size_ = 0xC
     Bonus: Annotated[float, Field(ctypes.c_float, 0x0)]
     Level: Annotated[int, Field(ctypes.c_int32, 0x4)]
     Stat: Annotated[c_enum32[enums.cGcStatsTypes], 0x8]
 
 
-@partial_struct
-class cGcStatsEntry(Structure):
+class cGcStatsEntry(PartialStruct):
     _total_size_ = 0x30
     Colour: Annotated[basic.Colour, 0x0]
     BaseTechID: Annotated[basic.TkID0x10, 0x10]
@@ -25099,16 +22952,14 @@ class cGcStatsEntry(Structure):
     LessIsBetter: Annotated[bool, Field(ctypes.c_bool, 0x2C)]
 
 
-@partial_struct
-class cGcStatsGroup(Structure):
+class cGcStatsGroup(PartialStruct):
     _total_size_ = 0x38
     Icon: Annotated[cTkTextureResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x18]
     StatIds: Annotated[basic.cTkDynamicArray[cGcStatsEntry], 0x28]
 
 
-@partial_struct
-class cGcStatusMessageDefinition(Structure):
+class cGcStatusMessageDefinition(PartialStruct):
     _total_size_ = 0x68
     CustomPrefixLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     Message: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -25138,8 +22989,7 @@ class cGcStatusMessageDefinition(Structure):
     PostLocally: Annotated[bool, Field(ctypes.c_bool, 0x67)]
 
 
-@partial_struct
-class cGcStatusMessageDefinitions(Structure):
+class cGcStatusMessageDefinitions(PartialStruct):
     _total_size_ = 0x8A0
     MissionMarkupColour: Annotated[basic.Colour, 0x0]
     PetChatTemplates: Annotated[tuple[cGcPetVocabularyEntry, ...], Field(cGcPetVocabularyEntry * 21, 0x10)]
@@ -25150,8 +23000,7 @@ class cGcStatusMessageDefinitions(Structure):
     Messages: Annotated[basic.cTkDynamicArray[cGcStatusMessageDefinition], 0x890]
 
 
-@partial_struct
-class cGcStoryEntry(Structure):
+class cGcStoryEntry(PartialStruct):
     _total_size_ = 0x80
     AlienText: Annotated[basic.cTkFixedString0x20, 0x0]
     Entry: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -25164,8 +23013,7 @@ class cGcStoryEntry(Structure):
     CheckForPlatformSpecificText: Annotated[bool, Field(ctypes.c_bool, 0x7D)]
 
 
-@partial_struct
-class cGcStoryPage(Structure):
+class cGcStoryPage(PartialStruct):
     _total_size_ = 0x68
     ID: Annotated[basic.cTkFixedString0x20, 0x0]
     Icon: Annotated[cTkTextureResource, 0x20]
@@ -25178,15 +23026,13 @@ class cGcStoryPage(Structure):
     UseGridType: Annotated[bool, Field(ctypes.c_bool, 0x62)]
 
 
-@partial_struct
-class cGcSubstanceTable(Structure):
+class cGcSubstanceTable(PartialStruct):
     _total_size_ = 0x20
     Crafting: Annotated[basic.cTkDynamicArray[cGcRealityCraftingRecipeData], 0x0]
     Table: Annotated[basic.cTkDynamicArray[cGcRealitySubstanceData], 0x10]
 
 
-@partial_struct
-class cGcSummonAIShipInteractionData(Structure):
+class cGcSummonAIShipInteractionData(PartialStruct):
     _total_size_ = 0x90
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     Resource: Annotated[cTkModelResource, 0x20]
@@ -25202,8 +23048,7 @@ class cGcSummonAIShipInteractionData(Structure):
     Invincible: Annotated[bool, Field(ctypes.c_bool, 0x88)]
 
 
-@partial_struct
-class cGcSwarmResource(Structure):
+class cGcSwarmResource(PartialStruct):
     _total_size_ = 0x40
     Model: Annotated[cTkModelResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -25214,8 +23059,7 @@ class cGcSwarmResource(Structure):
     UsePhysics: Annotated[bool, Field(ctypes.c_bool, 0x3D)]
 
 
-@partial_struct
-class cGcTechBoxData(Structure):
+class cGcTechBoxData(PartialStruct):
     _total_size_ = 0x40
     Icon: Annotated[cTkTextureResource, 0x0]
     InstallTechID: Annotated[basic.TkID0x10, 0x18]
@@ -25223,14 +23067,12 @@ class cGcTechBoxData(Structure):
     IsAlien: Annotated[bool, Field(ctypes.c_bool, 0x38)]
 
 
-@partial_struct
-class cGcTechBoxTable(Structure):
+class cGcTechBoxTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcTechBoxData], 0x0]
 
 
-@partial_struct
-class cGcTechnology(Structure):
+class cGcTechnology(PartialStruct):
     _total_size_ = 0x2E0
     Colour: Annotated[basic.Colour, 0x0]
     LinkColour: Annotated[basic.Colour, 0x10]
@@ -25284,20 +23126,17 @@ class cGcTechnology(Structure):
     WikiEnabled: Annotated[bool, Field(ctypes.c_bool, 0x2D1)]
 
 
-@partial_struct
-class cGcTechnologyTable(Structure):
+class cGcTechnologyTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcTechnology], 0x0]
 
 
-@partial_struct
-class cGcTechnologyTypes(Structure):
+class cGcTechnologyTypes(PartialStruct):
     _total_size_ = 0x10
     Technology: Annotated[basic.cTkDynamicArray[cGcTechnology], 0x0]
 
 
-@partial_struct
-class cGcTeleportEndpoint(Structure):
+class cGcTeleportEndpoint(PartialStruct):
     _total_size_ = 0x90
     Facing: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -25324,8 +23163,7 @@ class cGcTeleportEndpoint(Structure):
     IsFeatured: Annotated[bool, Field(ctypes.c_bool, 0x8E)]
 
 
-@partial_struct
-class cGcTerrainGlobals(Structure):
+class cGcTerrainGlobals(PartialStruct):
     _total_size_ = 0x310
     TerrainBeamLightColour: Annotated[basic.Colour, 0x0]
     MiningSubstanceBiome: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 17, 0x10)]
@@ -25391,8 +23229,7 @@ class cGcTerrainGlobals(Structure):
     ForcePurpleSystemHighWater: Annotated[bool, Field(ctypes.c_bool, 0x300)]
 
 
-@partial_struct
-class cGcTerrainTexture(Structure):
+class cGcTerrainTexture(PartialStruct):
     _total_size_ = 0xB0
     DiffuseTexture: Annotated[basic.VariableSizeString, 0x0]
     NormalMap: Annotated[basic.VariableSizeString, 0x10]
@@ -25401,27 +23238,23 @@ class cGcTerrainTexture(Structure):
     ]
 
 
-@partial_struct
-class cGcTileTypeOptions(Structure):
+class cGcTileTypeOptions(PartialStruct):
     _total_size_ = 0x10
     Options: Annotated[basic.cTkDynamicArray[cTkPaletteTexture], 0x0]
 
 
-@partial_struct
-class cGcTileTypeSet(Structure):
+class cGcTileTypeSet(PartialStruct):
     _total_size_ = 0x94
     Colours: Annotated[tuple[cTkPaletteTexture, ...], Field(cTkPaletteTexture * 12, 0x0)]
     Probability: Annotated[float, Field(ctypes.c_float, 0x90)]
 
 
-@partial_struct
-class cGcTileTypeSets(Structure):
+class cGcTileTypeSets(PartialStruct):
     _total_size_ = 0x10
     TileTypeSets: Annotated[basic.cTkDynamicArray[cGcTileTypeSet], 0x0]
 
 
-@partial_struct
-class cGcTradeData(Structure):
+class cGcTradeData(PartialStruct):
     _total_size_ = 0x378
     BarterLoc: Annotated[cGcBarterLoc, 0x0]
     SellButtonSub: Annotated[basic.cTkFixedString0x20, 0x260]
@@ -25452,8 +23285,7 @@ class cGcTradeData(Structure):
     UseBarterForBuy: Annotated[bool, Field(ctypes.c_bool, 0x376)]
 
 
-@partial_struct
-class cGcTradeSettings(Structure):
+class cGcTradeSettings(PartialStruct):
     _total_size_ = 0x6498
     BiggsBarterShop: Annotated[cGcTradeData, 0x0]
     BiggsBasicShop: Annotated[cGcTradeData, 0x378]
@@ -25486,8 +23318,7 @@ class cGcTradeSettings(Structure):
     WeapTechSpecialist: Annotated[cGcTradeData, 0x6120]
 
 
-@partial_struct
-class cGcTradingCategoryData(Structure):
+class cGcTradingCategoryData(PartialStruct):
     _total_size_ = 0x60
     Icon: Annotated[cTkTextureResource, 0x0]
     ProductMultiplierChangePer100: Annotated[float, Field(ctypes.c_float, 0x18)]
@@ -25495,8 +23326,7 @@ class cGcTradingCategoryData(Structure):
     Name: Annotated[basic.cTkFixedString0x40, 0x20]
 
 
-@partial_struct
-class cGcTradingClassData(Structure):
+class cGcTradingClassData(PartialStruct):
     _total_size_ = 0x38
     Icon: Annotated[cTkTextureResource, 0x0]
     MaxBuyingPriceMultiplier: Annotated[float, Field(ctypes.c_float, 0x18)]
@@ -25509,8 +23339,7 @@ class cGcTradingClassData(Structure):
     Sells: Annotated[c_enum32[enums.cGcTradeCategory], 0x34]
 
 
-@partial_struct
-class cGcTradingClassTable(Structure):
+class cGcTradingClassTable(PartialStruct):
     _total_size_ = 0x4F0
     CategoryData: Annotated[tuple[cGcTradingCategoryData, ...], Field(cGcTradingCategoryData * 9, 0x0)]
     TradingClassesData: Annotated[tuple[cGcTradingClassData, ...], Field(cGcTradingClassData * 7, 0x360)]
@@ -25518,22 +23347,19 @@ class cGcTradingClassTable(Structure):
     MinTradingMultiplier: Annotated[float, Field(ctypes.c_float, 0x4EC)]
 
 
-@partial_struct
-class cGcTriggerFeedbackState(Structure):
+class cGcTriggerFeedbackState(PartialStruct):
     _total_size_ = 0x28
     Data: Annotated[cTkTriggerFeedbackData, 0x0]
     Id: Annotated[basic.TkID0x10, 0x10]
     Action: Annotated[c_enum32[enums.cGcInputActions], 0x20]
 
 
-@partial_struct
-class cGcTriggerFeedbackStateTable(Structure):
+class cGcTriggerFeedbackStateTable(PartialStruct):
     _total_size_ = 0x10
     Events: Annotated[basic.cTkDynamicArray[cGcTriggerFeedbackState], 0x0]
 
 
-@partial_struct
-class cGcUnlockableItemTree(Structure):
+class cGcUnlockableItemTree(PartialStruct):
     _total_size_ = 0x58
     Root: Annotated[cGcUnlockableItemTreeNode, 0x0]
     Title: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -25541,22 +23367,19 @@ class cGcUnlockableItemTree(Structure):
     UseNarrowGaps: Annotated[bool, Field(ctypes.c_bool, 0x50)]
 
 
-@partial_struct
-class cGcUnlockableItemTrees(Structure):
+class cGcUnlockableItemTrees(PartialStruct):
     _total_size_ = 0x30
     Title: Annotated[basic.cTkFixedString0x20, 0x0]
     Trees: Annotated[basic.cTkDynamicArray[cGcUnlockableItemTree], 0x20]
 
 
-@partial_struct
-class cGcUnlockableTrees(Structure):
+class cGcUnlockableTrees(PartialStruct):
     _total_size_ = 0x2E0
     Trees: Annotated[tuple[cGcUnlockableItemTrees, ...], Field(cGcUnlockableItemTrees * 15, 0x0)]
     CostTypes: Annotated[basic.cTkDynamicArray[cGcUnlockableTreeCostType], 0x2D0]
 
 
-@partial_struct
-class cGcUserSettingsData(Structure):
+class cGcUserSettingsData(PartialStruct):
     _total_size_ = 0x6D90
     CustomBindingsMac: Annotated[basic.cTkDynamicArray[cGcInputActionMapping2], 0x0]
     CustomBindingsPC: Annotated[basic.cTkDynamicArray[cGcInputActionMapping2], 0x10]
@@ -25762,8 +23585,7 @@ class cGcUserSettingsData(Structure):
     XboxOneXHighResolutionMode: Annotated[bool, Field(ctypes.c_bool, 0x6D8B)]
 
 
-@partial_struct
-class cGcVehicleComponentData(Structure):
+class cGcVehicleComponentData(PartialStruct):
     _total_size_ = 0x70
     WheelModel: Annotated[cTkModelResource, 0x0]
     Cockpit: Annotated[basic.VariableSizeString, 0x20]
@@ -25778,14 +23600,12 @@ class cGcVehicleComponentData(Structure):
     MinTurretAngle: Annotated[float, Field(ctypes.c_float, 0x68)]
 
 
-@partial_struct
-class cGcVehicleGarageComponentData(Structure):
+class cGcVehicleGarageComponentData(PartialStruct):
     _total_size_ = 0x4
     Vehicle: Annotated[c_enum32[enums.cGcVehicleType], 0x0]
 
 
-@partial_struct
-class cGcVehicleGlobals(Structure):
+class cGcVehicleGlobals(PartialStruct):
     _total_size_ = 0xF80
     VehicleVisibilityScanEffect: Annotated[cGcScanEffectData, 0x0]
     CheckpointBeamColourActive: Annotated[basic.Colour, 0x50]
@@ -26085,8 +23905,7 @@ class cGcVehicleGlobals(Structure):
     VehicleDrawAudioDebug: Annotated[bool, Field(ctypes.c_bool, 0xF7C)]
 
 
-@partial_struct
-class cGcVehicleScanTableEntry(Structure):
+class cGcVehicleScanTableEntry(PartialStruct):
     _total_size_ = 0x70
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     Icon: Annotated[cTkTextureResource, 0x20]
@@ -26098,8 +23917,7 @@ class cGcVehicleScanTableEntry(Structure):
     UseRequiredVehicle: Annotated[bool, Field(ctypes.c_bool, 0x6D)]
 
 
-@partial_struct
-class cGcVibrationData(Structure):
+class cGcVibrationData(PartialStruct):
     _total_size_ = 0x18
     DecayTime: Annotated[float, Field(ctypes.c_float, 0x0)]
     OutputStrength: Annotated[float, Field(ctypes.c_float, 0x4)]
@@ -26109,20 +23927,17 @@ class cGcVibrationData(Structure):
     OutputStrengthCurve: Annotated[c_enum8[enums.cTkCurveType], 0x14]
 
 
-@partial_struct
-class cGcWaterEmissionBiomeData(Structure):
+class cGcWaterEmissionBiomeData(PartialStruct):
     _total_size_ = 0x480
     SubBiomeOverrides: Annotated[tuple[cGcWaterEmissionData, ...], Field(cGcWaterEmissionData * 32, 0x0)]
 
 
-@partial_struct
-class cGcWaypointComponentData(Structure):
+class cGcWaypointComponentData(PartialStruct):
     _total_size_ = 0x18
     Icon: Annotated[cTkTextureResource, 0x0]
 
 
-@partial_struct
-class cGcWeatherEffect(Structure):
+class cGcWeatherEffect(PartialStruct):
     _total_size_ = 0x108
     OSDMessage: Annotated[basic.cTkFixedString0x20, 0x0]
     BlockedByCluster: Annotated[basic.TkID0x10, 0x20]
@@ -26190,14 +24005,12 @@ class cGcWeatherEffect(Structure):
     RandomRotationAroundUp: Annotated[bool, Field(ctypes.c_bool, 0x103)]
 
 
-@partial_struct
-class cGcWeatherEffectTable(Structure):
+class cGcWeatherEffectTable(PartialStruct):
     _total_size_ = 0x10
     Effects: Annotated[basic.cTkDynamicArray[cGcWeatherEffect], 0x0]
 
 
-@partial_struct
-class cGcWeatherHazardLightningData(Structure):
+class cGcWeatherHazardLightningData(PartialStruct):
     _total_size_ = 0xA0
     IndicatorDecal: Annotated[cTkModelResource, 0x0]
     StaticDecal: Annotated[cTkModelResource, 0x20]
@@ -26218,8 +24031,7 @@ class cGcWeatherHazardLightningData(Structure):
     StormDuration: Annotated[float, Field(ctypes.c_float, 0x9C)]
 
 
-@partial_struct
-class cGcWeatherHazardMeteorData(Structure):
+class cGcWeatherHazardMeteorData(PartialStruct):
     _total_size_ = 0x108
     ImpactEffect: Annotated[cTkModelResource, 0x0]
     ImpactExplode: Annotated[cTkModelResource, 0x20]
@@ -26244,15 +24056,13 @@ class cGcWeatherHazardMeteorData(Structure):
     StormDuration: Annotated[float, Field(ctypes.c_float, 0x100)]
 
 
-@partial_struct
-class cGcWeightedResource(Structure):
+class cGcWeightedResource(PartialStruct):
     _total_size_ = 0x28
     Geometry: Annotated[cTkModelResource, 0x0]
     RelativeProbability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cGcWikiPage(Structure):
+class cGcWikiPage(PartialStruct):
     _total_size_ = 0x150
     PageID: Annotated[basic.cTkFixedString0x20, 0x0]
     ContentImage: Annotated[cTkTextureResource, 0x20]
@@ -26263,8 +24073,7 @@ class cGcWikiPage(Structure):
     VRMoveControllerContent: Annotated[basic.cTkFixedString0x40, 0x110]
 
 
-@partial_struct
-class cGcWikiTopic(Structure):
+class cGcWikiTopic(PartialStruct):
     _total_size_ = 0xB8
     MissionButtonText: Annotated[basic.cTkFixedString0x20, 0x0]
     ShortDescriptionID: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -26278,21 +24087,18 @@ class cGcWikiTopic(Structure):
     Unlocked: Annotated[bool, Field(ctypes.c_bool, 0xB5)]
 
 
-@partial_struct
-class cGcWonderRecordCustomData(Structure):
+class cGcWonderRecordCustomData(PartialStruct):
     _total_size_ = 0x44
     ActualType: Annotated[c_enum32[enums.cGcWonderType], 0x0]
     CustomName: Annotated[basic.cTkFixedString0x40, 0x4]
 
 
-@partial_struct
-class cInfluencesOnMappedPoint(Structure):
+class cInfluencesOnMappedPoint(PartialStruct):
     _total_size_ = 0x10
     Influences: Annotated[basic.cTkDynamicArray[cMappingInfluence], 0x0]
 
 
-@partial_struct
-class cMapping(Structure):
+class cMapping(PartialStruct):
     _total_size_ = 0x60
     InfluencesOnMappedPoint: Annotated[basic.cTkDynamicArray[cInfluencesOnMappedPoint], 0x0]
     NumMappedPoints: Annotated[int, Field(ctypes.c_int32, 0x10)]
@@ -26301,8 +24107,7 @@ class cMapping(Structure):
     Name: Annotated[basic.cTkFixedString0x40, 0x1C]
 
 
-@partial_struct
-class cTkActionButtonMap(Structure):
+class cTkActionButtonMap(PartialStruct):
     _total_size_ = 0x28
     ActionId: Annotated[basic.TkID0x10, 0x0]
     Platforms: Annotated[basic.cTkDynamicArray[cTkPlatformButtonPair], 0x10]
@@ -26310,8 +24115,7 @@ class cTkActionButtonMap(Structure):
     ScaleToFitFont: Annotated[bool, Field(ctypes.c_bool, 0x24)]
 
 
-@partial_struct
-class cTkAnim2dBlendNode(Structure):
+class cTkAnim2dBlendNode(PartialStruct):
     _total_size_ = 0x88
     NodeId: Annotated[basic.TkID0x10, 0x0]
     PositionIn: Annotated[basic.cTkFixedString0x40, 0x10]
@@ -26339,8 +24143,7 @@ class cTkAnim2dBlendNode(Structure):
     BlendChildren: Annotated[basic.cTkDynamicArray[cTkAnim2dBlendNodeData], 0x78]
 
 
-@partial_struct
-class cTkAnimAnimNode(Structure):
+class cTkAnimAnimNode(PartialStruct):
     _total_size_ = 0x98
     DisplayName: Annotated[basic.cTkFixedString0x20, 0x0]
     AnimId: Annotated[basic.TkID0x10, 0x20]
@@ -26358,8 +24161,7 @@ class cTkAnimAnimNode(Structure):
     SyncGroupRole: Annotated[c_enum32[eSyncGroupRoleEnum], 0x90]
 
 
-@partial_struct
-class cTkAnimBlendNode(Structure):
+class cTkAnimBlendNode(PartialStruct):
     _total_size_ = 0x88
     NodeId: Annotated[basic.TkID0x10, 0x0]
     WeightIn: Annotated[basic.cTkFixedString0x40, 0x10]
@@ -26372,8 +24174,7 @@ class cTkAnimBlendNode(Structure):
     BlendRight: Annotated[basic.NMSTemplate, 0x78]
 
 
-@partial_struct
-class cTkAnimBlendTree(Structure):
+class cTkAnimBlendTree(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x10, 0x0]
     Tree: Annotated[basic.NMSTemplate, 0x10]
@@ -26381,8 +24182,7 @@ class cTkAnimBlendTree(Structure):
     Priority: Annotated[int, Field(ctypes.c_int32, 0x2C)]
 
 
-@partial_struct
-class cTkAnimCompactMetadata(Structure):
+class cTkAnimCompactMetadata(PartialStruct):
     _total_size_ = 0x60
     StillFrameData: Annotated[cTkAnimNodeFrameHalfData, 0x0]
     AnimFrameData: Annotated[basic.cTkDynamicArray[cTkAnimNodeFrameHalfData], 0x30]
@@ -26392,29 +24192,25 @@ class cTkAnimCompactMetadata(Structure):
     Has30HzFrames: Annotated[bool, Field(ctypes.c_bool, 0x58)]
 
 
-@partial_struct
-class cTkAnimDetailSettings(Structure):
+class cTkAnimDetailSettings(PartialStruct):
     _total_size_ = 0x20
     AnimDistanceSettings: Annotated[basic.cTkDynamicArray[cTkAnimDetailSettingsData], 0x0]
     AnimLODDistances: Annotated[tuple[float, ...], Field(ctypes.c_float * 3, 0x10)]
     MaxVisibleAngle: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cTkAnimDetailSettingsTable(Structure):
+class cTkAnimDetailSettingsTable(PartialStruct):
     _total_size_ = 0x90
     Table: Annotated[tuple[cTkAnimDetailSettings, ...], Field(cTkAnimDetailSettings * 4, 0x0)]
     Id: Annotated[basic.TkID0x10, 0x80]
 
 
-@partial_struct
-class cTkAnimDetailSettingsTables(Structure):
+class cTkAnimDetailSettingsTables(PartialStruct):
     _total_size_ = 0x10
     Tables: Annotated[basic.cTkDynamicArray[cTkAnimDetailSettingsTable], 0x0]
 
 
-@partial_struct
-class cTkAnimLayerConfig(Structure):
+class cTkAnimLayerConfig(PartialStruct):
     _total_size_ = 0x40
     DefaultMask: Annotated[basic.TkID0x20, 0x0]
     LayerId: Annotated[basic.TkID0x10, 0x20]
@@ -26423,21 +24219,18 @@ class cTkAnimLayerConfig(Structure):
     Priority: Annotated[int, Field(ctypes.c_int32, 0x38)]
 
 
-@partial_struct
-class cTkAnimMask(Structure):
+class cTkAnimMask(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x20, 0x0]
     Bones: Annotated[basic.cTkDynamicArray[cTkAnimMaskBone], 0x20]
 
 
-@partial_struct
-class cTkAnimMaskTable(Structure):
+class cTkAnimMaskTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cTkAnimMask], 0x0]
 
 
-@partial_struct
-class cTkAnimMetadata(Structure):
+class cTkAnimMetadata(PartialStruct):
     _total_size_ = 0x60
     StillFrameData: Annotated[cTkAnimNodeFrameData, 0x0]
     AnimFrameData: Annotated[basic.cTkDynamicArray[cTkAnimNodeFrameData], 0x30]
@@ -26447,14 +24240,12 @@ class cTkAnimMetadata(Structure):
     Has30HzFrames: Annotated[bool, Field(ctypes.c_bool, 0x58)]
 
 
-@partial_struct
-class cTkAnimPoseExampleData(Structure):
+class cTkAnimPoseExampleData(PartialStruct):
     _total_size_ = 0x10
     Elements: Annotated[basic.cTkDynamicArray[cTkAnimPoseExampleElement], 0x0]
 
 
-@partial_struct
-class cTkAnimStateMachineStateData(Structure):
+class cTkAnimStateMachineStateData(PartialStruct):
     _total_size_ = 0x60
     Anim: Annotated[basic.TkID0x10, 0x0]
     FollowSyncGroup: Annotated[basic.TkID0x10, 0x10]
@@ -26468,8 +24259,7 @@ class cTkAnimStateMachineStateData(Structure):
     Zoom: Annotated[float, Field(ctypes.c_float, 0x58)]
 
 
-@partial_struct
-class cTkAnimVectorBlendNodeData(Structure):
+class cTkAnimVectorBlendNodeData(PartialStruct):
     _total_size_ = 0x78
     NodeId: Annotated[basic.TkID0x10, 0x0]
     WeightIn: Annotated[basic.cTkFixedString0x40, 0x10]
@@ -26481,8 +24271,7 @@ class cTkAnimVectorBlendNodeData(Structure):
     BlendChild: Annotated[basic.NMSTemplate, 0x68]
 
 
-@partial_struct
-class cTkAnimationData(Structure):
+class cTkAnimationData(PartialStruct):
     _total_size_ = 0x128
     Mask: Annotated[basic.TkID0x20, 0x0]
     Actions: Annotated[basic.cTkDynamicArray[cTkAnimationAction], 0x20]
@@ -26528,27 +24317,23 @@ class cTkAnimationData(Structure):
     Mirrored: Annotated[bool, Field(ctypes.c_bool, 0x124)]
 
 
-@partial_struct
-class cTkAnimationDataTable(Structure):
+class cTkAnimationDataTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cTkAnimationData], 0x0]
 
 
-@partial_struct
-class cTkAnimationNotifies(Structure):
+class cTkAnimationNotifies(PartialStruct):
     _total_size_ = 0x10
     Notifies: Annotated[basic.cTkDynamicArray[cTkAnimationNotify], 0x0]
 
 
-@partial_struct
-class cTkAnimationOverrideList(Structure):
+class cTkAnimationOverrideList(PartialStruct):
     _total_size_ = 0x20
     Anims: Annotated[basic.cTkDynamicArray[cTkAnimationData], 0x0]
     Name: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkAxisPathMapping(Structure):
+class cTkAxisPathMapping(PartialStruct):
     _total_size_ = 0x78
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     OverlayIcon: Annotated[basic.VariableSizeString, 0x20]
@@ -26559,14 +24344,12 @@ class cTkAxisPathMapping(Structure):
     OpenVROriginNames: Annotated[basic.cTkFixedString0x20, 0x58]
 
 
-@partial_struct
-class cTkBlendTreeLibrary(Structure):
+class cTkBlendTreeLibrary(PartialStruct):
     _total_size_ = 0x10
     Trees: Annotated[basic.cTkDynamicArray[cTkAnimBlendTree], 0x0]
 
 
-@partial_struct
-class cTkButtonPathMapping(Structure):
+class cTkButtonPathMapping(PartialStruct):
     _total_size_ = 0x78
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     OverlayIcon: Annotated[basic.VariableSizeString, 0x20]
@@ -26577,8 +24360,7 @@ class cTkButtonPathMapping(Structure):
     OpenVROriginNames: Annotated[basic.cTkFixedString0x20, 0x58]
 
 
-@partial_struct
-class cTkChordPathMapping(Structure):
+class cTkChordPathMapping(PartialStruct):
     _total_size_ = 0x70
     Name: Annotated[basic.cTkFixedString0x20, 0x0]
     ButtonIds: Annotated[basic.cTkDynamicArray[c_enum32[enums.cTkInputEnum]], 0x20]
@@ -26588,14 +24370,12 @@ class cTkChordPathMapping(Structure):
     TextTag: Annotated[basic.TkID0x10, 0x60]
 
 
-@partial_struct
-class cTkChordsImageLookup(Structure):
+class cTkChordsImageLookup(PartialStruct):
     _total_size_ = 0x10
     Lookup: Annotated[basic.cTkDynamicArray[cTkChordPathMapping], 0x0]
 
 
-@partial_struct
-class cTkCreatureTailComponentData(Structure):
+class cTkCreatureTailComponentData(PartialStruct):
     _total_size_ = 0x90
     DefaultParams: Annotated[cTkCreatureTailParams, 0x0]
     ParamVariations: Annotated[basic.cTkDynamicArray[cTkCreatureTailParams], 0x78]
@@ -26603,8 +24383,7 @@ class cTkCreatureTailComponentData(Structure):
     CanUseDefaultParams: Annotated[bool, Field(ctypes.c_bool, 0x8C)]
 
 
-@partial_struct
-class cTkDynamicPhysicsComponentData(Structure):
+class cTkDynamicPhysicsComponentData(PartialStruct):
     _total_size_ = 0x68
     RigidBody: Annotated[cTkRigidBodyComponentData, 0x0]
     Data: Annotated[cTkPhysicsData, 0x28]
@@ -26625,22 +24404,19 @@ class cTkDynamicPhysicsComponentData(Structure):
     UseSimpleCharacterCollision: Annotated[bool, Field(ctypes.c_bool, 0x63)]
 
 
-@partial_struct
-class cTkEntitlementList(Structure):
+class cTkEntitlementList(PartialStruct):
     _total_size_ = 0x10
     Entitlements: Annotated[basic.cTkDynamicArray[cTkEntitlementListData], 0x0]
 
 
-@partial_struct
-class cTkGameSettings(Structure):
+class cTkGameSettings(PartialStruct):
     _total_size_ = 0x28
     KeyMapping: Annotated[basic.cTkDynamicArray[cGcInputActionMapping], 0x0]
     KeyMapping2: Annotated[basic.cTkDynamicArray[cGcInputActionMapping2], 0x10]
     LastKnownPadType: Annotated[c_enum32[enums.cTkPadEnum], 0x20]
 
 
-@partial_struct
-class cTkGeometryData(Structure):
+class cTkGeometryData(PartialStruct):
     _total_size_ = 0x160
     PositionVertexLayout: Annotated[cTkVertexLayout, 0x0]
     VertexLayout: Annotated[cTkVertexLayout, 0x20]
@@ -26667,14 +24443,12 @@ class cTkGeometryData(Structure):
     VertexCount: Annotated[int, Field(ctypes.c_int32, 0x15C)]
 
 
-@partial_struct
-class cTkGeometryStreamData(Structure):
+class cTkGeometryStreamData(PartialStruct):
     _total_size_ = 0x10
     StreamDataArray: Annotated[basic.cTkDynamicArray[cTkMeshData], 0x0]
 
 
-@partial_struct
-class cTkGraphicsDetailPreset(Structure):
+class cTkGraphicsDetailPreset(PartialStruct):
     _total_size_ = 0x98
     DynamicResScalingSettings: Annotated[cTkDynamicResScalingSettings, 0x0]
     AnimationQuality: Annotated[cTkGraphicsDetailTypes, 0xC]
@@ -26814,8 +24588,7 @@ class cTkGraphicsDetailPreset(Structure):
     SettlementsEnabled: Annotated[bool, Field(ctypes.c_bool, 0x95)]
 
 
-@partial_struct
-class cTkGraphicsSettings(Structure):
+class cTkGraphicsSettings(PartialStruct):
     _total_size_ = 0x208
     MonitorNames: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x100], 0x0]
     GraphicsDetail: Annotated[cTkGraphicsDetailPreset, 0x10]
@@ -26873,21 +24646,18 @@ class cTkGraphicsSettings(Structure):
     VRFoveatedRendering: Annotated[bool, Field(ctypes.c_bool, 0x204)]
 
 
-@partial_struct
-class cTkHeavyAirCollection(Structure):
+class cTkHeavyAirCollection(PartialStruct):
     _total_size_ = 0x10
     HeavyAirSystems: Annotated[basic.cTkDynamicArray[cTkHeavyAirData], 0x0]
 
 
-@partial_struct
-class cTkHitCurveData(Structure):
+class cTkHitCurveData(PartialStruct):
     _total_size_ = 0xC
     Curve: Annotated[cTkInOutCurve, 0x0]
     Time: Annotated[float, Field(ctypes.c_float, 0x8)]
 
 
-@partial_struct
-class cTkIKPropagationLimitData(Structure):
+class cTkIKPropagationLimitData(PartialStruct):
     _total_size_ = 0x120
     ConfigId: Annotated[basic.TkID0x10, 0x0]
     BehaviourAtLimit: Annotated[c_enum32[enums.cTkIKPropagationLimitMode], 0x10]
@@ -26897,29 +24667,25 @@ class cTkIKPropagationLimitData(Structure):
     BlendCurve: Annotated[c_enum8[enums.cTkCurveType], 0x11C]
 
 
-@partial_struct
-class cTkIOSDevicePreset(Structure):
+class cTkIOSDevicePreset(PartialStruct):
     _total_size_ = 0x318
     DefaultGraphicsSettings: Annotated[cTkGraphicsSettings, 0x0]
     Models: Annotated[basic.cTkDynamicArray[cTkIOSDeviceModel], 0x208]
     DeviceName: Annotated[basic.cTkFixedString0x100, 0x218]
 
 
-@partial_struct
-class cTkIOSPerDeviceSettings(Structure):
+class cTkIOSPerDeviceSettings(PartialStruct):
     _total_size_ = 0x10
     DevicePresets: Annotated[basic.cTkDynamicArray[cTkIOSDevicePreset], 0x0]
 
 
-@partial_struct
-class cTkIdModelResource(Structure):
+class cTkIdModelResource(PartialStruct):
     _total_size_ = 0x30
     Model: Annotated[cTkModelResource, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
 
 
-@partial_struct
-class cTkImGuiData(Structure):
+class cTkImGuiData(PartialStruct):
     _total_size_ = 0x5358
     RecentToolbox: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 10, 0x0)]
     WindowTable: Annotated[tuple[cTkImGuiWindowData, ...], Field(cTkImGuiWindowData * 128, 0xA0)]
@@ -26930,32 +24696,28 @@ class cTkImGuiData(Structure):
     Maximised: Annotated[bool, Field(ctypes.c_bool, 0x5350)]
 
 
-@partial_struct
-class cTkLODModelResource(Structure):
+class cTkLODModelResource(PartialStruct):
     _total_size_ = 0x28
     LODModel: Annotated[cTkModelResource, 0x0]
     Distance: Annotated[float, Field(ctypes.c_float, 0x20)]
     SwapThreshold: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cTkLSystemGlobalRestriction(Structure):
+class cTkLSystemGlobalRestriction(PartialStruct):
     _total_size_ = 0x40
     Model: Annotated[basic.VariableSizeString, 0x0]
     Restrictions: Annotated[basic.cTkDynamicArray[cTkLSystemRestrictionData], 0x10]
     Name: Annotated[basic.cTkFixedString0x20, 0x20]
 
 
-@partial_struct
-class cTkLSystemLocatorEntry(Structure):
+class cTkLSystemLocatorEntry(PartialStruct):
     _total_size_ = 0x28
     Model: Annotated[basic.VariableSizeString, 0x0]
     Restrictions: Annotated[basic.cTkDynamicArray[cTkLSystemRestrictionData], 0x10]
     Probability: Annotated[float, Field(ctypes.c_float, 0x20)]
 
 
-@partial_struct
-class cTkLanguageFontTableEntry(Structure):
+class cTkLanguageFontTableEntry(PartialStruct):
     _total_size_ = 0x48
     ConsoleFont: Annotated[basic.VariableSizeString, 0x0]
     ConsoleFont2: Annotated[basic.VariableSizeString, 0x10]
@@ -26964,14 +24726,12 @@ class cTkLanguageFontTableEntry(Structure):
     Language: Annotated[c_enum32[enums.cTkLanguages], 0x40]
 
 
-@partial_struct
-class cTkMarkupVolumeData(Structure):
+class cTkMarkupVolumeData(PartialStruct):
     _total_size_ = 0x4
     MarkupVolumeType: Annotated[c_enum32[enums.cTkVolumeMarkupType], 0x0]
 
 
-@partial_struct
-class cTkMaterialData(Structure):
+class cTkMaterialData(PartialStruct):
     _total_size_ = 0xA8
     Flags: Annotated[basic.cTkDynamicArray[c_enum32[enums.cTkMaterialFlags]], 0x0]
     FxFlags: Annotated[basic.cTkDynamicArray[c_enum32[enums.cTkMaterialFxFlags]], 0x10]
@@ -26992,8 +24752,7 @@ class cTkMaterialData(Structure):
     UseShaderMill: Annotated[bool, Field(ctypes.c_bool, 0xA1)]
 
 
-@partial_struct
-class cTkMaterialShaderMillData(Structure):
+class cTkMaterialShaderMillData(PartialStruct):
     _total_size_ = 0x298
     ShaderMillCmts: Annotated[basic.cTkDynamicArray[cTkMaterialShaderMillComment], 0x0]
     ShaderMillFlags: Annotated[basic.cTkDynamicArray[cTkMaterialShaderMillFlag], 0x10]
@@ -27009,8 +24768,7 @@ class cTkMaterialShaderMillData(Structure):
     Name: Annotated[basic.cTkFixedString0x40, 0x254]
 
 
-@partial_struct
-class cTkMeshWaterQualitySettingData(Structure):
+class cTkMeshWaterQualitySettingData(PartialStruct):
     _total_size_ = 0x2C
     WaterMeshConfig: Annotated[cTkWaterMeshConfig, 0x0]
     EnableDetailNormals: Annotated[bool, Field(ctypes.c_bool, 0x24)]
@@ -27021,8 +24779,7 @@ class cTkMeshWaterQualitySettingData(Structure):
     RainDropEffect: Annotated[bool, Field(ctypes.c_bool, 0x29)]
 
 
-@partial_struct
-class cTkMeshWaterQualitySettings(Structure):
+class cTkMeshWaterQualitySettings(PartialStruct):
     _total_size_ = 0xD0
     MeshWaterQualitySettings: Annotated[
         tuple[cTkMeshWaterQualitySettingData, ...], Field(cTkMeshWaterQualitySettingData * 4, 0x0)
@@ -27033,14 +24790,12 @@ class cTkMeshWaterQualitySettings(Structure):
     ]
 
 
-@partial_struct
-class cTkModelDescriptorList(Structure):
+class cTkModelDescriptorList(PartialStruct):
     _total_size_ = 0x10
     List: Annotated[basic.cTkDynamicArray[cTkResourceDescriptorList], 0x0]
 
 
-@partial_struct
-class cTkNGuiEditorLayout(Structure):
+class cTkNGuiEditorLayout(PartialStruct):
     _total_size_ = 0x139330
     FavouriteData: Annotated[basic.cTkDynamicArray[cTkNGuiEditorSavedFavourite], 0x0]
     FavouriteTreeNodeChildCounts: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -27049,8 +24804,7 @@ class cTkNGuiEditorLayout(Structure):
     Windows: Annotated[tuple[cTkNGuiWindowLayoutData, ...], Field(cTkNGuiWindowLayoutData * 300, 0x40)]
 
 
-@partial_struct
-class cTkNGuiGraphicStyle(Structure):
+class cTkNGuiGraphicStyle(PartialStruct):
     _total_size_ = 0x180
     Active: Annotated[cTkNGuiGraphicStyleData, 0x0]
     Default: Annotated[cTkNGuiGraphicStyleData, 0x70]
@@ -27082,22 +24836,19 @@ class cTkNGuiGraphicStyle(Structure):
     InheritStyleFromParentLayer: Annotated[bool, Field(ctypes.c_bool, 0x17E)]
 
 
-@partial_struct
-class cTkNGuiLayoutList(Structure):
+class cTkNGuiLayoutList(PartialStruct):
     _total_size_ = 0x10
     Layouts: Annotated[basic.cTkDynamicArray[cTkNGuiLayoutListData], 0x0]
 
 
-@partial_struct
-class cTkNGuiTextStyle(Structure):
+class cTkNGuiTextStyle(PartialStruct):
     _total_size_ = 0xB4
     Active: Annotated[cTkNGuiTextStyleData, 0x0]
     Default: Annotated[cTkNGuiTextStyleData, 0x3C]
     Highlight: Annotated[cTkNGuiTextStyleData, 0x78]
 
 
-@partial_struct
-class cTkNGuiUserSettings(Structure):
+class cTkNGuiUserSettings(PartialStruct):
     _total_size_ = 0x21A8
     AnimationViewerRecents: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 10, 0x0)]
     AnimationViewerRecentWindows: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 10, 0xA0)]
@@ -27121,37 +24872,32 @@ class cTkNGuiUserSettings(Structure):
     FileBrowserAutoBuildTree: Annotated[bool, Field(ctypes.c_bool, 0x21A3)]
 
 
-@partial_struct
-class cTkNavMeshAreaFlagNavigability(Structure):
+class cTkNavMeshAreaFlagNavigability(PartialStruct):
     _total_size_ = 0x10
     Navigability: Annotated[cTkNavMeshAreaNavigability, 0x0]
     AreaFlag: Annotated[c_enum8[enums.cTkNavMeshAreaFlags], 0xC]
 
 
-@partial_struct
-class cTkNavMeshAreaGroup(Structure):
+class cTkNavMeshAreaGroup(PartialStruct):
     _total_size_ = 0x20
     Areas: Annotated[basic.cTkDynamicArray[c_enum8[enums.cTkNavMeshAreaType]], 0x0]
     GroupId: Annotated[basic.TkID0x10, 0x10]
 
 
-@partial_struct
-class cTkNavMeshAreaGroupNavigability(Structure):
+class cTkNavMeshAreaGroupNavigability(PartialStruct):
     _total_size_ = 0x20
     AreaGroupId: Annotated[basic.TkID0x10, 0x0]
     Navigability: Annotated[cTkNavMeshAreaNavigability, 0x10]
 
 
-@partial_struct
-class cTkNavMeshInclusionParams(Structure):
+class cTkNavMeshInclusionParams(PartialStruct):
     _total_size_ = 0x3
     ApplyMinSizeRequirements: Annotated[bool, Field(ctypes.c_bool, 0x0)]
     AreaType: Annotated[c_enum8[enums.cTkNavMeshAreaType], 0x1]
     InclusionType: Annotated[c_enum8[enums.cTkNavMeshInclusionType], 0x2]
 
 
-@partial_struct
-class cTkNavMeshPathingQualitySettings(Structure):
+class cTkNavMeshPathingQualitySettings(PartialStruct):
     _total_size_ = 0x48
     VelocitySamplingParams: Annotated[cTkNavMeshVelocitySamplingParams, 0x0]
     CollisionQueryRange: Annotated[float, Field(ctypes.c_float, 0x3C)]
@@ -27159,21 +24905,18 @@ class cTkNavMeshPathingQualitySettings(Structure):
     UseRaycastShortcuts: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cTkNavModifierComponentData(Structure):
+class cTkNavModifierComponentData(PartialStruct):
     _total_size_ = 0x3
     NavMeshInclusion: Annotated[cTkNavMeshInclusionParams, 0x0]
 
 
-@partial_struct
-class cTkNodeDistributionComponentData(Structure):
+class cTkNodeDistributionComponentData(PartialStruct):
     _total_size_ = 0x18
     Entries: Annotated[basic.cTkDynamicArray[cTkNodeDistributionEntry], 0x0]
     HideNotDestroy: Annotated[bool, Field(ctypes.c_bool, 0x10)]
 
 
-@partial_struct
-class cTkNoiseFeatureData(Structure):
+class cTkNoiseFeatureData(PartialStruct):
     _total_size_ = 0x40
 
     class eFeatureTypeEnum(IntEnum):
@@ -27200,15 +24943,13 @@ class cTkNoiseFeatureData(Structure):
     Trench: Annotated[bool, Field(ctypes.c_bool, 0x3E)]
 
 
-@partial_struct
-class cTkNoiseFlattenFixedPosition(Structure):
+class cTkNoiseFlattenFixedPosition(PartialStruct):
     _total_size_ = 0x40
     Position: Annotated[basic.Vector3f, 0x0]
     FlattenPoint: Annotated[cTkNoiseFlattenPoint, 0x10]
 
 
-@partial_struct
-class cTkNoiseUberLayerData(Structure):
+class cTkNoiseUberLayerData(PartialStruct):
     _total_size_ = 0x84
     NoiseData: Annotated[cTkNoiseUberData, 0x0]
     Height: Annotated[float, Field(ctypes.c_float, 0x40)]
@@ -27237,14 +24978,12 @@ class cTkNoiseUberLayerData(Structure):
     Subtract: Annotated[bool, Field(ctypes.c_bool, 0x81)]
 
 
-@partial_struct
-class cTkOpenVRControllerList(Structure):
+class cTkOpenVRControllerList(PartialStruct):
     _total_size_ = 0x10
     Devices: Annotated[basic.cTkDynamicArray[cTkOpenVRControllerLookup], 0x0]
 
 
-@partial_struct
-class cTkParticleData(Structure):
+class cTkParticleData(PartialStruct):
     _total_size_ = 0x5F0
     SecondRotationInfo: Annotated[cTkEmitterRotation, 0x0]
     ColourEnd: Annotated[basic.Colour, 0x60]
@@ -27371,8 +25110,7 @@ class cTkParticleData(Structure):
     UseColourStartPalette: Annotated[bool, Field(ctypes.c_bool, 0x5EB)]
 
 
-@partial_struct
-class cTkPhysicsComponentData(Structure):
+class cTkPhysicsComponentData(PartialStruct):
     _total_size_ = 0x60
     Data: Annotated[cTkPhysicsData, 0x0]
     CollisionGroup: Annotated[c_enum32[enums.cGcPhysicsCollisionGroups], 0x20]
@@ -27423,33 +25161,28 @@ class cTkPhysicsComponentData(Structure):
     Walkable: Annotated[bool, Field(ctypes.c_bool, 0x5D)]
 
 
-@partial_struct
-class cTkProceduralInstance(Structure):
+class cTkProceduralInstance(PartialStruct):
     _total_size_ = 0x180
     Data: Annotated[tuple[cTkProceduralInstanceData, ...], Field(cTkProceduralInstanceData * 16, 0x0)]
 
 
-@partial_struct
-class cTkProceduralTextureChosenOptionList(Structure):
+class cTkProceduralTextureChosenOptionList(PartialStruct):
     _total_size_ = 0x10
     Samplers: Annotated[basic.cTkDynamicArray[cTkProceduralTextureChosenOptionSampler], 0x0]
 
 
-@partial_struct
-class cTkReplacementResource(Structure):
+class cTkReplacementResource(PartialStruct):
     _total_size_ = 0x30
     Original: Annotated[cTkTextureResource, 0x0]
     Replacement: Annotated[cTkTextureResource, 0x18]
 
 
-@partial_struct
-class cTkReplacementResourceTable(Structure):
+class cTkReplacementResourceTable(PartialStruct):
     _total_size_ = 0x10
     Data: Annotated[basic.cTkDynamicArray[cTkReplacementResource], 0x0]
 
 
-@partial_struct
-class cTkSceneNodeData(Structure):
+class cTkSceneNodeData(PartialStruct):
     _total_size_ = 0x80
     Attributes: Annotated[basic.cTkDynamicArray[cTkSceneNodeAttributeData], 0x0]
     Children: Annotated["basic.cTkDynamicArray[cTkSceneNodeData]", 0x10]
@@ -27461,8 +25194,7 @@ class cTkSceneNodeData(Structure):
     PlatformExclusion: Annotated[int, Field(ctypes.c_int8, 0x78)]
 
 
-@partial_struct
-class cTkShearWindData(Structure):
+class cTkShearWindData(PartialStruct):
     _total_size_ = 0x80
     Name: Annotated[basic.TkID0x10, 0x0]
     Octave0: Annotated[cTkShearWindOctaveData, 0x10]
@@ -27479,8 +25211,7 @@ class cTkShearWindData(Structure):
     WindStrengthToVertpush: Annotated[float, Field(ctypes.c_float, 0x7C)]
 
 
-@partial_struct
-class cTkSketchComponentData(Structure):
+class cTkSketchComponentData(PartialStruct):
     _total_size_ = 0x20
     Nodes: Annotated[basic.cTkDynamicArray[cTkSketchNodeData], 0x0]
     GraphPosX: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -27489,8 +25220,7 @@ class cTkSketchComponentData(Structure):
     UpdateRateMultiplier: Annotated[float, Field(ctypes.c_float, 0x1C)]
 
 
-@partial_struct
-class cTkStaticPhysicsComponentData(Structure):
+class cTkStaticPhysicsComponentData(PartialStruct):
     _total_size_ = 0x34
     Data: Annotated[cTkPhysicsData, 0x0]
 
@@ -27512,8 +25242,7 @@ class cTkStaticPhysicsComponentData(Structure):
     UseAsteroidCollision: Annotated[bool, Field(ctypes.c_bool, 0x33)]
 
 
-@partial_struct
-class cTkTestMetadata(Structure):
+class cTkTestMetadata(PartialStruct):
     _total_size_ = 0x1310
     DocOptionalVector: Annotated[basic.Vector3f, 0x0]
     TestColour: Annotated[basic.Colour, 0x10]
@@ -27627,20 +25356,17 @@ class cTkTestMetadata(Structure):
     TestInt8: Annotated[int, Field(ctypes.c_int8, 0x1307)]
 
 
-@partial_struct
-class cTkTriggerVolumeData(Structure):
+class cTkTriggerVolumeData(PartialStruct):
     _total_size_ = 0x4
     TriggerVolumeType: Annotated[c_enum32[enums.cTkVolumeTriggerType], 0x0]
 
 
-@partial_struct
-class cTkTrophyData(Structure):
+class cTkTrophyData(PartialStruct):
     _total_size_ = 0x10
     Trophies: Annotated[basic.cTkDynamicArray[cTkTrophyEntry], 0x0]
 
 
-@partial_struct
-class cTkVirtualBinding(Structure):
+class cTkVirtualBinding(PartialStruct):
     _total_size_ = 0x68
     CustomLocID: Annotated[basic.cTkFixedString0x20, 0x0]
     AltHudLayerIDs: Annotated[basic.cTkDynamicArray[cTkVirtualBindingAltLayer], 0x20]
@@ -27657,8 +25383,7 @@ class cTkVirtualBinding(Structure):
     SupportsJoystick: Annotated[bool, Field(ctypes.c_bool, 0x64)]
 
 
-@partial_struct
-class cTkVolumeNavMeshBuildParams(Structure):
+class cTkVolumeNavMeshBuildParams(PartialStruct):
     _total_size_ = 0xA0
     FixedBoundsMax: Annotated[basic.Vector3f, 0x0]
     FixedBoundsMin: Annotated[basic.Vector3f, 0x10]
@@ -27678,8 +25403,7 @@ class cTkVolumeNavMeshBuildParams(Structure):
     VolumeNavMeshBoundsMethod: Annotated[c_enum32[eVolumeNavMeshBoundsMethodEnum], 0x98]
 
 
-@partial_struct
-class cTkWaterConditionData(Structure):
+class cTkWaterConditionData(PartialStruct):
     _total_size_ = 0x38
     Waves: Annotated[basic.cTkDynamicArray[cTkWaveInputData], 0x0]
     FoamProperties: Annotated[cTkFoamProperties, 0x10]
@@ -27687,8 +25411,7 @@ class cTkWaterConditionData(Structure):
     WaveRTPCStrength: Annotated[float, Field(ctypes.c_float, 0x34)]
 
 
-@partial_struct
-class cTkWaterData(Structure):
+class cTkWaterData(PartialStruct):
     _total_size_ = 0xBC0
     WaterConditions: Annotated[tuple[cTkWaterConditionData, ...], Field(cTkWaterConditionData * 15, 0x0)]
     BiomeSpecificUsage: Annotated[
@@ -27700,8 +25423,7 @@ class cTkWaterData(Structure):
     MinimumWavelength: Annotated[float, Field(ctypes.c_float, 0xBB8)]
 
 
-@partial_struct
-class cGcAIShipSpawnData(Structure):
+class cGcAIShipSpawnData(PartialStruct):
     _total_size_ = 0x160
     OffsetSphereOffset: Annotated[basic.Vector3f, 0x0]
     MarkerData: Annotated[cGcAIShipSpawnMarkerData, 0x10]
@@ -27731,8 +25453,7 @@ class cGcAIShipSpawnData(Structure):
     WarpIn: Annotated[bool, Field(ctypes.c_bool, 0x151)]
 
 
-@partial_struct
-class cGcAISpaceshipGlobals(Structure):
+class cGcAISpaceshipGlobals(PartialStruct):
     _total_size_ = 0xF00
     PlayerSquadronConfig: Annotated[cGcPlayerSquadronConfig, 0x0]
     AlertLightColour: Annotated[basic.Colour, 0x230]
@@ -28164,8 +25885,7 @@ class cGcAISpaceshipGlobals(Structure):
     WarpInCurve: Annotated[c_enum8[enums.cTkCurveType], 0xEF5]
 
 
-@partial_struct
-class cGcAISpaceshipManagerData(Structure):
+class cGcAISpaceshipManagerData(PartialStruct):
     _total_size_ = 0x90
     SystemSpaceships: Annotated[
         tuple[cGcAISpaceshipModelDataArray, ...], Field(cGcAISpaceshipModelDataArray * 6, 0x0)
@@ -28173,8 +25893,7 @@ class cGcAISpaceshipManagerData(Structure):
     ShipModels: Annotated[basic.HashMap[cGcAISpaceshipModelData], 0x60]
 
 
-@partial_struct
-class cGcActionSet(Structure):
+class cGcActionSet(PartialStruct):
     _total_size_ = 0xA8
     LocTag: Annotated[basic.cTkFixedString0x20, 0x0]
     Actions: Annotated[basic.cTkDynamicArray[cGcActionSetAction], 0x20]
@@ -28186,14 +25905,12 @@ class cGcActionSet(Structure):
     ParentExternalId: Annotated[basic.cTkFixedString0x20, 0x88]
 
 
-@partial_struct
-class cGcActionSets(Structure):
+class cGcActionSets(PartialStruct):
     _total_size_ = 0x10
     ActionSets: Annotated[basic.cTkDynamicArray[cGcActionSet], 0x0]
 
 
-@partial_struct
-class cGcAdditionalOptionMissionOverride(Structure):
+class cGcAdditionalOptionMissionOverride(PartialStruct):
     _total_size_ = 0x120
     Option: Annotated[cGcAlienPuzzleOption, 0x0]
     ApplicableSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0xF8]
@@ -28201,8 +25918,7 @@ class cGcAdditionalOptionMissionOverride(Structure):
     MissionMustBeSelected: Annotated[bool, Field(ctypes.c_bool, 0x118)]
 
 
-@partial_struct
-class cGcAlienPuzzleEntry(Structure):
+class cGcAlienPuzzleEntry(PartialStruct):
     _total_size_ = 0x118
     Id: Annotated[basic.TkID0x20, 0x0]
     RequiresScanEvent: Annotated[basic.TkID0x20, 0x20]
@@ -28245,14 +25961,12 @@ class cGcAlienPuzzleEntry(Structure):
     UseTitleOverrideInLabel: Annotated[bool, Field(ctypes.c_bool, 0x112)]
 
 
-@partial_struct
-class cGcAlienPuzzleTable(Structure):
+class cGcAlienPuzzleTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcAlienPuzzleEntry], 0x0]
 
 
-@partial_struct
-class cGcAsteroidGeneratorAssignment(Structure):
+class cGcAsteroidGeneratorAssignment(PartialStruct):
     _total_size_ = 0x48
     Seed: Annotated[basic.GcSeed, 0x0]
     Locator: Annotated[cGcSolarSystemLocatorChoice, 0x10]
@@ -28260,8 +25974,7 @@ class cGcAsteroidGeneratorAssignment(Structure):
     PlanetIndex: Annotated[int, Field(ctypes.c_int32, 0x40)]
 
 
-@partial_struct
-class cGcAsteroidGeneratorRing(Structure):
+class cGcAsteroidGeneratorRing(PartialStruct):
     _total_size_ = 0x80
     Rotation: Annotated[basic.Vector3f, 0x0]
     Assignment: Annotated[cGcAsteroidGeneratorAssignment, 0x10]
@@ -28274,8 +25987,7 @@ class cGcAsteroidGeneratorRing(Structure):
     FlipPush: Annotated[bool, Field(ctypes.c_bool, 0x70)]
 
 
-@partial_struct
-class cGcAsteroidGeneratorSlab(Structure):
+class cGcAsteroidGeneratorSlab(PartialStruct):
     _total_size_ = 0x80
     Rotation: Annotated[basic.Vector3f, 0x0]
     Scale: Annotated[basic.Vector3f, 0x10]
@@ -28285,8 +25997,7 @@ class cGcAsteroidGeneratorSlab(Structure):
     NoiseScale: Annotated[float, Field(ctypes.c_float, 0x70)]
 
 
-@partial_struct
-class cGcAsteroidGeneratorSurround(Structure):
+class cGcAsteroidGeneratorSurround(PartialStruct):
     _total_size_ = 0x60
     Assignment: Annotated[cGcAsteroidGeneratorAssignment, 0x0]
     LowerRadius: Annotated[float, Field(ctypes.c_float, 0x48)]
@@ -28296,8 +26007,7 @@ class cGcAsteroidGeneratorSurround(Structure):
     UpperRadius: Annotated[float, Field(ctypes.c_float, 0x58)]
 
 
-@partial_struct
-class cGcAtlasDiscovery(Structure):
+class cGcAtlasDiscovery(PartialStruct):
     _total_size_ = 0x2E0
     MessageData: Annotated[cGcAtlasMessage, 0x0]
     Data: Annotated[cGcAtlasDiscoveryData, 0xB0]
@@ -28308,8 +26018,7 @@ class cGcAtlasDiscovery(Structure):
     PTK: Annotated[basic.cTkFixedString0x20, 0x2C0]
 
 
-@partial_struct
-class cGcBackgroundSpaceEncounterInfo(Structure):
+class cGcBackgroundSpaceEncounterInfo(PartialStruct):
     _total_size_ = 0xC0
     Encounter: Annotated[cGcPulseEncounterSpawnObject, 0x0]
     SpawnConditions: Annotated[cGcBackgroundSpaceEncounterSpawnConditions, 0x78]
@@ -28321,8 +26030,7 @@ class cGcBackgroundSpaceEncounterInfo(Structure):
     SpawnDistance: Annotated[float, Field(ctypes.c_float, 0xB8)]
 
 
-@partial_struct
-class cGcBaseBuildingEntry(Structure):
+class cGcBaseBuildingEntry(PartialStruct):
     _total_size_ = 0x2B8
     LinkGridData: Annotated[cGcBaseLinkGridData, 0x0]
     ColourPaletteGroupId: Annotated[basic.TkID0x20, 0x58]
@@ -28408,35 +26116,30 @@ class cGcBaseBuildingEntry(Structure):
     UseProductIDOverrideInSpace: Annotated[bool, Field(ctypes.c_bool, 0x2B2)]
 
 
-@partial_struct
-class cGcBaseBuildingPart(Structure):
+class cGcBaseBuildingPart(PartialStruct):
     _total_size_ = 0x30
     ID: Annotated[basic.TkID0x20, 0x0]
     StyleModels: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartStyleModel], 0x20]
 
 
-@partial_struct
-class cGcBaseBuildingPartNavData(Structure):
+class cGcBaseBuildingPartNavData(PartialStruct):
     _total_size_ = 0x40
     PartID: Annotated[basic.TkID0x20, 0x0]
     NavNodeData: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartNavNodeData], 0x20]
     SharedInteractions: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartInteractionData], 0x30]
 
 
-@partial_struct
-class cGcBaseBuildingPartsNavDataTable(Structure):
+class cGcBaseBuildingPartsNavDataTable(PartialStruct):
     _total_size_ = 0x10
     Parts: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPartNavData], 0x0]
 
 
-@partial_struct
-class cGcBaseBuildingPartsTable(Structure):
+class cGcBaseBuildingPartsTable(PartialStruct):
     _total_size_ = 0x10
     Parts: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPart], 0x0]
 
 
-@partial_struct
-class cGcBaseBuildingTable(Structure):
+class cGcBaseBuildingTable(PartialStruct):
     _total_size_ = 0x1F8
     RelativesTabSetupData: Annotated[cGcBaseBuildingGroup, 0x0]
     Properties: Annotated[cGcBaseBuildingProperties, 0x60]
@@ -28457,8 +26160,7 @@ class cGcBaseBuildingTable(Structure):
     Palettes: Annotated[basic.cTkDynamicArray[cGcBaseBuildingPalette], 0x1E8]
 
 
-@partial_struct
-class cGcBiomeData(Structure):
+class cGcBiomeData(PartialStruct):
     _total_size_ = 0x300
     CloudSettings: Annotated[cGcBiomeCloudSettings, 0x0]
     FloraLifeLocID: Annotated[basic.cTkFixedString0x20, 0x60]
@@ -28480,8 +26182,7 @@ class cGcBiomeData(Structure):
     FuelMultiplier: Annotated[float, Field(ctypes.c_float, 0x2FC)]
 
 
-@partial_struct
-class cGcBountySpawnInfo(Structure):
+class cGcBountySpawnInfo(PartialStruct):
     _total_size_ = 0x1C0
     Data: Annotated[cGcAIShipSpawnData, 0x0]
     Label: Annotated[basic.cTkFixedString0x20, 0x160]
@@ -28490,8 +26191,7 @@ class cGcBountySpawnInfo(Structure):
     Id: Annotated[basic.TkID0x10, 0x1A8]
 
 
-@partial_struct
-class cGcButtonSpawn(Structure):
+class cGcButtonSpawn(PartialStruct):
     _total_size_ = 0x28
     Offset: Annotated[cGcButtonSpawnOffset, 0x0]
     Button: Annotated[c_enum32[enums.cTkInputEnum], 0x20]
@@ -28506,14 +26206,12 @@ class cGcButtonSpawn(Structure):
     Event: Annotated[c_enum32[eEventEnum], 0x24]
 
 
-@partial_struct
-class cGcButtonSpawnTable(Structure):
+class cGcButtonSpawnTable(PartialStruct):
     _total_size_ = 0x10
     ButtonSpawns: Annotated[basic.cTkDynamicArray[cGcButtonSpawn], 0x0]
 
 
-@partial_struct
-class cGcCameraGlobals(Structure):
+class cGcCameraGlobals(PartialStruct):
     _total_size_ = 0x5110
     CameraCreatureCustomiseBack: Annotated[cTkModelRendererData, 0x0]
     CameraCreatureCustomiseDefault: Annotated[cTkModelRendererData, 0xC0]
@@ -28917,8 +26615,7 @@ class cGcCameraGlobals(Structure):
     PauseThirdPersonCamInPause: Annotated[bool, Field(ctypes.c_bool, 0x5108)]
 
 
-@partial_struct
-class cGcClothPiece(Structure):
+class cGcClothPiece(PartialStruct):
     _total_size_ = 0x288
     Advanced: Annotated[cGcAdvancedTweaks, 0x0]
     AttachedNodes: Annotated[basic.cTkDynamicArray[cGcAttachedNode], 0x40]
@@ -28960,27 +26657,23 @@ class cGcClothPiece(Structure):
     MoreWindAtBottom: Annotated[bool, Field(ctypes.c_bool, 0x280)]
 
 
-@partial_struct
-class cGcCollisionTable(Structure):
+class cGcCollisionTable(PartialStruct):
     _total_size_ = 0x10
     CollisionTable: Annotated[basic.cTkDynamicArray[cGcPhysicsCollisionGroupCollidesWith], 0x0]
 
 
-@partial_struct
-class cGcCompositeCurveData(Structure):
+class cGcCompositeCurveData(PartialStruct):
     _total_size_ = 0x18
     Elements: Annotated[basic.cTkDynamicArray[cGcCompositeCurveElementData], 0x0]
     StartValue: Annotated[float, Field(ctypes.c_float, 0x10)]
 
 
-@partial_struct
-class cGcCreatureCrystalMovementData(Structure):
+class cGcCreatureCrystalMovementData(PartialStruct):
     _total_size_ = 0x10
     Params: Annotated[basic.cTkDynamicArray[cGcCreatureCrystalMovementDataParams], 0x0]
 
 
-@partial_struct
-class cGcCreatureFullBodyIKComponentData(Structure):
+class cGcCreatureFullBodyIKComponentData(PartialStruct):
     _total_size_ = 0x80
     JointData: Annotated[basic.cTkDynamicArray[cGcCreatureIkData], 0x0]
     PistonData: Annotated[basic.cTkDynamicArray[cGcIkPistonData], 0x10]
@@ -29015,8 +26708,7 @@ class cGcCreatureFullBodyIKComponentData(Structure):
     UsePistons: Annotated[bool, Field(ctypes.c_bool, 0x7B)]
 
 
-@partial_struct
-class cGcCreatureGenerationArchetypes(Structure):
+class cGcCreatureGenerationArchetypes(PartialStruct):
     _total_size_ = 0x40
     AirArchetypes: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationDomainTable], 0x0]
     CaveArchetypes: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationDomainTable], 0x10]
@@ -29024,22 +26716,19 @@ class cGcCreatureGenerationArchetypes(Structure):
     WaterArchetypes: Annotated[basic.cTkDynamicArray[cGcCreatureGenerationDomainTable], 0x30]
 
 
-@partial_struct
-class cGcCreatureGenerationOptionalWeightedList(Structure):
+class cGcCreatureGenerationOptionalWeightedList(PartialStruct):
     _total_size_ = 0x48
     Archetypes: Annotated[cGcCreatureGenerationWeightedList, 0x0]
     Probability: Annotated[float, Field(ctypes.c_float, 0x40)]
     OverrideAllDomains: Annotated[bool, Field(ctypes.c_bool, 0x44)]
 
 
-@partial_struct
-class cGcCreatureHoverMovementData(Structure):
+class cGcCreatureHoverMovementData(PartialStruct):
     _total_size_ = 0x10
     Params: Annotated[basic.cTkDynamicArray[cGcCreatureHoverMovementDataParams], 0x0]
 
 
-@partial_struct
-class cGcCreatureRoleData(Structure):
+class cGcCreatureRoleData(PartialStruct):
     _total_size_ = 0x5D8
     Info: Annotated[cGcCreatureInfo, 0x0]
     Description: Annotated[cGcCreatureRoleDescription, 0x518]
@@ -29053,8 +26742,7 @@ class cGcCreatureRoleData(Structure):
     Type: Annotated[c_enum32[enums.cGcCreatureTypes], 0x5D0]
 
 
-@partial_struct
-class cGcCreatureRoleDataTable(Structure):
+class cGcCreatureRoleDataTable(PartialStruct):
     _total_size_ = 0x20
     AvailableRoles: Annotated[basic.cTkDynamicArray[cGcCreatureRoleData], 0x0]
     MaxProportionFlying: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -29062,8 +26750,7 @@ class cGcCreatureRoleDataTable(Structure):
     HasSandWorms: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cGcCustomisationBannerGroup(Structure):
+class cGcCustomisationBannerGroup(PartialStruct):
     _total_size_ = 0x870
     BackgroundColours: Annotated[cGcPaletteData, 0x0]
     MainColours: Annotated[cGcPaletteData, 0x410]
@@ -29072,8 +26759,7 @@ class cGcCustomisationBannerGroup(Structure):
     BannerImages: Annotated[basic.cTkDynamicArray[cGcCustomisationBannerImageData], 0x860]
 
 
-@partial_struct
-class cGcCustomisationMultiTextureOption(Structure):
+class cGcCustomisationMultiTextureOption(PartialStruct):
     _total_size_ = 0x40
     MultiTextureOptionsID: Annotated[basic.TkID0x10, 0x0]
     Options: Annotated[basic.cTkDynamicArray[cGcCustomisationMultiTextureOptionList], 0x10]
@@ -29081,15 +26767,13 @@ class cGcCustomisationMultiTextureOption(Structure):
     Tips: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x20], 0x30]
 
 
-@partial_struct
-class cGcCustomisationTextureOptions(Structure):
+class cGcCustomisationTextureOptions(PartialStruct):
     _total_size_ = 0x20
     MultiTextureOptions: Annotated[basic.cTkDynamicArray[cGcCustomisationMultiTextureOption], 0x0]
     TextureOptions: Annotated[basic.cTkDynamicArray[cGcCustomisationTextureOption], 0x10]
 
 
-@partial_struct
-class cGcCustomisationThrusterEffect(Structure):
+class cGcCustomisationThrusterEffect(PartialStruct):
     _total_size_ = 0x70
     LightColour: Annotated[basic.Colour, 0x0]
     Tip: Annotated[basic.cTkFixedString0x20, 0x10]
@@ -29100,8 +26784,7 @@ class cGcCustomisationThrusterEffect(Structure):
     HiddenInCustomiser: Annotated[bool, Field(ctypes.c_bool, 0x61)]
 
 
-@partial_struct
-class cGcCustomisationThrusterEffects(Structure):
+class cGcCustomisationThrusterEffects(PartialStruct):
     _total_size_ = 0x40
     BackpackData: Annotated[basic.cTkDynamicArray[cGcCustomisationBackpackData], 0x0]
     FreighterEngineEffects: Annotated[basic.cTkDynamicArray[cGcCustomisationFreighterEngineEffect], 0x10]
@@ -29109,8 +26792,7 @@ class cGcCustomisationThrusterEffects(Structure):
     ShipEffects: Annotated[basic.cTkDynamicArray[cGcCustomisationShipTrails], 0x30]
 
 
-@partial_struct
-class cGcDestructableComponentData(Structure):
+class cGcDestructableComponentData(PartialStruct):
     _total_size_ = 0x1E0
     RarityLocators: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 3, 0x0)]
     DestroyedModel: Annotated[cTkModelResource, 0x30]
@@ -29173,8 +26855,7 @@ class cGcDestructableComponentData(Structure):
     UseSystemColorsForTexture: Annotated[bool, Field(ctypes.c_bool, 0x1DC)]
 
 
-@partial_struct
-class cGcEnvironmentGlobals(Structure):
+class cGcEnvironmentGlobals(PartialStruct):
     _total_size_ = 0x750
     CloudProperties: Annotated[cGcCloudProperties, 0x0]
     IndoorAmbientColour: Annotated[basic.Colour, 0xE0]
@@ -29326,21 +27007,18 @@ class cGcEnvironmentGlobals(Structure):
     MatchPlantPalettes: Annotated[bool, Field(ctypes.c_bool, 0x743)]
 
 
-@partial_struct
-class cGcExpeditionEventTable(Structure):
+class cGcExpeditionEventTable(PartialStruct):
     _total_size_ = 0x20
     Events: Annotated[basic.cTkDynamicArray[cGcExpeditionEventData], 0x0]
     InterventionEvents: Annotated[basic.cTkDynamicArray[cGcExpeditionInterventionEventData], 0x10]
 
 
-@partial_struct
-class cGcExpeditionRewardTable(Structure):
+class cGcExpeditionRewardTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcGenericRewardTableEntry], 0x0]
 
 
-@partial_struct
-class cGcExternalObjectFileList(Structure):
+class cGcExternalObjectFileList(PartialStruct):
     _total_size_ = 0xE0
     ExternalObjectFiles: Annotated[basic.cTkDynamicArray[cGcExternalObjectListOptions], 0x0]
     ForceOnDuringSeasons: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -29366,8 +27044,7 @@ class cGcExternalObjectFileList(Structure):
     OnlyOnScrapWorlds: Annotated[bool, Field(ctypes.c_bool, 0xDC)]
 
 
-@partial_struct
-class cGcFishingGlobals(Structure):
+class cGcFishingGlobals(PartialStruct):
     _total_size_ = 0x2D0
     CastLaunchOffset: Annotated[basic.Vector3f, 0x0]
     LineColourBite: Annotated[basic.Colour, 0x10]
@@ -29467,8 +27144,7 @@ class cGcFishingGlobals(Structure):
     LineUsesLineRenderer: Annotated[bool, Field(ctypes.c_bool, 0x2CB)]
 
 
-@partial_struct
-class cGcFleetGlobals(Structure):
+class cGcFleetGlobals(PartialStruct):
     _total_size_ = 0x14A0
     CompletedFrigateHologramScanEffect: Annotated[cGcScanEffectData, 0x0]
     DamagedFrigateHologramScanEffect: Annotated[cGcScanEffectData, 0x50]
@@ -29635,8 +27311,7 @@ class cGcFleetGlobals(Structure):
     ShowSeeds: Annotated[bool, Field(ctypes.c_bool, 0x1494)]
 
 
-@partial_struct
-class cGcGalaxyStarAttributesData(Structure):
+class cGcGalaxyStarAttributesData(PartialStruct):
     _total_size_ = 0x6B0
     SpacePoiIds: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 32, 0x0)]
     SpacePoiSeeds: Annotated[tuple[basic.GcSeed, ...], Field(basic.GcSeed * 32, 0x200)]
@@ -29665,8 +27340,7 @@ class cGcGalaxyStarAttributesData(Structure):
     IsSystemSafe: Annotated[bool, Field(ctypes.c_bool, 0x6A8)]
 
 
-@partial_struct
-class cGcGameTableAIPlayerConfigPetBattler(Structure):
+class cGcGameTableAIPlayerConfigPetBattler(PartialStruct):
     _total_size_ = 0xA0
     Pets: Annotated[tuple[cGcGameTableAIPlayerPetConfig, ...], Field(cGcGameTableAIPlayerPetConfig * 3, 0x0)]
     CustomTeamSeed: Annotated[basic.GcSeed, 0x78]
@@ -29681,8 +27355,7 @@ class cGcGameTableAIPlayerConfigPetBattler(Structure):
     PetBattleAITeamSeedSource: Annotated[c_enum32[ePetBattleAITeamSeedSourceEnum], 0x98]
 
 
-@partial_struct
-class cGcGameTableGlobals(Structure):
+class cGcGameTableGlobals(PartialStruct):
     _total_size_ = 0x2440
     PetAffinityGlowColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 9, 0x0)]
     PetBattleVRPanelOffset: Annotated[tuple[basic.Vector3f, ...], Field(basic.Vector3f * 7, 0x90)]
@@ -29852,8 +27525,7 @@ class cGcGameTableGlobals(Structure):
     ShowDebugStatus: Annotated[bool, Field(ctypes.c_bool, 0x243E)]
 
 
-@partial_struct
-class cGcGameTableNPCEventReactionList(Structure):
+class cGcGameTableNPCEventReactionList(PartialStruct):
     _total_size_ = 0x20
     Animations: Annotated[basic.cTkDynamicArray[cGcNPCProbabilityReactionData], 0x0]
     MinEventScale: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -29861,8 +27533,7 @@ class cGcGameTableNPCEventReactionList(Structure):
     ReactionChance: Annotated[float, Field(ctypes.c_float, 0x18)]
 
 
-@partial_struct
-class cGcGameplayGlobals(Structure):
+class cGcGameplayGlobals(PartialStruct):
     _total_size_ = 0x1CC0
     DiscoveryTrimSettings: Annotated[cGcDiscoveryTrimSettings, 0x0]
     HUDTarget: Annotated[cGcShipHUDTargetData, 0x150]
@@ -30561,14 +28232,12 @@ class cGcGameplayGlobals(Structure):
     UseTradingCostTable: Annotated[bool, Field(ctypes.c_bool, 0x1CBE)]
 
 
-@partial_struct
-class cGcGrabbableComponentData(Structure):
+class cGcGrabbableComponentData(PartialStruct):
     _total_size_ = 0x10
     GrabbableDataArray: Annotated[basic.cTkDynamicArray[cGcGrabbableData], 0x0]
 
 
-@partial_struct
-class cGcGraphicsGlobals(Structure):
+class cGcGraphicsGlobals(PartialStruct):
     _total_size_ = 0x1350
     ImGui: Annotated[cTkImGuiSettings, 0x0]
     ShellsSettings: Annotated[tuple[basic.Vector4f, ...], Field(basic.Vector4f * 4, 0x190)]
@@ -30899,20 +28568,17 @@ class cGcGraphicsGlobals(Structure):
     UseTaaResolve: Annotated[bool, Field(ctypes.c_bool, 0x1343)]
 
 
-@partial_struct
-class cGcHeavyAirSetting(Structure):
+class cGcHeavyAirSetting(PartialStruct):
     _total_size_ = 0x190
     Settings: Annotated[tuple[cGcHeavyAirSettingValues, ...], Field(cGcHeavyAirSettingValues * 5, 0x0)]
 
 
-@partial_struct
-class cGcHotActionsSaveData(Structure):
+class cGcHotActionsSaveData(PartialStruct):
     _total_size_ = 0x140
     KeyActions: Annotated[tuple[cGcQuickMenuActionSaveData, ...], Field(cGcQuickMenuActionSaveData * 10, 0x0)]
 
 
-@partial_struct
-class cGcIKConstraint(Structure):
+class cGcIKConstraint(PartialStruct):
     _total_size_ = 0x150
     DefaultState: Annotated[cGcPlayerCharacterIKOverrideData, 0x0]
     Id: Annotated[basic.TkID0x10, 0x20]
@@ -30921,8 +28587,7 @@ class cGcIKConstraint(Structure):
     JointName: Annotated[basic.cTkFixedString0x100, 0x44]
 
 
-@partial_struct
-class cGcInputBinding(Structure):
+class cGcInputBinding(PartialStruct):
     _total_size_ = 0x78
     VirtualBinding: Annotated[cTkVirtualBinding, 0x0]
     Action: Annotated[c_enum32[enums.cGcInputActions], 0x68]
@@ -30930,21 +28595,18 @@ class cGcInputBinding(Structure):
     Button: Annotated[c_enum32[enums.cTkInputEnum], 0x70]
 
 
-@partial_struct
-class cGcInputBindingSet(Structure):
+class cGcInputBindingSet(PartialStruct):
     _total_size_ = 0x18
     InputBindings: Annotated[basic.cTkDynamicArray[cGcInputBinding], 0x0]
     Type: Annotated[c_enum32[enums.cGcActionSetType], 0x10]
 
 
-@partial_struct
-class cGcInputBindings(Structure):
+class cGcInputBindings(PartialStruct):
     _total_size_ = 0x10
     InputBindingSets: Annotated[basic.cTkDynamicArray[cGcInputBindingSet], 0x0]
 
 
-@partial_struct
-class cGcInteractionComponentData(Structure):
+class cGcInteractionComponentData(PartialStruct):
     _total_size_ = 0x3E0
     Renderer: Annotated[cTkModelRendererData, 0x0]
     RendererAlt: Annotated[cTkModelRendererData, 0xC0]
@@ -31008,16 +28670,14 @@ class cGcInteractionComponentData(Structure):
     UseUnlockedInteractionIfMaintDone: Annotated[bool, Field(ctypes.c_bool, 0x3DD)]
 
 
-@partial_struct
-class cGcInventoryBaseStat(Structure):
+class cGcInventoryBaseStat(PartialStruct):
     _total_size_ = 0x30
     BaseStatID: Annotated[basic.TkID0x10, 0x0]
     LocID: Annotated[basic.TkID0x10, 0x10]
     StatBonus: Annotated[basic.cTkDynamicArray[cGcInventoryBaseStatBonus], 0x20]
 
 
-@partial_struct
-class cGcInventoryContainer(Structure):
+class cGcInventoryContainer(PartialStruct):
     _total_size_ = 0x160
     BaseStatValues: Annotated[basic.cTkDynamicArray[cGcInventoryBaseStatEntry], 0x0]
     Slots: Annotated[basic.cTkDynamicArray[cGcInventoryElement], 0x10]
@@ -31033,8 +28693,7 @@ class cGcInventoryContainer(Structure):
     IsCool: Annotated[bool, Field(ctypes.c_bool, 0x158)]
 
 
-@partial_struct
-class cGcInventoryTable(Structure):
+class cGcInventoryTable(PartialStruct):
     _total_size_ = 0x1AD0
     ShipBaseStatsData: Annotated[
         tuple[cGcInventoryGenerationBaseStatData, ...], Field(cGcInventoryGenerationBaseStatData * 12, 0x0)
@@ -31060,8 +28719,7 @@ class cGcInventoryTable(Structure):
     WeaponInventoryMaxUpgradeSize: Annotated[cGcWeaponInventoryMaxUpgradeCapacity, 0x1ABC]
 
 
-@partial_struct
-class cGcJourneyCategory(Structure):
+class cGcJourneyCategory(PartialStruct):
     _total_size_ = 0xB0
     DescriptionID: Annotated[basic.cTkFixedString0x20, 0x0]
     NameIDLower: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -31074,8 +28732,7 @@ class cGcJourneyCategory(Structure):
     Type: Annotated[c_enum32[enums.cGcJourneyCategoryType], 0xA8]
 
 
-@partial_struct
-class cGcLaserBeamData(Structure):
+class cGcLaserBeamData(PartialStruct):
     _total_size_ = 0x130
     Colour: Annotated[basic.Colour, 0x0]
     ImpactOffset: Annotated[basic.Vector3f, 0x10]
@@ -31122,8 +28779,7 @@ class cGcLaserBeamData(Structure):
     SingleHit: Annotated[bool, Field(ctypes.c_bool, 0x12C)]
 
 
-@partial_struct
-class cGcLeveledStatData(Structure):
+class cGcLeveledStatData(PartialStruct):
     _total_size_ = 0x610
     StatLevels: Annotated[tuple[cGcStatLevelData, ...], Field(cGcStatLevelData * 11, 0x0)]
     NotifyMessage: Annotated[basic.cTkFixedString0x20, 0x580]
@@ -31144,14 +28800,12 @@ class cGcLeveledStatData(Structure):
     UseRankNotStats: Annotated[bool, Field(ctypes.c_bool, 0x60F)]
 
 
-@partial_struct
-class cGcLeveledStatTable(Structure):
+class cGcLeveledStatTable(PartialStruct):
     _total_size_ = 0x10
     LeveledStatTable: Annotated[basic.cTkDynamicArray[cGcLeveledStatData], 0x0]
 
 
-@partial_struct
-class cGcMaintenanceComponentData(Structure):
+class cGcMaintenanceComponentData(PartialStruct):
     _total_size_ = 0x430
     ModelRenderData: Annotated[cTkModelRendererData, 0x0]
     ModelRenderDataAlt: Annotated[cTkModelRendererData, 0xC0]
@@ -31225,8 +28879,7 @@ class cGcMaintenanceComponentData(Structure):
     UseNetworkLock: Annotated[bool, Field(ctypes.c_bool, 0x421)]
 
 
-@partial_struct
-class cGcMaintenanceContainer(Structure):
+class cGcMaintenanceContainer(PartialStruct):
     _total_size_ = 0x1A0
     InventoryContainer: Annotated[cGcInventoryContainer, 0x0]
     AmountAccumulators: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x160]
@@ -31237,27 +28890,23 @@ class cGcMaintenanceContainer(Structure):
     Flags: Annotated[int, Field(ctypes.c_uint16, 0x198)]
 
 
-@partial_struct
-class cGcMaintenanceOverride(Structure):
+class cGcMaintenanceOverride(PartialStruct):
     _total_size_ = 0x440
     Data: Annotated[cGcMaintenanceComponentData, 0x0]
     ID: Annotated[basic.TkID0x10, 0x430]
 
 
-@partial_struct
-class cGcMaintenanceOverrideTable(Structure):
+class cGcMaintenanceOverrideTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcMaintenanceOverride], 0x0]
 
 
-@partial_struct
-class cGcMissionSchedulesTable(Structure):
+class cGcMissionSchedulesTable(PartialStruct):
     _total_size_ = 0x10
     Schedules: Annotated[basic.cTkDynamicArray[cGcMissionSchedulingData], 0x0]
 
 
-@partial_struct
-class cGcMissionSequenceStartScanEventSpecific(Structure):
+class cGcMissionSequenceStartScanEventSpecific(PartialStruct):
     _total_size_ = 0x70
     Participant: Annotated[cGcPlayerMissionParticipant, 0x0]
     Event: Annotated[basic.TkID0x20, 0x30]
@@ -31267,8 +28916,7 @@ class cGcMissionSequenceStartScanEventSpecific(Structure):
     IMeantThisAndKnowWhatItDoes: Annotated[bool, Field(ctypes.c_bool, 0x65)]
 
 
-@partial_struct
-class cGcMissionSequenceWaitForPhoto(Structure):
+class cGcMissionSequenceWaitForPhoto(PartialStruct):
     _total_size_ = 0x98
     Biomes: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcBiomeType]], 0x0]
     Buildings: Annotated[basic.cTkDynamicArray[cGcPhotoBuildings], 0x10]
@@ -31282,16 +28930,14 @@ class cGcMissionSequenceWaitForPhoto(Structure):
     TakeAmountFromSeasonData: Annotated[bool, Field(ctypes.c_bool, 0x90)]
 
 
-@partial_struct
-class cGcModBasePart(Structure):
+class cGcModBasePart(PartialStruct):
     _total_size_ = 0x600
     ProductData: Annotated[cGcProductData, 0x0]
     PartData: Annotated[cGcBaseBuildingEntry, 0x300]
     ID: Annotated[basic.cTkFixedString0x40, 0x5B8]
 
 
-@partial_struct
-class cGcModularCustomisationColourData(Structure):
+class cGcModularCustomisationColourData(PartialStruct):
     _total_size_ = 0x50
     RequiredTextureOption: Annotated[basic.TkID0x20, 0x0]
     ColourGroups: Annotated[basic.cTkDynamicArray[cGcModularCustomisationColourGroup], 0x20]
@@ -31299,8 +28945,7 @@ class cGcModularCustomisationColourData(Structure):
     RequiredTextureGroup: Annotated[basic.TkID0x10, 0x40]
 
 
-@partial_struct
-class cGcModularCustomisationConfig(Structure):
+class cGcModularCustomisationConfig(PartialStruct):
     _total_size_ = 0x290
     InteractionCameraData: Annotated[cTkModelRendererData, 0x0]
     ModelRenderData: Annotated[cTkModelRendererData, 0xC0]
@@ -31320,8 +28965,7 @@ class cGcModularCustomisationConfig(Structure):
     OverrideInteractionCamera: Annotated[bool, Field(ctypes.c_bool, 0x281)]
 
 
-@partial_struct
-class cGcModularCustomisationDataTable(Structure):
+class cGcModularCustomisationDataTable(PartialStruct):
     _total_size_ = 0x1F90
     ModularCustomisationConfigs: Annotated[
         tuple[cGcModularCustomisationConfig, ...], Field(cGcModularCustomisationConfig * 12, 0x0)
@@ -31335,8 +28979,7 @@ class cGcModularCustomisationDataTable(Structure):
     ]
 
 
-@partial_struct
-class cGcModuleOverride(Structure):
+class cGcModuleOverride(PartialStruct):
     _total_size_ = 0x28
     Module: Annotated[basic.TkID0x10, 0x0]
     Scenes: Annotated[basic.cTkDynamicArray[cGcWeightedResource], 0x10]
@@ -31344,8 +28987,7 @@ class cGcModuleOverride(Structure):
     ProbabilityMultiplier: Annotated[float, Field(ctypes.c_float, 0x24)]
 
 
-@partial_struct
-class cGcNGuiElementData(Structure):
+class cGcNGuiElementData(PartialStruct):
     _total_size_ = 0x68
     Layout: Annotated[cGcNGuiLayoutData, 0x0]
     ID: Annotated[basic.TkID0x10, 0x48]
@@ -31355,8 +28997,7 @@ class cGcNGuiElementData(Structure):
     IsHidden: Annotated[bool, Field(ctypes.c_bool, 0x61)]
 
 
-@partial_struct
-class cGcNGuiGraphicData(Structure):
+class cGcNGuiGraphicData(PartialStruct):
     _total_size_ = 0x200
     ElementData: Annotated[cGcNGuiElementData, 0x0]
     Image: Annotated[basic.VariableSizeString, 0x68]
@@ -31364,8 +29005,7 @@ class cGcNGuiGraphicData(Structure):
     Angle: Annotated[float, Field(ctypes.c_float, 0x1F8)]
 
 
-@partial_struct
-class cGcNGuiLayerData(Structure):
+class cGcNGuiLayerData(PartialStruct):
     _total_size_ = 0x220
     ElementData: Annotated[cGcNGuiElementData, 0x0]
     Children: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x68]
@@ -31383,8 +29023,7 @@ class cGcNGuiLayerData(Structure):
     AltMode: Annotated[c_enum32[eAltModeEnum], 0x218]
 
 
-@partial_struct
-class cGcNGuiPresetGraphic(Structure):
+class cGcNGuiPresetGraphic(PartialStruct):
     _total_size_ = 0x1E8
     Layout: Annotated[cGcNGuiLayoutData, 0x0]
     Image: Annotated[basic.VariableSizeString, 0x48]
@@ -31392,8 +29031,7 @@ class cGcNGuiPresetGraphic(Structure):
     Style: Annotated[cTkNGuiGraphicStyle, 0x68]
 
 
-@partial_struct
-class cGcNGuiPresetText(Structure):
+class cGcNGuiPresetText(PartialStruct):
     _total_size_ = 0x2A0
     Layout: Annotated[cGcNGuiLayoutData, 0x0]
     Image: Annotated[basic.VariableSizeString, 0x48]
@@ -31402,28 +29040,24 @@ class cGcNGuiPresetText(Structure):
     Style: Annotated[cTkNGuiTextStyle, 0x1E8]
 
 
-@partial_struct
-class cGcNGuiSpacingData(Structure):
+class cGcNGuiSpacingData(PartialStruct):
     _total_size_ = 0x68
     ElementData: Annotated[cGcNGuiElementData, 0x0]
 
 
-@partial_struct
-class cGcNGuiSpecialTextStyleData(Structure):
+class cGcNGuiSpecialTextStyleData(PartialStruct):
     _total_size_ = 0x38
     Animation: Annotated[cGcNGuiStyleAnimationData, 0x0]
     Name: Annotated[basic.TkID0x10, 0x18]
     StyleProperties: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x28]
 
 
-@partial_struct
-class cGcNGuiSpecialTextStyles(Structure):
+class cGcNGuiSpecialTextStyles(PartialStruct):
     _total_size_ = 0x10
     SpecialStyles: Annotated[basic.cTkDynamicArray[cGcNGuiSpecialTextStyleData], 0x0]
 
 
-@partial_struct
-class cGcNGuiTextData(Structure):
+class cGcNGuiTextData(PartialStruct):
     _total_size_ = 0x2E8
     ElementData: Annotated[cGcNGuiElementData, 0x0]
     AccessibleOverrides: Annotated[basic.cTkDynamicArray[cGcAccessibleOverride_Text], 0x68]
@@ -31438,8 +29072,7 @@ class cGcNGuiTextData(Structure):
     Special: Annotated[bool, Field(ctypes.c_bool, 0x2E2)]
 
 
-@partial_struct
-class cGcNPCInteractiveObjectComponentData(Structure):
+class cGcNPCInteractiveObjectComponentData(PartialStruct):
     _total_size_ = 0x20
     States: Annotated[basic.cTkDynamicArray[cGcNPCInteractiveObjectState], 0x0]
     DurationMax: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -31448,8 +29081,7 @@ class cGcNPCInteractiveObjectComponentData(Structure):
     MaxCapacity: Annotated[int, Field(ctypes.c_int32, 0x1C)]
 
 
-@partial_struct
-class cGcNPCPlacementInfo(Structure):
+class cGcNPCPlacementInfo(PartialStruct):
     _total_size_ = 0x148
     ScanToRevealData: Annotated[cGcScanToRevealComponentData, 0x0]
     ForceInteraction: Annotated[basic.TkID0x20, 0x60]
@@ -31481,8 +29113,7 @@ class cGcNPCPlacementInfo(Structure):
     UseScanToRevealData: Annotated[bool, Field(ctypes.c_bool, 0x146)]
 
 
-@partial_struct
-class cGcNPCSettlementBehaviourData(Structure):
+class cGcNPCSettlementBehaviourData(PartialStruct):
     _total_size_ = 0x1B0
     BehaviourOverrides: Annotated[
         tuple[cGcNPCSettlementBehaviourEntry, ...], Field(cGcNPCSettlementBehaviourEntry * 5, 0x0)
@@ -31490,8 +29121,7 @@ class cGcNPCSettlementBehaviourData(Structure):
     BaseBehaviour: Annotated[cGcNPCSettlementBehaviourEntry, 0x168]
 
 
-@partial_struct
-class cGcNavigationGlobals(Structure):
+class cGcNavigationGlobals(PartialStruct):
     _total_size_ = 0x1F0
     FreighterBaseNavMeshBuildParams: Annotated[cTkVolumeNavMeshBuildParams, 0x0]
     NexusNavMeshBuildParams: Annotated[cTkVolumeNavMeshBuildParams, 0xA0]
@@ -31500,8 +29130,7 @@ class cGcNavigationGlobals(Structure):
     PlanetaryNavMeshLod: Annotated[int, Field(ctypes.c_int32, 0x1E4)]
 
 
-@partial_struct
-class cGcPlanetGenerationIntermediateData(Structure):
+class cGcPlanetGenerationIntermediateData(PartialStruct):
     _total_size_ = 0x158
     CreatureRoles: Annotated[cGcCreatureRoleDataTable, 0x0]
     CreatureAirFile: Annotated[basic.VariableSizeString, 0x20]
@@ -31524,16 +29153,14 @@ class cGcPlanetGenerationIntermediateData(Structure):
     Prime: Annotated[bool, Field(ctypes.c_bool, 0x150)]
 
 
-@partial_struct
-class cGcPlayerCharacterComponentData(Structure):
+class cGcPlayerCharacterComponentData(PartialStruct):
     _total_size_ = 0x30
     IntialPlayerControlMode: Annotated[basic.TkID0x10, 0x0]
     JetpackEffects: Annotated[basic.cTkDynamicArray[cGcCharacterJetpackEffect], 0x10]
     PlayerControlModes: Annotated[basic.cTkDynamicArray[cGcPlayerControlModeEntry], 0x20]
 
 
-@partial_struct
-class cGcPlayerEmote(Structure):
+class cGcPlayerEmote(PartialStruct):
     _total_size_ = 0x1C0
     PropData: Annotated[cGcPlayerEmotePropData, 0x0]
     ChatText: Annotated[basic.cTkFixedString0x20, 0xB0]
@@ -31558,14 +29185,12 @@ class cGcPlayerEmote(Structure):
     NeverShowInMenu: Annotated[bool, Field(ctypes.c_bool, 0x1BD)]
 
 
-@partial_struct
-class cGcPlayerEmoteList(Structure):
+class cGcPlayerEmoteList(PartialStruct):
     _total_size_ = 0x30
     Emotes: Annotated[basic.HashMap[cGcPlayerEmote], 0x0]
 
 
-@partial_struct
-class cGcPlayerFullBodyIKComponentData(Structure):
+class cGcPlayerFullBodyIKComponentData(PartialStruct):
     _total_size_ = 0x340
     COGConstraint: Annotated[cGcIKConstraint, 0x0]
     SitConstraint: Annotated[cGcIKConstraint, 0x150]
@@ -31592,8 +29217,7 @@ class cGcPlayerFullBodyIKComponentData(Structure):
     UseFootGlue: Annotated[bool, Field(ctypes.c_bool, 0x33E)]
 
 
-@partial_struct
-class cGcPlayerGlobals(Structure):
+class cGcPlayerGlobals(PartialStruct):
     _total_size_ = 0x1BC0
     LargeWeaponMenuTransforms: Annotated[cGcProjectorOffsetData, 0x0]
     QuickMenuLauncherTransforms: Annotated[cGcProjectorOffsetData, 0x70]
@@ -32550,8 +30174,7 @@ class cGcPlayerGlobals(Structure):
     WeaponZoomEnabled: Annotated[bool, Field(ctypes.c_bool, 0x1BB0)]
 
 
-@partial_struct
-class cGcPlayerWeaponBiomeProperties(Structure):
+class cGcPlayerWeaponBiomeProperties(PartialStruct):
     _total_size_ = 0xE0
     UpgradeColourOverride: Annotated[basic.Colour, 0x0]
     MuzzleChargedAnimId: Annotated[basic.TkID0x10, 0x10]
@@ -32569,8 +30192,7 @@ class cGcPlayerWeaponBiomeProperties(Structure):
     Biome: Annotated[c_enum32[enums.cGcBiomeType], 0xD0]
 
 
-@partial_struct
-class cGcPlayerWeaponPropertiesData(Structure):
+class cGcPlayerWeaponPropertiesData(PartialStruct):
     _total_size_ = 0x150
     DefaultMuzzleLightColour: Annotated[basic.Colour, 0x0]
     BiomeProperties: Annotated[basic.cTkDynamicArray[cGcPlayerWeaponBiomeProperties], 0x10]
@@ -32612,8 +30234,7 @@ class cGcPlayerWeaponPropertiesData(Structure):
     UsesCustomBiomeStats: Annotated[bool, Field(ctypes.c_bool, 0x142)]
 
 
-@partial_struct
-class cGcPlayerWeaponPropertiesTable(Structure):
+class cGcPlayerWeaponPropertiesTable(PartialStruct):
     _total_size_ = 0x1BC0
     PropertiesData: Annotated[
         tuple[cGcPlayerWeaponPropertiesData, ...], Field(cGcPlayerWeaponPropertiesData * 21, 0x0)
@@ -32621,15 +30242,13 @@ class cGcPlayerWeaponPropertiesTable(Structure):
     CamouflageData: Annotated[cGcCamouflageData, 0x1B90]
 
 
-@partial_struct
-class cGcPoliceSpawnWaveData(Structure):
+class cGcPoliceSpawnWaveData(PartialStruct):
     _total_size_ = 0x170
     ShipData: Annotated[cGcAIShipSpawnData, 0x0]
     MaxCountsForFireteamSize: Annotated[tuple[int, ...], Field(ctypes.c_int32 * 4, 0x160)]
 
 
-@partial_struct
-class cGcProceduralProductData(Structure):
+class cGcProceduralProductData(PartialStruct):
     _total_size_ = 0x540
     Product: Annotated[cGcProductData, 0x0]
     ProceduralData: Annotated[
@@ -32643,14 +30262,12 @@ class cGcProceduralProductData(Structure):
     RecordsStat: Annotated[bool, Field(ctypes.c_bool, 0x534)]
 
 
-@partial_struct
-class cGcProceduralProductTable(Structure):
+class cGcProceduralProductTable(PartialStruct):
     _total_size_ = 0x9300
     Table: Annotated[tuple[cGcProceduralProductData, ...], Field(cGcProceduralProductData * 28, 0x0)]
 
 
-@partial_struct
-class cGcProceduralTechnologyData(Structure):
+class cGcProceduralTechnologyData(PartialStruct):
     _total_size_ = 0x290
     Colour: Annotated[basic.Colour, 0x0]
     UpgradeColour: Annotated[basic.Colour, 0x10]
@@ -32681,20 +30298,17 @@ class cGcProceduralTechnologyData(Structure):
     IsBiggsProcTech: Annotated[bool, Field(ctypes.c_bool, 0x284)]
 
 
-@partial_struct
-class cGcProceduralTechnologyTable(Structure):
+class cGcProceduralTechnologyTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcProceduralTechnologyData], 0x0]
 
 
-@partial_struct
-class cGcRecipeTable(Structure):
+class cGcRecipeTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcRefinerRecipe], 0x0]
 
 
-@partial_struct
-class cGcRefinerUnitComponentData(Structure):
+class cGcRefinerUnitComponentData(PartialStruct):
     _total_size_ = 0x460
     MaintenanceData: Annotated[cGcMaintenanceComponentData, 0x0]
     InputOffset: Annotated[basic.Vector3f, 0x430]
@@ -32703,8 +30317,7 @@ class cGcRefinerUnitComponentData(Structure):
     IsCooker: Annotated[bool, Field(ctypes.c_bool, 0x454)]
 
 
-@partial_struct
-class cGcRepairTechData(Structure):
+class cGcRepairTechData(PartialStruct):
     _total_size_ = 0x1B0
     MaintenanceContainer: Annotated[cGcMaintenanceContainer, 0x0]
     InventoryIndex: Annotated[cGcInventoryIndex, 0x1A0]
@@ -32712,8 +30325,7 @@ class cGcRepairTechData(Structure):
     InventoryType: Annotated[int, Field(ctypes.c_int32, 0x1AC)]
 
 
-@partial_struct
-class cGcResourceElement(Structure):
+class cGcResourceElement(PartialStruct):
     _total_size_ = 0x48
     AltId: Annotated[basic.VariableSizeString, 0x0]
     Filename: Annotated[basic.VariableSizeString, 0x10]
@@ -32722,15 +30334,13 @@ class cGcResourceElement(Structure):
     ResHandle: Annotated[basic.GcResource, 0x40]
 
 
-@partial_struct
-class cGcRewardSettlementStat(Structure):
+class cGcRewardSettlementStat(PartialStruct):
     _total_size_ = 0x10
     StatToAward: Annotated[cGcSettlementStatChange, 0x0]
     Silent: Annotated[bool, Field(ctypes.c_bool, 0xC)]
 
 
-@partial_struct
-class cGcRewardSpecificShip(Structure):
+class cGcRewardSpecificShip(PartialStruct):
     _total_size_ = 0x250
     ShipInventory: Annotated[cGcInventoryContainer, 0x0]
     Customisation: Annotated[cGcCharacterCustomisationData, 0x160]
@@ -32748,8 +30358,7 @@ class cGcRewardSpecificShip(Structure):
     UseOverrideSizeType: Annotated[bool, Field(ctypes.c_bool, 0x24F)]
 
 
-@partial_struct
-class cGcRewardSpecificWeapon(Structure):
+class cGcRewardSpecificWeapon(PartialStruct):
     _total_size_ = 0x1D8
     WeaponInventory: Annotated[cGcInventoryContainer, 0x0]
     NameOverride: Annotated[basic.cTkFixedString0x20, 0x160]
@@ -32764,8 +30373,7 @@ class cGcRewardSpecificWeapon(Structure):
     MarkInteractionComplete: Annotated[bool, Field(ctypes.c_bool, 0x1D3)]
 
 
-@partial_struct
-class cGcRewardTable(Structure):
+class cGcRewardTable(PartialStruct):
     _total_size_ = 0x2B0
     DestructionTable: Annotated[basic.cTkDynamicArray[cGcGenericRewardTableEntry], 0x0]
     EntitlementTable: Annotated[basic.cTkDynamicArray[cGcRewardTableEntitlementItem], 0x10]
@@ -32812,8 +30420,7 @@ class cGcRewardTable(Structure):
     WikiProgressTable: Annotated[basic.cTkDynamicArray[cGcGenericRewardTableEntry], 0x2A0]
 
 
-@partial_struct
-class cGcRobotGlobals(Structure):
+class cGcRobotGlobals(PartialStruct):
     _total_size_ = 0x11F0
     DroneScanEffect: Annotated[cGcScanEffectData, 0x0]
     QuadLaser: Annotated[cGcRobotLaserData, 0x50]
@@ -33132,14 +30739,12 @@ class cGcRobotGlobals(Structure):
     WalkerLegShotEnrageEnabled: Annotated[bool, Field(ctypes.c_bool, 0x11EB)]
 
 
-@partial_struct
-class cGcScanDataTable(Structure):
+class cGcScanDataTable(PartialStruct):
     _total_size_ = 0x10
     ScanData: Annotated[basic.cTkDynamicArray[cGcScanDataTableEntry], 0x0]
 
 
-@partial_struct
-class cGcScanEventData(Structure):
+class cGcScanEventData(PartialStruct):
     _total_size_ = 0x4D0
     SolarSystemAttributes: Annotated[cGcScanEventSolarSystemLookup, 0x0]
     SolarSystemAttributesFallback: Annotated[cGcScanEventSolarSystemLookup, 0xC0]
@@ -33316,14 +30921,12 @@ class cGcScanEventData(Structure):
     UseSeasonDataAsInteraction: Annotated[bool, Field(ctypes.c_bool, 0x4CC)]
 
 
-@partial_struct
-class cGcScanEventTable(Structure):
+class cGcScanEventTable(PartialStruct):
     _total_size_ = 0x10
     Events: Annotated[basic.cTkDynamicArray[cGcScanEventData], 0x0]
 
 
-@partial_struct
-class cGcSeasonStateData(Structure):
+class cGcSeasonStateData(PartialStruct):
     _total_size_ = 0x1D8
     SeasonTransferInventory: Annotated[cGcInventoryContainer, 0x0]
     AdditionalProtectedUAs: Annotated[basic.cTkDynamicArray[ctypes.c_uint64], 0x160]
@@ -33339,16 +30942,14 @@ class cGcSeasonStateData(Structure):
     HasCollectedFinalReward: Annotated[bool, Field(ctypes.c_bool, 0x1D0)]
 
 
-@partial_struct
-class cGcSeasonTransferInventoryData(Structure):
+class cGcSeasonTransferInventoryData(PartialStruct):
     _total_size_ = 0x180
     Inventory: Annotated[cGcInventoryContainer, 0x0]
     Layout: Annotated[cGcInventoryLayout, 0x160]
     SeasonId: Annotated[int, Field(ctypes.c_int32, 0x178)]
 
 
-@partial_struct
-class cGcSeasonalMilestone(Structure):
+class cGcSeasonalMilestone(PartialStruct):
     _total_size_ = 0x660
     Encryption: Annotated[cGcSeasonalMilestoneEncryption, 0x0]
     CantRewardMessage: Annotated[basic.cTkFixedString0x20, 0xA8]
@@ -33382,29 +30983,25 @@ class cGcSeasonalMilestone(Structure):
     IsStageControl: Annotated[bool, Field(ctypes.c_bool, 0x658)]
 
 
-@partial_struct
-class cGcSeasonalStage(Structure):
+class cGcSeasonalStage(PartialStruct):
     _total_size_ = 0x50
     Description: Annotated[basic.cTkFixedString0x20, 0x0]
     Title: Annotated[basic.cTkFixedString0x20, 0x20]
     Milestones: Annotated[basic.cTkDynamicArray[cGcSeasonalMilestone], 0x40]
 
 
-@partial_struct
-class cGcSelectableObjectSpawnData(Structure):
+class cGcSelectableObjectSpawnData(PartialStruct):
     _total_size_ = 0x48
     Resource: Annotated[cGcResourceElement, 0x0]
 
 
-@partial_struct
-class cGcSelectableObjectSpawnList(Structure):
+class cGcSelectableObjectSpawnList(PartialStruct):
     _total_size_ = 0x20
     Name: Annotated[basic.TkID0x10, 0x0]
     Objects: Annotated[basic.cTkDynamicArray[cGcSelectableObjectSpawnData], 0x10]
 
 
-@partial_struct
-class cGcSettlementColourPalette(Structure):
+class cGcSettlementColourPalette(PartialStruct):
     _total_size_ = 0x118
     UpgradeLevel: Annotated[tuple[cGcSettlementMaterialData, ...], Field(cGcSettlementMaterialData * 4, 0x0)]
     Name: Annotated[basic.TkID0x10, 0x100]
@@ -33412,15 +31009,13 @@ class cGcSettlementColourPalette(Structure):
     Style: Annotated[c_enum32[enums.cGcBaseBuildingPartStyle], 0x114]
 
 
-@partial_struct
-class cGcSettlementColourTable(Structure):
+class cGcSettlementColourTable(PartialStruct):
     _total_size_ = 0x20
     DecorationPartIds: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     SettlementColourPalettes: Annotated[basic.cTkDynamicArray[cGcSettlementColourPalette], 0x10]
 
 
-@partial_struct
-class cGcSettlementJudgementOption(Structure):
+class cGcSettlementJudgementOption(PartialStruct):
     _total_size_ = 0x80
     OptionText: Annotated[basic.cTkFixedString0x20, 0x0]
     AdditionalRewards: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x20]
@@ -33443,8 +31038,7 @@ class cGcSettlementJudgementOption(Structure):
     UseTechPerk: Annotated[bool, Field(ctypes.c_bool, 0x79)]
 
 
-@partial_struct
-class cGcSettlementPerkData(Structure):
+class cGcSettlementPerkData(PartialStruct):
     _total_size_ = 0x78
     Description: Annotated[basic.cTkFixedString0x20, 0x0]
     Name: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -33458,14 +31052,12 @@ class cGcSettlementPerkData(Structure):
     IsStarter: Annotated[bool, Field(ctypes.c_bool, 0x74)]
 
 
-@partial_struct
-class cGcSettlementPerksTable(Structure):
+class cGcSettlementPerksTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cGcSettlementPerkData], 0x0]
 
 
-@partial_struct
-class cGcShipAIAttackDataTable(Structure):
+class cGcShipAIAttackDataTable(PartialStruct):
     _total_size_ = 0x80
     TraderAttackLookup: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 4, 0x0)]
     BehaviourTable: Annotated[basic.cTkDynamicArray[cGcShipAIAttackData], 0x40]
@@ -33474,21 +31066,18 @@ class cGcShipAIAttackDataTable(Structure):
     ShieldTable: Annotated[basic.cTkDynamicArray[cGcSpaceshipShieldData], 0x70]
 
 
-@partial_struct
-class cGcShipOwnershipComponentData(Structure):
+class cGcShipOwnershipComponentData(PartialStruct):
     _total_size_ = 0xF0
     Data: Annotated[cGcSpaceshipComponentData, 0x0]
 
 
-@partial_struct
-class cGcSmokeBotReport(Structure):
+class cGcSmokeBotReport(PartialStruct):
     _total_size_ = 0x18
     Systems: Annotated[basic.cTkDynamicArray[cGcSmokeBotSystemReport], 0x0]
     StartingUA: Annotated[int, Field(ctypes.c_uint64, 0x10)]
 
 
-@partial_struct
-class cGcSolarSystemData(Structure):
+class cGcSolarSystemData(PartialStruct):
     _total_size_ = 0x25E0
     Colours: Annotated[cGcPlanetColourData, 0x0]
     SpacePoiPositions: Annotated[tuple[basic.Vector3f, ...], Field(basic.Vector3f * 32, 0x1CE0)]
@@ -33538,8 +31127,7 @@ class cGcSolarSystemData(Structure):
     StartWithFreighters: Annotated[bool, Field(ctypes.c_bool, 0x25D5)]
 
 
-@partial_struct
-class cGcSolarSystemEventWarpIn(Structure):
+class cGcSolarSystemEventWarpIn(PartialStruct):
     _total_size_ = 0xA0
     Seed: Annotated[basic.GcSeed, 0x0]
     ShipChoiceSequence: Annotated[basic.cTkDynamicArray[ctypes.c_int32], 0x10]
@@ -33557,15 +31145,13 @@ class cGcSolarSystemEventWarpIn(Structure):
     InvertDirection: Annotated[bool, Field(ctypes.c_bool, 0x9D)]
 
 
-@partial_struct
-class cGcSolarSystemEventWarpPlayer(Structure):
+class cGcSolarSystemEventWarpPlayer(PartialStruct):
     _total_size_ = 0x30
     Locator: Annotated[cGcSolarSystemLocatorChoice, 0x0]
     Time: Annotated[float, Field(ctypes.c_float, 0x2C)]
 
 
-@partial_struct
-class cGcSpaceBattleSpawnData(Structure):
+class cGcSpaceBattleSpawnData(PartialStruct):
     _total_size_ = 0x1240
     AlliedFlagshipSpawn: Annotated[cGcAIShipSpawnData, 0x0]
     AlliedInitialSpawn: Annotated[cGcAIShipSpawnData, 0x160]
@@ -33603,8 +31189,7 @@ class cGcSpaceBattleSpawnData(Structure):
     HostileRecurringSpawnTimer: Annotated[float, Field(ctypes.c_float, 0x1234)]
 
 
-@partial_struct
-class cGcSpacePoiEncounterHostilesData(Structure):
+class cGcSpacePoiEncounterHostilesData(PartialStruct):
     _total_size_ = 0x80
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     CustomShipResource: Annotated[cGcResourceElement, 0x10]
@@ -33616,16 +31201,14 @@ class cGcSpacePoiEncounterHostilesData(Structure):
     SpawnLocation: Annotated[c_enum32[enums.cGcSpacePoiEncounterSpawnLocation], 0x78]
 
 
-@partial_struct
-class cGcSpacePoiEncounterProfile(Structure):
+class cGcSpacePoiEncounterProfile(PartialStruct):
     _total_size_ = 0x1C0
     ID: Annotated[basic.TkID0x10, 0x0]
     AbandonedSystems: Annotated[cGcSpacePoiEncounterSystemWeights, 0x10]
     Default: Annotated[cGcSpacePoiEncounterSystemWeights, 0xE8]
 
 
-@partial_struct
-class cGcSpacePoiEncounterTraderData(Structure):
+class cGcSpacePoiEncounterTraderData(PartialStruct):
     _total_size_ = 0xE0
     SpawnOffset: Annotated[basic.Vector3f, 0x0]
     HailingMessage: Annotated[cGcPlayerCommunicatorMessage, 0x10]
@@ -33639,8 +31222,7 @@ class cGcSpacePoiEncounterTraderData(Structure):
     WarpOutOnCombatStart: Annotated[bool, Field(ctypes.c_bool, 0xD3)]
 
 
-@partial_struct
-class cGcSpacePoiTable(Structure):
+class cGcSpacePoiTable(PartialStruct):
     _total_size_ = 0x50
     EncounterProfiles: Annotated[basic.cTkDynamicArray[cGcSpacePoiEncounterProfile], 0x0]
     GenerationData: Annotated[basic.cTkDynamicArray[cGcSpacePoiGenerationData], 0x10]
@@ -33649,8 +31231,7 @@ class cGcSpacePoiTable(Structure):
     SpecialEncounters: Annotated[basic.cTkDynamicArray[cGcSpacePoiEncounterItem], 0x40]
 
 
-@partial_struct
-class cGcSpaceshipGlobals(Structure):
+class cGcSpaceshipGlobals(PartialStruct):
     _total_size_ = 0x1EF0
     ShieldEffectScanData: Annotated[cGcScanEffectData, 0x0]
     AlarmLightColour: Annotated[basic.Colour, 0x50]
@@ -34382,16 +31963,14 @@ class cGcSpaceshipGlobals(Structure):
     WarpInCurve: Annotated[c_enum8[enums.cTkCurveType], 0x1EE8]
 
 
-@partial_struct
-class cGcSpawnComponentOption(Structure):
+class cGcSpawnComponentOption(PartialStruct):
     _total_size_ = 0x68
     SpecificModel: Annotated[cGcResourceElement, 0x0]
     Name: Annotated[basic.TkID0x10, 0x48]
     Seed: Annotated[basic.GcSeed, 0x58]
 
 
-@partial_struct
-class cGcSpringComponentData(Structure):
+class cGcSpringComponentData(PartialStruct):
     _total_size_ = 0x68
     CollisionCapsules: Annotated[basic.cTkDynamicArray[cGcCollisionCapsule], 0x0]
     SpringLinks: Annotated[basic.cTkDynamicArray[cGcSpringLink], 0x10]
@@ -34399,8 +31978,7 @@ class cGcSpringComponentData(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x60)]
 
 
-@partial_struct
-class cGcSquadronPilotData(Structure):
+class cGcSquadronPilotData(PartialStruct):
     _total_size_ = 0xA0
     NPCResource: Annotated[cGcResourceElement, 0x0]
     ShipResource: Annotated[cGcResourceElement, 0x48]
@@ -34408,14 +31986,12 @@ class cGcSquadronPilotData(Structure):
     PilotRank: Annotated[int, Field(ctypes.c_uint16, 0x98)]
 
 
-@partial_struct
-class cGcStats(Structure):
+class cGcStats(PartialStruct):
     _total_size_ = 0x10
     Stats: Annotated[basic.cTkDynamicArray[cGcStatsGroup], 0x0]
 
 
-@partial_struct
-class cGcStoryCategory(Structure):
+class cGcStoryCategory(PartialStruct):
     _total_size_ = 0x80
     CategoryID: Annotated[basic.cTkFixedString0x20, 0x0]
     CategoryIDUpper: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -34424,15 +32000,13 @@ class cGcStoryCategory(Structure):
     Pages: Annotated[basic.cTkDynamicArray[cGcStoryPage], 0x70]
 
 
-@partial_struct
-class cGcSwarmDataTable(Structure):
+class cGcSwarmDataTable(PartialStruct):
     _total_size_ = 0x20
     Resources: Annotated[basic.cTkDynamicArray[cGcSwarmResource], 0x0]
     Table: Annotated[basic.cTkDynamicArray[cGcSwarmData], 0x10]
 
 
-@partial_struct
-class cGcUIGlobals(Structure):
+class cGcUIGlobals(PartialStruct):
     _total_size_ = 0xA2E0
     ModelViews: Annotated[cGcModelViewCollection, 0x0]
     SolarSystemMapSettings: Annotated[cGcSolarSystemMapSettings, 0x27C0]
@@ -35951,8 +33525,7 @@ class cGcUIGlobals(Structure):
     UseWorldNodesForRepair: Annotated[bool, Field(ctypes.c_bool, 0xA2DF)]
 
 
-@partial_struct
-class cGcUniqueNPCSpawnData(Structure):
+class cGcUniqueNPCSpawnData(PartialStruct):
     _total_size_ = 0x70
     ResourceElement: Annotated[cGcResourceElement, 0x0]
     Id: Annotated[basic.TkID0x10, 0x48]
@@ -35961,8 +33534,7 @@ class cGcUniqueNPCSpawnData(Structure):
     Scale: Annotated[float, Field(ctypes.c_float, 0x6C)]
 
 
-@partial_struct
-class cGcVehicleCargoData(Structure):
+class cGcVehicleCargoData(PartialStruct):
     _total_size_ = 0xB0
     DirectionAt: Annotated[basic.Vector3f, 0x0]
     DirectionRight: Annotated[basic.Vector3f, 0x10]
@@ -35974,14 +33546,12 @@ class cGcVehicleCargoData(Structure):
     MissionSeed: Annotated[int, Field(ctypes.c_uint64, 0xA0)]
 
 
-@partial_struct
-class cGcVehicleScanTable(Structure):
+class cGcVehicleScanTable(PartialStruct):
     _total_size_ = 0x10
     VehicleScanTable: Annotated[basic.cTkDynamicArray[cGcVehicleScanTableEntry], 0x0]
 
 
-@partial_struct
-class cGcVibrationChannelData(Structure):
+class cGcVibrationChannelData(PartialStruct):
     _total_size_ = 0x48
     Id: Annotated[basic.TkID0x10, 0x0]
     Data: Annotated[tuple[cGcVibrationData, ...], Field(cGcVibrationData * 2, 0x10)]
@@ -35997,14 +33567,12 @@ class cGcVibrationChannelData(Structure):
     VRSwapHandForLeftHanded: Annotated[bool, Field(ctypes.c_bool, 0x45)]
 
 
-@partial_struct
-class cGcVibrationDataTable(Structure):
+class cGcVibrationDataTable(PartialStruct):
     _total_size_ = 0x10
     Data: Annotated[basic.cTkDynamicArray[cGcVibrationChannelData], 0x0]
 
 
-@partial_struct
-class cGcWFCBuilding(Structure):
+class cGcWFCBuilding(PartialStruct):
     _total_size_ = 0xE0
     DecorationSet: Annotated[basic.VariableSizeString, 0x0]
     FallbackSeeds: Annotated[basic.cTkDynamicArray[ctypes.c_int64], 0x10]
@@ -36027,8 +33595,7 @@ class cGcWFCBuilding(Structure):
     RequireNoUnreachableRooms: Annotated[bool, Field(ctypes.c_bool, 0xDF)]
 
 
-@partial_struct
-class cGcWFCDecorationItem(Structure):
+class cGcWFCDecorationItem(PartialStruct):
     _total_size_ = 0x380
     ApplicableModules: Annotated[basic.cTkDynamicArray[basic.TkID0x10], 0x0]
     Group: Annotated[basic.TkID0x10, 0x10]
@@ -36066,14 +33633,12 @@ class cGcWFCDecorationItem(Structure):
     Rotate: Annotated[bool, Field(ctypes.c_bool, 0x379)]
 
 
-@partial_struct
-class cGcWFCDecorationSet(Structure):
+class cGcWFCDecorationSet(PartialStruct):
     _total_size_ = 0x10
     Items: Annotated[basic.cTkDynamicArray[cGcWFCDecorationItem], 0x0]
 
 
-@partial_struct
-class cGcWFCModulePrototype(Structure):
+class cGcWFCModulePrototype(PartialStruct):
     _total_size_ = 0x428
     Back: Annotated[cGcWFCFace, 0x0]
     Down: Annotated[cGcWFCFace, 0x78]
@@ -36112,8 +33677,7 @@ class cGcWFCModulePrototype(Structure):
     LimitToOnePerLevel: Annotated[bool, Field(ctypes.c_bool, 0x422)]
 
 
-@partial_struct
-class cGcWFCModuleSet(Structure):
+class cGcWFCModuleSet(PartialStruct):
     _total_size_ = 0xA0
     BlockSize: Annotated[basic.Vector3f, 0x0]
     CompatibleConnectors: Annotated[basic.cTkDynamicArray[cGcIDPair], 0x10]
@@ -36127,8 +33691,7 @@ class cGcWFCModuleSet(Structure):
     ApplyWallThemes: Annotated[bool, Field(ctypes.c_bool, 0x94)]
 
 
-@partial_struct
-class cGcWaterColourSettingList(Structure):
+class cGcWaterColourSettingList(PartialStruct):
     _total_size_ = 0x4C90
     Settings: Annotated[basic.cTkDynamicArray[cGcPlanetWaterColourData], 0x0]
     EmissionTypeSelection: Annotated[
@@ -36136,8 +33699,7 @@ class cGcWaterColourSettingList(Structure):
     ]
 
 
-@partial_struct
-class cGcWikiCategory(Structure):
+class cGcWikiCategory(PartialStruct):
     _total_size_ = 0xA0
     CategoryID: Annotated[basic.cTkFixedString0x20, 0x0]
     CategoryIDUpper: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -36150,14 +33712,12 @@ class cGcWikiCategory(Structure):
     UnseenCount: Annotated[int, Field(ctypes.c_int32, 0x98)]
 
 
-@partial_struct
-class cTkActionButtonLookup(Structure):
+class cTkActionButtonLookup(PartialStruct):
     _total_size_ = 0x10
     Lookup: Annotated[basic.cTkDynamicArray[cTkActionButtonMap], 0x0]
 
 
-@partial_struct
-class cTkAnimComponentData(Structure):
+class cTkAnimComponentData(PartialStruct):
     _total_size_ = 0x1A0
     Idle: Annotated[cTkAnimationData, 0x0]
     AnimGroup: Annotated[basic.TkID0x10, 0x128]
@@ -36170,8 +33730,7 @@ class cTkAnimComponentData(Structure):
     NetSyncAnimations: Annotated[bool, Field(ctypes.c_bool, 0x198)]
 
 
-@partial_struct
-class cTkAnimPoseComponentData(Structure):
+class cTkAnimPoseComponentData(PartialStruct):
     _total_size_ = 0x68
     BabyModifiers: Annotated[basic.cTkDynamicArray[cTkAnimPoseBabyModifier], 0x0]
     CorrelationMat: Annotated[basic.cTkDynamicArray[ctypes.c_float], 0x10]
@@ -36184,8 +33743,7 @@ class cTkAnimPoseComponentData(Structure):
     ShouldRandomise: Annotated[bool, Field(ctypes.c_bool, 0x65)]
 
 
-@partial_struct
-class cTkAnimStateMachineData(Structure):
+class cTkAnimStateMachineData(PartialStruct):
     _total_size_ = 0x50
     EntryTransitions: Annotated[basic.cTkDynamicArray[cTkAnimStateMachineTransitionData], 0x0]
     LayerId: Annotated[basic.TkID0x10, 0x10]
@@ -36198,15 +33756,13 @@ class cTkAnimStateMachineData(Structure):
     Zoom: Annotated[float, Field(ctypes.c_float, 0x48)]
 
 
-@partial_struct
-class cTkAnimStateMachineLayerData(Structure):
+class cTkAnimStateMachineLayerData(PartialStruct):
     _total_size_ = 0x60
     StateMachineContainer: Annotated[cTkAnimStateMachineData, 0x0]
     Id: Annotated[basic.TkID0x10, 0x50]
 
 
-@partial_struct
-class cTkAnimVectorBlendNode(Structure):
+class cTkAnimVectorBlendNode(PartialStruct):
     _total_size_ = 0x28
     BlendChildren: Annotated[basic.cTkDynamicArray[cTkAnimVectorBlendNodeData], 0x0]
     NodeId: Annotated[basic.TkID0x10, 0x10]
@@ -36218,8 +33774,7 @@ class cTkAnimVectorBlendNode(Structure):
     BlendOperation: Annotated[c_enum32[eBlendOperationEnum], 0x20]
 
 
-@partial_struct
-class cTkAnimationComponentData(Structure):
+class cTkAnimationComponentData(PartialStruct):
     _total_size_ = 0x1A0
     Idle: Annotated[cTkAnimationData, 0x0]
     AnimGroup: Annotated[basic.TkID0x10, 0x128]
@@ -36232,28 +33787,24 @@ class cTkAnimationComponentData(Structure):
     NetSyncAnimations: Annotated[bool, Field(ctypes.c_bool, 0x198)]
 
 
-@partial_struct
-class cTkAnimationLibrary(Structure):
+class cTkAnimationLibrary(PartialStruct):
     _total_size_ = 0x30
     Anims: Annotated[basic.cTkDynamicArray[cTkAnimationData], 0x0]
     Overrides: Annotated[basic.cTkDynamicArray[cTkAnimationOverrideList], 0x10]
     Trees: Annotated[cTkBlendTreeLibrary, 0x20]
 
 
-@partial_struct
-class cTkAxisImageLookup(Structure):
+class cTkAxisImageLookup(PartialStruct):
     _total_size_ = 0x10
     Lookup: Annotated[basic.cTkDynamicArray[cTkAxisPathMapping], 0x0]
 
 
-@partial_struct
-class cTkButtonImageLookup(Structure):
+class cTkButtonImageLookup(PartialStruct):
     _total_size_ = 0x10
     Lookup: Annotated[basic.cTkDynamicArray[cTkButtonPathMapping], 0x0]
 
 
-@partial_struct
-class cTkControllerSpecification(Structure):
+class cTkControllerSpecification(PartialStruct):
     _total_size_ = 0x40
     AxisImageLookup: Annotated[cTkAxisImageLookup, 0x0]
     ButtonImageLookup: Annotated[cTkButtonImageLookup, 0x10]
@@ -36261,8 +33812,7 @@ class cTkControllerSpecification(Structure):
     Id: Annotated[basic.TkID0x10, 0x30]
 
 
-@partial_struct
-class cTkLODComponentData(Structure):
+class cTkLODComponentData(PartialStruct):
     _total_size_ = 0x20
     LODModels: Annotated[basic.cTkDynamicArray[cTkLODModelResource], 0x0]
     CrossFadeOverlap: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -36270,8 +33820,7 @@ class cTkLODComponentData(Structure):
     UseMasterModel: Annotated[bool, Field(ctypes.c_bool, 0x18)]
 
 
-@partial_struct
-class cTkLSystemInnerRule(Structure):
+class cTkLSystemInnerRule(PartialStruct):
     _total_size_ = 0x38
     Entries: Annotated[basic.cTkDynamicArray[cTkLSystemLocatorEntry], 0x0]
 
@@ -36284,8 +33833,7 @@ class cTkLSystemInnerRule(Structure):
     LocatorType: Annotated[basic.cTkFixedString0x20, 0x14]
 
 
-@partial_struct
-class cTkLSystemRule(Structure):
+class cTkLSystemRule(PartialStruct):
     _total_size_ = 0x48
     Model: Annotated[basic.VariableSizeString, 0x0]
     Rules: Annotated[basic.cTkDynamicArray[cTkLSystemInnerRule], 0x10]
@@ -36298,8 +33846,7 @@ class cTkLSystemRule(Structure):
     Name: Annotated[basic.cTkFixedString0x20, 0x24]
 
 
-@partial_struct
-class cTkLSystemRulesData(Structure):
+class cTkLSystemRulesData(PartialStruct):
     _total_size_ = 0x40
     GlobalRestriction: Annotated[basic.cTkDynamicArray[cTkLSystemGlobalRestriction], 0x0]
     GlobalVariation: Annotated[basic.cTkDynamicArray[cTkLSystemGlobalVariation], 0x10]
@@ -36307,21 +33854,18 @@ class cTkLSystemRulesData(Structure):
     Templates: Annotated[basic.cTkDynamicArray[cTkLSystemRuleTemplate], 0x30]
 
 
-@partial_struct
-class cTkLanguageFontTable(Structure):
+class cTkLanguageFontTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cTkLanguageFontTableEntry], 0x0]
 
 
-@partial_struct
-class cTkLayeredAnimStateMachineData(Structure):
+class cTkLayeredAnimStateMachineData(PartialStruct):
     _total_size_ = 0x30
     Id: Annotated[basic.TkID0x20, 0x0]
     Layers: Annotated[basic.cTkDynamicArray[cTkAnimStateMachineData], 0x20]
 
 
-@partial_struct
-class cTkMaterialMetaData(Structure):
+class cTkMaterialMetaData(PartialStruct):
     _total_size_ = 0x490
     FogVolumeColour: Annotated[basic.Colour, 0x0]
     WaveOneAmplitude: Annotated[basic.Vector3f, 0x10]
@@ -36497,8 +34041,7 @@ class cTkMaterialMetaData(Structure):
     WriteLogZ: Annotated[bool, Field(ctypes.c_bool, 0x48D)]
 
 
-@partial_struct
-class cTkNGuiEditorStyleData(Structure):
+class cTkNGuiEditorStyleData(PartialStruct):
     _total_size_ = 0xA070
     SkinColours: Annotated[tuple[cTkNGuiEditorStyleColour, ...], Field(cTkNGuiEditorStyleColour * 8, 0x0)]
     Font: Annotated[basic.VariableSizeString, 0x480]
@@ -36512,15 +34055,13 @@ class cTkNGuiEditorStyleData(Structure):
     SkinFontHeight: Annotated[float, Field(ctypes.c_float, 0xA064)]
 
 
-@partial_struct
-class cTkNoiseCaveData(Structure):
+class cTkNoiseCaveData(PartialStruct):
     _total_size_ = 0x80
     Mouth: Annotated[cTkNoiseFeatureData, 0x0]
     Tunnel: Annotated[cTkNoiseFeatureData, 0x40]
 
 
-@partial_struct
-class cTkNoiseGridData(Structure):
+class cTkNoiseGridData(PartialStruct):
     _total_size_ = 0x130
     Filename: Annotated[basic.VariableSizeString, 0x0]
     TurbulenceNoiseLayer: Annotated[cTkNoiseUberLayerData, 0x10]
@@ -36581,8 +34122,7 @@ class cTkNoiseGridData(Structure):
     SwapZY: Annotated[bool, Field(ctypes.c_bool, 0x12F)]
 
 
-@partial_struct
-class cTkVoxelGeneratorData(Structure):
+class cTkVoxelGeneratorData(PartialStruct):
     _total_size_ = 0x1150
     GridLayers: Annotated[tuple[cTkNoiseGridData, ...], Field(cTkNoiseGridData * 9, 0x0)]
     BaseSeed: Annotated[basic.GcSeed, 0xAB0]
@@ -36603,15 +34143,13 @@ class cTkVoxelGeneratorData(Structure):
     WaterFadeInDistance: Annotated[float, Field(ctypes.c_float, 0x114C)]
 
 
-@partial_struct
-class cTkVoxelGeneratorSettingsElement(Structure):
+class cTkVoxelGeneratorSettingsElement(PartialStruct):
     _total_size_ = 0x22A0
     Max: Annotated[cTkVoxelGeneratorData, 0x0]
     Min: Annotated[cTkVoxelGeneratorData, 0x1150]
 
 
-@partial_struct
-class cGcBiomeFileList(Structure):
+class cGcBiomeFileList(PartialStruct):
     _total_size_ = 0x160
     BiomeFiles: Annotated[tuple[cGcBiomeFileListOptions, ...], Field(cGcBiomeFileListOptions * 17, 0x0)]
     CommonExternalObjectLists: Annotated[basic.cTkDynamicArray[cGcExternalObjectListOptions], 0x110]
@@ -36621,8 +34159,7 @@ class cGcBiomeFileList(Structure):
     ValidStartPlanetBiome: Annotated[basic.cTkDynamicArray[c_enum32[enums.cGcBiomeType]], 0x150]
 
 
-@partial_struct
-class cGcBuildableShipGlobals(Structure):
+class cGcBuildableShipGlobals(PartialStruct):
     _total_size_ = 0x478
     DefaultCorvette: Annotated[cGcRewardSpecificShip, 0x0]
     PartTagLocIDs: Annotated[
@@ -36636,8 +34173,7 @@ class cGcBuildableShipGlobals(Structure):
     SpawnOnRemoteCorvetteRequiredPartsRenderingDistance: Annotated[float, Field(ctypes.c_float, 0x470)]
 
 
-@partial_struct
-class cGcBuildingSpawnData(Structure):
+class cGcBuildingSpawnData(PartialStruct):
     _total_size_ = 0xE0
     AABBMax: Annotated[basic.Vector3f, 0x0]
     AABBMin: Annotated[basic.Vector3f, 0x10]
@@ -36666,8 +34202,7 @@ class cGcBuildingSpawnData(Structure):
     LowerIntoGround: Annotated[bool, Field(ctypes.c_bool, 0xD6)]
 
 
-@partial_struct
-class cGcClothComponentData(Structure):
+class cGcClothComponentData(PartialStruct):
     _total_size_ = 0x28
     ClothPieces: Annotated[basic.cTkDynamicArray[cGcClothPiece], 0x0]
     InitialOverSolveForConstraints: Annotated[float, Field(ctypes.c_float, 0x10)]
@@ -36677,8 +34212,7 @@ class cGcClothComponentData(Structure):
     Enabled: Annotated[bool, Field(ctypes.c_bool, 0x20)]
 
 
-@partial_struct
-class cGcCreatureFeederComponentData(Structure):
+class cGcCreatureFeederComponentData(PartialStruct):
     _total_size_ = 0x450
     MaintenanceData: Annotated[cGcMaintenanceComponentData, 0x0]
     DispenseNodes: Annotated[basic.cTkDynamicArray[basic.cTkFixedString0x100], 0x430]
@@ -36688,8 +34222,7 @@ class cGcCreatureFeederComponentData(Structure):
     NumMealsPerBait: Annotated[int, Field(ctypes.c_int32, 0x44C)]
 
 
-@partial_struct
-class cGcCreatureGenerationData(Structure):
+class cGcCreatureGenerationData(PartialStruct):
     _total_size_ = 0xFC8
     SubBiomeSpecific: Annotated[
         tuple[cGcCreatureGenerationOptionalWeightedList, ...],
@@ -36719,15 +34252,13 @@ class cGcCreatureGenerationData(Structure):
     HerdCreaturePenalty: Annotated[float, Field(ctypes.c_float, 0xFC4)]
 
 
-@partial_struct
-class cGcCreatureHarvesterComponentData(Structure):
+class cGcCreatureHarvesterComponentData(PartialStruct):
     _total_size_ = 0x440
     MaintenanceData: Annotated[cGcMaintenanceComponentData, 0x0]
     NumSlots: Annotated[int, Field(ctypes.c_int32, 0x430)]
 
 
-@partial_struct
-class cGcCreaturePetEggData(Structure):
+class cGcCreaturePetEggData(PartialStruct):
     _total_size_ = 0xC0
     EggResource: Annotated[cGcResourceElement, 0x0]
     HatchResource: Annotated[cGcResourceElement, 0x48]
@@ -36737,8 +34268,7 @@ class cGcCreaturePetEggData(Structure):
     HatchScale: Annotated[float, Field(ctypes.c_float, 0xBC)]
 
 
-@partial_struct
-class cGcCreatureSpawnComponentData(Structure):
+class cGcCreatureSpawnComponentData(PartialStruct):
     _total_size_ = 0xC0
     SpecificModel: Annotated[cGcResourceElement, 0x0]
     Creature: Annotated[basic.TkID0x10, 0x48]
@@ -36764,8 +34294,7 @@ class cGcCreatureSpawnComponentData(Structure):
     SpawnAlert: Annotated[bool, Field(ctypes.c_bool, 0xB8)]
 
 
-@partial_struct
-class cGcCreatureSpawnData(Structure):
+class cGcCreatureSpawnData(PartialStruct):
     _total_size_ = 0x148
     ExtraResource: Annotated[cGcResourceElement, 0x0]
     FemaleResource: Annotated[cGcResourceElement, 0x48]
@@ -36793,8 +34322,7 @@ class cGcCreatureSpawnData(Structure):
     SwapPrimaryForSecondaryColour: Annotated[bool, Field(ctypes.c_bool, 0x147)]
 
 
-@partial_struct
-class cGcCutSceneSpawnData(Structure):
+class cGcCutSceneSpawnData(PartialStruct):
     _total_size_ = 0xE0
     Facing: Annotated[basic.Vector3f, 0x0]
     Local: Annotated[basic.Vector3f, 0x10]
@@ -36811,23 +34339,20 @@ class cGcCutSceneSpawnData(Structure):
     EnableAI: Annotated[bool, Field(ctypes.c_bool, 0xDD)]
 
 
-@partial_struct
-class cGcDifficultyStartWithAllItemsKnownOptionData(Structure):
+class cGcDifficultyStartWithAllItemsKnownOptionData(PartialStruct):
     _total_size_ = 0x320
     InitialShipInventory: Annotated[cGcInventoryContainer, 0x0]
     InitialWeaponInventory: Annotated[cGcInventoryContainer, 0x160]
     InitialKnownThings: Annotated[cGcKnownThingsPreset, 0x2C0]
 
 
-@partial_struct
-class cGcEggMachineComponentData(Structure):
+class cGcEggMachineComponentData(PartialStruct):
     _total_size_ = 0x440
     MaintenanceData: Annotated[cGcMaintenanceComponentData, 0x0]
     NumInputs: Annotated[int, Field(ctypes.c_int32, 0x430)]
 
 
-@partial_struct
-class cGcExperienceSpawnTable(Structure):
+class cGcExperienceSpawnTable(PartialStruct):
     _total_size_ = 0x8480
     SpaceBattleSpawns: Annotated[tuple[cGcSpaceBattleSpawnData, ...], Field(cGcSpaceBattleSpawnData * 7, 0x0)]
     EncounterSpawns: Annotated[
@@ -36862,8 +34387,7 @@ class cGcExperienceSpawnTable(Structure):
     TraderSpawns: Annotated[basic.cTkDynamicArray[cGcAIShipSpawnData], 0x8470]
 
 
-@partial_struct
-class cGcFogProperties(Structure):
+class cGcFogProperties(PartialStruct):
     _total_size_ = 0x1D0
     HeavyAir: Annotated[cGcHeavyAirSetting, 0x0]
     CloudRatio: Annotated[float, Field(ctypes.c_float, 0x190)]
@@ -36884,8 +34408,7 @@ class cGcFogProperties(Structure):
     IsRaining: Annotated[bool, Field(ctypes.c_bool, 0x1CC)]
 
 
-@partial_struct
-class cGcFreighterSaveData(Structure):
+class cGcFreighterSaveData(PartialStruct):
     _total_size_ = 0x500
     MatrixAt: Annotated[basic.Vector3f, 0x0]
     MatrixPos: Annotated[basic.Vector3f, 0x10]
@@ -36902,24 +34425,21 @@ class cGcFreighterSaveData(Structure):
     Dismissed: Annotated[bool, Field(ctypes.c_bool, 0x4F8)]
 
 
-@partial_struct
-class cGcGameTableDiceDataTable(Structure):
+class cGcGameTableDiceDataTable(PartialStruct):
     _total_size_ = 0xA8
     ShakerResource: Annotated[cGcResourceElement, 0x0]
     DiceConfigs: Annotated[basic.HashMap[cGcGameTableDiceConfigData], 0x48]
     DiceResources: Annotated[basic.HashMap[cGcGameTableDiceResourceData], 0x78]
 
 
-@partial_struct
-class cGcGameTableNPCEventReactionData(Structure):
+class cGcGameTableNPCEventReactionData(PartialStruct):
     _total_size_ = 0x60
     Reactions: Annotated[
         tuple[cGcGameTableNPCEventReactionList, ...], Field(cGcGameTableNPCEventReactionList * 3, 0x0)
     ]
 
 
-@partial_struct
-class cGcGeneratorUnitComponentData(Structure):
+class cGcGeneratorUnitComponentData(PartialStruct):
     _total_size_ = 0x550
     MaintenanceData: Annotated[cGcMaintenanceComponentData, 0x0]
     BiomeGasRewards: Annotated[tuple[basic.TkID0x10, ...], Field(basic.TkID0x10 * 17, 0x430)]
@@ -36934,8 +34454,7 @@ class cGcGeneratorUnitComponentData(Structure):
     ResourceMaintenanceSlotOverride: Annotated[int, Field(ctypes.c_int32, 0x544)]
 
 
-@partial_struct
-class cGcGenericMissionSequence(Structure):
+class cGcGenericMissionSequence(PartialStruct):
     _total_size_ = 0x780
     MissionColourOverride: Annotated[basic.Colour, 0x0]
     TradingDataOverride: Annotated[cGcTradeData, 0x10]
@@ -37033,20 +34552,17 @@ class cGcGenericMissionSequence(Structure):
     UseSeasonTitleOverride: Annotated[bool, Field(ctypes.c_bool, 0x771)]
 
 
-@partial_struct
-class cGcJourney(Structure):
+class cGcJourney(PartialStruct):
     _total_size_ = 0x10
     Categories: Annotated[basic.cTkDynamicArray[cGcJourneyCategory], 0x0]
 
 
-@partial_struct
-class cGcMissionTable(Structure):
+class cGcMissionTable(PartialStruct):
     _total_size_ = 0x30
     Missions: Annotated[basic.HashMap[cGcGenericMissionSequence], 0x0]
 
 
-@partial_struct
-class cGcMultitoolData(Structure):
+class cGcMultitoolData(PartialStruct):
     _total_size_ = 0x290
     ScreenData: Annotated[cGcInWorldUIScreenData, 0x0]
     Store: Annotated[cGcInventoryContainer, 0x30]
@@ -37061,8 +34577,7 @@ class cGcMultitoolData(Structure):
     UseLegacyColours: Annotated[bool, Field(ctypes.c_bool, 0x281)]
 
 
-@partial_struct
-class cGcNGuiPreset(Structure):
+class cGcNGuiPreset(PartialStruct):
     _total_size_ = 0x40B8
     Text: Annotated[tuple[cGcNGuiPresetText, ...], Field(cGcNGuiPresetText * 10, 0x0)]
     Graphic: Annotated[tuple[cGcNGuiPresetGraphic, ...], Field(cGcNGuiPresetGraphic * 10, 0x1A40)]
@@ -37071,8 +34586,7 @@ class cGcNGuiPreset(Structure):
     Font: Annotated[basic.VariableSizeString, 0x40A8]
 
 
-@partial_struct
-class cGcNPCDebugSpawnData(Structure):
+class cGcNPCDebugSpawnData(PartialStruct):
     _total_size_ = 0x500
     Facing: Annotated[basic.Vector3f, 0x0]
     Position: Annotated[basic.Vector3f, 0x10]
@@ -37100,8 +34614,7 @@ class cGcNPCDebugSpawnData(Structure):
     Run: Annotated[bool, Field(ctypes.c_bool, 0x4FC)]
 
 
-@partial_struct
-class cGcNPCReactionData(Structure):
+class cGcNPCReactionData(PartialStruct):
     _total_size_ = 0x3D0
     GameTableEventReactions: Annotated[
         tuple[cGcGameTableNPCEventReactionData, ...], Field(cGcGameTableNPCEventReactionData * 10, 0x0)
@@ -37109,8 +34622,7 @@ class cGcNPCReactionData(Structure):
     Reactions: Annotated[basic.cTkDynamicArray[cGcNPCReactionEntry], 0x3C0]
 
 
-@partial_struct
-class cGcNPCSpawnTable(Structure):
+class cGcNPCSpawnTable(PartialStruct):
     _total_size_ = 0xE8
     NPCModelNames: Annotated[tuple[basic.VariableSizeString, ...], Field(basic.VariableSizeString * 9, 0x0)]
     NPCMannequinModelName: Annotated[basic.VariableSizeString, 0x90]
@@ -37119,8 +34631,7 @@ class cGcNPCSpawnTable(Structure):
     NPCRaceScale: Annotated[tuple[float, ...], Field(ctypes.c_float * 9, 0xC0)]
 
 
-@partial_struct
-class cGcNPCWorkerData(Structure):
+class cGcNPCWorkerData(PartialStruct):
     _total_size_ = 0x80
     BaseOffset: Annotated[basic.Vector4f, 0x0]
     ResourceElement: Annotated[cGcResourceElement, 0x10]
@@ -37130,8 +34641,7 @@ class cGcNPCWorkerData(Structure):
     HiredWorker: Annotated[bool, Field(ctypes.c_bool, 0x71)]
 
 
-@partial_struct
-class cGcObjectSpawnData(Structure):
+class cGcObjectSpawnData(PartialStruct):
     _total_size_ = 0x168
     QualityVariantData: Annotated[cGcObjectSpawnDataVariant, 0x0]
     Resource: Annotated[cGcResourceElement, 0x48]
@@ -37217,16 +34727,14 @@ class cGcObjectSpawnData(Structure):
     UseMultipleUpgradeRays: Annotated[bool, Field(ctypes.c_bool, 0x166)]
 
 
-@partial_struct
-class cGcObjectSpawnDataArray(Structure):
+class cGcObjectSpawnDataArray(PartialStruct):
     _total_size_ = 0x18
     Objects: Annotated[basic.cTkDynamicArray[cGcObjectSpawnData], 0x0]
     MaxObjectsToSpawn: Annotated[int, Field(ctypes.c_int32, 0x10)]
     TileType: Annotated[c_enum32[enums.cGcTerrainTileType], 0x14]
 
 
-@partial_struct
-class cGcPlanetBuildingData(Structure):
+class cGcPlanetBuildingData(PartialStruct):
     _total_size_ = 0x50
     Buildings: Annotated[basic.cTkDynamicArray[cGcBuildingSpawnData], 0x0]
     BuildingSlots: Annotated[basic.cTkDynamicArray[cGcBuildingSpawnSlot], 0x10]
@@ -37242,8 +34750,7 @@ class cGcPlanetBuildingData(Structure):
     IsWaterworld: Annotated[bool, Field(ctypes.c_bool, 0x4E)]
 
 
-@partial_struct
-class cGcPlanetSkyProperties(Structure):
+class cGcPlanetSkyProperties(PartialStruct):
     _total_size_ = 0x770
     PlanetExtremeFog: Annotated[cGcFogProperties, 0x0]
     PlanetFlightFog: Annotated[cGcFogProperties, 0x1D0]
@@ -37252,8 +34759,7 @@ class cGcPlanetSkyProperties(Structure):
     PlanetSky: Annotated[cGcSkyProperties, 0x740]
 
 
-@partial_struct
-class cGcPlayerOwnershipData(Structure):
+class cGcPlayerOwnershipData(PartialStruct):
     _total_size_ = 0x4E0
     Direction: Annotated[basic.Vector4f, 0x0]
     Position: Annotated[basic.Vector4f, 0x10]
@@ -37267,8 +34773,7 @@ class cGcPlayerOwnershipData(Structure):
     Name: Annotated[basic.cTkFixedString0x20, 0x4B8]
 
 
-@partial_struct
-class cGcProjectileData(Structure):
+class cGcProjectileData(PartialStruct):
     _total_size_ = 0x1B0
     Colour: Annotated[basic.Colour, 0x0]
     ImpactOffset: Annotated[basic.Vector3f, 0x10]
@@ -37351,23 +34856,20 @@ class cGcProjectileData(Structure):
     UsePusherForProjectile: Annotated[bool, Field(ctypes.c_bool, 0x1A9)]
 
 
-@partial_struct
-class cGcProjectileDataTable(Structure):
+class cGcProjectileDataTable(PartialStruct):
     _total_size_ = 0x20
     Lasers: Annotated[basic.cTkDynamicArray[cGcLaserBeamData], 0x0]
     Table: Annotated[basic.cTkDynamicArray[cGcProjectileData], 0x10]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnSpaceHostiles(Structure):
+class cGcPulseEncounterSpawnSpaceHostiles(PartialStruct):
     _total_size_ = 0x60
     CustomShipResource: Annotated[cGcResourceElement, 0x0]
     AttackDefinition: Annotated[basic.TkID0x10, 0x48]
     NumberOfShips: Annotated[int, Field(ctypes.c_int32, 0x58)]
 
 
-@partial_struct
-class cGcPulseEncounterSpawnTrader(Structure):
+class cGcPulseEncounterSpawnTrader(PartialStruct):
     _total_size_ = 0xC0
     HailingMessage: Annotated[cGcPlayerCommunicatorMessage, 0x0]
     CustomShipResource: Annotated[cGcResourceElement, 0x50]
@@ -37378,8 +34880,7 @@ class cGcPulseEncounterSpawnTrader(Structure):
     WarpOutOnCombatStart: Annotated[bool, Field(ctypes.c_bool, 0xBE)]
 
 
-@partial_struct
-class cGcRealityManagerData(Structure):
+class cGcRealityManagerData(PartialStruct):
     _total_size_ = 0xD180
     SubstanceCategoryColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 9, 0x0)]
     HazardColours: Annotated[tuple[basic.Colour, ...], Field(basic.Colour * 7, 0x90)]
@@ -37485,8 +34986,7 @@ class cGcRealityManagerData(Structure):
     WeightingCurves: Annotated[tuple[enums.cTkCurveType, ...], Field(c_enum8[enums.cTkCurveType] * 7, 0xD174)]
 
 
-@partial_struct
-class cGcSeasonalGameModeData(Structure):
+class cGcSeasonalGameModeData(PartialStruct):
     _total_size_ = 0x6E50
     SpecificPets: Annotated[tuple[cGcPetData, ...], Field(cGcPetData * 30, 0x0)]
     SeasonalUAStationTradeData: Annotated[cGcTradeData, 0x5910]
@@ -37657,8 +35157,7 @@ class cGcSeasonalGameModeData(Structure):
     UseTeamShipSeeds: Annotated[bool, Field(ctypes.c_bool, 0x6E4D)]
 
 
-@partial_struct
-class cGcSettlementJudgementData(Structure):
+class cGcSettlementJudgementData(PartialStruct):
     _total_size_ = 0x170
     DilemmaText: Annotated[basic.cTkFixedString0x20, 0x0]
     HeaderOverride: Annotated[basic.cTkFixedString0x20, 0x20]
@@ -37690,8 +35189,7 @@ class cGcSettlementJudgementData(Structure):
     UseResearchLoc: Annotated[bool, Field(ctypes.c_bool, 0x16E)]
 
 
-@partial_struct
-class cGcSkyGlobals(Structure):
+class cGcSkyGlobals(PartialStruct):
     _total_size_ = 0x1DE0
     PlanetGasGiantProperties: Annotated[cGcPlanetSkyProperties, 0x0]
     PlanetPrimeProperties: Annotated[cGcPlanetSkyProperties, 0x770]
@@ -37843,14 +35341,12 @@ class cGcSkyGlobals(Structure):
     WeatherBloomCurve: Annotated[c_enum8[enums.cTkCurveType], 0x1DDA]
 
 
-@partial_struct
-class cGcStoriesTable(Structure):
+class cGcStoriesTable(PartialStruct):
     _total_size_ = 0x480
     Table: Annotated[tuple[cGcStoryCategory, ...], Field(cGcStoryCategory * 9, 0x0)]
 
 
-@partial_struct
-class cGcStormProperties(Structure):
+class cGcStormProperties(PartialStruct):
     _total_size_ = 0x4B0
     ColourModifiers: Annotated[cGcWeatherColourModifiers, 0x0]
     Fog: Annotated[cGcFogProperties, 0x2A0]
@@ -37858,8 +35354,7 @@ class cGcStormProperties(Structure):
     Weighting: Annotated[float, Field(ctypes.c_float, 0x4A0)]
 
 
-@partial_struct
-class cGcWeatherProperties(Structure):
+class cGcWeatherProperties(PartialStruct):
     _total_size_ = 0xBF0
     ExtremeColourModifiers: Annotated[cGcWeatherColourModifiers, 0x0]
     ExtremeFog: Annotated[cGcFogProperties, 0x2A0]
@@ -37895,36 +35390,31 @@ class cGcWeatherProperties(Structure):
     UseWeatherSky: Annotated[bool, Field(ctypes.c_bool, 0xBE7)]
 
 
-@partial_struct
-class cGcWiki(Structure):
+class cGcWiki(PartialStruct):
     _total_size_ = 0x10
     Categories: Annotated[basic.cTkDynamicArray[cGcWikiCategory], 0x0]
 
 
-@partial_struct
-class cTkAnimStateMachineComponentData(Structure):
+class cTkAnimStateMachineComponentData(PartialStruct):
     _total_size_ = 0x40
     InitialStateMachine: Annotated[basic.TkID0x20, 0x0]
     Parameters: Annotated[basic.cTkDynamicArray[basic.NMSTemplate], 0x20]
     StateMachines: Annotated[basic.cTkDynamicArray[cTkLayeredAnimStateMachineData], 0x30]
 
 
-@partial_struct
-class cTkAnimStateMachineTable(Structure):
+class cTkAnimStateMachineTable(PartialStruct):
     _total_size_ = 0x10
     Table: Annotated[basic.cTkDynamicArray[cTkLayeredAnimStateMachineData], 0x0]
 
 
-@partial_struct
-class cTkVoxelGeneratorSettingsArray(Structure):
+class cTkVoxelGeneratorSettingsArray(PartialStruct):
     _total_size_ = 0x43160
     TerrainSettings: Annotated[
         tuple[cTkVoxelGeneratorSettingsElement, ...], Field(cTkVoxelGeneratorSettingsElement * 31, 0x0)
     ]
 
 
-@partial_struct
-class cGcArchivedMultitoolData(Structure):
+class cGcArchivedMultitoolData(PartialStruct):
     _total_size_ = 0x2C0
     MultitoolData: Annotated[cGcMultitoolData, 0x0]
     ArchivedInventoryClass: Annotated[c_enum32[enums.cGcInventoryClass], 0x290]
@@ -37932,8 +35422,7 @@ class cGcArchivedMultitoolData(Structure):
     ArchivedName: Annotated[basic.cTkFixedString0x20, 0x298]
 
 
-@partial_struct
-class cGcArchivedShipData(Structure):
+class cGcArchivedShipData(PartialStruct):
     _total_size_ = 0x5E0
     Ownership: Annotated[cGcPlayerOwnershipData, 0x0]
     Customisation: Annotated[cGcCharacterCustomisationSaveData, 0x4E0]
@@ -37943,8 +35432,7 @@ class cGcArchivedShipData(Structure):
     UsesLegacyColours: Annotated[bool, Field(ctypes.c_bool, 0x5D0)]
 
 
-@partial_struct
-class cGcCreatureGlobals(Structure):
+class cGcCreatureGlobals(PartialStruct):
     _total_size_ = 0x24C0
     PainShake: Annotated[cGcCameraShakeData, 0x0]
     PetBattlerEffect: Annotated[cGcScanEffectData, 0xC0]
@@ -38589,8 +36077,7 @@ class cGcCreatureGlobals(Structure):
     WaterDepthSizeScalingCurve: Annotated[c_enum8[enums.cTkCurveType], 0x24B8]
 
 
-@partial_struct
-class cGcCutSceneData(Structure):
+class cGcCutSceneData(PartialStruct):
     _total_size_ = 0x2360
     Clouds: Annotated[cGcCutSceneClouds, 0x0]
     ForcedSunDir: Annotated[basic.Vector3f, 0x60]
@@ -38611,8 +36098,7 @@ class cGcCutSceneData(Structure):
     UseVoxelSettings: Annotated[bool, Field(ctypes.c_bool, 0x2356)]
 
 
-@partial_struct
-class cGcDebugScene(Structure):
+class cGcDebugScene(PartialStruct):
     _total_size_ = 0x8860
     PlanetPositions: Annotated[tuple[cGcDebugPlanetPos, ...], Field(cGcDebugPlanetPos * 6, 0x0)]
     DebugDroneSpawn: Annotated[basic.Vector3f, 0xC0]
@@ -38696,8 +36182,7 @@ class cGcDebugScene(Structure):
     UpdatePetMoods: Annotated[bool, Field(ctypes.c_bool, 0x8850)]
 
 
-@partial_struct
-class cGcDifficultyConfig(Structure):
+class cGcDifficultyConfig(PartialStruct):
     _total_size_ = 0x28E8
     CommonSettingsData: Annotated[
         tuple[cGcDifficultySettingCommonData, ...], Field(cGcDifficultySettingCommonData * 30, 0x0)
@@ -38818,8 +36303,7 @@ class cGcDifficultyConfig(Structure):
     AllSlotsUnlockedStartingWeaponSlots: Annotated[int, Field(ctypes.c_int32, 0x28E4)]
 
 
-@partial_struct
-class cGcEnvironmentSpawnData(Structure):
+class cGcEnvironmentSpawnData(PartialStruct):
     _total_size_ = 0x60
     Creatures: Annotated[basic.cTkDynamicArray[cGcCreatureSpawnData], 0x0]
     DetailObjects: Annotated[basic.cTkDynamicArray[cGcObjectSpawnData], 0x10]
@@ -38829,14 +36313,12 @@ class cGcEnvironmentSpawnData(Structure):
     SelectableObjects: Annotated[basic.cTkDynamicArray[cGcSelectableObjectSpawnList], 0x50]
 
 
-@partial_struct
-class cGcExternalObjectList(Structure):
+class cGcExternalObjectList(PartialStruct):
     _total_size_ = 0x60
     Objects: Annotated[cGcEnvironmentSpawnData, 0x0]
 
 
-@partial_struct
-class cGcPlanetData(Structure):
+class cGcPlanetData(PartialStruct):
     _total_size_ = 0x3AE0
     Colours: Annotated[cGcPlanetColourData, 0x0]
     Weather: Annotated[cGcPlanetWeatherData, 0x1CE0]
@@ -38880,8 +36362,7 @@ class cGcPlanetData(Structure):
     InGasGiantSystem: Annotated[bool, Field(ctypes.c_bool, 0x3AD1)]
 
 
-@partial_struct
-class cGcPlayerCommonStateData(Structure):
+class cGcPlayerCommonStateData(PartialStruct):
     _total_size_ = 0x8CD0
     PhotoModeSettings: Annotated[cGcPhotoModeSettings, 0x0]
     SeasonData: Annotated[cGcSeasonalGameModeData, 0x50]
@@ -38899,8 +36380,7 @@ class cGcPlayerCommonStateData(Structure):
     UsesThirdPersonVehicleCam: Annotated[bool, Field(ctypes.c_bool, 0x8CC2)]
 
 
-@partial_struct
-class cGcPlayerStateData(Structure):
+class cGcPlayerStateData(PartialStruct):
     _total_size_ = 0x86A80
     TerrainEditData: Annotated[cGcTerrainEditsBuffer, 0x0]
     SettlementStatesV2: Annotated[tuple[cGcSettlementState, ...], Field(cGcSettlementState * 100, 0x3C780)]
@@ -39204,8 +36684,7 @@ class cGcPlayerStateData(Structure):
     VehicleAIControlEnabled: Annotated[bool, Field(ctypes.c_bool, 0x86A78)]
 
 
-@partial_struct
-class cGcSettlementCustomJudgement(Structure):
+class cGcSettlementCustomJudgement(PartialStruct):
     _total_size_ = 0x1C0
     Data: Annotated[cGcSettlementJudgementData, 0x0]
     CustomCostText: Annotated[basic.cTkFixedString0x20, 0x170]
@@ -39213,8 +36692,7 @@ class cGcSettlementCustomJudgement(Structure):
     ID: Annotated[basic.TkID0x10, 0x1B0]
 
 
-@partial_struct
-class cGcSettlementGlobals(Structure):
+class cGcSettlementGlobals(PartialStruct):
     _total_size_ = 0xB4A0
     NegativeStatColour: Annotated[basic.Colour, 0x0]
     PositiveStatColour: Annotated[basic.Colour, 0x10]
@@ -39368,14 +36846,12 @@ class cGcSettlementGlobals(Structure):
     DebugForceShowHiddenPerks: Annotated[bool, Field(ctypes.c_bool, 0xB490)]
 
 
-@partial_struct
-class cGcCutSceneComponentData(Structure):
+class cGcCutSceneComponentData(PartialStruct):
     _total_size_ = 0x2360
     CutSceneData: Annotated[cGcCutSceneData, 0x0]
 
 
-@partial_struct
-class cGcDefaultSaveData(Structure):
+class cGcDefaultSaveData(PartialStruct):
     _total_size_ = 0x86B60
     State: Annotated[cGcPlayerStateData, 0x0]
     Spawn: Annotated[cGcPlayerSpawnStateData, 0x86A80]
